@@ -30,6 +30,16 @@ function send(res, code, body, type) {
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
+    // On Vercel the body is already read and parsed for us (req.body); locally we read the stream.
+    if (req.body !== undefined && req.body !== null) {
+      let b = req.body;
+      if (Buffer.isBuffer(b)) b = b.toString('utf8');
+      if (typeof b === 'string') {
+        try { return resolve(b ? JSON.parse(b) : {}); } catch (e) { return reject(new Error('bad_json')); }
+      }
+      return resolve(b);
+    }
+    if (req.readableEnded) return resolve({});
     let size = 0;
     const chunks = [];
     req.on('data', (c) => {
@@ -48,6 +58,65 @@ function readBody(req) {
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max || 200) : '');
 const partById = (id) => KB.PARTS.find((p) => p.id === id);
 
+
+// ---------------------------------------------------- optional studio voice --
+// Browser voices vary a lot by device. If a key is set, replies can be spoken by a
+// neural voice instead. Without a key everything still works with the browser voice.
+function ttsProvider() {
+  if (process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_VOICE_ID) return 'elevenlabs';
+  if (process.env.OPENAI_API_KEY) return 'openai';
+  return null;
+}
+
+const ttsHits = new Map(); // best-effort rate limit per IP: 40 replies a minute
+function ttsAllowed(ip) {
+  const now = Date.now();
+  const hits = (ttsHits.get(ip) || []).filter((t) => now - t < 60000);
+  if (hits.length >= 40) return false;
+  hits.push(now); ttsHits.set(ip, hits);
+  return true;
+}
+
+async function handleTts(req, res, b) {
+  const provider = ttsProvider();
+  if (!provider) return send(res, 501, { error: 'key_not_set' });
+  const text = str(b.text, 400);
+  if (!text) return send(res, 400, { error: 'no_text' });
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  if (!ttsAllowed(ip)) return send(res, 429, { error: 'rate_limited' });
+  const hi = b.lang !== 'en';
+  try {
+    let r;
+    if (provider === 'openai') {
+      r = await fetch('https://api.openai.com/v1/audio/speech', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + process.env.OPENAI_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: process.env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts',
+          voice: process.env.OPENAI_TTS_VOICE || 'coral',
+          input: text,
+          instructions: hi
+            ? 'Speak natural, warm Hindi like a friendly, experienced mechanic helping a driver. Calm, clear, moderate pace.'
+            : 'Speak clear, warm Indian English like a friendly mechanic helping a driver. Moderate pace.',
+          response_format: 'mp3',
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+    } else {
+      r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(process.env.ELEVENLABS_VOICE_ID) + '?output_format=mp3_44100_128', {
+        method: 'POST',
+        headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, model_id: 'eleven_multilingual_v2' }),
+        signal: AbortSignal.timeout(15000),
+      });
+    }
+    if (!r.ok) return send(res, 502, { error: 'tts_failed' });
+    return send(res, 200, Buffer.from(await r.arrayBuffer()), 'audio/mpeg');
+  } catch (e) {
+    return send(res, 502, { error: 'tts_failed' });
+  }
+}
+
 // ------------------------------------------------------------------ routes --
 const routes = {
   'GET /api/health': () => ({ ok: true }),
@@ -57,7 +126,8 @@ const routes = {
     states: KB.STATES,
     parts: KB.PARTS.map(({ aliases, ...p }) => p),
     symptomChips: KB.SYMPTOM_CHIPS,
-    vehicles: L.VEHICLES.map((v) => ({ id: v.id, name: v.name })),
+    vehicles: L.VEHICLES.map((v) => ({ id: v.id, name: v.name, hi: v.hi })),
+    tts: ttsProvider(),
   }),
 
   'POST /api/diagnose': (b) => engine.diagnose({
@@ -151,6 +221,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const key = req.method + ' ' + url.pathname;
   try {
+    if (key === 'POST /api/tts') return await handleTts(req, res, await readBody(req));
     if (routes[key]) {
       const body = req.method === 'POST' ? await readBody(req) : {};
       const out = routes[key](body, url, req);

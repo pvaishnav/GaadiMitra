@@ -10,6 +10,10 @@ services:
       DATA_DIR: /data
       # Optional. If set, the /#admin page asks for this PIN. Leave empty to disable.
       ADMIN_PIN: ${ADMIN_PIN:-}
+      # Optional studio voice. Leave empty to use the browser voice.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID:-}
     volumes:
       - gm-data:/data
     restart: unless-stopped
