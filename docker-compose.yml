@@ -1,0 +1,17 @@
+# Start everything with:  docker compose up --build
+# Then open:              http://localhost:3000
+services:
+  gaadi-mitra:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATA_DIR: /data
+      # Optional. If set, the /#admin page asks for this PIN. Leave empty to disable.
+      ADMIN_PIN: ${ADMIN_PIN:-}
+    volumes:
+      - gm-data:/data
+    restart: unless-stopped
+volumes:
+  gm-data:
