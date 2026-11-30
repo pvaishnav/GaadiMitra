@@ -38,3 +38,16 @@ test('static files cannot escape the public folder', async () => {
   const r = await fetch(base + '/%2e%2e/server.js');
   assert.ok(r.status === 403 || r.status === 404);
 });
+
+test('config exposes Hindi vehicle names and no studio voice without a key', async () => {
+  const cfg = await (await fetch(base + '/api/config')).json();
+  assert.strictEqual(cfg.vehicles[0].hi, 'टाटा एस');
+  assert.strictEqual(cfg.tts, null);
+});
+
+test('studio voice endpoint says "key not set" instead of failing', async () => {
+  delete process.env.OPENAI_API_KEY; delete process.env.ELEVENLABS_API_KEY;
+  const r = await post('/api/tts', { text: 'नमस्ते', lang: 'hi' });
+  assert.strictEqual(r.status, 501);
+  assert.strictEqual((await r.json()).error, 'key_not_set');
+});
