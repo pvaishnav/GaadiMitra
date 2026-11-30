@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2f44">
+  <title>Gaadi Mitra · गाड़ी मित्र</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚚%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <button id="homeBtn" class="icon-btn" aria-label="Home / होम">⌂</button>
+    <div class="brand">
+      <span class="brand-hi">गाड़ी मित्र</span>
+      <span class="brand-en">Gaadi Mitra</span>
+    </div>
+    <button id="langBtn" class="pill" aria-label="Change language">हिं / EN</button>
+  </header>
+  <div class="kerb" aria-hidden="true"></div>
+
+  <div id="banner" class="banner" hidden></div>
+  <main id="stage" aria-live="polite"></main>
+
+  <section id="dock" class="dock" hidden>
+    <div id="chips" class="chips" hidden></div>
+    <div id="confirmRow" class="confirm-row" hidden>
+      <button id="noBtn" class="confirm no" aria-label="No / नहीं">✕</button>
+      <button id="yesBtn" class="confirm yes" aria-label="Yes / हाँ">✓</button>
+    </div>
+    <div class="mic-wrap">
+      <div id="status" class="status" role="status">…</div>
+      <button id="mic" class="mic" aria-label="Speak / बोलें">
+        <span class="mic-ring"></span>
+        <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H9.5a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H13v-2.59A6 6 0 0 0 18 11.5Z"/></svg>
+      </button>
+    </div>
+    <form id="typeForm" class="type-form" autocomplete="off">
+      <input id="typeInput" type="text" inputmode="text" enterkeyhint="send" aria-label="Type instead / लिखकर बताएं">
+      <button type="submit" class="send" aria-label="Send">➤</button>
+    </form>
+  </section>
+
+  <footer class="foot"><a href="#admin">Admin</a> · prototype with sample data</footer>
+
+  <script src="shared/lang.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
