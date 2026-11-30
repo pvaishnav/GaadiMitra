@@ -21,17 +21,17 @@
     fail: ['फेल', 'फ़ेल'], dhuan: ['धुआं', 'धुआँ', 'धुँआ', 'धुवां'], aag: ['आग'],
     fire: ['फायर'], garam: ['गरम', 'गर्म'], thanda: ['ठंडा', 'ठण्डा'],
     hamesha: ['हमेशा'], awaaz: ['आवाज़', 'आवाज'], 'khat-khat': ['खट-खट', 'खटखट', 'खट'],
-    gaadi: ['गाड़ी', 'गाडी'], start: ['स्टार्ट'], nahi: ['नहीं', 'नही', 'ना'],
+    gaadi: ['गाड़ी', 'गाडी'], start: ['स्टार्ट'], nahi: ['नहीं', 'नही', 'नइ', 'ना'],
     haan: ['हाँ', 'हां', 'हा', 'जी', 'ओके'], theek: ['ठीक'], sahi: ['सही'],
     galat: ['गलत', 'ग़लत'], ki: ['की'], ka: ['का'], ke: ['के'], ko: ['को'],
-    se: ['से'], mein: ['में'], hai: ['है'], aa: ['आ'], rahi: ['रही'], raha: ['रहा'],
-    lag: ['लग'], hil: ['हिल'], jhatka: ['झटका', 'झटके'], steering: ['स्टीयरिंग'],
+    se: ['से'], mein: ['में'], hai: ['है', 'हावय', 'हे'], aa: ['आ'], rahi: ['रही'], raha: ['रहा'],
+    lag: ['लग'], hil: ['हिल', 'हिलती', 'हिलता', 'हिलने'], jhatka: ['झटका', 'झटके'], steering: ['स्टीयरिंग'],
     overheat: ['ओवरहीट'], paani: ['पानी'], leak: ['लीक'], mileage: ['माइलेज'],
     kam: ['कम'], badli: ['बदली'], badla: ['बदला', 'बदल'], lagaya: ['लगाया', 'लगाई'],
     kal: ['कल'], aaj: ['आज'], parso: ['परसों'], tak: ['तक'],
     chahiye: ['चाहिए', 'चाहिये'], liye: ['लिए'], self: ['सेल्फ'], spring: ['स्प्रिंग'],
-    shock: ['शॉक'], absorber: ['एब्जॉर्बर'], pickup: ['पिकअप'], bolero: ['बोलेरो'],
-    truck: ['ट्रक'], auto: ['ऑटो'], eicher: ['आयशर'], jeeto: ['जीतो'], bajaj: ['बजाज'],
+    shock: ['शॉक'], absorber: ['एब्जॉर्बर'], pickup: ['पिकअप', 'पिकप'], bolero: ['बोलेरो'],
+    truck: ['ट्रक'], auto: ['ऑटो'], eicher: ['आयशर', 'आइशर'], jeeto: ['जीतो'], bajaj: ['बजाज'],
     ape: ['एप'], tata: ['टाटा'], ace: ['एस', 'ऐस'], ashok: ['अशोक'],
     leyland: ['लेलैंड', 'लीलैंड'], mahindra: ['महिंद्रा'], maruti: ['मारुति'],
     eeco: ['ईको'], rupaye: ['रुपये', 'रुपए', 'रूपये'],
@@ -42,6 +42,15 @@
     sattar: ['सत्तर'], assi: ['अस्सी'], nabbe: ['नब्बे'], sau: ['सौ'],
     hazaar: ['हज़ार', 'हजार'], dedh: ['डेढ़', 'डेढ'], dhai: ['ढाई'], lakh: ['लाख'],
     zero: ['शून्य', 'ज़ीरो', 'जीरो'],
+    'thak-thak': ['ठक', 'ठकठक'], 'tak-tak': ['टक', 'टकटक'], heat: ['हीट'],
+    temperature: ['तापमान', 'टेम्परेचर'], ubal: ['उबल', 'उबलने'], bhaap: ['भाप'], chalu: ['चालू'],
+    dhakka: ['धक्का'], kaanp: ['कांप', 'कंपन'], khadkhad: ['खड़खड़', 'खड़खड'], patta: ['पत्ता'],
+    phat: ['फट', 'फटफट'], dhamaka: ['धमाका'], exhaust: ['एग्जॉस्ट', 'एक्सहॉस्ट'], average: ['एवरेज'],
+    diesel: ['डीजल', 'डीज़ल'], zyada: ['ज्यादा', 'ज़्यादा'], pedal: ['पेडल'], kaam: ['काम'],
+    ho: ['हो'], kar: ['कर'], jal: ['जल'], jalne: ['जलने', 'जलता'], liner: ['लाइनर'], fluid: ['फ्लूइड'], fuel: ['फ्यूल'],
+    air: ['एयर'], hose: ['होज', 'होज़'], pipe: ['पाइप'], coolant: ['कूलेंट'], water: ['वाटर'],
+    pump: ['पंप'], thermostat: ['थर्मोस्टैट'], tempo: ['टेम्पो'], lorry: ['लॉरी'],
+    trailer: ['ट्रेलर', 'ट्राला'], rickshaw: ['रिक्शा'], motor: ['मोटर'],
   };
   const DEVA_PHRASES = { 'छोटा हाथी': 'tata ace', 'भारत बेंज': 'bharatbenz' };
 
@@ -134,17 +143,18 @@
 
   // ---- Vehicles -------------------------------------------------------------
   const VEHICLES = [
-    { id: 'ace', name: 'Tata Ace', cls: 'light', aliases: ['tata ace', 'ace', 'chhota hathi'] },
-    { id: 't407', name: 'Tata 407', cls: 'medium', aliases: ['tata 407', '407'] },
-    { id: 'leyland', name: 'Ashok Leyland', cls: 'heavy', aliases: ['ashok leyland', 'leyland'] },
-    { id: 'eicher', name: 'Eicher', cls: 'medium', aliases: ['eicher'] },
-    { id: 'bharatbenz', name: 'BharatBenz', cls: 'heavy', aliases: ['bharatbenz', 'bharat benz'] },
-    { id: 'bolero', name: 'Mahindra Bolero Pickup', cls: 'light', aliases: ['bolero pickup', 'bolero', 'pickup'] },
-    { id: 'jeeto', name: 'Mahindra Jeeto', cls: 'light', aliases: ['mahindra jeeto', 'jeeto'] },
-    { id: 'eeco', name: 'Maruti Eeco', cls: 'light', aliases: ['maruti eeco', 'eeco'] },
-    { id: 'ape', name: 'Piaggio Ape', cls: 'three', aliases: ['piaggio ape', 'ape', 'piaggio'] },
-    { id: 'bajaj', name: 'Bajaj Auto', cls: 'three', aliases: ['bajaj auto', 'bajaj', 'auto', 'rickshaw'] },
-    { id: 'truck', name: 'Truck', cls: 'heavy', aliases: ['truck', 'lorry', 'trailer'] },
+    { id: 'ace', name: 'Tata Ace', hi: 'टाटा एस', cls: 'light', aliases: ['tata ace', 'ace', 'chhota hathi'] },
+    { id: 't407', name: 'Tata 407', hi: 'टाटा 407', cls: 'medium', aliases: ['tata 407', '407'] },
+    { id: 'leyland', name: 'Ashok Leyland', hi: 'अशोक लेलैंड', cls: 'heavy', aliases: ['ashok leyland', 'leyland'] },
+    { id: 'eicher', name: 'Eicher', hi: 'आयशर', cls: 'medium', aliases: ['eicher'] },
+    { id: 'bharatbenz', name: 'BharatBenz', hi: 'भारतबेंज', cls: 'heavy', aliases: ['bharatbenz', 'bharat benz'] },
+    { id: 'bolero', name: 'Mahindra Bolero Pickup', hi: 'बोलेरो पिकअप', cls: 'light', aliases: ['bolero pickup', 'bolero', 'pickup'] },
+    { id: 'jeeto', name: 'Mahindra Jeeto', hi: 'महिंद्रा जीतो', cls: 'light', aliases: ['mahindra jeeto', 'jeeto'] },
+    { id: 'eeco', name: 'Maruti Eeco', hi: 'मारुति ईको', cls: 'light', aliases: ['maruti eeco', 'eeco'] },
+    { id: 'tempo', name: 'Tempo', hi: 'टेम्पो', cls: 'light', aliases: ['tempo'] },
+    { id: 'ape', name: 'Piaggio Ape', hi: 'पियाजियो एप', cls: 'three', aliases: ['piaggio ape', 'ape', 'piaggio'] },
+    { id: 'bajaj', name: 'Bajaj Auto', hi: 'बजाज ऑटो', cls: 'three', aliases: ['bajaj auto', 'bajaj', 'auto', 'rickshaw'] },
+    { id: 'truck', name: 'Truck', hi: 'ट्रक', cls: 'heavy', aliases: ['truck', 'lorry', 'trailer'] },
   ];
 
   const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -155,7 +165,7 @@
     let best = null;
     VEHICLES.forEach((v) => v.aliases.forEach((a) => {
       if (n.indexOf(' ' + a + ' ') >= 0 && (!best || a.length > best.alias.length)) {
-        best = { id: v.id, name: v.name, cls: v.cls, alias: a };
+        best = { id: v.id, name: v.name, hi: v.hi, cls: v.cls, alias: a };
       }
     }));
     return best;
