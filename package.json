@@ -1,6 +1,6 @@
 {
   "name": "gaadi-mitra",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Voice-first assistant for truck, tempo and auto drivers and mechanics (hackathon prototype)",
   "main": "server.js",
   "scripts": {

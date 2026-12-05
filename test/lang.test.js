@@ -42,3 +42,17 @@ test('language of an utterance', () => {
   assert.strictEqual(L.detectLang('engine se awaaz aa rahi hai'), 'hi');
   assert.strictEqual(L.detectLang('इंजन'), 'hi');
 });
+
+test('Devanagari speech from the browser maps to the same vocabulary', () => {
+  const E = require('../lib/engine');
+  assert.strictEqual(E.diagnose({ text: 'इंजन से खट खट की आवाज आ रही है', vehicleText: 'टाटा एस', whenText: 'हमेशा' }).symptom.id, 'knock');
+  assert.strictEqual(E.diagnose({ text: 'ब्रेक काम नहीं कर रहा' }).status, 'danger');
+  assert.strictEqual(E.diagnose({ text: 'इंजन से धुआं निकल रहा है' }).light, 'red');
+  assert.strictEqual(E.diagnose({ text: 'गाड़ी स्टार्ट नहीं हो रही', vehicleText: 'ट्रक' }).symptom.id, 'start');
+  assert.strictEqual(E.diagnose({ text: 'माइलेज कम हो गया', vehicleText: 'बोलेरो पिकअप' }).symptom.id, 'mileage');
+});
+
+test('vehicles carry Hindi names for spoken replies', () => {
+  assert.strictEqual(L.detectVehicle('टाटा एस').hi, 'टाटा एस');
+  assert.ok(L.VEHICLES.every((v) => v.hi && v.name));
+});

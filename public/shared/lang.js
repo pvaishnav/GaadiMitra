@@ -21,17 +21,17 @@
     fail: ['फेल', 'फ़ेल'], dhuan: ['धुआं', 'धुआँ', 'धुँआ', 'धुवां'], aag: ['आग'],
     fire: ['फायर'], garam: ['गरम', 'गर्म'], thanda: ['ठंडा', 'ठण्डा'],
     hamesha: ['हमेशा'], awaaz: ['आवाज़', 'आवाज'], 'khat-khat': ['खट-खट', 'खटखट', 'खट'],
-    gaadi: ['गाड़ी', 'गाडी'], start: ['स्टार्ट'], nahi: ['नहीं', 'नही', 'ना'],
+    gaadi: ['गाड़ी', 'गाडी'], start: ['स्टार्ट'], nahi: ['नहीं', 'नही', 'नइ', 'ना'],
     haan: ['हाँ', 'हां', 'हा', 'जी', 'ओके'], theek: ['ठीक'], sahi: ['सही'],
     galat: ['गलत', 'ग़लत'], ki: ['की'], ka: ['का'], ke: ['के'], ko: ['को'],
-    se: ['से'], mein: ['में'], hai: ['है'], aa: ['आ'], rahi: ['रही'], raha: ['रहा'],
-    lag: ['लग'], hil: ['हिल'], jhatka: ['झटका', 'झटके'], steering: ['स्टीयरिंग'],
+    se: ['से'], mein: ['में'], hai: ['है', 'हावय', 'हे'], aa: ['आ'], rahi: ['रही'], raha: ['रहा'],
+    lag: ['लग'], hil: ['हिल', 'हिलती', 'हिलता', 'हिलने'], jhatka: ['झटका', 'झटके'], steering: ['स्टीयरिंग'],
     overheat: ['ओवरहीट'], paani: ['पानी'], leak: ['लीक'], mileage: ['माइलेज'],
     kam: ['कम'], badli: ['बदली'], badla: ['बदला', 'बदल'], lagaya: ['लगाया', 'लगाई'],
     kal: ['कल'], aaj: ['आज'], parso: ['परसों'], tak: ['तक'],
     chahiye: ['चाहिए', 'चाहिये'], liye: ['लिए'], self: ['सेल्फ'], spring: ['स्प्रिंग'],
-    shock: ['शॉक'], absorber: ['एब्जॉर्बर'], pickup: ['पिकअप'], bolero: ['बोलेरो'],
-    truck: ['ट्रक'], auto: ['ऑटो'], eicher: ['आयशर'], jeeto: ['जीतो'], bajaj: ['बजाज'],
+    shock: ['शॉक'], absorber: ['एब्जॉर्बर'], pickup: ['पिकअप', 'पिकप'], bolero: ['बोलेरो'],
+    truck: ['ट्रक'], auto: ['ऑटो'], eicher: ['आयशर', 'आइशर'], jeeto: ['जीतो'], bajaj: ['बजाज'],
     ape: ['एप'], tata: ['टाटा'], ace: ['एस', 'ऐस'], ashok: ['अशोक'],
     leyland: ['लेलैंड', 'लीलैंड'], mahindra: ['महिंद्रा'], maruti: ['मारुति'],
     eeco: ['ईको'], rupaye: ['रुपये', 'रुपए', 'रूपये'],
@@ -42,8 +42,40 @@
     sattar: ['सत्तर'], assi: ['अस्सी'], nabbe: ['नब्बे'], sau: ['सौ'],
     hazaar: ['हज़ार', 'हजार'], dedh: ['डेढ़', 'डेढ'], dhai: ['ढाई'], lakh: ['लाख'],
     zero: ['शून्य', 'ज़ीरो', 'जीरो'],
+    'thak-thak': ['ठक', 'ठकठक'], 'tak-tak': ['टक', 'टकटक'], heat: ['हीट'],
+    temperature: ['तापमान', 'टेम्परेचर'], ubal: ['उबल', 'उबलने'], bhaap: ['भाप'], chalu: ['चालू'],
+    dhakka: ['धक्का'], kaanp: ['कांप', 'कंपन'], khadkhad: ['खड़खड़', 'खड़खड'], patta: ['पत्ता'],
+    phat: ['फट', 'फटफट'], dhamaka: ['धमाका'], exhaust: ['एग्जॉस्ट', 'एक्सहॉस्ट'], average: ['एवरेज'],
+    diesel: ['डीजल', 'डीज़ल'], zyada: ['ज्यादा', 'ज़्यादा'], pedal: ['पेडल'], kaam: ['काम'],
+    ho: ['हो'], kar: ['कर'], jal: ['जल'],
+    dost: ['दोस्त'], supro: ['सुप्रो'], maxximo: ['मैक्सिमो'], magic: ['मैजिक'],
+    cap: ['ढक्कन', 'कैप'], tank: ['टंकी', 'टैंक'], handle: ['हैंडल', 'हत्था'], mirror: ['शीशा', 'मिरर', 'आईना'],
+    door: ['दरवाज़ा', 'दरवाजा', 'डोर', 'गेट'], lock: ['ताला', 'लॉक'], cable: ['केबल', 'तार'], accelerator: ['एक्सीलेटर', 'एक्सलरेटर'],
+    window: ['खिड़की', 'विंडो'], glass: ['कांच', 'काँच', 'ग्लास'], wiper: ['वाइपर'], key: ['चाबी'], bonnet: ['बोनट'],
+    switch: ['स्विच', 'बटन'], horn: ['हॉर्न', 'होर्न'], seat: ['सीट'], belt: ['बेल्ट'], regulator: ['रेगुलेटर'],
+    absorber: ['एब्जॉर्बर', 'एब्ज़ॉर्बर', 'एब्सॉर्बर'], shocker: ['शॉकर'], lever: ['लीवर'], knob: ['नॉब'], fuel: ['फ्यूल'], diesel: ['डीजल', 'डीज़ल'], jalne: ['जलने', 'जलता'], liner: ['लाइनर'], fluid: ['फ्लूइड'], fuel: ['फ्यूल'],
+    air: ['एयर'], hose: ['होज', 'होज़'], pipe: ['पाइप'], coolant: ['कूलेंट'], water: ['वाटर'],
+    pump: ['पंप'], thermostat: ['थर्मोस्टैट'], tempo: ['टेम्पो'], lorry: ['लॉरी'],
+    trailer: ['ट्रेलर', 'ट्राला'], rickshaw: ['रिक्शा'], motor: ['मोटर'],
+    // problems added with the expanded diagnosis
+    headlight: ['हेडलाइट', 'हेडलैंप'], light: ['लाइट', 'लाईट'], batti: ['बत्ती', 'बत्तियां'], indicator: ['इंडिकेटर'], blinker: ['ब्लिंकर'],
+    dipper: ['डिपर'], bulb: ['बल्ब'], relay: ['रिले'], fuse: ['फ्यूज', 'फ्यूज़'], upar: ['ऊपर'], neeche: ['नीचे'],
+    khul: ['खुल', 'खुलता', 'खुलती', 'खुलना', 'खुला'], band: ['बंद'], toot: ['टूट', 'टूटा', 'टूटी', 'टूटे'], ghoom: ['घूम', 'घूमता', 'घूमती', 'घुमा', 'घुमाने'],
+    bhari: ['भारी'], dheela: ['ढीला', 'ढीली', 'ढीले'], tight: ['टाइट'], gear: ['गियर', 'गेयर', 'गेर'], phas: ['फंस', 'फँस', 'फस', 'फंसा', 'फंसी'],
+    nikal: ['निकल', 'निकलता', 'निकलती', 'निकल रहा'], puncture: ['पंचर', 'पंक्चर'], hawa: ['हवा'], tube: ['ट्यूब'], tapak: ['टपक', 'टपकता', 'टपकती', 'टपक रहा'],
+    gir: ['गिर', 'गिरता', 'गिरती', 'गिर रहा'], beh: ['बह', 'बहता'], charge: ['चार्ज'], baith: ['बैठ', 'बैठती', 'बैठ जाती'], khatam: ['खत्म', 'ख़त्म', 'खतम'],
+    dynamo: ['डायनमो', 'डायनेमो'], alternator: ['अल्टरनेटर'], seeti: ['सीटी'], chee: ['चीं', 'चूं', 'चीं-चीं', 'चींचीं'],
+    kala: ['काला', 'काले', 'काली'], safed: ['सफेद', 'सफ़ेद'], neela: ['नीला', 'नीले', 'नीली'], bujh: ['बुझ', 'बुझ जाती'],
+    adblue: ['एडब्लू', 'एडब्ल्यू', 'ऐडब्लू'], urea: ['यूरिया'], gas: ['गैस'], gandh: ['गंध', 'बदबू', 'महक'], cabin: ['केबिन'],
+    meter: ['मीटर'], speedometer: ['स्पीडोमीटर', 'स्पीडो'], sui: ['सुई'], missing: ['मिसिंग'], plug: ['प्लग'], cng: ['सीएनजी'],
+    power: ['पावर', 'पॉवर'], dum: ['दम'], chadhai: ['चढ़ाई', 'चढाई'], jaam: ['जाम'], atak: ['अटक', 'अटका', 'अटकी'], hand: ['हैंड'],
+    parking: ['पार्किंग'], ghur: ['घुर', 'घुर्र', 'घर्र'], reverse: ['रिवर्स'], stop: ['स्टॉप'], kheench: ['खींच', 'खिंच', 'खींचती', 'खींचता'],
+    taraf: ['तरफ', 'तरफ़'], dikh: ['दिख', 'दिखता', 'दिखती'], saaf: ['साफ', 'साफ़'], naram: ['नरम'], ek: ['एक'], dono: ['दोनों', 'दोनो'],
+    thanda: ['ठंडा', 'ठण्डा', 'ठंड'], subah: ['सुबह'], kho: ['खो', 'खोया', 'खोई'], chori: ['चोरी'], bonnet: ['बोनट'], uchhal: ['उछल', 'उछलती'],
+    dheema: ['धीमा', 'धीमी', 'धीमे'], tez: ['तेज़', 'तेज'], baj: ['बज', 'बजता', 'बजती'], chal: ['चल', 'चलता', 'चलती'], jati: ['जाती'], jata: ['जाता'],
+    compressor: ['कंप्रेसर', 'कम्प्रेसर'], pressure: ['प्रेशर'], steam: ['स्टीम'], flat: ['फ्लैट'], burst: ['बर्स्ट'], wire: ['वायर'],
   };
-  const DEVA_PHRASES = { 'छोटा हाथी': 'tata ace', 'भारत बेंज': 'bharatbenz' };
+  const DEVA_PHRASES = { 'छोटा हाथी': 'tata ace', 'भारत बेंज': 'bharatbenz', 'हेड लाइट': 'headlight', 'सीट बेल्ट': 'seat belt', 'हैंड ब्रेक': 'hand brake' };
 
   // ---- Phonetic / spelling variants of Latin-script words ------------------
   const LATIN = {
@@ -69,6 +101,23 @@
     gaadi: ['gadi', 'gaari', 'gari'],
     rupaye: ['rupay', 'rupaiye', 'rupees', 'rupee', 'rs', 'rupaya'],
     lakh: ['lac'],
+    cap: ['dhakkan', 'dhakan', 'dhakkhan'], tank: ['tanki', 'tanky'], mirror: ['shisha', 'sheesha', 'aaina', 'aina'],
+    door: ['darwaza', 'darwaja', 'darvaza'], lock: ['tala', 'taala'], cable: ['taar', 'tar', 'kebal'], key: ['chabi', 'chaabi'],
+    window: ['khidki', 'khirki'], glass: ['kaanch', 'kanch'], accelerator: ['accelerater', 'exilator', 'eksilator', 'race', 'excelator', 'accelator'],
+    headlight: ['headlite', 'hedlight', 'headlamp', 'headlights'], indicator: ['indicater', 'indikator', 'indiketar'], puncture: ['panchar', 'pancher', 'puncher', 'panchur'],
+    steering: ['stearing', 'stering', 'istering', 'steerin'], dheela: ['dhila', 'dheel', 'dheeli', 'dhili', 'loose'], bhari: ['bhaari', 'heavy'],
+    tapak: ['tapakta', 'tapakti', 'tapka', 'dripping', 'drip'], toot: ['tuta', 'tuti', 'toota', 'tooti', 'tute', 'broken', 'broke'],
+    khul: ['khulta', 'khulti', 'khulna', 'khula', 'open'], ghoom: ['ghum', 'ghumta', 'ghoomta', 'ghoomti', 'ghumti', 'ghuma'],
+    phas: ['phans', 'fas', 'fans', 'phasa', 'phansa', 'stuck'], baith: ['beth', 'baitha', 'baithi', 'baith gayi'], khatam: ['khatm', 'khtm'],
+    kala: ['kaala', 'kale', 'kaale', 'kali'], safed: ['safaid', 'safad', 'safed'], neela: ['nila', 'neele', 'nile', 'neeli'],
+    seeti: ['siti', 'seti', 'whistle', 'whistling'], chee: ['chi', 'chee-chee', 'chu', 'chun', 'cheen'], gear: ['geer', 'giyar'],
+    batti: ['bati', 'battiyan'], gandh: ['badbu', 'smell', 'bas'], adblue: ['edblue', 'adblu'], urea: ['yuria', 'yuriya'],
+    bonnet: ['bonut', 'bonat'], cabin: ['kebin', 'cabine'], wiper: ['vaipar', 'waiper', 'vipar'], horn: ['horan', 'haarn'],
+    charge: ['charj', 'charging'], dynamo: ['dynmo', 'dainamo'], missing: ['misssing'], tight: ['tite', 'tyt'], jaam: ['jam', 'jammed'],
+    kheench: ['kheench', 'khinch', 'kheechti', 'kheenchti', 'kheech', 'pull', 'pulls', 'pulling'], taraf: ['tarf', 'side'],
+    neeche: ['niche', 'neche', 'down'], upar: ['uppar', 'up'], dheema: ['dheemi', 'dhima', 'dhimi', 'weak'], tez: ['tej', 'fast'],
+    thanda: ['thand', 'thandi', 'cold'], dono: ['donon', 'both'], baj: ['bajta', 'bajti', 'baja'], chal: ['chalta', 'chalti'],
+    atak: ['atka', 'atki', 'atakta'], bujh: ['bujhti', 'bujhta'], naram: ['narm', 'soft', 'spongy'], uchhal: ['uchhalti', 'bouncing', 'bounce'],
   };
 
   const nfc = (s) => s.normalize('NFC').replace(/[\u200c\u200d]/g, '');
@@ -134,17 +183,22 @@
 
   // ---- Vehicles -------------------------------------------------------------
   const VEHICLES = [
-    { id: 'ace', name: 'Tata Ace', cls: 'light', aliases: ['tata ace', 'ace', 'chhota hathi'] },
-    { id: 't407', name: 'Tata 407', cls: 'medium', aliases: ['tata 407', '407'] },
-    { id: 'leyland', name: 'Ashok Leyland', cls: 'heavy', aliases: ['ashok leyland', 'leyland'] },
-    { id: 'eicher', name: 'Eicher', cls: 'medium', aliases: ['eicher'] },
-    { id: 'bharatbenz', name: 'BharatBenz', cls: 'heavy', aliases: ['bharatbenz', 'bharat benz'] },
-    { id: 'bolero', name: 'Mahindra Bolero Pickup', cls: 'light', aliases: ['bolero pickup', 'bolero', 'pickup'] },
-    { id: 'jeeto', name: 'Mahindra Jeeto', cls: 'light', aliases: ['mahindra jeeto', 'jeeto'] },
-    { id: 'eeco', name: 'Maruti Eeco', cls: 'light', aliases: ['maruti eeco', 'eeco'] },
-    { id: 'ape', name: 'Piaggio Ape', cls: 'three', aliases: ['piaggio ape', 'ape', 'piaggio'] },
-    { id: 'bajaj', name: 'Bajaj Auto', cls: 'three', aliases: ['bajaj auto', 'bajaj', 'auto', 'rickshaw'] },
-    { id: 'truck', name: 'Truck', cls: 'heavy', aliases: ['truck', 'lorry', 'trailer'] },
+    { id: 'ace', name: 'Tata Ace', hi: 'टाटा एस', cls: 'light', aliases: ['tata ace', 'ace', 'chhota hathi'] },
+    { id: 't407', name: 'Tata 407', hi: 'टाटा 407', cls: 'medium', aliases: ['tata 407', '407'] },
+    { id: 'leyland', name: 'Ashok Leyland', hi: 'अशोक लेलैंड', cls: 'heavy', aliases: ['ashok leyland', 'leyland'] },
+    { id: 'dost', name: 'Ashok Leyland Dost', hi: 'अशोक लेलैंड दोस्त', cls: 'light', aliases: ['ashok leyland dost', 'bada dost', 'dost'] },
+    { id: 't709', name: 'Tata 709', hi: 'टाटा 709', cls: 'medium', aliases: ['tata 709', '709'] },
+    { id: 'supro', name: 'Mahindra Supro / Maxximo', hi: 'महिंद्रा सुप्रो / मैक्सिमो', cls: 'light', aliases: ['mahindra supro', 'supro', 'maxximo'] },
+    { id: 'magic', name: 'Tata Magic', hi: 'टाटा मैजिक', cls: 'light', aliases: ['tata magic', 'magic'] },
+    { id: 'eicher', name: 'Eicher', hi: 'आयशर', cls: 'medium', aliases: ['eicher'] },
+    { id: 'bharatbenz', name: 'BharatBenz', hi: 'भारतबेंज', cls: 'heavy', aliases: ['bharatbenz', 'bharat benz'] },
+    { id: 'bolero', name: 'Mahindra Bolero Pickup', hi: 'बोलेरो पिकअप', cls: 'light', aliases: ['bolero pickup', 'bolero', 'pickup'] },
+    { id: 'jeeto', name: 'Mahindra Jeeto', hi: 'महिंद्रा जीतो', cls: 'light', aliases: ['mahindra jeeto', 'jeeto'] },
+    { id: 'eeco', name: 'Maruti Eeco', hi: 'मारुति ईको', cls: 'light', aliases: ['maruti eeco', 'eeco'] },
+    { id: 'tempo', name: 'Tempo', hi: 'टेम्पो', cls: 'light', aliases: ['tempo'] },
+    { id: 'ape', name: 'Piaggio Ape', hi: 'पियाजियो एप', cls: 'three', aliases: ['piaggio ape', 'ape', 'piaggio'] },
+    { id: 'bajaj', name: 'Bajaj Auto', hi: 'बजाज ऑटो', cls: 'three', aliases: ['bajaj auto', 'bajaj', 'auto', 'rickshaw'] },
+    { id: 'truck', name: 'Truck', hi: 'ट्रक', cls: 'heavy', aliases: ['truck', 'lorry', 'trailer'] },
   ];
 
   const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -155,7 +209,7 @@
     let best = null;
     VEHICLES.forEach((v) => v.aliases.forEach((a) => {
       if (n.indexOf(' ' + a + ' ') >= 0 && (!best || a.length > best.alias.length)) {
-        best = { id: v.id, name: v.name, cls: v.cls, alias: a };
+        best = { id: v.id, name: v.name, hi: v.hi, cls: v.cls, alias: a };
       }
     }));
     return best;

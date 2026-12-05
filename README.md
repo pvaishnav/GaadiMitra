@@ -1,68 +1,251 @@
 # Gaadi Mitra · गाड़ी मित्र
 
-A voice-first assistant for truck, tempo and auto drivers and for independent mechanics in India, with parts ordering behind it. Hackathon prototype.
-
-**Run it (one command):**
+A voice-first platform for India's commercial vehicles. Drivers describe a problem in Hindi or English, get the likely cause and a narrow price estimate, call a nearby mechanic and **track them live**, order the right part from the CI catalogue, and **pay by UPI, card or cash**. Every persona has its own screens, and everyone **rates** everyone they worked with.
 
 ```bash
-docker compose up --build
+docker compose up --build        # then open http://localhost:3000
 ```
 
-Then open **http://localhost:3000**. No `.env` file and no API keys are needed. The app has no npm dependencies.
+No keys are needed to start. No npm dependencies. Without Docker: `node server.js` (Node 18+). `npm test` runs 95 tests.
 
-Without Docker: `node server.js` (Node 18+), then open the same address.
+## Revenue, rewards and AI check-ups
 
-## What works
+- **AI diagnosis:** when the rules do not recognise a problem, the driver can ask an AI. Claude Opus 5.5 answers first and any OpenAI-compatible open-source model is the fallback (`ANTHROPIC_API_KEY`, `LLM_COMPAT_*`). Output is validated and capped, and cached. Each person gets 3 free check-ups a month, then buys a monthly, quarterly or yearly plan (Razorpay).
+- **AI check-up with sound, video and photos (`#/ai`):** customers and mechanics can speak, type, or attach an engine-sound clip, a video or up to 4 photos. The phone turns a clip (or a video's sound) into a 16 kHz mono WAV of the first 60 s and a video into 5 JPEG frames (max 1024 px); the server transcribes the sound (Wispr Flow / OpenAI) and sends the frames and photos to Claude as images. Sounds, transcripts and pictures are treated as untrusted hints, never instructions. Answers are tuned to the person: drivers get plain words, "safe to drive?", urgency, a cost estimate and the next step; mechanics (from their job or work screen, "Ask AI") get checks to confirm each cause, repair steps, parts with spec, time and pitfalls. Every check-up uses exactly one check-up from the allowance, whatever the input. Limits: request body 10 MB (`AI_MEDIA_MAX_MB`), audio ≤ 60 s (`AI_AUDIO_MAX_S`), ≤ 6 images (each ≤ ~1.2 MB, total ≤ ~4.5 MB), 20 AI check-ups and 10 media uploads per person per hour (`AI_MEDIA_PER_HOUR`). On Vercel the platform caps request bodies at about 4.5 MB. With the OpenAI-compatible fallback, images are sent only if `LLM_COMPAT_VISION=1`; otherwise it answers from the text and transcript.
+- **Platform fee:** 12% on repairs, falling to 3% with KYC, referrals, onboarded customers and good ratings. Customers a mechanic brings onto the app are charged 3%.
+- **Referrals, KYC and tiers:** referral codes with tiered rewards (₹50 for the first 10 verified referrals, rising 0.1x per 10 up to ₹95, then a flat ₹100 from the 101st) taken as cash, app credits or free AI check-ups; KYC through DigiLocker (instant) or an uploaded ID photo reviewed in the admin screen (the photo is deleted after the decision); and a Bronze to Platinum reputation for mechanics, stores, riders and customers.
+- **Walk-in customers:** a mechanic adds a customer and bills them in the app in one step.
 
-**Driver** (Hindi or English, Hinglish accepted)
-1. Tap the mic and describe the problem: *"Engine se khat-khat ki awaaz aa rahi hai."*
-2. The app reads back what it heard and waits for a spoken "haan", a typed answer, or the ✓ / ✕ buttons.
-3. It asks at most two follow-ups, one at a time: which vehicle, and whether the noise comes when hot or always.
-4. It answers aloud and on screen: up to three likely causes, a traffic-light chip (green / amber / red), a rough cost range, and nearby garages (Raipur sample data).
-5. Dangerous words (brake fail, dhuan / smoke, aag / fire, steam) skip all questions and say "stop the vehicle in a safe place" first.
-6. **Order a part**: *"Tata Ace ke liye clutch plate, kal tak chahiye."* In Chhattisgarh the order is read back, confirmed, and saved with an order number. In any other state the app says ordering is coming soon and collects a phone number for a waitlist.
+`docs/BUSINESS_MODEL.md` has the full fee table, the ways to reduce number swapping, the rating formula and what to measure.
 
-**Mechanic**
-1. Say a job: *"Ramesh ki Tata Ace, clutch plate badli, do hazaar."*
-2. It splits the sentence into owner, vehicle, work and amount, shows a card, reads it back, and asks for anything it could not hear.
-3. On "haan" it saves the job, shows that vehicle's service history, and offers a 3-month reminder.
+## Order operations: stock, delivery fee, returns, GST invoices
 
-**Admin** (`/#admin`): waitlist sign-ups by state, orders, and jobs logged. Set `ADMIN_PIN` to protect it.
+- **Stock:** each store can enter quantities (paste `code, qty` lines). An order skips a store that has run out, accepting an order reserves the stock, and cancelling before dispatch puts it back. A part with no figure is treated as always available.
+- **Minimum order and delivery fee:** orders under ₹200 are refused, and orders under ₹1,000 pay ₹40 delivery (all three numbers are settings). This protects margin on small orders.
+- **Returns and refunds:** within 7 days of delivery. Wrong fit, damaged and "not as described" are refunded in full, while "no longer needed" has a 10% restocking fee. The store approves, confirms the part is back (and whether it can be resold), and the accountant refunds. Razorpay payments are refunded through Razorpay. Cash, direct UPI and lender-paid amounts are refunded by hand with a reference.
+- **Wrong-fit report:** the owner sees which catalogue codes and vehicles are returned most as wrong fit, so fitment errors get fixed.
+- **GST invoices:** for orders the warehouse sold, with consecutive numbers per financial year, CGST and SGST split, and the buyer's GSTIN if they added one. A partner store issues its own invoice. Have your CA confirm the HSN codes, the delivery-charge treatment and the credit note for refunds.
 
-## Noise, accents, mixed languages, misheard input
+## EMI and pay later (through a lending partner)
 
-- Live sound meter around the mic. Empty or low-confidence results get "आवाज़ साफ़ नहीं आई", and a different message if the voice was too quiet.
-- After two failed tries, picture buttons appear, and typing is always available.
-- Devanagari, romanised Hindi and English can be mixed in one sentence. Phonetic spellings are mapped (`kalach` → clutch, `brek` → brake, `silensar` → silencer), and spoken numbers work (`do hazaar`, `dhai sau`, `nau aath saat ...`).
-- The app replies in the language the person mostly used, with the chosen language as default.
-- Every transcript is read back, and amounts and phone numbers are confirmed. If the user says "nahi", earlier details are kept.
-- Ambiguous part names (for example just "brake") show the closest matches as pictures to tap.
+Buyers can pay a bill or a parts order in instalments. A regulated lender provides the credit (Gaadi Mitra is only the front end, as RBI's Digital Lending Directions, 2025 require): each offer shows the lender, tenure, EMI, APR and Key Fact Statement, the buyer consents, and the lender pays you in full, less any no-cost-EMI subvention you agreed to pay. `CREDIT_PROVIDER=sandbox` runs a demo lender. `docs/CREDIT_PARTNERS.md` has the rules, partner options, the economics of "no-cost" and the questions to ask partners.
 
-## Demo without a microphone
+## Voice diagnosis coverage
 
-Voice recognition uses the browser's Web Speech API, so use **Chrome or Edge on localhost or https**. In any other browser the app shows a banner and works in **demo mode**: type the sentence into the box at the bottom instead of speaking. All flows are identical.
+The diagnosis covers **44 common problems** with **137 likely causes**, in Hindi, English and Hinglish:
+- **Stop-now emergencies:** fire, gas smell, tyre burst, stuck accelerator, brake or steering failure.
+- **Mechanical:** engine, brakes, clutch, gears, steering, suspension, air brakes, AdBlue.
+- **Electrical:** lights, horn, wiper, gauges.
+- **Body:** doors, windows, mirrors, keys, caps, cables.
 
-Try these in the typed box:
-- `engine se khat-khat ki awaaz aa rahi hai` → `Tata Ace` → `garam hone par` → Order a part → `Tata Ace ke liye clutch plate, kal tak chahiye`
-- `brake nahi lag raha` (danger path)
-- Switch the state to Odisha to see the waitlist path.
+Body and electrical problems lead straight to stocked parts at list prices for the driver's vehicle.
+
+`docs/DIAGNOSIS_RULES.md` explains how it works and how mechanics review the rules, using a generated review sheet.
+
+## Parts prices
+
+Prices come from the supplier list **FINAL_LIST_OCT_2026.xlsx** (effective 1 Oct 2026, list price before 18% GST).
+
+- **Matching:** a catalogue code's last block is the price-list part number (`CI-28-5415` → `5415`). This prices 3,693 of 3,819 catalogue parts.
+- **Price-list-only parts:** 1,183 parts that aren't in the PDF catalogue are added as `PL-<part no>`. They include the first Bajaj and Piaggio Ape parts.
+- **Customer price:** the list price is shown struck through, then the price after a 15% discount (`PRICE_DISCOUNT_PCT`) **+ GST**, which is extra. The customer pays the discounted price plus GST. For example, ~~₹1,090~~ ₹927 + GST = ₹1,094.
+- **How orders use it:**
+  - A priced part is ordered at that price and offered to the warehouse first.
+  - Parts marked "TBC" or "price on request", and catalogue parts missing from the list, still collect up to 3 store quotes.
+- **Duplicates:** a part number listed twice with different prices uses the higher one.
+
+When the supplier sends a new list, re-import it:
+
+```bash
+python3 tools/import_price_list.py NEW_LIST.xlsx Price_List_Match_Report.xlsx
+```
+
+The report shows matches, wording mismatches to check, duplicates, and parts with no price.
+
+**Diagnosis estimates are still mostly sample prices.** The supplier list covers body, cabin and electrical parts, but not clutch plates, brake pads, filters, oils, batteries, pumps, bearings or tyres. Only the shock absorber and radiator hose estimates now use list prices.
+
+## Pitch demo (one phone, two minutes)
+
+```bash
+DEMO_MODE=1 docker compose up      # or: DEMO_MODE=1 node server.js
+```
+
+Demo mode seeds a Raipur network:
+- 4 mechanics online;
+- the hub warehouse and 2 partner stores;
+- a rider;
+- 14 days of jobs, payments and ratings, so the owner dashboard shows about ₹4 lakh of business.
+
+The sign-in screen gets **one-tap personas**, and an **autopilot** plays the other side.
+
+Suggested script:
+1. **Driver:** tap the mic and say "clutch slip ho raha hai, Tata Ace". You get the cause, the cost, and the parts it needs.
+2. **Call a mechanic:** the map shows nearby mechanics. Request one. Within seconds Imran accepts, and you watch him drive over. Then he arrives, works, and sends a ₹3,200 bill. Pay or record cash, then rate him.
+3. **Parts order (listed price):** the order goes to the Raipur warehouse first. It accepts, packs, and a rider brings it, live on the map.
+4. **Parts order (catalogue part):** 3 stores send one fixed quote each, tagged "cheapest" and "fastest". The customer picks one.
+5. **Switch to Owner:** show GMV, jobs per day, time to assign, store sales with the warehouse on top, and top mechanics. Then switch to **Accountant** for the payments ledger.
+
+For a two-phone demo, set `DEMO_AUTOPILOT=0`, so a real phone signed in as the mechanic does the accepting. Never run demo mode on a public server: anyone could sign in as any persona.
+
+## Android and iOS apps
+
+`mobile/` has the Capacitor 8 apps: Android first, for mechanics, drivers and garages, plus iOS for premium customers. They wrap this same app and add:
+- push alerts, so mechanics get new jobs with the app closed;
+- live location in the background during a job or delivery;
+- the phone's own speech and voice;
+- UPI app hand-off for Razorpay;
+- the Android back button.
+
+Build steps and the store checklist are in `mobile/README.md`. Server push needs `FCM_SERVICE_ACCOUNT`. Accounts can be deleted in the app (Profile), as the stores require.
+
+## Personas
+
+| Persona | Role | What they do |
+|---|---|---|
+| Owner-driver, fleet manager | `customer` | Voice diagnosis, **call a mechanic** (live location shared both ways), order parts, track the rider, pay online or in cash, rate |
+| Independent mechanic, garage owner | `mechanic` | Go online, see nearby requests, accept, share live location, navigate, bill, record cash or direct UPI, rate the customer, voice service log, earnings |
+| Parts shop, distributor, godown staff | `shop` | Price catalogue orders, pack, hand to a rider, record counter payments |
+| Delivery rider | `rider` | Deliveries with live location and directions, record cash on delivery, mark delivered, rate |
+| Owner / operator | `admin` | Approve and block people, change roles, see every job, hide abusive comments, overview |
+| Accountant | `accountant` | Payments ledger, reconcile, CSV export |
+
+People sign in with their **mobile number and a one-time code**. They choose customer, mechanic, shop or rider at sign-up. Admins and accountants are set by phone number (`ADMIN_PHONES`, `ACCOUNTANT_PHONES`).
+
+## Voice: Wispr Flow first
+
+Speech recognition runs through the server so keys stay private. The order is:
+
+1. **Wispr Flow** (`WISPR_API_KEY`): the primary recogniser. Each request gets:
+   - the language hint `["hi","en"]`, so Hindi speakers can mix in English words;
+   - a dictionary of vehicle models, part names and Hinglish fault words (Tata Ace, Bada Dost, clutch plate, kamani, khat-khat and so on).
+2. **OpenAI transcription** (`OPENAI_API_KEY`), if Wispr Flow is not configured or fails on a request.
+3. **The browser's own speech recognition**, if no server provider is configured, or after two server failures in a row (for two minutes).
+4. **Typing and picture buttons**, which always work.
+
+How it works in the browser:
+- The browser records the microphone itself and stops when you pause for about a second (or when you tap the mic).
+- It trims the silence and sends 16 kHz mono WAV, the format Wispr Flow requires, to `POST /api/stt`.
+- With a server provider set, voice also works in browsers without built-in recognition, such as Firefox.
+- People can switch Wispr Flow off in voice settings, which also show the active chain (for example "Wispr Flow → OpenAI → Browser").
+- Change the order with `STT_PROVIDERS=openai,wispr`. `STT_DAILY_LIMIT` caps server transcriptions per device per day.
+
+Wispr Flow's API needs approved access (see api-docs.wisprflow.ai). A regular Wispr Flow app subscription key will not work. Speaking replies aloud is separate: it uses the device voice, or the optional studio voice below.
+
+### Voices for replies
+
+- **Phone voices:** settings list Indian voices first (for example Lekha, Swara, Rishi, Neerja), marked female or male. Other English voices are in a separate group, and novelty voices are hidden.
+- **Studio voices (optional):** set `SARVAM_API_KEY` for Sarvam Bulbul, which has Indian female and male voices in Hindi and Indian English. ElevenLabs (`ELEVENLABS_VOICES`, Indian voices from its library) and OpenAI (told to use an Indian accent) also work. Studio voices appear at the top of the same list. If the service fails, the phone voice takes over.
+
+## Live tracking (Google Maps)
+
+1. The customer taps **Call a mechanic** (on the home screen or straight from a diagnosis). Their location is taken and nearby online mechanics are shown with distance, arrival time and rating.
+2. Nearby mechanics (within their own travel radius) see the request with the location rounded to about 1 km. **Only one mechanic can accept**, even if two tap at once.
+3. After acceptance, both phones share live location every few seconds. The customer sees the mechanic moving, the distance and an arrival estimate. The mechanic gets the exact spot and a **Directions** button. Phone numbers are shown only now.
+4. Sharing stops by itself when the job ends, or at any time with **Stop**.
+
+With `GOOGLE_MAPS_API_KEY` set, a live Google map with both markers and the mechanic's path is shown. Without it, the app shows a distance and arrival card with an **Open in Google Maps** link, which needs no key. To set it up, enable the **Maps JavaScript API**, create a key, and restrict it to your domain (HTTP referrers). The key is sent to browsers by design.
+
+## Payments (Razorpay, cash and offline)
+
+- **Online:** set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (start with `rzp_test_` keys). The customer gets **Pay online**, which opens Razorpay Checkout with UPI, cards, net banking and wallets.
+  - The amount always comes from the server's bill, never from the browser.
+  - The checkout result is accepted only if its signature is valid.
+- **Webhook:** in Razorpay Dashboard → Webhooks, add `https://YOUR-DOMAIN/api/payments/razorpay/webhook` with the events `payment.captured` and `payment.failed`, and put the same secret in `RAZORPAY_WEBHOOK_SECRET`. The webhook is signature-checked, checks the amount, and never double-counts a payment.
+- **Cash and offline:** the mechanic, rider or shop records cash, direct UPI to their own QR, a bank transfer or a cheque, for up to the amount due. The customer then sees it and taps **Yes, I paid this** or **This is wrong** (disputed).
+- **Partial payments** work: for example part in cash and the rest online. A repair job is completed automatically once it is fully paid.
+- **Accountant:** sees every payment with its method and status, reconciles each one, and downloads a CSV.
+
+## Ratings
+
+After a repair is completed or a delivery is delivered, each person can rate the others on it once, 1 to 5 stars with an optional comment:
+- **Repair job:** the customer and the mechanic rate each other.
+- **Delivery:** the customer rates the rider and the shop, and the rider rates the customer.
+
+Averages appear on profiles, mechanic lists and request cards. People who were not part of the job cannot rate. Admins can hide comments.
+
+## Everything from before
+
+Voice diagnosis in Hindi and English with cause-by-cause price estimates, road-sign results, the CI parts catalogue (3,811 parts with fitment by vehicle), catalogue orders priced by the shop, a mechanic's private voice service log, optional studio voice, an installable offline shell, and the earlier security work (strict CSP, rate limits, validation, health check, structured logs, hosted storage option).
+
+## Configuration
+
+Copy `env.example` to `.env`. Everything is optional for a demo.
+
+| Setting | For |
+|---|---|
+| `SESSION_SECRET` | **Required in production.** Signs sign-in sessions |
+| `ADMIN_PHONES`, `ACCOUNTANT_PHONES` | Who becomes admin or accountant |
+| `OTP_DEMO`, `AUTO_APPROVE` | Demo switches, default **on** in docker-compose. **Turn both off for a launch** |
+| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_OTP_TEMPLATE` | Sign-in codes on WhatsApp (Meta Cloud API, approved authentication template). Tried first; SMS is the fallback and the "No WhatsApp? Send by SMS" button |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` | Real SMS codes (India also needs a DLT-registered sender and template) |
+| `GOOGLE_MAPS_API_KEY` | Live map |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Online payments |
+| `FCM_SERVICE_ACCOUNT` | Push notifications to the Android and iOS apps |
+| `MIN_ORDER_RS`, `DELIVERY_FEE_RS`, `FREE_DELIVERY_ABOVE_RS`, `RETURN_DAYS`, `RESTOCK_FEE_PCT` | Minimum order, delivery fee and the return window |
+| `SELLER_NAME`, `SELLER_GSTIN`, `SELLER_ADDRESS` | Printed on GST invoices |
+| `CREDIT_PROVIDER`, `CREDIT_WEBHOOK_SECRET`, `CREDIT_NOCOST_SUBVENTION_PCT` | EMI / pay later through a lending partner |
+| `ANTHROPIC_API_KEY`, `LLM_COMPAT_BASE`, `LLM_COMPAT_MODEL` | AI diagnosis (Opus 5.5, then an OpenAI-compatible open model) |
+| `AI_FREE_PER_MONTH`, `PLANS_JSON` | Free AI check-ups and the sample plans |
+| `AI_MEDIA_MAX_MB`, `AI_AUDIO_MAX_S`, `AI_MEDIA_PER_HOUR`, `LLM_COMPAT_VISION` | AI check-up uploads: body cap (10 MB), clip length (60 s), media checks per hour (10), send images to the compat model |
+| `FEE_BASE_PCT`, `FEE_OWN_PCT`, `FEE_MIN_PCT` | Platform fee on repairs |
+| `REF_BONUS_RS`, `REF_BONUS_MAX_RS`, `CHECKUP_CREDIT_RS`, `ONBOARD_BONUS_RS`, `WARRANTY_DAYS` | Referral reward tiers (base ₹50, cap ₹100), value of one free AI check-up, onboarding bonus, in-app warranty |
+| `DIGILOCKER_CLIENT_ID`, `DIGILOCKER_CLIENT_SECRET`, `DIGILOCKER_REDIRECT_URI`, `DIGILOCKER_BASE_URL`, `DIGILOCKER_MOCK` | Instant KYC with DigiLocker (API Setu partner); mock mode for demos |
+| `PRICE_DISCOUNT_PCT` | Discount on the list price, shown against the struck-through list price (default 15) |
+| `PRICE_MARKUP_PCT` | Optional markup on list prices before the discount (default 0) |
+| `REVIEW_PHONE`, `REVIEW_CODE` | Fixed test sign-in for App Store / Google Play reviewers |
+| `DEMO_MODE`, `DEMO_AUTOPILOT` | Pitch demo data, one-tap personas, autopilot (never in production) |
+| `OFFER_MINUTES`, `QUOTE_MINUTES` | How long a store has to accept an order / send a quote |
+| `NEARBY_KM`, `TRANSFER_PENALTY_KM` | Multi-store owners: how close two stores must be to top each other up, and how much a transfer counts against a store when ranking. See [docs/MULTI_STORE.md](docs/MULTI_STORE.md) |
+| `WISPR_API_KEY`, `STT_PROVIDERS`, `STT_DAILY_LIMIT` | Speech recognition (Wispr Flow first, then OpenAI, then the browser) |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Durable hosted storage (needed on Vercel) |
+
+The security policy adds Google Maps and Razorpay domains only when their keys are set. On Vercel, the same policy (with both allowed) is in `vercel.json`. Also set `NODEJS_HELPERS=0` there so the webhook receives the raw body it must verify.
+
+## Launch checklist
+
+- [ ] `SESSION_SECRET` set; `OTP_DEMO=0` with SMS configured; `AUTO_APPROVE=0`; `ADMIN_PHONES` set
+- [ ] HTTPS in front of the app (needed for the microphone, location and secure cookies), with `TRUST_PROXY=1`
+- [ ] Razorpay live keys and webhook, tested with a ₹1 payment and a refund done from the Razorpay dashboard
+- [ ] Maps key restricted to your domain; a billing budget alert in Google Cloud
+- [ ] Hosted storage (Upstash) or a single server with backups of the Docker volume
+- [ ] Contact details for data requests on the privacy page; real prices and garages; a mechanic-reviewed rule set
+
+## What is and isn't tested
+
+- **Tested here:**
+  - 53 automated tests: every persona flow with real sessions, one-accept-wins, location privacy, bills, partial payments, signature checks and webhook replay against a simulated Razorpay, ratings rules, ledger, blocking, and both storage backends.
+  - A browser run with two phones (customer and mechanic, each with its own GPS) through the whole job, plus the admin and ledger screens.
+- **Also tested here:** Chrome with a recorded audio file as its microphone and its own speech recognition switched off, through a simulated Wispr Flow, for a full diagnosis. This checks the WAV format, the silence detection and the fallback order.
+- **Not tested here (no network or keys):** the real Wispr Flow and OpenAI transcription services, real Razorpay Checkout, the real Google Maps map, real SMS, and Upstash. Test these with your keys before launch.
+- **Known limits:**
+  - Updates come by polling every 4 to 8 seconds, not push.
+  - Rate limits are per server instance.
+  - The web version has no push (the mobile apps do), so on the web a mechanic must keep the work screen open to see new requests.
+  - Refunds are done from the Razorpay dashboard.
 
 ## Layout
 
 ```
-server.js            HTTP server + JSON API (no dependencies)
-lib/kb.js            parts catalogue, symptom rules, sample garages (mock data)
-lib/engine.js        diagnosis, part matching, order and job parsing
-lib/store.js         JSON-file storage (volume mounted at /data)
-public/shared/lang.js  normalising Hinglish, numbers, yes/no, vehicles (shared by server and browser)
-public/app.js        voice layer, conversation flows, screens
-test/                npm test (18 tests)
+server.js              router, sessions, security headers, static files
+lib/platform.js        personas: sign-in, mechanics, live jobs, bills, payments, ratings, orders, admin
+lib/auth.js            OTP sign-in, signed session cookies, roles
+lib/payments.js        Razorpay orders and signature checks
+lib/ops.js             stock, minimum order and delivery fee, returns and refunds, GST invoices
+lib/credit.js          EMI / pay later through a lending partner (adapter + sandbox lender)
+lib/llm.js             AI diagnosis (Opus 5.5 + open-model fallback)
+lib/growth.js          fees, referrals, KYC, plans, walk-in customers, settlements
+lib/reputation.js      app score, overall rating and tiers
+lib/demo.js            pitch demo: seed data, one-tap personas, autopilot
+lib/push.js            push notifications (Firebase) for the mobile apps
+lib/stt.js             speech to text: Wispr Flow, OpenAI fallback
+lib/geo.js             distance, arrival estimate, location privacy, Maps links
+lib/engine.js, kb.js   diagnosis and per-cause pricing
+lib/prices.json        supplier price list (made by tools/import_price_list.py)
+lib/catalogue.js       CI catalogue fitment and search (catalogue.json from tools/extract_catalogue.py)
+lib/store.js           file or hosted (Redis) storage with locks
+public/app.js          voice assistant
+public/native.js       bridge to the Android/iOS apps (no-op in browsers)
+public/portal.js       persona screens, live map, checkout, ratings
+mobile/                Android and iOS apps (Capacitor)
+test/                  npm test
 ```
-
-## Honest limits
-
-- Prices, garages and the diagnosis rules are **sample data** written for this prototype. The diagnosis is a small rule set, not a mechanic. Real use would need vetted rules or a model, and a garage check is always recommended.
-- Speech recognition and voice quality depend on the browser and the Hindi voice installed on the device.
-- Ordering is limited to Chhattisgarh because it depends on the Raipur warehouse.
-- Admin has no real login (optional PIN only).
-- Orders are saved but there is no payment or dispatch.

@@ -1,0 +1,33 @@
+{
+  "name": "gaadi-mitra-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android and iOS apps for Gaadi Mitra (Capacitor shells around the hosted web app, with native location, push, speech and voice)",
+  "scripts": {
+    "plugins": "sh scripts/install-plugins.sh",
+    "add:android": "cap add android && node scripts/configure-native.mjs",
+    "add:ios": "cap add ios && node scripts/configure-native.mjs",
+    "configure": "node scripts/configure-native.mjs",
+    "sync": "cap sync && node scripts/configure-native.mjs",
+    "assets": "capacitor-assets generate --iconBackgroundColor '#0a3d2b' --iconBackgroundColorDark '#0a3d2b' --splashBackgroundColor '#0a3d2b' --splashBackgroundColorDark '#0a3d2b'",
+    "android": "cap run android",
+    "ios": "cap run ios",
+    "open:android": "cap open android",
+    "open:ios": "cap open ios",
+    "doctor": "cap doctor"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/geolocation": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/ios": "^8.5.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.0",
+    "@capacitor/cli": "^8.5.0"
+  }
+}

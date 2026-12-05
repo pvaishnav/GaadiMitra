@@ -36,6 +36,33 @@ test('heavier vehicles cost more than light ones', () => {
   assert.ok(b.cost.max > a.cost.max);
 });
 
+test('estimates are built per cause and the headline is the most likely cause', () => {
+  const d = E.diagnose({ text: 'clutch slip', vehicleText: 'Tata Ace' });
+  assert.deepStrictEqual([d.cost.min, d.cost.max], [2900, 3500]);
+  assert.deepStrictEqual(d.cost, d.causes[0].cost);
+  assert.ok(d.causes.every((c) => c.cost && c.cost.min < c.cost.max));
+});
+
+test('price ranges stay narrow for every cause and every vehicle size', () => {
+  const KB = require('../lib/kb');
+  const vehicles = ['Bajaj Auto', 'Tata Ace', 'Tata 407', 'Ashok Leyland'];
+  KB.SYMPTOMS.forEach((sym) => vehicles.forEach((v) => {
+    const d = E.diagnose({ text: sym.keywords[0][0].replace(/ ~ /g, ' '), vehicleText: v, whenText: 'hamesha', state: 'Odisha' });
+    if (!d.causes) return;
+    d.causes.forEach((c) => {
+      if (!c.cost) return;
+      assert.ok(c.cost.min >= 0 && c.cost.max > c.cost.min, sym.id + ': max must exceed min');
+      if (c.cost.min >= 300) assert.ok(c.cost.max / c.cost.min <= 1.5, `${sym.id}/${v}/${c.en}: ${c.cost.min}-${c.cost.max} is too wide`);
+    });
+  }));
+});
+
+test('a fire has no repair price: stop and get help', () => {
+  const d = E.diagnose({ text: 'gaadi mein aag lag gayi' });
+  assert.strictEqual(d.cost, null);
+  assert.strictEqual(d.light, 'red');
+});
+
 test('order parsing picks the clear part, and flags ambiguity', () => {
   const o = E.parseOrder('Tata Ace ke liye clutch plate, kal tak chahiye');
   assert.strictEqual(o.vehicle, 'Tata Ace');

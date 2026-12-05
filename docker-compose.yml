@@ -1,5 +1,6 @@
 # Start everything with:  docker compose up --build
 # Then open:              http://localhost:3000
+# Settings are optional. Copy env.example to .env to change them.
 services:
   gaadi-mitra:
     build: .
@@ -8,10 +9,74 @@ services:
     environment:
       PORT: "3000"
       DATA_DIR: /data
-      # Optional. If set, the /#admin page asks for this PIN. Leave empty to disable.
+      # accounts (the two demo switches default to ON so the app is easy to try; turn them off for a launch)
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      ADMIN_PHONES: ${ADMIN_PHONES:-}
+      ACCOUNTANT_PHONES: ${ACCOUNTANT_PHONES:-}
+      OTP_DEMO: ${OTP_DEMO:-1}
+      AUTO_APPROVE: ${AUTO_APPROVE:-1}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_FROM: ${TWILIO_FROM:-}
+      # maps and payments
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      # other
       ADMIN_PIN: ${ADMIN_PIN:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      UPSTASH_REDIS_REST_URL: ${UPSTASH_REDIS_REST_URL:-}
+      UPSTASH_REDIS_REST_TOKEN: ${UPSTASH_REDIS_REST_TOKEN:-}
+      MIN_ORDER_RS: ${MIN_ORDER_RS:-200}
+      DELIVERY_FEE_RS: ${DELIVERY_FEE_RS:-40}
+      FREE_DELIVERY_ABOVE_RS: ${FREE_DELIVERY_ABOVE_RS:-1000}
+      RETURN_DAYS: ${RETURN_DAYS:-7}
+      RESTOCK_FEE_PCT: ${RESTOCK_FEE_PCT:-10}
+      SELLER_NAME: ${SELLER_NAME:-}
+      SELLER_GSTIN: ${SELLER_GSTIN:-}
+      SELLER_ADDRESS: ${SELLER_ADDRESS:-}
+      CREDIT_PROVIDER: ${CREDIT_PROVIDER:-}
+      CREDIT_WEBHOOK_SECRET: ${CREDIT_WEBHOOK_SECRET:-}
+      CREDIT_NOCOST_SUBVENTION_PCT: ${CREDIT_NOCOST_SUBVENTION_PCT:-2.5}
+      CREDIT_CHECKOUT_NOTE: ${CREDIT_CHECKOUT_NOTE:-0}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      LLM_COMPAT_BASE: ${LLM_COMPAT_BASE:-}
+      LLM_COMPAT_KEY: ${LLM_COMPAT_KEY:-}
+      LLM_COMPAT_MODEL: ${LLM_COMPAT_MODEL:-}
+      AI_FREE_PER_MONTH: ${AI_FREE_PER_MONTH:-3}
+      FEE_BASE_PCT: ${FEE_BASE_PCT:-12}
+      FEE_OWN_PCT: ${FEE_OWN_PCT:-3}
+      FEE_MIN_PCT: ${FEE_MIN_PCT:-3}
+      REF_BONUS_RS: ${REF_BONUS_RS:-200}
+      ONBOARD_BONUS_RS: ${ONBOARD_BONUS_RS:-50}
+      PRICE_DISCOUNT_PCT: ${PRICE_DISCOUNT_PCT:-15}
+      PRICE_MARKUP_PCT: ${PRICE_MARKUP_PCT:-0}
+      REVIEW_PHONE: ${REVIEW_PHONE:-}
+      REVIEW_CODE: ${REVIEW_CODE:-}
+      DEMO_MODE: ${DEMO_MODE:-0}
+      DEMO_AUTOPILOT: ${DEMO_AUTOPILOT:-1}
+      OFFER_MINUTES: ${OFFER_MINUTES:-10}
+      QUOTE_MINUTES: ${QUOTE_MINUTES:-15}
+      # push to the Android / iOS apps
+      FCM_SERVICE_ACCOUNT: ${FCM_SERVICE_ACCOUNT:-}
+      # speech to text: Wispr Flow first, then OpenAI, then the browser
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+      STT_PROVIDERS: ${STT_PROVIDERS:-wispr,openai}
+      STT_DAILY_LIMIT: ${STT_DAILY_LIMIT:-500}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID:-}
     volumes:
       - gm-data:/data
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 volumes:
   gm-data:

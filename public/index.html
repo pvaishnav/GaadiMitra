@@ -3,47 +3,102 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1d2f44">
+  <meta name="theme-color" content="#0a3d2b">
+  <meta name="description" content="Gaadi Mitra: describe a vehicle problem by voice in Hindi or English, get the likely cause, a fair price and the right part.">
   <title>Gaadi Mitra · गाड़ी मित्र</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚚%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/poppins-400.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/poppins-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=26">
 </head>
 <body>
-  <header class="top">
-    <button id="homeBtn" class="icon-btn" aria-label="Home / होम">⌂</button>
-    <div class="brand">
-      <span class="brand-hi">गाड़ी मित्र</span>
-      <span class="brand-en">Gaadi Mitra</span>
-    </div>
-    <button id="langBtn" class="pill" aria-label="Change language">हिं / EN</button>
-  </header>
-  <div class="kerb" aria-hidden="true"></div>
-
-  <div id="banner" class="banner" hidden></div>
-  <main id="stage" aria-live="polite"></main>
-
-  <section id="dock" class="dock" hidden>
-    <div id="chips" class="chips" hidden></div>
-    <div id="confirmRow" class="confirm-row" hidden>
-      <button id="noBtn" class="confirm no" aria-label="No / नहीं">✕</button>
-      <button id="yesBtn" class="confirm yes" aria-label="Yes / हाँ">✓</button>
-    </div>
-    <div class="mic-wrap">
-      <div id="status" class="status" role="status">…</div>
-      <button id="mic" class="mic" aria-label="Speak / बोलें">
-        <span class="mic-ring"></span>
-        <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H9.5a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H13v-2.59A6 6 0 0 0 18 11.5Z"/></svg>
+  <div class="app">
+    <header class="bar">
+      <button id="homeBtn" class="brand" type="button" aria-label="Gaadi Mitra home">
+        <svg class="logo-mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#0d6b43"/><rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <g fill="#ffc21a"><rect x="9" y="16" width="3" height="8" rx="1.5"/><rect x="14.5" y="12" width="3" height="16" rx="1.5"/><rect x="20" y="9" width="3" height="22" rx="1.5"/><rect x="25.5" y="13" width="3" height="14" rx="1.5"/></g>
+        </svg>
+        <span class="brand-text"><b>गाड़ी मित्र</b><i>Gaadi Mitra</i></span>
       </button>
+      <div class="bar-right">
+        <button id="accountBtn" class="icon-btn" type="button" aria-label="Account / खाता">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          <span class="acct-dot" id="acctDot" hidden></span>
+        </button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings, language, location / सेटिंग, भाषा, जगह">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" role="status" hidden></div>
+    <main id="stage" aria-live="polite"></main>
+
+    <section id="dock" class="dock" hidden>
+      <button id="mic" class="mic" type="button" aria-label="Speak / बोलें">
+        <span class="mic-ring"></span><span class="mic-ring r2"></span>
+        <svg class="mic-ic" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H9.5a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H13v-2.59A6 6 0 0 0 18 11.5Z"/></svg>
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <div id="status" class="status" role="status"></div>
+      <div id="chips" class="chips" hidden></div>
+      <div id="confirmRow" class="confirm-row" hidden>
+        <button id="noBtn" class="confirm no" type="button" aria-label="No / नहीं">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <button id="yesBtn" class="confirm yes" type="button" aria-label="Yes / हाँ">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </button>
+      </div>
+      <form id="typeForm" class="type-form" autocomplete="off">
+        <input id="typeInput" type="text" enterkeyhint="send" aria-label="Type instead / लिखकर बताएं">
+        <button type="submit" class="send" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-back" id="sheetBack"></div>
+      <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-grab"></div>
+        <h2 id="sheetTitle"></h2>
+        <div class="field"><span id="lblLang"></span>
+          <div class="seg lang-seg" role="group" aria-labelledby="lblLang">
+            <button type="button" data-l="hi" aria-pressed="true">हिन्दी</button>
+            <button type="button" data-l="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <label class="field"><span id="lblState"></span>
+          <select id="stateSelect"></select>
+        </label>
+        <h3 class="sheet-sub" id="lblVoiceGroup"></h3>
+        <label class="field"><span id="lblVoice"></span>
+          <select id="voiceSelect"></select>
+        </label>
+        <label class="field"><span id="lblSpeed"></span>
+          <input id="speedRange" type="range" min="0.75" max="1.15" step="0.05">
+        </label>
+        <label class="field row" id="sttRow" hidden><input id="sttToggle" type="checkbox"><span id="lblStt"></span></label>
+        <p id="sttHint" class="hint"></p>
+        <label class="field row" id="studioRow" hidden><input id="studioToggle" type="checkbox"><span id="lblStudio"></span></label>
+        <p id="voiceHint" class="hint"></p>
+        <div class="sheet-actions">
+          <button id="testVoice" class="btn ghost" type="button"></button>
+          <button id="closeSheet" class="btn" type="button"></button>
+        </div>
+      </div>
     </div>
-    <form id="typeForm" class="type-form" autocomplete="off">
-      <input id="typeInput" type="text" inputmode="text" enterkeyhint="send" aria-label="Type instead / लिखकर बताएं">
-      <button type="submit" class="send" aria-label="Send">➤</button>
-    </form>
-  </section>
 
-  <footer class="foot"><a href="#admin">Admin</a> · prototype with sample data</footer>
+    <footer class="foot"><a href="privacy.html" id="privacyLink">Privacy</a><span aria-hidden="true">·</span><a href="#admin">Admin</a></footer>
+  </div>
 
-  <script src="shared/lang.js"></script>
-  <script src="app.js"></script>
+  <script src="native.js?v=15"></script>
+  <script src="shared/lang.js?v=15"></script>
+  <script src="app.js?v=21"></script>
+  <script src="portal.js?v=29"></script>
 </body>
 </html>
