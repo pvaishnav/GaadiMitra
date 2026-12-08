@@ -6,7 +6,7 @@ A voice-first platform for India's commercial vehicles. Drivers describe a probl
 docker compose up --build        # then open http://localhost:3000
 ```
 
-No keys are needed to start. No npm dependencies. Without Docker: `node server.js` (Node 18+). `npm test` runs 95 tests.
+No keys are needed to start. No npm dependencies. Without Docker: `node server.js` (Node 18+). `npm test` runs 126 tests.
 
 ## Revenue, rewards and AI check-ups
 
