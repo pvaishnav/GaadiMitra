@@ -504,4 +504,7 @@ if (!IN_TEST) {
   process.on('SIGTERM', () => stop('SIGTERM'));
   process.on('SIGINT', () => stop('SIGINT'));
 }
-module.exports = server;
+// Vercel's backends launcher calls listen() itself when the module exports an
+// http.Server, which clashes with the listen(3000) below and hangs the
+// function. Export only outside Vercel (local runs and tests import it).
+if (!process.env.VERCEL) module.exports = server;
