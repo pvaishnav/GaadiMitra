@@ -24,7 +24,9 @@ const pkg = require('./package.json');
 
 const { KB } = engine;
 const PORT = parseInt(process.env.PORT || '3000', 10);
-const HOST = process.env.HOST || '0.0.0.0';
+// On Vercel the function runtime may reach the server over IPv6 localhost, so
+// bind dual-stack (no host) there instead of IPv4-only 0.0.0.0.
+const HOST = process.env.HOST || (process.env.VERCEL ? undefined : '0.0.0.0');
 const ADMIN_PIN = process.env.ADMIN_PIN || '';
 const IS_PROD = process.env.NODE_ENV === 'production' || !!process.env.VERCEL;
 const TRUST_PROXY = process.env.TRUST_PROXY === '1' || !!process.env.VERCEL;
