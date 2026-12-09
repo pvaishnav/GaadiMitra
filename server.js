@@ -475,9 +475,18 @@ const server = http.createServer(async (req, res) => {
 server.headersTimeout = 15000;
 server.requestTimeout = 20000;
 
-if (require.main === module || process.env.VERCEL) {
+// Vercel's zero-config Node mode loads the bundled entry as a module and proxies
+// requests to whatever port the server listens on, so the listen() must fire there
+// even when require.main !== module. The node:test runner loads test files as the
+// main module and calls listen(0) itself; skip only in that case (a spawned
+// `node server.js` child is the main module and still listens).
+const IN_TEST = !!process.env.NODE_TEST_CONTEXT && require.main !== module;
+if (!IN_TEST) {
+  server.on('error', (err) => {
+    log('error', 'server listen error', { code: err.code, err: err.message, port: PORT });
+  });
   server.listen(PORT, HOST, () => {
-    log('info', 'listening', { port: PORT, version: pkg.version, storage: store.kind, prod: IS_PROD, studioVoice: !!ttsProvider() });
+    log('info', 'listening', { port: PORT, portEnv: process.env.PORT || null, vercel: process.env.VERCEL || null, vercelEnv: process.env.VERCEL_ENV || null, version: pkg.version, storage: store.kind, prod: IS_PROD, studioVoice: !!ttsProvider() });
     if (IS_PROD && !ADMIN_PIN && !process.env.ADMIN_PHONES) log('warn', 'No ADMIN_PIN or ADMIN_PHONES: nobody can open the admin console');
     if (require('./lib/demo').enabled()) log('warn', 'DEMO_MODE=1: demo data and one-tap persona sign-in are ON. Never use this on a public server.');
     if (IS_PROD && process.env.OTP_DEMO === '1') log('warn', 'OTP_DEMO=1 shows sign-in codes on screen: turn it off and configure SMS before a public launch');
