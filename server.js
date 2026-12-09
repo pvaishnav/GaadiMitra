@@ -473,7 +473,7 @@ const server = http.createServer(async (req, res) => {
 server.headersTimeout = 15000;
 server.requestTimeout = 20000;
 
-if (require.main === module) {
+if (require.main === module || process.env.VERCEL) {
   server.listen(PORT, HOST, () => {
     log('info', 'listening', { port: PORT, version: pkg.version, storage: store.kind, prod: IS_PROD, studioVoice: !!ttsProvider() });
     if (IS_PROD && !ADMIN_PIN && !process.env.ADMIN_PHONES) log('warn', 'No ADMIN_PIN or ADMIN_PHONES: nobody can open the admin console');

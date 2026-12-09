@@ -33,10 +33,10 @@ test('serves the app page with strict security headers', async () => {
 });
 
 test('static files use ETag revalidation and gzip', async () => {
-  const first = await fetch(base + '/app.js', { headers: { 'accept-encoding': 'gzip' } });
+  const first = await fetch(base + '/ui.js', { headers: { 'accept-encoding': 'gzip' } });
   assert.strictEqual(first.status, 200);
   assert.ok(first.headers.get('etag'));
-  const again = await fetch(base + '/app.js', { headers: { 'if-none-match': first.headers.get('etag') } });
+  const again = await fetch(base + '/ui.js', { headers: { 'if-none-match': first.headers.get('etag') } });
   assert.strictEqual(again.status, 304);
   const font = await fetch(base + '/fonts/poppins-400.woff');
   assert.match(font.headers.get('cache-control'), /max-age=604800/);

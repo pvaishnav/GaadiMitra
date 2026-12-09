@@ -131,7 +131,7 @@ test('parts the price list covers are ordered from the catalogue at list price, 
 });
 
 test('picture buttons and part icons all exist in the app', () => {
-  const app = fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'public', 'ui.js'), 'utf8');
   const icons = new Set([...app.slice(app.indexOf('const P = {'), app.indexOf('const ic = ')).matchAll(/\n\s{4}(\w+):/g)].map((m) => m[1]));
   const missing = [...new Set([...KB.SYMPTOM_CHIPS.map((c) => c.icon), ...KB.PARTS.map((p) => p.icon)])].filter((i) => !icons.has(i));
   assert.deepStrictEqual(missing, []);
