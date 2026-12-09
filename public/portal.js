@@ -56,7 +56,7 @@
       recent: 'हाल की गतिविधि', profile: 'प्रोफ़ाइल और सेटिंग', min: 'मिनट', arriving: 'पहुँचने में', timeline: 'काम का ब्योरा', billTitle2: 'बिल',
       step: { requested: 'अनुरोध', accepted: 'तय', en_route: 'रास्ते में', arrived: 'पहुँचा', working: 'काम', billed: 'बिल', completed: 'पूरा', cancelled: 'रद्द', released: 'छोड़ा', paid: 'पेमेंट' },
       todayEarn: 'आज की कमाई', todayJobs: 'आज के काम', continueJob: 'काम जारी रखें', view: 'देखें', onlineSub: 'पास के काम आपको मिल रहे हैं', offlineSub: 'काम लेने के लिए ऑनलाइन हों',
-      newOffers: 'नए ऑर्डर', quoteReqs: 'कीमत के अनुरोध', quoteSend: 'कीमत भेजें', pass: 'मना करें', acceptOrder: 'ऑर्डर लें', etaHours: 'कितने घंटे में', timeLeft: 'बचा समय',
+      newOffers: 'नए ऑर्डर', quoteReqs: 'कीमत के अनुरोध', quoteSend: 'कीमत भेजें', pass: 'मना करें', acceptOrder: 'ऑर्डर लें', etaHours: 'कितने घंटे में', timeLeft: 'बचा समय', alertNewOrder: '🔔 नया ऑर्डर: {part} × {qty}',
       storeSetup: 'दुकान की सेटिंग', setLoc: 'दुकान की लोकेशन सेट करें', locSet: 'लोकेशन सेट', deliveryRadius: 'डिलीवरी दूरी (किमी)', warehouse: 'वेयरहाउस', salesToday: 'आज की बिक्री', pendingOffers: 'पैक / भेजना बाकी',
       waitingStore: (n) => `ऑर्डर ${n} को भेजा गया`, waitingQuotes: 'पास की दुकानें कीमत भेज रही हैं', cheapest: 'सबसे सस्ता', fastest: 'सबसे जल्दी', choose: 'चुनें', hoursEta: (h) => `${h} घंटे में`,
       pastOrders: 'पुराने ऑर्डर', off: (p) => `${p}% छूट`, inclGst: (r) => `${r}% GST सहित`, noStore: 'अभी कोई दुकान यह ऑर्डर नहीं ले सकी। थोड़ी देर बाद फिर कोशिश कीजिए।', orderNew: 'नया ऑर्डर',
@@ -121,7 +121,7 @@
       recent: 'Recent activity', profile: 'Profile and settings', min: 'min', arriving: 'Arriving in', timeline: 'Job timeline', billTitle2: 'Bill',
       step: { requested: 'Requested', accepted: 'Assigned', en_route: 'On the way', arrived: 'Arrived', working: 'Working', billed: 'Bill', completed: 'Done', cancelled: 'Cancelled', released: 'Released', paid: 'Paid' },
       todayEarn: "Today's earnings", todayJobs: 'Jobs today', continueJob: 'Continue job', view: 'View', onlineSub: 'Nearby jobs are coming to you', offlineSub: 'Go online to get jobs',
-      newOffers: 'New orders', quoteReqs: 'Quote requests', quoteSend: 'Send quote', pass: 'Pass', acceptOrder: 'Accept order', etaHours: 'Delivery in (hours)', timeLeft: 'Time left',
+      newOffers: 'New orders', quoteReqs: 'Quote requests', quoteSend: 'Send quote', pass: 'Pass', acceptOrder: 'Accept order', etaHours: 'Delivery in (hours)', timeLeft: 'Time left', alertNewOrder: '🔔 New order: {part} × {qty}',
       storeSetup: 'Store settings', setLoc: 'Set store location', locSet: 'Location set', deliveryRadius: 'Delivery radius (km)', warehouse: 'Warehouse', salesToday: "Today's sales", pendingOffers: 'To pack or dispatch',
       waitingStore: (n) => `Order sent to ${n}`, waitingQuotes: 'Nearby stores are sending prices', cheapest: 'Cheapest', fastest: 'Fastest', choose: 'Choose', hoursEta: (h) => `in ${h} h`,
       pastOrders: 'Past orders', off: (p) => `${p}% off`, inclGst: (r) => `incl. ${r}% GST`, noStore: 'No store could take this order right now. Please try again shortly.', orderNew: 'New order',
@@ -1155,6 +1155,15 @@
     loadStores(); loadStock(); loadReturns();
     $('#setLoc').onclick = async () => { const l = await getLoc(); if (!l) return; const r = await api('/api/me', { loc: l }); toast(r.ok ? tt('locSet') : errText(r)); if (r.ok) P.user = r.data; };
     $('#rf').onsubmit = async (e) => { e.preventDefault(); const r = await api('/api/me', { radiusKm: parseInt(e.target.r.value, 10) }); toast(r.ok ? tt('saved') : errText(r)); };
+    // incoming-order alert: chime + toast + system notification when the queue gains a new offer/quote request
+    const seen = new Set(); let primed = false;
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+    const chime = () => { try { const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC(); [880, 1320].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.connect(g); g.connect(ac.destination); o.frequency.value = f; const t = ac.currentTime + i * 0.18; g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35); o.start(t); o.stop(t + 0.4); }); } catch {} };
+    const notifyNew = (list) => {
+      const msg = list.map((o) => tt('alertNewOrder').replace('{part}', A.titleCase(o.part)).replace('{qty}', o.qty)).join('  ·  ');
+      toast(msg); chime();
+      if ('Notification' in window && Notification.permission === 'granted') list.forEach((o) => { try { new Notification('GaadiMitra — ' + tt('newOffers'), { body: msg, tag: 'gm-shop' }); } catch {} });
+    };
     const load = async () => {
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#sq form')) return;
       const [q, rd] = await Promise.all([api('/api/orders/queue'), api('/api/riders')]);
@@ -1166,6 +1175,15 @@
       const ownedBy = (o) => (o.ownerId || o.shopId) === u.id;
       const offers = rows.filter((o) => o.status === 'awaiting_store' && o.offer && o.offer.mine);
       const quotes = rows.filter((o) => o.status === 'quoting' && o.quotes.some((x) => (x.ownerId || x.shopId) === u.id && x.status === 'pending'));
+      const pend = offers.map((o) => ['o', o.id]).concat(quotes.map((o) => ['q', o.id]));
+      const cur = new Set(pend.map((x) => x.join(':')));
+      if (!primed) { pend.forEach((x) => seen.add(x.join(':'))); primed = true; }
+      else {
+        const fresh = pend.filter((x) => !seen.has(x.join(':')));
+        pend.forEach((x) => seen.add(x.join(':')));
+        seen.forEach((k) => { if (!cur.has(k)) seen.delete(k); });
+        if (fresh.length) notifyNew(fresh.map((x) => offers.find((o) => o.id === x[1]) || quotes.find((o) => o.id === x[1])).filter(Boolean));
+      }
       const today = new Date().toISOString().slice(0, 10);
       const sales = rows.filter((o) => ownedBy(o) && o.total && String(o.acceptedAt || o.createdAt).startsWith(today)).reduce((a, o) => a + o.total, 0);
       $('#sk').innerHTML = kpi(tt('newOffers'), String(offers.length + quotes.length), '', offers.length + quotes.length ? 'hot' : '') + kpi(tt('salesToday'), money(sales)) + kpi(tt('pendingOffers'), String(rows.filter((o) => ownedBy(o) && ['placed', 'packed'].includes(o.status)).length));
