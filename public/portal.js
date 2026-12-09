@@ -47,8 +47,8 @@
       workTitle: 'मेरा काम', online: 'ऑनलाइन', offline: 'ऑफ़लाइन', goOnline: 'ऑनलाइन हों', goOffline: 'ऑफ़लाइन हों', notApproved: 'आपका खाता एडमिन की मंज़ूरी का इंतज़ार कर रहा है। तब तक आप बोलकर काम दर्ज कर सकते हैं।',
       requests: 'पास के अनुरोध', noRequests: 'अभी पास में कोई अनुरोध नहीं।', activeJobs: 'चल रहे काम', earnings: 'इस महीने की कमाई', rating: 'रेटिंग', voiceLog: 'बोलकर काम दर्ज करें', radius: 'कितनी दूर तक काम लेंगे (किमी)',
       myJobs: 'मेरे काम', myOrders: 'मेरे ऑर्डर', noOrders: 'अभी कोई ऑर्डर नहीं।', noJobs: 'अभी कोई काम नहीं।', priceNeeded: 'कीमत चाहिए', toPack: 'पैक करना है', toDispatch: 'भेजना है', onTheWay: 'रास्ते में', done: 'पूरे',
-      setPrice: 'कीमत रखें', unitPrice: 'एक नग की कीमत', packed: 'पैक हो गया', dispatch: 'राइडर को दें', pickRider: 'राइडर चुनें', noRiders: 'कोई मंज़ूर राइडर नहीं।',
-      deliveries: 'मेरी डिलीवरी', delivered: 'डिलीवर हो गया', dCode: 'डिलीवरी कोड', dCodeTell: 'पार्ट हाथ में आने के बाद ही यह कोड राइडर को बताइए।', dCodeAsk: 'ग्राहक से 4 अंकों का कोड पूछिए', shareLoc: 'लाइव लोकेशन शेयर करें', shareDelivery: 'डिलीवरी के लिए अपनी लोकेशन भेजें', locSent: 'लोकेशन भेज दी',
+      setPrice: 'कीमत रखें', unitPrice: 'एक नग की कीमत', packed: 'पैक हो गया', dispatch: 'राइडर को दें', pickRider: 'राइडर चुनें', selfDeliver: 'हम खुद पहुँचाएँगे', selfAsk: 'आप खुद पहुँचाएँगे? फिर यह ऑर्डर किसी राइडर को नहीं मिलेगा।', orRider: 'या राइडर को दें', selfOut: 'आपकी दुकान पहुँचा रही है',
+      deliveries: 'मेरी डिलीवरी', delivered: 'डिलीवर हो गया', dCode: 'डिलीवरी कोड', dCodeTell: 'पार्ट हाथ में आने के बाद ही यह कोड डिलीवरी करने वाले को बताइए।', dCodeAsk: 'ग्राहक से 4 अंकों का कोड पूछिए', shareLoc: 'लाइव लोकेशन शेयर करें', shareDelivery: 'डिलीवरी के लिए अपनी लोकेशन भेजें', locSent: 'लोकेशन भेज दी',
       shopTitle: 'दुकान के ऑर्डर', adminTitle: 'एडमिन', ledgerTitle: 'पेमेंट खाता', users: 'लोग', jobs: 'काम', payments: 'पेमेंट', ratings: 'रेटिंग', overview: 'सारांश',
       approve: 'मंज़ूर करें', approved: 'मंज़ूर', block: 'ब्लॉक', unblock: 'अनब्लॉक', hide: 'छिपाएं', hidden: 'छिपा', resolvePaid: 'पैसा मिला था', resolveVoid: 'पैसा नहीं मिला', reconcile: 'मिलान करें', reconciled: 'मिलान हुआ', csv: 'CSV डाउनलोड',
       vehicles: 'मेरी गाड़ियाँ', addVehicle: 'गाड़ी जोड़ें', model: 'मॉडल', reg: 'नंबर', needRole: (r) => `यह हिस्सा ${r} के लिए है।`, loginFirst: 'पहले लॉग इन कीजिए।',
@@ -84,6 +84,22 @@
       retQty: 'कितने नग', retNote: 'बताइए क्या हुआ', retSend: 'अनुरोध भेजें', retSent: 'अनुरोध भेज दिया।', retStatus: { requested: 'वापसी: जवाब बाकी', approved: 'वापसी मंज़ूर: पार्ट लौटाइए', rejected: 'वापसी नामंज़ूर', received: 'पार्ट मिला: रिफ़ंड बाकी', refunded: 'रिफ़ंड हो गया' }, retWindow: (d) => `डिलीवरी के ${d} दिन के अंदर`,
       stockTitle: 'स्टॉक', storesTitle: 'मेरी दुकानें', workingIn: 'अभी इस दुकान में', mainStore: 'मुख्य दुकान', addStore: 'नई दुकान जोड़ें', storeName: 'दुकान का नाम', storeCity: 'शहर', storeAddedLoc: 'नई दुकान की लोकेशन आपकी अभी की लोकेशन होगी — दुकान पर खड़े होकर जोड़ें।', storeAdded: 'दुकान जुड़ गई', stockFor: (n) => `${n} का स्टॉक`, stockLedger: 'स्टॉक का हिसाब', ledgerEmpty: 'अभी कोई बदलाव नहीं।', ledgerWhy: { count: 'गिनती', untrack: 'ट्रैक बंद', sale: 'बिक्री', transfer: 'दूसरी दुकान को भेजा', cancel: 'रद्द, वापस', return: 'वापसी', rollback: 'वापस रखा' }, fromStore: (n) => `${n} से मँगाना है`, arriveAt: 'पुष्टि के लिए ऊपर “{s}” दुकान चुनिए।', partsArrived: 'पार्ट आ गए', waitTransfer: 'दूसरी दुकान से पार्ट आने के बाद पैक करें', moreItems: (n) => `+ ${n} और`, cartProblem: 'ये पार्ट किसी एक दुकान के पास पूरे नहीं हैं। इन्हें हटाएँ या अलग से ऑर्डर करें:', pickLine: 'कौन-सा पार्ट वापस करना है?', otherState: 'दूसरे राज्य की दुकान के लिए अलग GST रजिस्ट्रेशन चाहिए — अपने CA से पूछें।', stockHelp: 'हर लाइन: कोड, संख्या (जैसे CI-40-9751, 12)। संख्या खाली छोड़ें तो ट्रैक नहीं होगा।', stockSave: 'स्टॉक सेव करें', stockSaved: (n) => `${n} पार्ट सेव`, returnsTitle: 'वापसी के अनुरोध', approve: 'मंज़ूर', rejectBtn: 'नामंज़ूर', gotBack: 'पार्ट वापस मिला', resell: 'दोबारा बिक सकता है?', refundRetry: 'पिछला रिफ़ंड अधूरा रहा ({n} लौट चुके)।', retryRefund: 'फिर से रिफ़ंड करें', refundBtn: 'रिफ़ंड करें', returnsTab: 'वापसी', retRate: 'वापसी दर', wrongFitTitle: 'सबसे ज़्यादा गलत-फिट', gstin: 'GSTIN (अगर है)', refRef: 'रिफ़ंड का रेफरेंस (नकद / UPI)', rejNote: 'नामंज़ूर करने की वजह',
       callMech: 'मैकेनिक बुलाएं', partsOrders: 'पार्ट ऑर्डर', staffOnly: 'यह हिस्सा स्टाफ़ के लिए है।', estimate: 'अंदाज़न खर्च',
+      payoutTitle: 'UPI पर पैसा निकालें', available: 'निकाल सकते हैं', held: 'डिलीवरी बाकी', refunds: 'रिफ़ंड', upiId: 'आपकी UPI ID', withdraw: 'पैसा निकालें',
+      payoutKyc: 'पैसा निकालने के लिए पहले KYC पूरा कीजिए।', payoutMin: (n) => `कम से कम ₹${n} होने पर निकाल सकते हैं।`, payoutHist: 'पिछले भुगतान',
+      payoutOpen: (a, upi) => `₹${a} का अनुरोध ${upi} पर भेजा गया। स्टाफ़ जल्द भेजेगा।`, payoutSent: 'अनुरोध भेज दिया', payoutHow: 'ऑनलाइन मिले पैसे और बोनस, फीस, रिफ़ंड और राइडर ट्रिप घटाकर।',
+      poStatus: { requested: 'बाकी', paid: 'भेजा गया', rejected: 'नामंज़ूर' }, poAsked: (a, upi) => `₹${a} माँगे · ${upi}`, payRequest: (a) => `₹${a} भेजे, दर्ज करें`, utrAsk: 'UTR / रेफरेंस नंबर',
+      rTrips: 'आज की ट्रिप', rCash: 'आपके पास नकद', rCashSub: 'दुकान को सौंपें', rOffers: 'डिलीवरी अनुरोध', rWeek: 'इस हफ़्ते की कमाई', rTripsWeek: 'ट्रिप', rEarnWeek: 'कमाई', rKm: 'दूरी',
+      rOn: 'आप ऑनलाइन हैं', rOnSub: 'पास की डिलीवरी यहाँ आएँगी', rOff: 'आप ऑफ़लाइन हैं', rOffSub: 'डिलीवरी पाने के लिए ऑनलाइन हों', rGoOnline: 'पास के डिलीवरी अनुरोध देखने के लिए ऑनलाइन हों।',
+      rLooking: 'डिलीवरी खोज रहे हैं…', rLookingSub: 'ऐप खुला रखें, नया अनुरोध यहीं दिखेगा।', rItems: (n) => `${n} सामान`, rDrop: 'ग्राहक तक', rTrip: (km) => `दुकान से ${km} किमी`,
+      rCollect: (a) => `दरवाज़े पर ₹${a} नकद लेना है`, rAccept: 'डिलीवरी लें', rSkip: 'छोड़ें', rStep1: 'दुकान जाएँ', rStep2: 'पार्ट लें', rStep3: 'पहुँचाएँ',
+      rPickupAt: 'यहाँ से लेना है', rDeliverTo: 'यहाँ पहुँचाना है', rYouEarn: 'आपकी कमाई', rAtStore: 'दुकान पहुँच गया', rShowId: 'काउंटर पर यह ऑर्डर नंबर बताइए',
+      rShowIdSub: 'पैकेट पर लिखा नंबर मिलाकर ही लें।', rWaitStore: 'दुकान पार्ट सौंपेगी', rWaitStoreSub: 'दुकान के पार्ट सौंपने की पुष्टि करते ही डिलीवरी शुरू होगी।', rHanded: (n) => `${n} को सौंप दिया`, rDropRider: 'राइडर नहीं आया? हटाकर दूसरा खोजें', rDropAsk: (n) => `${n} को इस डिलीवरी से हटाएँ? दूसरे राइडर खोजे जाएँगे।`, rHandAsk: (n) => `पार्ट ${n} को दे दिए? ग्राहक को डिलीवरी कोड अभी भेजा जाएगा।`, rTripGone: 'यह डिलीवरी अब आपके पास नहीं है।', rRelease: 'नहीं आ पाएँगे? यह ट्रिप वापस करें', rReleaseAsk: 'ट्रिप वापस करें? यह दूसरे राइडर को मिल जाएगी।',
+      rDone: (n) => `ट्रिप पूरी · +₹${n}`, rTook: 'डिलीवरी मिल गई। दुकान की ओर चलिए।', rRate: (n) => `${n} को रेटिंग दें`, rRecent: 'पिछली ट्रिप', rNoTrips: 'अभी कोई ट्रिप नहीं।',
+      callStore: 'दुकान को कॉल', rFinding: 'पास में राइडर खोज रहे हैं…', rNone: 'अभी किसी राइडर ने नहीं लिया।', rFind: 'राइडर खोजें', rNoneNear: 'अभी पास में कोई राइडर ऑनलाइन नहीं।',
+      rComing: (n) => `${n} पार्ट लेने आ रहे हैं`, rHere: (n) => `${n} दुकान पर हैं। पार्ट सौंपिए।`, rPicking: (n) => `${n} दुकान से आपके पार्ट ले रहे हैं`,
+      rEarned: 'ट्रिप की कमाई', rCashHold: 'दुकान को देना है', payoutHowRider: 'ट्रिप की कमाई और बोनस, पहले मिले भुगतान घटाकर।', payoutCash: (a) => `पैसा निकालने से पहले ₹${a} नकद दुकानों को सौंपिए।`,
+      rHandTo: (a, n) => `₹${a} ${n} को सौंपें`, rWallet: 'आपका बैलेंस', rWithdraw: 'पैसा निकालें', cashRiders: 'राइडर से नकद', cashFrom: (n, c) => `${c} डिलीवरी का नकद`,
+      cashGot: (a) => `₹${a} मिल गए`, cashGotAsk: (a, n) => `${n} से ₹${a} नकद मिल गए?`, cashHeldBy: 'राइडर के पास नकद', cashClear: (a) => `₹${a} नकद लौटा`, cashClearAsk: 'दुकान से पूछकर लिखिए: नकद कैसे और कब लौटा?', riderCost: 'राइडर ट्रिप',
     },
     en: {
       loginTitle: 'Sign in', loginSub: 'Enter your mobile number. We will send you a code.', phone: 'Mobile number', sendCode: 'Send code',
@@ -112,8 +128,8 @@
       workTitle: 'My work', online: 'Online', offline: 'Offline', goOnline: 'Go online', goOffline: 'Go offline', notApproved: 'Your account is waiting for admin approval. Meanwhile you can log jobs by voice.',
       requests: 'Nearby requests', noRequests: 'No requests nearby right now.', activeJobs: 'Active jobs', earnings: 'Earned this month', rating: 'Rating', voiceLog: 'Log a job by voice', radius: 'How far will you travel (km)',
       myJobs: 'My jobs', myOrders: 'My orders', noOrders: 'No orders yet.', noJobs: 'No jobs yet.', priceNeeded: 'Needs a price', toPack: 'To pack', toDispatch: 'To dispatch', onTheWay: 'On the way', done: 'Done',
-      setPrice: 'Set price', unitPrice: 'Price per piece', packed: 'Packed', dispatch: 'Give to rider', pickRider: 'Choose a rider', noRiders: 'No approved riders.',
-      deliveries: 'My deliveries', delivered: 'Delivered', dCode: 'Delivery code', dCodeTell: 'Tell the rider this code only after you have the parts in hand.', dCodeAsk: 'Ask the customer for the 4-digit code', shareLoc: 'Share live location', shareDelivery: 'Send my location for delivery', locSent: 'Location sent',
+      setPrice: 'Set price', unitPrice: 'Price per piece', packed: 'Packed', dispatch: 'Give to rider', pickRider: 'Choose a rider', selfDeliver: 'Deliver it ourselves', selfAsk: 'Deliver this yourselves? It will no longer go to a rider.', orRider: 'or give to a rider', selfOut: 'Your store is delivering',
+      deliveries: 'My deliveries', delivered: 'Delivered', dCode: 'Delivery code', dCodeTell: 'Give this code to the person delivering only after you have the parts in hand.', dCodeAsk: 'Ask the customer for the 4-digit code', shareLoc: 'Share live location', shareDelivery: 'Send my location for delivery', locSent: 'Location sent',
       shopTitle: 'Shop orders', adminTitle: 'Admin', ledgerTitle: 'Payments ledger', users: 'People', jobs: 'Jobs', payments: 'Payments', ratings: 'Ratings', overview: 'Overview',
       approve: 'Approve', approved: 'Approved', block: 'Block', unblock: 'Unblock', hide: 'Hide', hidden: 'Hidden', resolvePaid: 'Was paid', resolveVoid: 'Not paid', reconcile: 'Reconcile', reconciled: 'Reconciled', csv: 'Download CSV',
       vehicles: 'My vehicles', addVehicle: 'Add vehicle', model: 'Model', reg: 'Number', needRole: (r) => `This section is for: ${r}.`, loginFirst: 'Please sign in first.',
@@ -149,12 +165,28 @@
       retQty: 'How many', retNote: 'Tell us what happened', retSend: 'Send request', retSent: 'Request sent.', retStatus: { requested: 'Return: waiting for reply', approved: 'Return approved: send the part back', rejected: 'Return declined', received: 'Part received: refund pending', refunded: 'Refunded' }, retWindow: (d) => `within ${d} days of delivery`,
       stockTitle: 'Stock', storesTitle: 'My stores', workingIn: 'Working in', mainStore: 'Main store', addStore: 'Add a store', storeName: 'Store name', storeCity: 'City', storeAddedLoc: 'The new store uses your current location, so add it while you are at that store.', storeAdded: 'Store added', stockFor: (n) => `Stock at ${n}`, stockLedger: 'Stock history', ledgerEmpty: 'No changes yet.', ledgerWhy: { count: 'Count', untrack: 'Stopped tracking', sale: 'Sale', transfer: 'Sent to another store', cancel: 'Cancelled, back', return: 'Returned', rollback: 'Put back' }, fromStore: (n) => `bring from ${n}`, arriveAt: 'To confirm, switch to “{s}” above.', partsArrived: 'Parts have arrived', waitTransfer: 'Pack after the parts from your other store arrive', moreItems: (n) => `+ ${n} more`, cartProblem: 'No single store has all of these. Remove them or order them separately:', pickLine: 'Which part are you returning?', otherState: 'A store in another state needs its own GST registration. Check with your CA first.', stockHelp: 'One line per part: code, quantity (e.g. CI-40-9751, 12). Leave the quantity empty to stop tracking.', stockSave: 'Save stock', stockSaved: (n) => `${n} parts saved`, returnsTitle: 'Return requests', approve: 'Approve', rejectBtn: 'Decline', gotBack: 'Part received', resell: 'Can it be resold?', refundRetry: 'Last refund did not finish ({n} already returned).', retryRefund: 'Retry refund', refundBtn: 'Refund', returnsTab: 'Returns', retRate: 'Return rate', wrongFitTitle: 'Most wrong-fit returns', gstin: 'GSTIN (if you have one)', refRef: 'Refund reference (cash / UPI)', rejNote: 'Why are you declining?',
       callMech: 'Call a mechanic', partsOrders: 'Parts orders', staffOnly: 'This section is for staff.', estimate: 'Estimate',
+      payoutTitle: 'Withdraw to UPI', available: 'Available', held: 'Awaiting delivery', refunds: 'Refunds', upiId: 'Your UPI ID', withdraw: 'Withdraw',
+      payoutKyc: 'Finish KYC to withdraw money.', payoutMin: (n) => `You can withdraw once you have at least ₹${n}.`, payoutHist: 'Past payouts',
+      payoutOpen: (a, upi) => `₹${a} requested to ${upi}. Our team will send it soon.`, payoutSent: 'Request sent', payoutHow: 'Online payments and bonuses, less fees, refunds and rider trips.',
+      poStatus: { requested: 'Pending', paid: 'Sent', rejected: 'Declined' }, poAsked: (a, upi) => `Asked ₹${a} · ${upi}`, payRequest: (a) => `Mark ₹${a} sent`, utrAsk: 'UTR / reference number',
+      rTrips: 'Trips today', rCash: 'Cash with you', rCashSub: 'Hand over to the store', rOffers: 'Delivery requests', rWeek: 'This week', rTripsWeek: 'Trips', rEarnWeek: 'Earned', rKm: 'Distance',
+      rOn: "You're online", rOnSub: 'Deliveries near you will show up here', rOff: "You're offline", rOffSub: 'Go online to get deliveries', rGoOnline: 'Go online to see delivery requests near you.',
+      rLooking: 'Looking for deliveries…', rLookingSub: 'Keep the app open. New requests show up here.', rItems: (n) => `${n} item${n === 1 ? '' : 's'}`, rDrop: 'Customer drop', rTrip: (km) => `${km} km from the store`,
+      rCollect: (a) => `Collect ₹${a} in cash at the door`, rAccept: 'Accept', rSkip: 'Skip', rStep1: 'Go to store', rStep2: 'Pick up', rStep3: 'Deliver',
+      rPickupAt: 'Pick up at', rDeliverTo: 'Deliver to', rYouEarn: 'you earn', rAtStore: "I've reached the store", rShowId: 'Show this order number at the counter',
+      rShowIdSub: 'Match it with the number on the packet.', rWaitStore: 'The store will hand over the parts', rWaitStoreSub: 'Your delivery starts when the store confirms it handed them to you.', rHanded: (n) => `Handed to ${n}`, rDropRider: 'Rider not coming? Drop and find another', rDropAsk: (n) => `Take this delivery away from ${n}? Other riders will be asked.`, rHandAsk: (n) => `Handed the parts to ${n}? The customer gets the delivery code now.`, rTripGone: 'This delivery is no longer yours.', rRelease: "Can't make it? Give this trip back", rReleaseAsk: 'Give this trip back? Another rider will get it.',
+      rDone: (n) => `Trip complete · +₹${n}`, rTook: 'Delivery accepted. Head to the store.', rRate: (n) => `Rate ${n}`, rRecent: 'Recent trips', rNoTrips: 'No trips yet.',
+      callStore: 'Call store', rFinding: 'Finding a rider nearby…', rNone: 'No rider has taken it yet.', rFind: 'Find a rider', rNoneNear: 'No riders online nearby right now.',
+      rComing: (n) => `${n} is coming to pick up`, rHere: (n) => `${n} is at your store. Hand over the parts.`, rPicking: (n) => `${n} is picking up your parts from the store`,
+      rEarned: 'Trip pay', rCashHold: 'Cash to hand over', payoutHowRider: 'Trip pay and bonuses, less what was already paid out.', payoutCash: (a) => `Hand over ₹${a} cash to the stores before you withdraw.`,
+      rHandTo: (a, n) => `Hand ₹${a} to ${n}`, rWallet: 'Your balance', rWithdraw: 'Withdraw', cashRiders: 'Cash from riders', cashFrom: (n, c) => `Cash from ${c} deliver${c === 1 ? 'y' : 'ies'}`,
+      cashGot: (a) => `Received ₹${a}`, cashGotAsk: (a, n) => `Did you receive ₹${a} cash from ${n}?`, cashHeldBy: 'Cash with rider', cashClear: (a) => `₹${a} cash returned`, cashClearAsk: 'After checking with the store: how and when was the cash returned?', riderCost: 'Rider trips',
     },
   };
   const tt = (k, ...a) => { const L = A.S.lang; const v = (TT[L] && TT[L][k] != null) ? TT[L][k] : TT.en[k]; return typeof v === 'function' ? v(...a) : v; };
   const ERR = {
-    hi: { refund_failed: 'Razorpay ने रिफ़ंड नहीं किया। थोड़ी देर में दोबारा कोशिश कीजिए।', refund_in_progress: 'रिफ़ंड चल रहा है, एक मिनट रुकिए।', wrong_store: 'यह ऑर्डर दूसरी दुकान से डिलीवर होगा। पहले वह दुकान चुनिए।', dispute_closed: 'शिकायत का समय (3 दिन) निकल गया। सहायता से संपर्क कीजिए।', resolve_dispute_first: 'पहले विवाद सुलझाइए।', bad_delivery_code: 'कोड गलत है। ग्राहक से दोबारा पूछिए।', collect_payment: 'पहले पेमेंट दर्ज कीजिए, फिर डिलीवर कीजिए।', login_required: 'पहले लॉग इन कीजिए।', forbidden: 'यह आपके खाते के लिए नहीं है।', not_approved: 'खाता मंज़ूरी का इंतज़ार कर रहा है।', location_required: 'लोकेशन चाहिए।', already_taken: 'यह काम किसी और ने ले लिया।', online_payments_off: 'ऑनलाइन पेमेंट चालू नहीं है।', rate_limited: 'बहुत जल्दी-जल्दी। थोड़ा रुकिए।', bad_code: 'कोड गलत है।', sms_not_configured: 'SMS चालू नहीं है। एडमिन से बात कीजिए।', nothing_due: 'कुछ बाकी नहीं।', network: 'नेटवर्क में दिक्कत।', bad_phone: 'सही 10 अंकों का नंबर डालिए।', name_required: 'नाम लिखिए।', role_required: 'चुनिए कि आप कौन हैं।', bad_amount: 'रकम सही नहीं।', below_minimum: 'इतने छोटे ऑर्डर नहीं लेते। कम से कम रकम बढ़ाइए।', out_of_stock: 'स्टॉक में नहीं है।', return_closed: 'वापसी का समय निकल गया।', return_exists: 'इस ऑर्डर की वापसी पहले से दर्ज है।', bad_reason: 'वजह चुनिए।', bad_gstin: 'GSTIN सही नहीं।', issued_by_store: 'इनवॉइस दुकान खुद देगी।', not_delivered: 'पहले डिलीवरी होनी चाहिए।', note_required: 'वजह लिखिए।', refund_failed: 'रिफ़ंड नहीं हो पाया। फिर कोशिश कीजिए।', reference_required_for_manual_refund: 'नकद रिफ़ंड का रेफरेंस लिखिए।', credit_off: 'EMI अभी उपलब्ध नहीं।', consent_required: 'पहले सहमति दीजिए।', amount_out_of_range: 'इस रकम पर EMI नहीं मिलेगी।', credit_in_progress: 'इस बिल का आवेदन पहले से चल रहा है।', not_ready: 'दुकान के ऑर्डर लेने के बाद EMI मिलेगी।', bad_offer: 'ऑफ़र सही नहीं।', bad_id: 'पहचान पत्र का विवरण सही नहीं।', address_required: 'पता लिखिए।', already_verified: 'KYC पहले से पूरा है।', own_number: 'अपना नंबर नहीं जोड़ सकते।', bad_plan: 'प्लान सही नहीं।', exceeds_balance: 'रकम बाकी से ज़्यादा है।', offer_gone: 'यह ऑर्डर अब आपके पास नहीं है।', quote_closed: 'कीमत का समय खत्म।', bad_price: 'कीमत सही नहीं।', active_job: 'पहले चल रहा काम पूरा या रद्द कीजिए।', already_rated: 'रेटिंग पहले दे दी।', document_required: 'पहचान पत्र की फ़ोटो लगाइए।', bad_file_type: 'सिर्फ़ JPG, PNG, WebP या PDF।', file_too_large: 'फ़ाइल 2 MB से बड़ी है।', bad_file: 'फ़ाइल पढ़ी नहीं जा सकी।', digilocker_not_configured: 'DigiLocker अभी चालू नहीं।', digilocker_failed: 'DigiLocker से जवाब नहीं मिला। फिर कोशिश कीजिए।', digilocker_denied: 'DigiLocker में अनुमति नहीं दी गई।', digilocker_in_use: 'यह DigiLocker खाता दूसरे खाते से जुड़ा है।', bad_state: 'लिंक पुराना हो गया। फिर कोशिश कीजिए।', not_enough_credits: 'क्रेडिट कम हैं।', bad_reward_form: 'विकल्प सही नहीं।' },
-    en: { refund_failed: 'Razorpay did not complete the refund. Try again in a moment.', refund_in_progress: 'A refund is already running. Wait a minute.', wrong_store: 'Another of your stores delivers this order. Switch to it first.', dispute_closed: 'The 3-day window to dispute has passed. Please contact support.', resolve_dispute_first: 'Settle the dispute first.', bad_delivery_code: 'Wrong code. Ask the customer again.', collect_payment: 'Record the payment first, then mark delivered.', login_required: 'Please sign in first.', forbidden: 'This is not for your account.', not_approved: 'Your account is waiting for approval.', location_required: 'Location is needed.', already_taken: 'Another mechanic took this job.', online_payments_off: 'Online payment is not switched on.', rate_limited: 'Too fast. Please wait a moment.', bad_code: 'Wrong code.', sms_not_configured: 'SMS is not set up. Contact the admin.', nothing_due: 'Nothing is due.', network: 'Network problem.', bad_phone: 'Enter a valid 10-digit number.', name_required: 'Enter your name.', role_required: 'Choose who you are.', bad_amount: 'Amount is not valid.', below_minimum: 'This order is below the minimum order value.', out_of_stock: 'Out of stock.', return_closed: 'The return window has closed.', return_exists: 'A return is already open for this order.', bad_reason: 'Please choose a reason.', bad_gstin: 'That GSTIN is not valid.', issued_by_store: 'The store issues its own invoice.', not_delivered: 'The order must be delivered first.', note_required: 'Please write a reason.', refund_failed: 'The refund did not go through. Try again.', reference_required_for_manual_refund: 'Enter a reference for the cash refund.', credit_off: 'EMI is not available right now.', consent_required: 'Please give your consent first.', amount_out_of_range: 'EMI is not available for this amount.', credit_in_progress: 'An application for this bill is already in progress.', not_ready: 'EMI is available once a store has taken the order.', bad_offer: 'That offer is not valid.', bad_id: 'ID details are not valid.', address_required: 'Please enter the address.', already_verified: 'KYC is already verified.', own_number: 'You cannot add your own number.', bad_plan: 'That plan is not valid.', exceeds_balance: 'Amount is more than the balance.', offer_gone: 'This order is no longer with you.', quote_closed: 'The quote window has closed.', bad_price: 'Price is not valid.', active_job: 'Finish or cancel your active job first.', already_rated: 'Already rated.', document_required: 'Please add a photo of your ID.', bad_file_type: 'Only JPG, PNG, WebP or PDF files.', file_too_large: 'The file is larger than 2 MB.', bad_file: 'Could not read that file.', digilocker_not_configured: 'DigiLocker is not switched on yet.', digilocker_failed: 'DigiLocker did not respond. Please try again.', digilocker_denied: 'Permission was not given in DigiLocker.', digilocker_in_use: 'This DigiLocker account is linked to another account.', bad_state: 'That link has expired. Please try again.', not_enough_credits: 'Not enough credits.', bad_reward_form: 'That option is not valid.' },
+    hi: { hand_over_cash: 'पहले राइड का नकद दुकानों को सौंपिए।', amount_changed: 'रकम बदल गई है, दोबारा देखिए।', trip_taken: 'यह डिलीवरी किसी और राइडर ने ले ली।', too_far: 'आप इस दुकान से बहुत दूर हैं।', search_open: 'राइडर खोजे जा रहे हैं, थोड़ा रुकिए।', rider_busy: 'यह राइडर अभी दूसरी डिलीवरी पर है।', collect_at_door: 'पैसा पार्ट देते समय दरवाज़े पर लें।', payout_below_min: 'यह रकम न्यूनतम निकासी से कम है।', bad_transition: 'यह अभी नहीं हो सकता। स्क्रीन ताज़ा कीजिए।', tracking_stopped: 'यह ट्रिप खत्म हो चुकी है।', go_online: 'पहले ऑनलाइन हों।', finish_current_trip: 'पहले चल रही ट्रिप पूरी करें।', rider_assigned: 'राइडर आ रहा है, वही पार्ट ले जाएगा।', kyc_required: 'पहले KYC पूरा कीजिए।', bad_upi: 'UPI ID सही नहीं (जैसे name@okaxis)।', payout_pending: 'एक अनुरोध पहले से बाकी है।', reference_required: 'UTR / रेफरेंस डालिए।', refund_failed: 'Razorpay ने रिफ़ंड नहीं किया। थोड़ी देर में दोबारा कोशिश कीजिए।', refund_in_progress: 'रिफ़ंड चल रहा है, एक मिनट रुकिए।', wrong_store: 'यह ऑर्डर दूसरी दुकान से डिलीवर होगा। पहले वह दुकान चुनिए।', dispute_closed: 'शिकायत का समय (3 दिन) निकल गया। सहायता से संपर्क कीजिए।', resolve_dispute_first: 'पहले विवाद सुलझाइए।', bad_delivery_code: 'कोड गलत है। ग्राहक से दोबारा पूछिए।', collect_payment: 'पहले पेमेंट दर्ज कीजिए, फिर डिलीवर कीजिए।', login_required: 'पहले लॉग इन कीजिए।', forbidden: 'यह आपके खाते के लिए नहीं है।', not_approved: 'खाता मंज़ूरी का इंतज़ार कर रहा है।', location_required: 'लोकेशन चाहिए।', already_taken: 'यह काम किसी और ने ले लिया।', online_payments_off: 'ऑनलाइन पेमेंट चालू नहीं है।', rate_limited: 'बहुत जल्दी-जल्दी। थोड़ा रुकिए।', bad_code: 'कोड गलत है।', sms_not_configured: 'SMS चालू नहीं है। एडमिन से बात कीजिए।', nothing_due: 'कुछ बाकी नहीं।', network: 'नेटवर्क में दिक्कत।', bad_phone: 'सही 10 अंकों का नंबर डालिए।', name_required: 'नाम लिखिए।', role_required: 'चुनिए कि आप कौन हैं।', bad_amount: 'रकम सही नहीं।', below_minimum: 'इतने छोटे ऑर्डर नहीं लेते। कम से कम रकम बढ़ाइए।', out_of_stock: 'स्टॉक में नहीं है।', return_closed: 'वापसी का समय निकल गया।', return_exists: 'इस ऑर्डर की वापसी पहले से दर्ज है।', bad_reason: 'वजह चुनिए।', bad_gstin: 'GSTIN सही नहीं।', issued_by_store: 'इनवॉइस दुकान खुद देगी।', not_delivered: 'पहले डिलीवरी होनी चाहिए।', note_required: 'वजह लिखिए।', refund_failed: 'रिफ़ंड नहीं हो पाया। फिर कोशिश कीजिए।', reference_required_for_manual_refund: 'नकद रिफ़ंड का रेफरेंस लिखिए।', credit_off: 'EMI अभी उपलब्ध नहीं।', consent_required: 'पहले सहमति दीजिए।', amount_out_of_range: 'इस रकम पर EMI नहीं मिलेगी।', credit_in_progress: 'इस बिल का आवेदन पहले से चल रहा है।', not_ready: 'दुकान के ऑर्डर लेने के बाद EMI मिलेगी।', bad_offer: 'ऑफ़र सही नहीं।', bad_id: 'पहचान पत्र का विवरण सही नहीं।', address_required: 'पता लिखिए।', already_verified: 'KYC पहले से पूरा है।', own_number: 'अपना नंबर नहीं जोड़ सकते।', bad_plan: 'प्लान सही नहीं।', exceeds_balance: 'रकम बाकी से ज़्यादा है।', offer_gone: 'यह ऑर्डर अब आपके पास नहीं है।', quote_closed: 'कीमत का समय खत्म।', bad_price: 'कीमत सही नहीं।', active_job: 'पहले चल रहा काम पूरा या रद्द कीजिए।', already_rated: 'रेटिंग पहले दे दी।', document_required: 'पहचान पत्र की फ़ोटो लगाइए।', bad_file_type: 'सिर्फ़ JPG, PNG, WebP या PDF।', file_too_large: 'फ़ाइल 2 MB से बड़ी है।', bad_file: 'फ़ाइल पढ़ी नहीं जा सकी।', digilocker_not_configured: 'DigiLocker अभी चालू नहीं।', digilocker_failed: 'DigiLocker से जवाब नहीं मिला। फिर कोशिश कीजिए।', digilocker_denied: 'DigiLocker में अनुमति नहीं दी गई।', digilocker_in_use: 'यह DigiLocker खाता दूसरे खाते से जुड़ा है।', bad_state: 'लिंक पुराना हो गया। फिर कोशिश कीजिए।', not_enough_credits: 'क्रेडिट कम हैं।', bad_reward_form: 'विकल्प सही नहीं।' },
+    en: { hand_over_cash: 'Hand over the cash you collected to the stores first.', amount_changed: 'The amount changed. Check it again.', trip_taken: 'Another rider took this delivery.', too_far: 'You are too far from this store.', search_open: 'Riders are being asked. Please wait.', rider_busy: 'This rider is on another delivery.', collect_at_door: 'Take the money at the door, when you hand over the parts.', payout_below_min: 'This is below the minimum withdrawal.', bad_transition: 'That can\'t be done right now. Refresh the screen.', tracking_stopped: 'This trip has ended.', go_online: 'Go online first.', finish_current_trip: 'Finish your current trip first.', rider_assigned: 'A rider is on the way and will pick it up.', kyc_required: 'Finish KYC first.', bad_upi: 'That UPI ID is not valid (like name@okaxis).', payout_pending: 'You already have a request waiting.', reference_required: 'Enter the UTR / reference.', refund_failed: 'Razorpay did not complete the refund. Try again in a moment.', refund_in_progress: 'A refund is already running. Wait a minute.', wrong_store: 'Another of your stores delivers this order. Switch to it first.', dispute_closed: 'The 3-day window to dispute has passed. Please contact support.', resolve_dispute_first: 'Settle the dispute first.', bad_delivery_code: 'Wrong code. Ask the customer again.', collect_payment: 'Record the payment first, then mark delivered.', login_required: 'Please sign in first.', forbidden: 'This is not for your account.', not_approved: 'Your account is waiting for approval.', location_required: 'Location is needed.', already_taken: 'Another mechanic took this job.', online_payments_off: 'Online payment is not switched on.', rate_limited: 'Too fast. Please wait a moment.', bad_code: 'Wrong code.', sms_not_configured: 'SMS is not set up. Contact the admin.', nothing_due: 'Nothing is due.', network: 'Network problem.', bad_phone: 'Enter a valid 10-digit number.', name_required: 'Enter your name.', role_required: 'Choose who you are.', bad_amount: 'Amount is not valid.', below_minimum: 'This order is below the minimum order value.', out_of_stock: 'Out of stock.', return_closed: 'The return window has closed.', return_exists: 'A return is already open for this order.', bad_reason: 'Please choose a reason.', bad_gstin: 'That GSTIN is not valid.', issued_by_store: 'The store issues its own invoice.', not_delivered: 'The order must be delivered first.', note_required: 'Please write a reason.', refund_failed: 'The refund did not go through. Try again.', reference_required_for_manual_refund: 'Enter a reference for the cash refund.', credit_off: 'EMI is not available right now.', consent_required: 'Please give your consent first.', amount_out_of_range: 'EMI is not available for this amount.', credit_in_progress: 'An application for this bill is already in progress.', not_ready: 'EMI is available once a store has taken the order.', bad_offer: 'That offer is not valid.', bad_id: 'ID details are not valid.', address_required: 'Please enter the address.', already_verified: 'KYC is already verified.', own_number: 'You cannot add your own number.', bad_plan: 'That plan is not valid.', exceeds_balance: 'Amount is more than the balance.', offer_gone: 'This order is no longer with you.', quote_closed: 'The quote window has closed.', bad_price: 'Price is not valid.', active_job: 'Finish or cancel your active job first.', already_rated: 'Already rated.', document_required: 'Please add a photo of your ID.', bad_file_type: 'Only JPG, PNG, WebP or PDF files.', file_too_large: 'The file is larger than 2 MB.', bad_file: 'Could not read that file.', digilocker_not_configured: 'DigiLocker is not switched on yet.', digilocker_failed: 'DigiLocker did not respond. Please try again.', digilocker_denied: 'Permission was not given in DigiLocker.', digilocker_in_use: 'This DigiLocker account is linked to another account.', bad_state: 'That link has expired. Please try again.', not_enough_credits: 'Not enough credits.', bad_reward_form: 'That option is not valid.' },
   };
   const errText = (r) => { const code = r && r.data && r.data.error; return (ERR[A.S.lang] && ERR[A.S.lang][code]) || ERR.en[code] || (code ? code.replace(/_/g, ' ') : tt('payFailed')); };
 
@@ -220,7 +252,7 @@
         P.lastLoc = l;
         if (Date.now() - this.last < 60000) return;
         this.last = Date.now();
-        const r = await api('/api/mechanic/status', { online: true, ...l });
+        const r = await api(P.user && P.user.role === 'rider' ? '/api/rider/status' : '/api/mechanic/status', { online: true, ...l });
         if (r.ok) P.user = r.data;
       }, { background: true, message: tt('online') });
     },
@@ -230,7 +262,7 @@
     const NT = window.GMNative;
     if (!u || !NT || !NT.isNative) return;
     NT.registerPush(A.S.lang);
-    if (u.role === 'mechanic' && u.online) Presence.start();
+    if ((u.role === 'mechanic' || u.role === 'rider') && u.online) Presence.start();
   };
   window.addEventListener('gm:push', (e) => { const n = e.detail || {}; toast([n.title, n.body].filter(Boolean).join(': ')); });
 
@@ -591,6 +623,7 @@
   const compact = (n) => (n >= 100000 ? '₹' + (n / 100000).toFixed(n >= 1000000 ? 1 : 2).replace(/\.0+$/, '') + 'L' : n >= 1000 ? '₹' + (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : '₹' + n);
 
   /** Live countdown text and bar for offers and quote windows. */
+  const typingIn = (sel) => { const a = document.activeElement; return !!(a && a.matches && a.matches('input, textarea, select') && a.closest(sel)); };
   function countdowns(root) {
     const tick = () => $$('[data-until]', root).forEach((el) => {
       const left = Math.max(0, Date.parse(el.dataset.until) - Date.now());
@@ -600,7 +633,8 @@
       if (bar) bar.style.transform = `scaleX(${(left / total).toFixed(3)})`;
       el.classList.toggle('low', left < 120000);
     });
-    tick(); every(1000, tick);
+    tick();
+    if (!root._cd) root._cd = every(1000, tick); // the container survives repaints: one ticker per screen
   }
   const cd = (until, minutesTotal) => `<div class="cd" data-until="${esc(until)}" data-total="${(minutesTotal || 10) * 60000}"><span>${esc(tt('timeLeft'))}</span><b class="cd-t"></b><div class="cd-bar"><i></i></div></div>`;
 
@@ -1024,7 +1058,7 @@
       const box = $('#olist'); if (!box) return;
       const mine = r.ok ? r.data.filter((o) => o.customerId === u.id) : [];
       if (!mine.length) { box.innerHTML = `<p class="empty">${ic('box', 28)}<span>${esc(tt('noOrders'))}</span></p>`; return; }
-      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#olist form')) return;
+      if (typingIn('#olist form')) return;
       const key = JSON.stringify(mine.map((o) => [o.id, o.status, o.due, o.riderLoc, o.offer && o.offer.shopId, (o.quotes || []).map((q) => q.status), o.rated]));
       if (key === box.dataset.key) return;
       box.dataset.key = key;
@@ -1068,10 +1102,11 @@
     }
     if (o.status === 'no_store') c.appendChild(el(`<p class="warn-line">${esc(tt('noStore'))}</p>`));
     if (o.shop && ['placed', 'packed', 'out_for_delivery', 'delivered'].includes(o.status)) c.appendChild(el(`<div class="person-row small">${avatar(o.shop)}<div class="pr-main"><b>${esc(o.shop.name)}</b>${o.shop.warehouse ? ` <span class="badge wh">${esc(tt('warehouse'))}</span>` : ''}<div>${stars(o.shop.rating, o.shop.ratingCount)}</div></div></div>`));
+    if (o.status === 'packed' && o.rider) c.appendChild(el(`<p class="ok-line">${esc(tt('rPicking', o.rider.name))}</p>`));
     if (o.status === 'out_for_delivery') {
       const m = el('<div class="map-wrap"><div class="map-box small"></div><div class="map-cap"></div></div>');
       c.appendChild(m);
-      drawMap($('.map-box', m), { me: o.deliveryLoc, other: o.riderLoc, otherLabel: o.rider && o.rider.name, km: o.km, eta: o.eta });
+      drawMap($('.map-box', m), { me: o.deliveryLoc, other: o.riderLoc, otherLabel: o.rider ? o.rider.name : o.shop && o.shop.name, km: o.km, eta: o.eta });
       if (o.rider) c.appendChild(el(`<div class="person-row small">${avatar(o.rider)}<div class="pr-main"><b>${esc(o.rider.name)}</b><div>${stars(o.rider.rating, o.rider.ratingCount)}</div></div>${o.rider.phone ? `<a class="round-btn" href="tel:+91${esc(o.rider.phone)}">${ic('phone', 18)}</a>` : ''}</div>`));
     }
     if (o.deliveryCode) c.appendChild(el(`<div class="dcode"><span>${esc(tt('dCode'))}</span><b>${esc(o.deliveryCode)}</b><small>${esc(tt('dCodeTell'))}</small></div>`));
@@ -1102,6 +1137,7 @@
       <section id="storeBar"></section>
       <div class="kpis" id="sk">${kpi(tt('newOffers'), '—')}${kpi(tt('salesToday'), '—')}${kpi(tt('pendingOffers'), '—')}</div>
       <div id="sq" class="stack">${skeleton(3)}</div>
+      <section id="cashBox"></section>
       <section id="retBox"></section>
       <details class="card more"><summary id="stSum">${esc(tt('stockTitle'))}</summary><form class="form" id="stf"><p class="muted small">${esc(tt('stockHelp'))}</p>
         <textarea name="rows" rows="5" placeholder="CI-40-9751, 12"></textarea><button class="btn" type="submit">${esc(tt('stockSave'))}</button></form><ul class="plain" id="stList"></ul>
@@ -1152,15 +1188,29 @@
       $$('[data-rr]', box).forEach((b) => { b.onclick = async () => { const note = window.prompt(tt('rejNote')); if (!note) return; const x = await api(`/api/returns/${b.dataset.rr}/decide`, { action: 'reject', note }); if (!x.ok) toast(errText(x)); loadReturns(); }; });
       $$('[data-rg]', box).forEach((b) => { b.onclick = async () => { const ok = window.confirm(tt('resell')); const x = await api(`/api/returns/${b.dataset.rg}/received`, { resellable: ok }); if (!x.ok) toast(errText(x)); loadReturns(); }; });
     };
-    loadStores(); loadStock(); loadReturns();
+    const loadCash = async () => {
+      const r = await api('/api/shop/rider-cash'); const box = $('#cashBox'); if (!box) return;
+      const rows = r.ok ? r.data : [];
+      const key = JSON.stringify(rows.map((g) => [g.riderId, g.amount]));
+      if (box.dataset.key === key) return;
+      box.dataset.key = key;
+      box.innerHTML = rows.length ? `<div class="sec-head"><h2>${esc(tt('cashRiders'))}</h2><span class="count">${rows.length}</span></div><div class="stack">${rows.map((g) => `<div class="card"><div class="person-row small">${avatar({ name: g.name, role: 'rider' })}<div class="pr-main"><b>${esc(g.name)}</b><div class="muted small">${esc(tt('cashFrom', g.name, g.count))} · ${esc(ago(g.since))}</div></div><b class="due">${money(g.amount)}</b>${g.phone ? `<a class="round-btn" href="tel:+91${esc(g.phone)}">${ic('phone', 18)}</a>` : ''}</div>
+        <button class="btn small" data-cash="${esc(g.riderId)}" data-amt="${g.amount}" data-name="${esc(g.name)}" type="button">${ic('check', 16)}${esc(tt('cashGot', g.amount.toLocaleString('en-IN')))}</button></div>`).join('')}</div>` : '';
+      $$('[data-cash]', box).forEach((b) => { b.onclick = async () => {
+        if (!window.confirm(tt('cashGotAsk', Number(b.dataset.amt).toLocaleString('en-IN'), b.dataset.name))) return;
+        const x = await api('/api/shop/rider-cash/' + b.dataset.cash, { amount: Number(b.dataset.amt) }); toast(x.ok ? tt('saved') : errText(x)); box.dataset.key = ''; loadCash();
+      }; });
+    };
+    loadStores(); loadStock(); loadReturns(); loadCash();
+    every(15000, loadCash);
     $('#setLoc').onclick = async () => { const l = await getLoc(); if (!l) return; const r = await api('/api/me', { loc: l }); toast(r.ok ? tt('locSet') : errText(r)); if (r.ok) P.user = r.data; };
     $('#rf').onsubmit = async (e) => { e.preventDefault(); const r = await api('/api/me', { radiusKm: parseInt(e.target.r.value, 10) }); toast(r.ok ? tt('saved') : errText(r)); };
     const load = async () => {
-      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#sq form')) return;
+      if (typingIn('#sq form')) return;
       const [q, rd] = await Promise.all([api('/api/orders/queue'), api('/api/riders')]);
       const box = $('#sq'); if (!box) return;
       const rows = q.ok ? q.data : []; const riders = rd.ok ? rd.data : [];
-      const key = JSON.stringify(rows.map((o) => [o.id, o.status, o.due, o.transferPending, o.offer && o.offer.shopId, (o.quotes || []).map((x) => x.status)]));
+      const key = JSON.stringify(rows.map((o) => [o.id, o.status, o.due, o.transferPending, o.offer && o.offer.shopId, (o.quotes || []).map((x) => x.status), o.riderId, o.riderStage, o.riderSearch && o.riderSearch.open, o.riderStage === 'at_store' && Date.parse(o.riderAtStoreAt || 0) < Date.now() - 15 * 60000]));
       if (key === box.dataset.key) return;
       box.dataset.key = key;
       const ownedBy = (o) => (o.ownerId || o.shopId) === u.id;
@@ -1200,15 +1250,45 @@
       });
       section(tt('toDispatch'), rows.filter((o) => ownedBy(o) && o.status === 'packed'), (o) => {
         const c = el(`<div class="card">${head(o)}</div>`);
-        if (!riders.length) c.appendChild(el(`<p class="muted">${esc(tt('noRiders'))}</p>`));
+        if (o.rider) {
+          // a rider accepted: the store hands the parts over at the counter, or drops a rider who is not coming
+          c.appendChild(el(`<div class="person-row small">${avatar(o.rider)}<div class="pr-main"><b>${esc(o.riderStage === 'at_store' ? tt('rHere', o.rider.name) : tt('rComing', o.rider.name))}</b><div>${stars(o.rider.rating, o.rider.ratingCount)}${o.rider.vehicleNo ? ' · ' + esc(o.rider.vehicleNo) : ''}</div></div>${o.rider.phone ? `<a class="round-btn" href="tel:+91${esc(o.rider.phone)}">${ic('phone', 18)}</a>` : ''}</div>`));
+          const stale = o.riderStage === 'at_store' && Date.parse(o.riderAtStoreAt || 0) < Date.now() - 15 * 60000;
+          if (o.riderStage === 'at_store') {
+            const give = el(`<button class="btn small" type="button">${ic('check', 16)}${esc(tt('rHanded', o.rider.name))}</button>`);
+            give.onclick = async () => { if (!window.confirm(tt('rHandAsk', o.rider.name))) return; give.disabled = true; const r = await api(`/api/orders/${o.id}/status`, { status: 'out_for_delivery' }); give.disabled = false; if (!r.ok) toast(errText(r)); load(); };
+            c.appendChild(give);
+          }
+          if (o.riderStage !== 'at_store' || stale) {
+            const drop = el(`<button class="link-btn danger" type="button">${esc(tt('rDropRider'))}</button>`);
+            drop.onclick = async () => { if (!window.confirm(tt('rDropAsk', o.rider.name))) return; const r = await api(`/api/orders/${o.id}/status`, { status: 'released' }); if (!r.ok) toast(errText(r)); load(); };
+            c.appendChild(drop);
+          }
+          return c;
+        }
+        const rs = o.riderSearch;
+        if (rs && rs.open) c.appendChild(el(`<div class="wait-box"><span class="radar small"></span><div><b>${esc(tt('rFinding'))}</b>${cd(rs.expiresAt, 5)}</div></div>`));
         else {
-          const f = el(`<form class="row2 form"><select name="r">${riders.map((r) => `<option value="${esc(r.id)}">${esc(r.name)}${r.rating ? ' ★' + r.rating : ''}</option>`).join('')}</select><button class="btn small" type="submit">${ic('pickup', 16)}${esc(tt('dispatch'))}</button></form>`);
+          if (rs) c.appendChild(el(`<p class="muted small">${esc(tt('rNone'))}</p>`));
+          const find = el(`<button class="btn small" type="button">${ic('pickup', 16)}${esc(tt('rFind'))}</button>`);
+          find.onclick = async () => { const r = await api(`/api/orders/${o.id}/find-rider`, {}); if (!r.ok) toast(errText(r)); else if (!r.data.ridersNearby) toast(tt('rNoneNear')); load(); };
+          c.appendChild(find);
+        }
+        const self = el(`<button class="btn small ghost" type="button">${ic('pickup', 16)}${esc(tt('selfDeliver'))}</button>`);
+        self.onclick = async () => { if (!window.confirm(tt('selfAsk'))) return; self.disabled = true; const r = await api(`/api/orders/${o.id}/status`, { status: 'out_for_delivery', self: true }); self.disabled = false; if (!r.ok) toast(errText(r)); load(); };
+        c.appendChild(self);
+        if (riders.length) {
+          const f = el(`<form class="row2 form"><label class="field"><span>${esc(tt('orRider'))}</span><select name="r">${riders.map((r) => `<option value="${esc(r.id)}">${esc(r.name)}${r.rating ? ' ★' + r.rating : ''}</option>`).join('')}</select></label><button class="btn small ghost" type="submit">${esc(tt('dispatch'))}</button></form>`);
           f.onsubmit = async (e) => { e.preventDefault(); const r = await api(`/api/orders/${o.id}/status`, { status: 'out_for_delivery', riderId: f.r.value }); if (!r.ok) toast(errText(r)); load(); };
           c.appendChild(f);
         }
         return c;
       });
-      section(tt('onTheWay'), rows.filter((o) => ownedBy(o) && o.status === 'out_for_delivery'), (o) => el(`<div class="card">${head(o)}<p class="muted small">${esc(o.rider ? o.rider.name : '')}${o.eta ? ' · ' + esc(tt('away', o.km, o.eta)) : ''}</p></div>`));
+      section(tt('onTheWay'), rows.filter((o) => ownedBy(o) && o.status === 'out_for_delivery'), (o) => {
+        const c = el(`<div class="card">${head(o)}<p class="muted small">${esc(o.selfDelivery ? tt('selfOut') : o.rider ? o.rider.name : '')}${o.eta ? ' · ' + esc(tt('away', o.km, o.eta)) : ''}</p></div>`);
+        if (o.selfDelivery) deliverControls(o, c, load);
+        return c;
+      });
       section(tt('done'), rows.filter((o) => ownedBy(o) && o.status === 'delivered').slice(0, 5), (o) => el(`<div class="card dim">${head(o)}</div>`));
       if (!box.children.length) box.innerHTML = `<p class="empty">${ic('box', 28)}<span>${esc(tt('noOrders'))}</span></p>`;
       countdowns(box);
@@ -1217,43 +1297,172 @@
     every(5000, load);
   }
 
+  // whoever carries the parts (a rider, or the store itself): map, call, directions, cash at the door, the customer's code
+  function deliverControls(o, c, load) {
+    const m = el('<div class="map-wrap"><div class="map-box small"></div></div>'); c.appendChild(m);
+    drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: o.deliveryLoc, otherLabel: o.customer && o.customer.name, km: o.km, eta: o.eta });
+    const row = el('<div class="btn-row"></div>');
+    if (o.customer && o.customer.phone) row.appendChild(el(`<a class="btn ghost small" href="tel:+91${esc(o.customer.phone)}">${ic('phone', 16)}${esc(tt('call'))}</a>`));
+    if (o.directions) row.appendChild(el(`<a class="btn ghost small" target="_blank" rel="noopener" href="${esc(o.directions)}">${ic('pin', 16)}${esc(tt('navigate'))}</a>`));
+    const share = el(`<button class="btn small" type="button">${ic('pin', 16)}${esc(tt('shareLoc'))}</button>`); share.onclick = () => Track.start(`/api/orders/${o.id}/location`, () => {}); row.appendChild(share);
+    c.appendChild(row);
+    if (o.due > 0) c.appendChild(offlineForm('order', o.id, o.due, load));
+    const done = el(`<form class="dcode-form"><label>${esc(tt('dCodeAsk'))}<input name="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" required></label><button class="btn big" type="submit">${ic('check', 20)}${esc(tt('delivered'))}</button></form>`);
+    done.onsubmit = async (e) => { e.preventDefault(); const x = await api(`/api/orders/${o.id}/status`, { status: 'delivered', code: done.code.value }); if (x.ok) { Track.stop(); done.code.blur(); load(); } else toast(errText(x)); };
+    c.appendChild(done);
+  }
+
   // ---------------------------------------------------------------- rider ----
+  // Ride-hailing style: go online, take a nearby delivery, head to the store, pick up, deliver with the customer's code.
   async function renderDeliveries() {
     const u = await guard(['rider'], '#/deliveries');
     if (!u) return;
-    page(`<div class="greet">${avatar(u, 'lg')}<div><h1>${esc(tt('deliveries'))}</h1><p class="muted">${esc(u.name)}${u.rating ? ' · ' + stars(u.rating, u.ratingCount) : ''}</p></div></div>${u.approved ? '' : `<p class="banner">${esc(tt('notApproved'))}</p>`}<button class="btn ghost" data-go="#/rewards" type="button">${esc(tt('rewards'))}</button><div id="dl" class="stack">${skeleton(2)}</div>`);
-    $$('[data-go]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
-    const load = async () => {
-      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#dl form')) return;
-      const r = await api('/api/orders/mine');
-      const box = $('#dl'); if (!box) return;
-      const mine = r.ok ? r.data.filter((o) => o.riderId === u.id) : [];
-      const key = JSON.stringify(mine.map((o) => [o.id, o.status, o.due, o.rated]));
-      if (key === box.dataset.key) return;
+    const root = page(`<div class="greet">${avatar(u, 'lg')}<div><h1>${esc(tt('hello', u.name.split(' ')[0]))}</h1><p class="muted">${esc(tt('pRider'))}${u.rating ? ' · ' + stars(u.rating, u.ratingCount) : ''}<span id="rVeh"></span></p></div></div>
+      ${u.approved ? '' : `<p class="banner">${esc(tt('notApproved'))}</p>`}
+      <div class="hero-card" id="onCard"><div><small id="onSub"></small><b id="onTxt"></b></div><button class="switch" id="onBtn" type="button" role="switch" aria-label="${esc(tt('goOnline'))}"><span></span></button></div>
+      <div class="kpis" id="rk">${kpi(tt('todayEarn'), '—')}${kpi(tt('rTrips'), '—')}${kpi(tt('rCash'), '—')}</div>
+      <div id="rMoney"></div>
+      <div id="trip"></div>
+      <section id="offersSec"><div class="sec-head"><h2>${esc(tt('rOffers'))}</h2><span class="live-dot" id="offLive"></span></div><div class="stack" id="offers">${skeleton(1)}</div></section>
+      <div id="rateLast"></div>
+      <details class="card more"><summary>${esc(tt('rWeek'))}</summary><div id="rWeekBody"></div></details>
+      <details class="card more"><summary>${esc(tt('profile'))}</summary><div class="btn-row"><button class="btn ghost small" id="logout" type="button">${esc(tt('logout'))}</button><button class="link-btn danger" id="delAcct" type="button">${esc(tt('deleteAccount'))}</button></div></details>`);
+    bindProfileForms(u);
+    $$('[data-go]', root).forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
+    let me = u; let lastTrip = null;
+    const paintOnline = () => {
+      $('#onTxt').textContent = me.online ? tt('rOn') : tt('rOff');
+      $('#onSub').textContent = me.online ? tt('rOnSub') : tt('rOffSub');
+      $('#onBtn').setAttribute('aria-checked', String(!!me.online));
+      $('#onBtn').classList.toggle('on', !!me.online);
+      $('#onCard').classList.toggle('on', !!me.online);
+    };
+    paintOnline();
+    $('#onBtn').onclick = async () => {
+      const want = !me.online;
+      const l = want ? await getLoc() : null;
+      if (want && !l) return;
+      const r = await api('/api/rider/status', { online: want, ...(l || {}) });
+      if (r.ok) { me = r.data; P.user = r.data; paintOnline(); load(); if (me.online) Presence.start(); else Presence.end(); } else toast(errText(r));
+    };
+    // in a browser tab there is no background presence: refresh the position quietly while online
+    const heartbeat = () => {
+      if (!me.online || !('geolocation' in navigator) || (window.GMNative && window.GMNative.isNative)) return;
+      navigator.geolocation.getCurrentPosition(async (p) => {
+        P.lastLoc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy };
+        if (!me.online) return; // went offline while the phone was finding its position
+        const r = await api('/api/rider/status', { online: true, ...P.lastLoc }); if (r.ok) me = r.data;
+      }, () => {}, { maximumAge: 60000, timeout: 15000 });
+    };
+
+    const paintSummary = (d) => {
+      $('#rk').innerHTML = kpi(tt('todayEarn'), money(d.today.earned), d.today.km ? d.today.km + ' km' : '', 'brand') + kpi(tt('rTrips'), String(d.today.trips)) + kpi(tt('rCash'), money(d.cashHeld), d.cashHeld ? esc(tt('rCashSub')) : '', d.cashHeld ? 'hot' : '');
+      const mBox = $('#rMoney');
+      const mHtml = `${d.cashByStore.map((x) => `<p class="warn-line">${esc(tt('rHandTo', x.amount.toLocaleString('en-IN'), x.name))}</p>`).join('')}<button class="wallet-row" data-go="#/rewards" type="button"><span>${esc(tt('rWallet'))}</span><b>${money(d.balance)}</b><span class="link">${esc(tt('rWithdraw'))} ${ic('chev', 16)}</span></button>`;
+      if (mBox.dataset.html !== mHtml) { // redrawn only on change, so a tap is never lost to the 4-second refresh
+        mBox.dataset.html = mHtml; mBox.innerHTML = mHtml;
+        $$('[data-go]', mBox).forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
+      }
+      if (d.vehicleNo && $('#rVeh')) $('#rVeh').textContent = ' · ' + d.vehicleNo;
+      $('#rWeekBody').innerHTML = `<div class="kpis">${kpi(tt('rTripsWeek'), String(d.week.trips))}${kpi(tt('rEarnWeek'), money(d.week.earned))}${kpi(tt('rKm'), d.week.km + ' km')}</div>
+        <h3 class="ledger-h">${esc(tt('rRecent'))}</h3><ul class="plain">${d.recent.length ? d.recent.map((x) => `<li><span>${esc(A.titleCase(x.part).slice(0, 34))} <small class="muted">${esc(x.id)}${x.km != null ? ' · ' + x.km + ' km' : ''} · ${esc(ago(x.at))}</small></span><b class="ok">${money(x.pay)}</b></li>`).join('') : `<li class="muted small">${esc(tt('rNoTrips'))}</li>`}</ul>`;
+    };
+
+    const tripMap = (c, o, to, label, km) => {
+      const m = el('<div class="map-wrap"><div class="map-box small"></div><div class="map-cap"></div></div>'); c.appendChild(m);
+      drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: to, otherLabel: label, km });
+    };
+    const paintTrip = (o) => {
+      const box = $('#trip');
+      const key = o ? JSON.stringify([o.id, o.status, o.riderStage, o.due]) : '';
+      if (box.dataset.key === key) return;
       box.dataset.key = key;
-      box.innerHTML = mine.length ? '' : `<p class="empty">${ic('pickup', 28)}<span>${esc(tt('noOrders'))}</span></p>`;
-      mine.forEach((o) => {
-        const c = el(`<div class="card order-card"><div class="oc-head"><span class="ri">${ic('pickup', 20)}</span><div><b>${esc(A.titleCase(o.part))} × ${o.qty}</b><small>${esc(o.id)} · ${esc(o.customer ? o.customer.name : '')}</small></div>${statusChip('orderStatus', o.status)}</div>
-          <div class="bill-total"><span>${esc(tt('total'))} ${o.total != null ? money(o.total) : '—'}</span><b class="${o.due > 0 ? 'due' : ''}">${esc(tt('due'))} ${money(o.due || 0)}</b></div></div>`);
-        if (o.status === 'out_for_delivery') {
-          const m = el('<div class="map-wrap"><div class="map-box small"></div></div>'); c.appendChild(m);
-          drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: o.deliveryLoc, otherLabel: o.customer && o.customer.name, km: o.km, eta: o.eta });
-          const row = el('<div class="btn-row"></div>');
-          if (o.customer && o.customer.phone) row.appendChild(el(`<a class="btn ghost small" href="tel:+91${esc(o.customer.phone)}">${ic('phone', 16)}${esc(tt('call'))}</a>`));
-          if (o.directions) row.appendChild(el(`<a class="btn ghost small" target="_blank" rel="noopener" href="${esc(o.directions)}">${ic('pin', 16)}${esc(tt('navigate'))}</a>`));
-          const share = el(`<button class="btn small" type="button">${ic('pin', 16)}${esc(tt('shareLoc'))}</button>`); share.onclick = () => Track.start(`/api/orders/${o.id}/location`, () => {}); row.appendChild(share);
-          c.appendChild(row);
-          if (o.due > 0) c.appendChild(offlineForm('order', o.id, o.due, load));
-          const done = el(`<form class="dcode-form"><label>${esc(tt('dCodeAsk'))}<input name="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" required></label><button class="btn big" type="submit">${ic('check', 20)}${esc(tt('delivered'))}</button></form>`);
-          done.onsubmit = async (e) => { e.preventDefault(); const x = await api(`/api/orders/${o.id}/status`, { status: 'delivered', code: done.code.value }); if (x.ok) { Track.stop(); load(); } else toast(errText(x)); };
-          c.appendChild(done);
-        }
-        if (o.status === 'delivered' && o.customer && !o.rated.includes(o.customer.id)) c.appendChild(ratingForm('order', o.id, o.customer));
-        box.appendChild(c);
-      });
+      if (!o) { box.innerHTML = ''; return; }
+      const stage = o.status === 'out_for_delivery' ? 3 : o.riderStage === 'at_store' ? 2 : 1;
+      const steps = [tt('rStep1'), tt('rStep2'), tt('rStep3')];
+      const pk = o.pickup || {};
+      const c = el(`<section class="card trip-card"><ol class="stepper trip-steps">${steps.map((l, i) => `<li class="${i + 1 < stage ? 'is-done' : i + 1 === stage ? 'is-active' : ''}"><span class="dot">${i + 1 < stage ? '✓' : i + 1}</span><span class="lab">${esc(l)}</span></li>`).join('')}</ol>
+        <div class="trip-head"><div><small class="muted">${esc(stage === 3 ? tt('rDeliverTo') : tt('rPickupAt'))}</small><b>${esc(stage === 3 ? (o.customer ? o.customer.name : '') : (pk.name || ''))}</b>
+        <small class="muted">${esc(A.titleCase(o.part))} × ${o.qty} · ${esc(o.id)}${stage < 3 && pk.address ? ' · ' + esc(pk.address) : ''}</small></div><div class="trip-pay"><b>${money(o.riderPay || 0)}</b><small>${esc(tt('rYouEarn'))}</small></div></div></section>`);
+      if (o.due > 0) c.appendChild(el(`<p class="warn-line">${esc(tt('rCollect', o.due.toLocaleString('en-IN')))}</p>`));
+      if (stage < 3) {
+        tripMap(c, o, pk.loc, pk.name, pk.km);
+        const row = el('<div class="btn-row"></div>');
+        if (pk.phone) row.appendChild(el(`<a class="btn ghost small" href="tel:+91${esc(pk.phone)}">${ic('phone', 16)}${esc(tt('callStore'))}</a>`));
+        if (o.directions) row.appendChild(el(`<a class="btn ghost small" target="_blank" rel="noopener" href="${esc(o.directions)}">${ic('pin', 16)}${esc(tt('navigate'))}</a>`));
+        c.appendChild(row);
+        if (stage === 2) c.appendChild(el(`<p class="dcode"><span>${esc(tt('rShowId'))}</span><b>${esc(o.id.replace(/^GM-/, ''))}</b><small>${esc(tt('rShowIdSub'))}</small></p>`));
+        if (stage === 1) {
+          const next = el(`<button class="btn big" type="button">${ic('pin', 20)}${esc(tt('rAtStore'))}</button>`);
+          next.onclick = async () => { next.disabled = true; const x = await api(`/api/orders/${o.id}/status`, { status: 'at_store' }); next.disabled = false; if (!x.ok) toast(errText(x)); load(); };
+          c.appendChild(next);
+        } else c.appendChild(el(`<div class="wait-box"><span class="radar small"></span><div><b>${esc(tt('rWaitStore'))}</b><small class="muted">${esc(tt('rWaitStoreSub'))}</small></div></div>`));
+        const back = el(`<button class="link-btn danger" type="button">${esc(tt('rRelease'))}</button>`);
+        back.onclick = async () => { if (!window.confirm(tt('rReleaseAsk'))) return; const x = await api(`/api/orders/${o.id}/status`, { status: 'released' }); if (!x.ok) toast(errText(x)); else lastTrip = null; Track.stop(); load(); };
+        c.appendChild(back);
+      } else deliverControls(o, c, load);
+      box.innerHTML = ''; box.appendChild(c);
+      Track.start(`/api/orders/${o.id}/location`, () => {}); // the store and the customer follow the rider on the map
+    };
+
+    const offerCard = (x) => {
+      const c = el(`<div class="card offer-card hot ride-offer" data-offer="${esc(x.id)}"><div class="ro-top"><div><b class="ro-pay">${money(x.pay)}</b><small class="muted">${esc(tt('rYouEarn'))}</small></div><span class="badge">${esc(tt('rItems', x.items))}</span></div>
+        <ol class="plain ro-route"><li><span class="ro-dot"></span><span><b>${esc(x.pickup.name)}</b><small>${esc(tt('away', x.pickup.km, x.pickup.eta))}</small></span></li><li><span class="ro-dot end"></span><span><b>${esc(tt('rDrop'))}</b><small>${esc(tt('rTrip', x.drop.km))}</small></span></li></ol>
+        ${x.cash > 0 ? `<p class="warn-line">${esc(tt('rCollect', x.cash.toLocaleString('en-IN')))}</p>` : ''}${cd(x.expiresAt, 5)}
+        <div class="btn-row"><button class="btn" data-take type="button">${ic('check', 18)}${esc(tt('rAccept'))}</button><button class="btn ghost" data-skip type="button">${esc(tt('rSkip'))}</button></div></div>`);
+      const take = $('[data-take]', c); const skip = $('[data-skip]', c);
+      take.onclick = async () => { take.disabled = skip.disabled = true; const r = await api(`/api/orders/${x.id}/rider-accept`, {}); if (r.ok) toast(tt('rTook')); else { toast(errText(r)); take.disabled = skip.disabled = false; } load(); };
+      skip.onclick = async () => { take.disabled = skip.disabled = true; await api(`/api/orders/${x.id}/rider-skip`, {}); c.remove(); load(); };
+      return c;
+    };
+    const paintOffers = (list) => {
+      const sec = $('#offersSec'); const box = $('#offers');
+      sec.hidden = list === null;
+      if (list === null) return;
+      $('#offLive').hidden = !me.online;
+      const mode = !me.approved ? 'unapproved' : !me.online ? 'offline' : list.length ? 'list' : 'empty';
+      if (mode !== 'list') {
+        if (box.dataset.mode === mode) return;
+        box.dataset.mode = mode;
+        box.innerHTML = mode === 'unapproved' ? `<p class="empty">${ic('clock', 26)}<span>${esc(tt('notApproved'))}</span></p>`
+          : mode === 'offline' ? `<p class="empty">${ic('bolt', 26)}<span>${esc(tt('rGoOnline'))}</span></p>`
+            : `<div class="wait-box"><span class="radar"></span><div><b>${esc(tt('rLooking'))}</b><small class="muted">${esc(tt('rLookingSub'))}</small></div></div>`;
+        return;
+      }
+      if (box.dataset.mode !== 'list') { box.dataset.mode = 'list'; box.innerHTML = ''; }
+      // cards are added and removed by id, never reordered, so nothing moves under the rider's finger
+      const ids = new Set(list.map((x) => x.id));
+      $$('[data-offer]', box).forEach((c) => { if (!ids.has(c.dataset.offer)) c.remove(); });
+      for (const x of list) if (!$(`[data-offer="${CSS.escape(x.id)}"]`, box)) box.appendChild(offerCard(x));
+      countdowns(box);
+    };
+    const paintRate = (o) => {
+      const box = $('#rateLast');
+      const key = o && o.customer && !o.rated.includes(o.customer.id) ? o.id : '';
+      if (box.dataset.key === key) return;
+      box.dataset.key = key;
+      box.innerHTML = '';
+      if (key) { const c = el(`<section class="card"><small class="muted">${esc(A.titleCase(o.part))} · ${esc(o.id)}</small></section>`); c.appendChild(ratingForm('order', o.id, o.customer)); box.appendChild(c); }
+    };
+
+    const load = async () => {
+      if (typingIn('#trip form, #rateLast form')) return;
+      const [s, mine, offers] = await Promise.all([api('/api/rider/summary'), api('/api/orders/mine'),
+        me.online ? api('/api/rider/offers') : Promise.resolve({ ok: true, data: [] })]);
+      if (!$('#trip')) return;
+      if (s.ok) { paintSummary(s.data); if (s.data.online !== me.online) { me = { ...me, online: s.data.online }; paintOnline(); } }
+      if (!mine.ok) return; // a network blip must not look like the trip was taken away
+      const rows = mine.data.filter((o) => o.riderId === u.id);
+      const trip = rows.find((o) => ['packed', 'out_for_delivery'].includes(o.status)) || null;
+      if (lastTrip && !trip) { const d = rows.find((o) => o.id === lastTrip); toast(d && d.status === 'delivered' ? tt('rDone', d.riderPay || 0) : tt('rTripGone')); }
+      lastTrip = trip ? trip.id : null;
+      paintTrip(trip);
+      paintOffers(trip ? null : (offers.ok ? offers.data : []));
+      paintRate(rows.find((o) => o.status === 'delivered'));
     };
     await load();
-    every(10000, load);
+    every(4000, load);
+    every(60000, heartbeat);
   }
 
   // ---------------------------------------------------------------- admin ----
@@ -1306,9 +1515,16 @@
     if (tab === 'money') {
       const r = await api('/api/admin/settlements');
       const rows = r.ok ? r.data : [];
-      box.innerHTML = `<div class="list">${rows.map((x) => `<div class="row-card static">${avatar({ name: x.name, role: 'mechanic' })}<div><b>${esc(x.name)}</b><small>${esc(tt('online'))} ${money(x.online)} · ${esc(tt('cash'))} ${money(x.cash)} · ${esc(tt('feesPaid'))} ${money(x.feeTotal)} · ${esc(tt('bonus'))} ${money(x.bonus)}</small></div>
-        <div class="btn-row"><b class="${x.balance < 0 ? 'due' : ''}">${money(x.balance)}</b>${x.balance > 0 ? `<button class="btn small" data-settle="${esc(x.id)}" data-amt="${x.balance}" type="button">${esc(tt('settle'))}</button>` : ''}</div></div>`).join('')}</div>`;
-      $$('[data-settle]', box).forEach((b) => { b.onclick = async () => { const ref = window.prompt('UTR / reference'); if (ref === null) return; const x = await api('/api/admin/settlements/' + b.dataset.settle, { amount: Number(b.dataset.amt), reference: ref }); toast(x.ok ? tt('saved') : errText(x)); renderAdmin('money'); }; });
+      box.innerHTML = `<div class="list">${rows.map((x) => `<div class="row-card static">${avatar({ name: x.name, role: x.role })}<div><b>${esc(x.name)}</b> <small class="muted">${esc(roleName(x.role))}</small><small>${x.role === 'rider' ? `${esc(tt('rEarned'))} ${money(x.earned)} · ${esc(tt('cashHeldBy'))} ${money(x.cashHeld)} · ${esc(tt('bonus'))} ${money(x.bonus)}` : `${esc(tt('online'))} ${money(x.online)} · ${esc(tt('cash'))} ${money(x.cash)} · ${esc(tt('feesPaid'))} ${money(x.feeTotal)} · ${esc(tt('bonus'))} ${money(x.bonus)}${x.refunds ? ' · ' + esc(tt('refunds')) + ' ' + money(x.refunds) : ''}`}</small>
+        ${x.request ? `<small class="warn-line">${esc(tt('poAsked', x.request.amount.toLocaleString('en-IN'), x.request.upi))} · ${esc(ago(x.request.createdAt))}</small>` : ''}</div>
+        <div class="btn-row"><b class="${x.balance < 0 ? 'due' : ''}">${money(x.balance)}</b>${x.request ? `<button class="btn small" data-settle="${esc(x.id)}" type="button" ${x.cashHeld > 0 ? 'disabled' : ''}>${esc(tt('payRequest', x.request.amount.toLocaleString('en-IN')))}</button><button class="btn small ghost" data-po-no="${esc(x.id)}" type="button">${esc(tt('rejectBtn'))}</button>${x.cashHeld > 0 ? `<button class="btn small ghost" data-cashclear="${esc(x.id)}" data-amt="${x.cashHeld}" type="button">${esc(tt('cashClear', x.cashHeld.toLocaleString('en-IN')))}</button>` : ''}`
+          : x.cashHeld > 0 ? `<button class="btn small ghost" data-cashclear="${esc(x.id)}" data-amt="${x.cashHeld}" type="button">${esc(tt('cashClear', x.cashHeld.toLocaleString('en-IN')))}</button>`
+          : x.balance > 0 ? `<button class="btn small" data-settle="${esc(x.id)}" data-amt="${x.balance}" type="button">${esc(tt('settle'))}</button>` : ''}</div></div>`).join('')}</div>`;
+      // an open request is paid for exactly what was asked; the server takes the amount from the request
+      $$('[data-settle]', box).forEach((b) => { b.onclick = async () => { const ref = window.prompt(tt('utrAsk')); if (!ref) return; const x = await api('/api/admin/settlements/' + b.dataset.settle, { ...(b.dataset.amt ? { amount: Number(b.dataset.amt) } : {}), reference: ref }); toast(x.ok ? tt('saved') : errText(x)); renderAdmin('money'); }; });
+      // a store never confirmed the rider's cash: staff check with the store, then settle it with a note
+      $$('[data-cashclear]', box).forEach((b) => { b.onclick = async () => { const note = window.prompt(tt('cashClearAsk')); if (!note) return; const x = await api('/api/admin/rider-cash/' + b.dataset.cashclear, { amount: Number(b.dataset.amt), note }); toast(x.ok ? tt('saved') : errText(x)); renderAdmin('money'); }; });
+      $$('[data-po-no]', box).forEach((b) => { b.onclick = async () => { const note = window.prompt(tt('rejNote')); if (!note) return; const x = await api('/api/admin/settlements/' + b.dataset.poNo, { reject: true, note }); toast(x.ok ? tt('saved') : errText(x)); renderAdmin('money'); }; });
     }
     if (tab === 'users') {
       const r = await api('/api/admin/users');
@@ -1444,6 +1660,24 @@
         }
   }
 
+  // mechanics and partner stores: money we collected for them, and a request to send it to their UPI
+  function payoutCard(d) {
+    const p = d.payout; const se = d.shopEarnings; const re = d.riderEarnings;
+    const stats = re ? kpi(tt('available'), money(p.available), '', 'brand') + kpi(tt('rEarned'), money(re.earned)) + kpi(tt('rCashHold'), money(re.cashHeld), '', re.cashHeld ? 'hot' : '') + kpi(tt('paidOut'), money(re.paidOut))
+      : se ? kpi(tt('balance'), money(p.balance), '', 'brand') + kpi(tt('held'), money(se.held)) + kpi(tt('refunds'), money(se.refunds)) + (se.riderCost ? kpi(tt('riderCost'), money(se.riderCost)) : '') + kpi(tt('paidOut'), money(se.paidOut))
+      : kpi(tt('available'), money(p.available), '', 'brand');
+    let action;
+    if (p.open) action = `<p class="banner">${esc(tt('payoutOpen', p.open.amount.toLocaleString('en-IN'), p.open.upi))}</p>`;
+    else if (!p.kycOk) action = `<p class="warn-line">${esc(tt('payoutKyc'))}</p>`;
+    else if (p.cashHeld > 0) action = `<p class="warn-line">${esc(tt('payoutCash', p.cashHeld.toLocaleString('en-IN')))}</p>`;
+    else if (p.available < p.min) action = `<p class="muted small">${esc(tt('payoutMin', p.min))}</p>`;
+    else action = `<form class="form" id="poForm"><div class="row2"><label class="field"><span>${esc(tt('upiId'))}</span><input name="upi" required maxlength="60" autocomplete="off" spellcheck="false" placeholder="name@okaxis" value="${esc(p.upi)}"></label>
+      <label class="field"><span>${esc(tt('amount'))}</span><input name="amt" type="number" inputmode="numeric" required min="${p.min}" max="${p.available}" value="${p.available}"></label></div>
+      <button class="btn" type="submit">${ic('bolt', 18)}${esc(tt('withdraw'))}</button></form>`;
+    const hist = p.history.length ? `<details class="fold"><summary>${esc(tt('payoutHist'))}</summary><ul class="plain">${p.history.map((h) => `<li><span>${money(h.amount)} <small class="muted">${esc(h.upi || '')} · ${esc(ago(h.paidAt || h.decidedAt || h.createdAt))}${h.reference ? ' · ' + esc(h.reference) : ''}${h.note ? ' · ' + esc(h.note) : ''}</small></span><b class="${h.status === 'rejected' ? 'due' : h.status === 'paid' ? 'ok' : ''}">${esc(tt('poStatus')[h.status] || h.status)}</b></li>`).join('')}</ul></details>` : '';
+    return `<section class="card"><h3>${esc(tt('payoutTitle'))}</h3><div class="kpis">${stats}</div><p class="muted small">${esc(tt(re ? 'payoutHowRider' : 'payoutHow'))}</p>${action}${hist}</section>`;
+  }
+
   async function renderRewards() {
     const u = await guard(null, '#/rewards');
     if (!u) return;
@@ -1474,6 +1708,7 @@
             <div><dt>${esc(tt('feeRating'))}</dt><dd>${esc(tt('feeReduction', 1))}</dd></div>
           </dl></details></section>
 ` : ''}
+      ${d.payout ? payoutCard(d) : ''}
       <section class="card ref-card"><div class="ref-head"><h3>${esc(tt('refTitle'))}</h3><span class="muted small">${esc(tt('refCode'))}: <b class="ref-code">${esc(d.refCode)}</b></span></div>
         <div class="ref-as"><small class="muted">${esc(tt('refAs'))}</small><div class="seg" role="group" aria-label="${esc(tt('refAs'))}">${[['cash', tt('asCash')], ['credits', tt('asCredits')], ['checks', tt('asChecks', rr.checkupCredit || 10)]].map(([v, label]) => `<button type="button" data-as="${v}" aria-pressed="${rr.as === v}">${esc(label)}</button>`).join('')}</div></div>
         ${d.credits || d.bonusChecks ? `<p class="muted small">${esc(tt('creditsLbl'))}: <b>₹${d.credits || 0}</b> · ${esc(tt('freeChecks'))}: <b>${d.bonusChecks || 0}</b></p>` : ''}
@@ -1485,6 +1720,13 @@
       <section class="card"><button class="btn ghost" data-go="#/plans" type="button">${ic('bolt', 18)}${esc(tt('plansTitle'))}</button></section>`);
     root.classList.add('compact');
     $$('[data-go]', root).forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
+    const pf = $('#poForm', root);
+    if (pf) pf.onsubmit = async (e) => {
+      e.preventDefault(); const btn = $('button', pf); btn.disabled = true;
+      const x = await api('/api/payouts/request', { upi: pf.upi.value.trim(), amount: parseInt(pf.amt.value, 10) });
+      btn.disabled = false;
+      if (x.ok) { toast(tt('payoutSent')); renderRewards(); } else toast(errText(x));
+    };
     const asBtns = $$('[data-as]', root);
     const showAs = (v) => { asBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.as === v))); const n = $('#creditsNote', root); if (n) n.hidden = !(v === 'credits' || d.credits); };
     asBtns.forEach((b) => { b.onclick = async () => {
