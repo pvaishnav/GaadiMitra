@@ -474,6 +474,12 @@ server.headersTimeout = 15000;
 server.requestTimeout = 20000;
 
 if (require.main === module) {
+  const launch = require('./lib/launch').check(process.env, store.kind);
+  launch.warnings.forEach((w) => log('warn', w));
+  if (launch.errors.length) {
+    launch.errors.forEach((e) => log('error', 'not starting: ' + e));
+    process.exit(1);
+  }
   server.listen(PORT, HOST, () => {
     log('info', 'listening', { port: PORT, version: pkg.version, storage: store.kind, prod: IS_PROD, studioVoice: !!ttsProvider() });
     if (IS_PROD && !ADMIN_PIN && !process.env.ADMIN_PHONES) log('warn', 'No ADMIN_PIN or ADMIN_PHONES: nobody can open the admin console');

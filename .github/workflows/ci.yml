@@ -21,6 +21,6 @@ jobs:
       - name: Build the image and check that it starts and answers
         run: |
           docker build -t gaadi-mitra .
-          docker run -d --name gm -p 3000:3000 gaadi-mitra
+          docker run -d --name gm -p 3000:3000 -e SESSION_SECRET=ci-only-0123456789abcdef0123456789abcdef -e ADMIN_PHONES=9000000001 gaadi-mitra
           for i in $(seq 1 15); do curl -fs http://localhost:3000/api/health && exit 0; sleep 1; done
           docker logs gm; exit 1
