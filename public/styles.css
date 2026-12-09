@@ -838,3 +838,26 @@ details.fold > :not(summary) { margin-top: 6px; }
 
 /* link between the driver and partner sign-in pages */
 .side-link { display: block; margin: 14px 2px 0; font-size: .9rem; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* persona tab bar (sticky pills under the header) */
+.ptabs { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 2px; background: var(--bg); scrollbar-width: none; }
+.ptabs::-webkit-scrollbar { display: none; }
+.ptabs a { flex: 1 0 auto; display: grid; place-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-weight: 600; font-size: .88rem; white-space: nowrap; text-decoration: none; }
+.ptabs a.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* small back chevron used at the top of sub-pages */
+.back-btn { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+.back-btn:active { background: var(--brand-tint); color: var(--brand); }
+
+/* stock page */
+.warn-t { color: var(--red); font-weight: 600; }
+.stock-list li b { white-space: nowrap; }
+.chip.on { border-color: var(--brand-3); background: var(--brand-tint); color: var(--brand); }
+.ss-row { display: flex; gap: 10px; align-items: end; margin-top: 10px; flex-wrap: wrap; }
+.ss-row .btn { flex: none; }
+.ss-row .seg { flex: 1 1 220px; }
+.ss-row .seg button { min-width: 0; flex: 1; padding: 0 8px; }
+.ss-txt { flex: 1 1 200px; margin: 0; }
+.ss-qty { flex: 0 1 120px; margin: 0; }
+.ss-last { display: grid; gap: 4px; margin-top: 10px; }
+.ss-now { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; }

@@ -27,6 +27,7 @@
       pMech: 'मैकेनिक', pMechS: 'पास के काम लें, कमाएं', pGarage: 'गैराज मालिक', pGarageS: 'टीम और ग्राहक संभालें',
       pShop: 'पार्ट दुकान / गोदाम', pShopS: 'ऑर्डर की कीमत, पैकिंग', pRider: 'डिलीवरी राइडर', pRiderS: 'डिलीवरी और कैश',
       roles: { customer: 'ग्राहक', mechanic: 'मैकेनिक', shop: 'पार्ट दुकान', rider: 'राइडर', admin: 'एडमिन', accountant: 'अकाउंटेंट' },
+      appNav: 'मुख्य मेन्यू', tabs: { me: 'होम', orders: 'ऑर्डर', help: 'मैकेनिक', rewards: 'इनाम', work: 'काम', shop: 'दुकान', stock: 'स्टॉक', deliveries: 'डिलीवरी', admin: 'एडमिन', ledger: 'खाते' },
       logout: 'लॉग आउट', deleteAccount: 'मेरा खाता हटाएं', deleteConfirm: 'आपका नाम, नंबर और गाड़ियाँ हटा दी जाएंगी। बिल और पेमेंट का रिकॉर्ड बिना नाम के रखा जाएगा। हटाएं?', deleted: 'खाता हट गया।', save: 'सेव करें', saved: 'सेव हो गया', back: 'वापस', cancel: 'रद्द करें', close: 'बंद करें',
       helpTitle: 'मैकेनिक बुलाइए', problem: 'दिक्कत', vehicle: 'गाड़ी', request: 'मैकेनिक भेजिए', findingLoc: 'आपकी लोकेशन ढूंढ रहे हैं…',
       locFound: (m) => `लोकेशन मिल गई (लगभग ${m} मीटर)`, nearby: (n) => `${n} मैकेनिक पास में ऑनलाइन`, noneNearby: 'अभी पास में कोई मैकेनिक ऑनलाइन नहीं है। फिर भी अनुरोध भेजिए, जैसे ही कोई ऑनलाइन होगा उसे दिखेगा।',
@@ -82,7 +83,7 @@
       emiBtn: 'EMI / बाद में चुकाएं', emiTitle: 'EMI या बाद में भुगतान', noCost: 'नो-कॉस्ट EMI', months: 'महीने', perMonth2: '/माह', aprIs: 'ब्याज दर (APR)', kfs: 'Key Fact Statement देखें', lenderIs: 'ऋण देने वाला', applyBtn: 'आवेदन करें', emiTotal: 'कुल चुकाना', emiNoExtra: 'कोई अतिरिक्त ब्याज नहीं', emiDone: 'मंज़ूर हो गया। भुगतान दर्ज।', emiRejected: 'इस बार मंज़ूर नहीं हुआ। आप ऑनलाइन या नकद दे सकते हैं।', emiPending: 'आवेदन भेजा गया। लेंडर के जवाब का इंतज़ार।', emiNote: 'पैसा आप लेंडर को सीधे चुकाते हैं, Gaadi Mitra को नहीं।', creditCost: 'EMI सब्सिडी खर्च', creditVol: 'EMI से भुगतान',
       itemsLine: (i, d) => `सामान ${money(i)} · डिलीवरी ${d ? money(d) : 'मुफ़्त'}`, invoice: 'GST इनवॉइस', returnBtn: 'वापसी / गलत पार्ट', returnTitle: 'पार्ट वापस करें', reasons: { wrong_fit: 'गाड़ी में फिट नहीं हुआ', damaged: 'टूटा / खराब आया', not_as_described: 'जैसा बताया वैसा नहीं', not_needed: 'ज़रूरत नहीं रही (10% कटौती)' },
       retQty: 'कितने नग', retNote: 'बताइए क्या हुआ', retSend: 'अनुरोध भेजें', retSent: 'अनुरोध भेज दिया।', retStatus: { requested: 'वापसी: जवाब बाकी', approved: 'वापसी मंज़ूर: पार्ट लौटाइए', rejected: 'वापसी नामंज़ूर', received: 'पार्ट मिला: रिफ़ंड बाकी', refunded: 'रिफ़ंड हो गया' }, retWindow: (d) => `डिलीवरी के ${d} दिन के अंदर`,
-      stockTitle: 'स्टॉक', storesTitle: 'मेरी दुकानें', workingIn: 'अभी इस दुकान में', mainStore: 'मुख्य दुकान', addStore: 'नई दुकान जोड़ें', storeName: 'दुकान का नाम', storeCity: 'शहर', storeAddedLoc: 'नई दुकान की लोकेशन आपकी अभी की लोकेशन होगी — दुकान पर खड़े होकर जोड़ें।', storeAdded: 'दुकान जुड़ गई', stockFor: (n) => `${n} का स्टॉक`, stockLedger: 'स्टॉक का हिसाब', ledgerEmpty: 'अभी कोई बदलाव नहीं।', ledgerWhy: { count: 'गिनती', untrack: 'ट्रैक बंद', sale: 'बिक्री', transfer: 'दूसरी दुकान को भेजा', cancel: 'रद्द, वापस', return: 'वापसी', rollback: 'वापस रखा' }, fromStore: (n) => `${n} से मँगाना है`, arriveAt: 'पुष्टि के लिए ऊपर “{s}” दुकान चुनिए।', partsArrived: 'पार्ट आ गए', waitTransfer: 'दूसरी दुकान से पार्ट आने के बाद पैक करें', moreItems: (n) => `+ ${n} और`, cartProblem: 'ये पार्ट किसी एक दुकान के पास पूरे नहीं हैं। इन्हें हटाएँ या अलग से ऑर्डर करें:', pickLine: 'कौन-सा पार्ट वापस करना है?', otherState: 'दूसरे राज्य की दुकान के लिए अलग GST रजिस्ट्रेशन चाहिए — अपने CA से पूछें।', stockHelp: 'हर लाइन: कोड, संख्या (जैसे CI-40-9751, 12)। संख्या खाली छोड़ें तो ट्रैक नहीं होगा।', stockSave: 'स्टॉक सेव करें', stockSaved: (n) => `${n} पार्ट सेव`, returnsTitle: 'वापसी के अनुरोध', approve: 'मंज़ूर', rejectBtn: 'नामंज़ूर', gotBack: 'पार्ट वापस मिला', resell: 'दोबारा बिक सकता है?', refundRetry: 'पिछला रिफ़ंड अधूरा रहा ({n} लौट चुके)।', retryRefund: 'फिर से रिफ़ंड करें', refundBtn: 'रिफ़ंड करें', returnsTab: 'वापसी', retRate: 'वापसी दर', wrongFitTitle: 'सबसे ज़्यादा गलत-फिट', gstin: 'GSTIN (अगर है)', refRef: 'रिफ़ंड का रेफरेंस (नकद / UPI)', rejNote: 'नामंज़ूर करने की वजह',
+      stockTitle: 'स्टॉक', storesTitle: 'मेरी दुकानें', workingIn: 'अभी इस दुकान में', mainStore: 'मुख्य दुकान', addStore: 'नई दुकान जोड़ें', storeName: 'दुकान का नाम', storeCity: 'शहर', storeAddedLoc: 'नई दुकान की लोकेशन आपकी अभी की लोकेशन होगी — दुकान पर खड़े होकर जोड़ें।', storeAdded: 'दुकान जुड़ गई', stockFor: (n) => `${n} का स्टॉक`, stockLedger: 'स्टॉक का हिसाब', ledgerEmpty: 'अभी कोई बदलाव नहीं।', ledgerWhy: { count: 'गिनती', untrack: 'ट्रैक बंद', sale: 'बिक्री', transfer: 'दूसरी दुकान को भेजा', cancel: 'रद्द, वापस', return: 'वापसी', rollback: 'वापस रखा' }, fromStore: (n) => `${n} से मँगाना है`, arriveAt: 'पुष्टि के लिए ऊपर “{s}” दुकान चुनिए।', partsArrived: 'पार्ट आ गए', waitTransfer: 'दूसरी दुकान से पार्ट आने के बाद पैक करें', moreItems: (n) => `+ ${n} और`, cartProblem: 'ये पार्ट किसी एक दुकान के पास पूरे नहीं हैं। इन्हें हटाएँ या अलग से ऑर्डर करें:', pickLine: 'कौन-सा पार्ट वापस करना है?', otherState: 'दूसरे राज्य की दुकान के लिए अलग GST रजिस्ट्रेशन चाहिए — अपने CA से पूछें।', stockHelp: 'हर लाइन: कोड, संख्या (जैसे CI-40-9751, 12)। संख्या खाली छोड़ें तो ट्रैक नहीं होगा।', searchParts: 'खोजें — कोड या नाम', lowStock: 'कम है', stockUnits: 'यूनिट स्टॉक में', stockParts: 'पार्ट ट्रैक में', stockEmpty: 'कोई पार्ट ट्रैक नहीं है — नीचे बोलकर या टाइप करके जोड़ें।', stockManual: 'टाइप करके बदलाव', speakPart: 'बोलें: \"बत्तरी 12 जोड़ो\" या \"फिल्टर 2 कम\"', speak: 'बोलें', listening: 'सुन रहे हैं…', speakBad: 'आवाज़ नहीं आई — नीचे टाइप कीजिए।', speakMatchQ: 'यह सही पार्ट है? पुष्टि कीजिए', actAdd: 'जोड़ें (+)', actRemove: 'घटाएँ (−)', actSet: 'नई संख्या', stockQty: 'संख्या', confirmChange: 'पुष्टि करें और सेव करें', noMatch: 'कोई पार्ट नहीं मिला — नीचे \"टाइप करके बदलाव\" से जोड़ें।', nowHas: 'अभी स्टॉक में', willBe: 'सेव होने पर', recentAct: 'हाल में इस पार्ट पर', noRecent: 'कोई हाल की हलचल नहीं', untracked: 'अभी ट्रैक नहीं है', stockSave: 'स्टॉक सेव करें', stockSaved: (n) => `${n} पार्ट सेव`, returnsTitle: 'वापसी के अनुरोध', approve: 'मंज़ूर', rejectBtn: 'नामंज़ूर', gotBack: 'पार्ट वापस मिला', resell: 'दोबारा बिक सकता है?', refundRetry: 'पिछला रिफ़ंड अधूरा रहा ({n} लौट चुके)।', retryRefund: 'फिर से रिफ़ंड करें', refundBtn: 'रिफ़ंड करें', returnsTab: 'वापसी', retRate: 'वापसी दर', wrongFitTitle: 'सबसे ज़्यादा गलत-फिट', gstin: 'GSTIN (अगर है)', refRef: 'रिफ़ंड का रेफरेंस (नकद / UPI)', rejNote: 'नामंज़ूर करने की वजह',
       callMech: 'मैकेनिक बुलाएं', partsOrders: 'पार्ट ऑर्डर', staffOnly: 'यह हिस्सा स्टाफ़ के लिए है।', estimate: 'अंदाज़न खर्च',
     },
     en: {
@@ -92,6 +93,7 @@
       pMech: 'Mechanic', pMechS: 'Take nearby jobs, earn', pGarage: 'Garage owner', pGarageS: 'Your team and customers',
       pShop: 'Parts shop / godown', pShopS: 'Price, pack and dispatch orders', pRider: 'Delivery rider', pRiderS: 'Deliveries and cash',
       roles: { customer: 'Customer', mechanic: 'Mechanic', shop: 'Parts shop', rider: 'Rider', admin: 'Admin', accountant: 'Accountant' },
+      appNav: 'Main menu', tabs: { me: 'Home', orders: 'Orders', help: 'Mechanic', rewards: 'Rewards', work: 'Work', shop: 'Shop', stock: 'Stock', deliveries: 'Deliveries', admin: 'Admin', ledger: 'Ledger' },
       logout: 'Sign out', deleteAccount: 'Delete my account', deleteConfirm: 'Your name, number and vehicles will be removed. Bills and payment records are kept without your name. Delete?', deleted: 'Account deleted.', save: 'Save', saved: 'Saved', back: 'Back', cancel: 'Cancel', close: 'Close',
       helpTitle: 'Call a mechanic', problem: 'Problem', vehicle: 'Vehicle', request: 'Send a mechanic', findingLoc: 'Finding your location…',
       locFound: (m) => `Location found (about ${m} m)`, nearby: (n) => `${n} mechanics online nearby`, noneNearby: 'No mechanic is online nearby right now. Send the request anyway: the next one to come online will see it.',
@@ -147,7 +149,7 @@
       emiBtn: 'EMI / Pay later', emiTitle: 'EMI or pay later', noCost: 'No-cost EMI', months: 'months', perMonth2: '/month', aprIs: 'Interest rate (APR)', kfs: 'Read the Key Fact Statement', lenderIs: 'Lender', applyBtn: 'Apply', emiTotal: 'You repay in total', emiNoExtra: 'No extra interest', emiDone: 'Approved. Payment recorded.', emiRejected: 'Not approved this time. You can still pay online or in cash.', emiPending: 'Application sent. Waiting for the lender.', emiNote: 'You repay the lender directly, not Gaadi Mitra.', creditCost: 'No-cost EMI subsidy', creditVol: 'Paid by EMI',
       itemsLine: (i, d) => `Items ${money(i)} · Delivery ${d ? money(d) : 'free'}`, invoice: 'GST invoice', returnBtn: 'Return / wrong part', returnTitle: 'Return a part', reasons: { wrong_fit: 'Does not fit my vehicle', damaged: 'Arrived damaged', not_as_described: 'Not as described', not_needed: 'No longer needed (10% fee)' },
       retQty: 'How many', retNote: 'Tell us what happened', retSend: 'Send request', retSent: 'Request sent.', retStatus: { requested: 'Return: waiting for reply', approved: 'Return approved: send the part back', rejected: 'Return declined', received: 'Part received: refund pending', refunded: 'Refunded' }, retWindow: (d) => `within ${d} days of delivery`,
-      stockTitle: 'Stock', storesTitle: 'My stores', workingIn: 'Working in', mainStore: 'Main store', addStore: 'Add a store', storeName: 'Store name', storeCity: 'City', storeAddedLoc: 'The new store uses your current location, so add it while you are at that store.', storeAdded: 'Store added', stockFor: (n) => `Stock at ${n}`, stockLedger: 'Stock history', ledgerEmpty: 'No changes yet.', ledgerWhy: { count: 'Count', untrack: 'Stopped tracking', sale: 'Sale', transfer: 'Sent to another store', cancel: 'Cancelled, back', return: 'Returned', rollback: 'Put back' }, fromStore: (n) => `bring from ${n}`, arriveAt: 'To confirm, switch to “{s}” above.', partsArrived: 'Parts have arrived', waitTransfer: 'Pack after the parts from your other store arrive', moreItems: (n) => `+ ${n} more`, cartProblem: 'No single store has all of these. Remove them or order them separately:', pickLine: 'Which part are you returning?', otherState: 'A store in another state needs its own GST registration. Check with your CA first.', stockHelp: 'One line per part: code, quantity (e.g. CI-40-9751, 12). Leave the quantity empty to stop tracking.', stockSave: 'Save stock', stockSaved: (n) => `${n} parts saved`, returnsTitle: 'Return requests', approve: 'Approve', rejectBtn: 'Decline', gotBack: 'Part received', resell: 'Can it be resold?', refundRetry: 'Last refund did not finish ({n} already returned).', retryRefund: 'Retry refund', refundBtn: 'Refund', returnsTab: 'Returns', retRate: 'Return rate', wrongFitTitle: 'Most wrong-fit returns', gstin: 'GSTIN (if you have one)', refRef: 'Refund reference (cash / UPI)', rejNote: 'Why are you declining?',
+      stockTitle: 'Stock', storesTitle: 'My stores', workingIn: 'Working in', mainStore: 'Main store', addStore: 'Add a store', storeName: 'Store name', storeCity: 'City', storeAddedLoc: 'The new store uses your current location, so add it while you are at that store.', storeAdded: 'Store added', stockFor: (n) => `Stock at ${n}`, stockLedger: 'Stock history', ledgerEmpty: 'No changes yet.', ledgerWhy: { count: 'Count', untrack: 'Stopped tracking', sale: 'Sale', transfer: 'Sent to another store', cancel: 'Cancelled, back', return: 'Returned', rollback: 'Put back' }, fromStore: (n) => `bring from ${n}`, arriveAt: 'To confirm, switch to “{s}” above.', partsArrived: 'Parts have arrived', waitTransfer: 'Pack after the parts from your other store arrive', moreItems: (n) => `+ ${n} more`, cartProblem: 'No single store has all of these. Remove them or order them separately:', pickLine: 'Which part are you returning?', otherState: 'A store in another state needs its own GST registration. Check with your CA first.', stockHelp: 'One line per part: code, quantity (e.g. CI-40-9751, 12). Leave the quantity empty to stop tracking.', searchParts: 'Search — code or name', lowStock: 'Low', stockUnits: 'Units in stock', stockParts: 'Parts tracked', stockEmpty: 'Nothing tracked yet — speak or type below to add parts.', stockManual: 'Change by typing', speakPart: 'Speak: “add 12 batteries” or “2 filters less”', speak: 'Speak', listening: 'Listening…', speakBad: 'Did not catch that — type it below instead.', speakMatchQ: 'The right part? Please confirm', actAdd: 'Add (+)', actRemove: 'Remove (−)', actSet: 'Set to', stockQty: 'Qty', confirmChange: 'Confirm & save', noMatch: 'No part matched — add it via “Change by typing” below.', nowHas: 'In stock now', willBe: 'After saving', recentAct: 'Recent activity on this part', noRecent: 'Nothing recent', untracked: 'Not tracked yet', stockSave: 'Save stock', stockSaved: (n) => `${n} parts saved`, returnsTitle: 'Return requests', approve: 'Approve', rejectBtn: 'Decline', gotBack: 'Part received', resell: 'Can it be resold?', refundRetry: 'Last refund did not finish ({n} already returned).', retryRefund: 'Retry refund', refundBtn: 'Refund', returnsTab: 'Returns', retRate: 'Return rate', wrongFitTitle: 'Most wrong-fit returns', gstin: 'GSTIN (if you have one)', refRef: 'Refund reference (cash / UPI)', rejNote: 'Why are you declining?',
       callMech: 'Call a mechanic', partsOrders: 'Parts orders', staffOnly: 'This section is for staff.', estimate: 'Estimate',
     },
   };
@@ -195,9 +197,32 @@
   const roleName = (r) => tt('roles')[r] || r;
   const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
   // While signed out mid-session, only the sign-in screen may paint; late page loads must not cover it.
+  // ------------------------------------------------------------------- tabs ----
+  // One consistent top tab bar per persona so every section is two taps away from anywhere.
+  const TABS = {
+    customer: [['#/me', 'me'], ['#/orders', 'orders'], ['#/help', 'help'], ['#/rewards', 'rewards']],
+    mechanic: [['#/work', 'work'], ['#/rewards', 'rewards']],
+    shop: [['#/shop', 'shop'], ['#/stock', 'stock'], ['#/rewards', 'rewards']],
+    rider: [['#/deliveries', 'deliveries'], ['#/rewards', 'rewards']],
+    admin: [['#/admin', 'admin'], ['#/ledger', 'ledger'], ['#/rewards', 'rewards']],
+    accountant: [['#/ledger', 'ledger']],
+  };
+  const tabActive = (h) => {
+    const hash = location.hash || '';
+    return hash === h || (h === '#/me' && hash.startsWith('#/job')) || (h === '#/shop' && hash.startsWith('#/stock'));
+  };
+  const ptabs = () => {
+    const u = P.user;
+    if (!u || !TABS[u.role]) return '';
+    return `<nav class="ptabs" aria-label="${esc(tt('appNav'))}">${TABS[u.role].map(([h, k]) => `<a href="${h}" class="${tabActive(h) ? 'on' : ''}" ${tabActive(h) ? 'aria-current="page"' : ''}>${esc(tt('tabs')[k])}</a>`).join('')}</nav>`;
+  };
+
   const page = (html) => {
     if (P.gone && !P.painting) return document.createElement('div');
-    A.setStage(`<div class="portal">${html}</div>`); return $('.portal');
+    A.setStage(`<div class="portal">${html}</div>`);
+    const root = $('.portal');
+    const nav = ptabs(); if (nav) root.insertAdjacentHTML('afterbegin', nav);
+    return root;
   };
   const every = (ms, fn) => { const id = setInterval(fn, ms); P.timers.push(id); return id; };
   const clearTimers = () => { P.timers.forEach(clearInterval); P.timers = []; };
@@ -556,6 +581,13 @@
   /** Navigate, re-rendering even when the address is already the target. */
   const go = (h) => { if (location.hash === h) handle(h); else location.hash = h; };
   const homeOf = (u) => ({ customer: '#/me', mechanic: '#/work', shop: '#/shop', rider: '#/deliveries', admin: '#/admin', accountant: '#/ledger' }[u.role] || '#/me');
+  const backBtn = () => `<button class="back-btn" data-back type="button" aria-label="${esc(tt('back'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest && e.target.closest('[data-back]');
+    if (!b) return;
+    e.preventDefault();
+    if (history.length > 1) history.back(); else location.hash = homeOf(P.user || { role: 'customer' });
+  });
 
   function renderLogin(next, wantRole, partner) {
     const side = partner || isPartnerRole(wantRole);
@@ -939,7 +971,6 @@
         <label class="field"><span>${esc(tt('custVeh'))}</span><input name="vehicle" maxlength="60"></label>
         <label class="field"><span>${esc(tt('jobProblem'))}</span><input name="problem" maxlength="200" required></label>
         <button class="btn" type="submit">${esc(tt('addBtn'))}</button></form></div></details>
-      <button class="btn" id="toRewards" type="button">${ic('check', 18)}${esc(tt('rewards'))}</button>
       <button class="btn ghost" id="voiceLog" type="button">${ic('speaker', 18)}${esc(tt('voiceLog'))}</button>
       <button class="btn ghost" id="aiAskWork" type="button">${ic('bolt', 18)}${esc(A.t('aiAsk'))}</button>
       <details class="card more"><summary>${esc(tt('profile'))}</summary><form class="form" id="pf"><label class="field"><span>${esc(tt('yourName'))}</span><input name="name" value="${esc(u.name)}" maxlength="60"></label><label class="field"><span>${esc(tt('radius'))}</span><input name="radiusKm" type="number" min="1" max="100" value="${u.radiusKm}"></label><button class="btn" type="submit">${esc(tt('save'))}</button></form>
@@ -962,7 +993,6 @@
       const r = await api('/api/mechanic/status', { online: want, ...(l || {}) });
       if (r.ok) { me = r.data; P.user = r.data; paintOnline(); loadLists(); if (me.online) Presence.start(); else Presence.end(); } else toast(errText(r));
     };
-    $('#toRewards').onclick = () => { location.hash = '#/rewards'; };
     $('#walkIn').ontoggle = async (e) => {
       if (!e.target.open || $('#custHint').textContent) return;
       const x = await api('/api/rewards'); if (x.ok) $('#custHint').textContent = tt('custHint', x.data.incentives.own, x.data.incentives.onboardBonus);
@@ -1103,45 +1133,28 @@
       <div class="kpis" id="sk">${kpi(tt('newOffers'), '—')}${kpi(tt('salesToday'), '—')}${kpi(tt('pendingOffers'), '—')}</div>
       <div id="sq" class="stack">${skeleton(3)}</div>
       <section id="retBox"></section>
-      <details class="card more"><summary id="stSum">${esc(tt('stockTitle'))}</summary><form class="form" id="stf"><p class="muted small">${esc(tt('stockHelp'))}</p>
-        <textarea name="rows" rows="5" placeholder="CI-40-9751, 12"></textarea><button class="btn" type="submit">${esc(tt('stockSave'))}</button></form><ul class="plain" id="stList"></ul>
-        <h3 class="ledger-h">${esc(tt('stockLedger'))}</h3><ul class="plain ledger" id="ledList"></ul></details>
       <details class="card more" ${u.loc ? '' : 'open'}><summary>${esc(tt('storeSetup'))}</summary>
         <div class="form"><button class="btn ghost" id="setLoc" type="button">${ic('pin', 18)}${esc(u.loc ? tt('locSet') + ' · ' + tt('setLoc') : tt('setLoc'))}</button>
         <form class="row2 form" id="rf"><label class="field"><span>${esc(tt('deliveryRadius'))}</span><input name="r" type="number" min="1" max="300" value="${u.radiusKm || 15}"></label><button class="btn small" type="submit">${esc(tt('save'))}</button></form>
-        <button class="btn" id="toRewards2" type="button">${esc(tt('rewards'))}</button>
         <div class="btn-row"><button class="btn ghost small" id="logout" type="button">${esc(tt('logout'))}</button><button class="link-btn danger" id="delAcct" type="button">${esc(tt('deleteAccount'))}</button></div></div></details>`);
     bindProfileForms(u);
-    $('#toRewards2').onclick = () => { location.hash = '#/rewards'; };
-    const loadStock = async () => {
-      const [r, l] = await Promise.all([api('/api/shop/stock'), api('/api/shop/ledger')]);
-      if ($('#stList')) $('#stList').innerHTML = (r.ok ? r.data : []).slice(0, 40).map((x) => `<li><span>${esc(x.name.slice(0, 38))} <small class="muted">${esc(x.code)}</small></span><b class="${x.qty <= 2 ? 'due' : ''}">${x.qty}</b></li>`).join('');
-      const why = tt('ledgerWhy');
-      if ($('#ledList')) $('#ledList').innerHTML = (l.ok && l.data.length ? l.data.slice(0, 30).map((e) => `<li><span>${esc((e.name || e.code).slice(0, 34))} <small class="muted">${esc(why[e.reason] || e.reason)}${e.orderId ? ' · ' + esc(e.orderId) : ''} · ${esc(ago(e.at))}</small></span><b class="${e.delta < 0 ? 'due' : 'ok'}">${e.delta > 0 ? '+' : ''}${e.delta == null ? '—' : e.delta}${e.after != null ? ` <small class="muted">→ ${e.after}</small>` : ''}</b></li>`).join('') : `<li class="muted small">${esc(tt('ledgerEmpty'))}</li>`);
-    };
-    // several stores: pick the one you are standing in; stock and history follow it, orders from every store still show here
+    // several stores: pick the one you are standing in; orders from every store still show here
     const loadStores = async () => {
       const r = await api('/api/shop/stores'); const bar = $('#storeBar'); if (!r.ok || !bar) return;
       const list = r.data; let cur = localStorage.getItem('gm_store');
       if (!list.some((s) => s.id === cur)) { localStorage.removeItem('gm_store'); cur = u.id; }
       const active = list.find((s) => s.id === cur) || list[0];
-      if ($('#stSum')) $('#stSum').textContent = list.length > 1 ? tt('stockFor', active.name) : tt('stockTitle');
       bar.innerHTML = `<div class="card store-bar">${list.length > 1 ? `<label class="field"><span>${esc(tt('workingIn'))}</span><select id="stSel">${list.map((s) => `<option value="${esc(s.id)}" ${s.id === active.id ? 'selected' : ''}>${esc(s.name)}${s.city ? ' · ' + esc(s.city) : ''}${s.main ? ' · ' + esc(tt('mainStore')) : ''}</option>`).join('')}</select></label>` : ''}
         <details class="more"><summary>${ic('plus', 16)}${esc(tt('addStore'))}</summary><form class="form" id="addSt"><p class="muted small">${esc(tt('storeAddedLoc'))}</p>
         <label class="field"><span>${esc(tt('storeName'))}</span><input name="n" required minlength="2" maxlength="60"></label>
         <div class="row2"><label class="field"><span>${esc(tt('storeCity'))}</span><input name="c" required minlength="2" maxlength="40"></label><label class="field"><span>${esc(tt('deliveryRadius'))}</span><input name="r" type="number" min="1" max="300" value="15"></label></div>
         <p class="muted small">${esc(tt('otherState'))}</p><button class="btn" type="submit">${ic('pin', 18)}${esc(tt('addStore'))}</button></form></details></div>`;
-      if ($('#stSel')) $('#stSel').onchange = (e) => { if (e.target.value === u.id) localStorage.removeItem('gm_store'); else localStorage.setItem('gm_store', e.target.value); loadStores(); loadStock(); };
+      if ($('#stSel')) $('#stSel').onchange = (e) => { if (e.target.value === u.id) localStorage.removeItem('gm_store'); else localStorage.setItem('gm_store', e.target.value); loadStores(); load(); };
       $('#addSt').onsubmit = async (e) => {
         e.preventDefault(); const loc = await getLoc(); if (!loc) return;
         const x = await api('/api/shop/stores', { name: e.target.n.value, city: e.target.c.value, radiusKm: parseInt(e.target.r.value, 10), loc });
-        toast(x.ok ? tt('storeAdded') : errText(x)); if (x.ok) { localStorage.setItem('gm_store', x.data.id); loadStores(); loadStock(); }
+        toast(x.ok ? tt('storeAdded') : errText(x)); if (x.ok) { localStorage.setItem('gm_store', x.data.id); loadStores(); load(); }
       };
-    };
-    $('#stf').onsubmit = async (e) => {
-      e.preventDefault();
-      const rows = e.target.rows.value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const [code, q] = l.split(/[,\t;]/).map((x) => x.trim()); return { code, qty: q === undefined || q === '' ? null : Number(q) }; });
-      const r = await api('/api/shop/stock', { rows }); toast(r.ok ? tt('stockSaved', r.data.saved) + (r.data.rejected.length ? ' · ? ' + r.data.rejected.join(', ') : '') : errText(r)); if (r.ok) { e.target.rows.value = ''; loadStock(); }
     };
     const loadReturns = async () => {
       const r = await api('/api/returns'); const box = $('#retBox'); if (!box) return;
@@ -1152,7 +1165,7 @@
       $$('[data-rr]', box).forEach((b) => { b.onclick = async () => { const note = window.prompt(tt('rejNote')); if (!note) return; const x = await api(`/api/returns/${b.dataset.rr}/decide`, { action: 'reject', note }); if (!x.ok) toast(errText(x)); loadReturns(); }; });
       $$('[data-rg]', box).forEach((b) => { b.onclick = async () => { const ok = window.confirm(tt('resell')); const x = await api(`/api/returns/${b.dataset.rg}/received`, { resellable: ok }); if (!x.ok) toast(errText(x)); loadReturns(); }; });
     };
-    loadStores(); loadStock(); loadReturns();
+    loadStores(); loadReturns();
     $('#setLoc').onclick = async () => { const l = await getLoc(); if (!l) return; const r = await api('/api/me', { loc: l }); toast(r.ok ? tt('locSet') : errText(r)); if (r.ok) P.user = r.data; };
     $('#rf').onsubmit = async (e) => { e.preventDefault(); const r = await api('/api/me', { radiusKm: parseInt(e.target.r.value, 10) }); toast(r.ok ? tt('saved') : errText(r)); };
     // incoming-order alert: chime + toast + system notification when the queue gains a new offer/quote request
@@ -1235,12 +1248,161 @@
     every(5000, load);
   }
 
+  // ---------------------------------------------------------------- stock ----
+  // One place for the shop's inventory: speak or type a change, confirm, and see the report.
+  async function renderStock() {
+    const u = await guard(['shop'], '#/stock');
+    if (!u) return;
+    page(`<div class="page-head">${backBtn()}<h1>${esc(tt('stockTitle'))}</h1></div>
+      <div id="storeBar"></div>
+      <div class="card" id="speakBox"></div>
+      <div id="sk" class="kpis"></div>
+      <label class="field"><input id="stQ" type="search" placeholder="${esc(tt('searchParts'))}" autocomplete="off"></label>
+      <ul class="plain stock-list" id="stList">${skeleton(4)}</ul>
+      <details class="card more"><summary>${esc(tt('stockLedger'))}</summary><ul class="plain ledger" id="ledList"></ul></details>
+      <details class="card more"><summary>${esc(tt('stockManual'))}</summary><form class="form" id="stf"><p class="muted small">${esc(tt('stockHelp'))}</p>
+        <textarea name="rows" rows="4" placeholder="CI-40-9751, 12"></textarea><button class="btn" type="submit">${esc(tt('stockSave'))}</button></form></details>`);
+
+    // store selector (same localStorage key as the shop page, so both follow the same store)
+    const storeSel = async () => {
+      const r = await api('/api/shop/stores'); const bar = $('#storeBar'); if (!r.ok || !bar) return;
+      const list = r.data; let cur = localStorage.getItem('gm_store');
+      if (!list.some((s) => s.id === cur)) { localStorage.removeItem('gm_store'); cur = u.id; }
+      bar.innerHTML = list.length > 1 ? `<div class="card store-bar"><label class="field"><span>${esc(tt('workingIn'))}</span><select id="stSel">${list.map((s) => `<option value="${esc(s.id)}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}${s.city ? ' · ' + esc(s.city) : ''}${s.main ? ' · ' + esc(tt('mainStore')) : ''}</option>`).join('')}</select></label></div>` : '';
+      if ($('#stSel')) $('#stSel').onchange = (e) => { if (e.target.value === u.id) localStorage.removeItem('gm_store'); else localStorage.setItem('gm_store', e.target.value); render(); };
+    };
+
+    let q = '';
+    const render = async () => {
+      const [r, l] = await Promise.all([api('/api/shop/stock'), api('/api/shop/ledger')]);
+      const items = r.ok ? r.data : [];
+      const shown = q ? items.filter((x) => (x.code + ' ' + x.name).toLowerCase().includes(q.toLowerCase())) : items;
+      const low = items.filter((x) => x.qty <= 2).length;
+      const k = $('#sk');
+      if (k) k.innerHTML = kpi(tt('stockParts'), items.length) + kpi(tt('lowStock'), low) + kpi(tt('stockUnits'), items.reduce((s, x) => s + (x.qty || 0), 0));
+      const list = $('#stList');
+      if (list) list.innerHTML = shown.length ? shown.slice(0, 100).map((x) => `<li><span>${esc(x.name.slice(0, 44))} <small class="muted">${esc(x.code)}</small></span><b class="${x.qty <= 2 ? 'due' : ''}">${x.qty}${x.qty <= 2 ? ` <small class="warn-t">${esc(tt('lowStock'))}</small>` : ''}</b></li>`).join('') : `<li class="muted small">${esc(tt('stockEmpty'))}</li>`;
+      const why = tt('ledgerWhy');
+      const led = $('#ledList');
+      if (led) led.innerHTML = (l.ok && l.data.length ? l.data.slice(0, 40).map((e) => `<li><span>${esc((e.name || e.code).slice(0, 34))} <small class="muted">${esc(why[e.reason] || e.reason)}${e.orderId ? ' · ' + esc(e.orderId) : ''} · ${esc(ago(e.at))}</small></span><b class="${e.delta < 0 ? 'due' : 'ok'}">${e.delta > 0 ? '+' : ''}${e.delta == null ? '—' : e.delta}${e.after != null ? ` <small class="muted">→ ${e.after}</small>` : ''}</b></li>`).join('') : `<li class="muted small">${esc(tt('ledgerEmpty'))}</li>`);
+    };
+
+    await storeSel();
+    await render();
+    every(15000, render);
+
+    $('#stQ').oninput = (e) => { q = e.target.value.trim(); render(); };
+    $('#stf').onsubmit = async (e) => {
+      e.preventDefault();
+      const rows = e.target.rows.value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const [code, qty] = l.split(/[,\t;]/).map((x) => x.trim()); return { code, qty: qty === undefined || qty === '' ? null : Number(qty) }; });
+      const r = await api('/api/shop/stock', { rows }); toast(r.ok ? tt('stockSaved', r.data.saved) + (r.data.rejected.length ? ' · ? ' + r.data.rejected.join(', ') : '') : errText(r)); if (r.ok) { e.target.rows.value = ''; render(); }
+    };
+    speakStock($('#speakBox'), render);
+  }
+
+  // ---------------------------------------------------------------- voice stock ----
+  // Speak a change ("बैटरी 12 जोड़ो", "2 filters kam") → match against known parts → confirm with
+  // recent activity shown (double-count guard) → save. Typing works the same way as a fallback.
+  function speakStock(box, refresh) {
+    if (!box) return;
+    let m = null;       // last /api/shop/stock/match result
+    let pick = null;    // chosen candidate { code, name }
+    let act = 'add';    // 'add' | 'remove' | 'set'
+    let qty = 1;
+    let last = null;    // /api/shop/stock/last for the chosen part
+    let busy = false;
+
+    const newQty = () => {
+      const cur = last && last.current != null ? last.current : 0;
+      return act === 'set' ? qty : act === 'remove' ? Math.max(0, cur - qty) : cur + qty;
+    };
+
+    const paint = () => {
+      const out = $('#ssOut', box); if (!out) return;
+      if (!m) { out.innerHTML = ''; return; }
+      if (!m.candidates.length) { out.innerHTML = `<p class="muted small" style="margin:8px 0 0">${esc(tt('noMatch'))}</p>`; return; }
+      const acts = [['add', tt('actAdd')], ['remove', tt('actRemove')], ['set', tt('actSet')]];
+      out.innerHTML = `<p class="muted small" style="margin:10px 0 4px">${esc(tt('speakMatchQ'))}</p>
+        <div class="chips">${m.candidates.map((x) => `<button type="button" class="chip ${pick && pick.code === x.code ? 'on' : ''}" data-code="${esc(x.code)}">${esc(String(x.name).slice(0, 48))} <small class="muted">${esc(x.code)}</small></button>`).join('')}</div>
+        <div class="ss-row">
+          <div class="seg">${acts.map(([k, l]) => `<button type="button" data-act="${k}" aria-pressed="${act === k}">${esc(l)}</button>`).join('')}</div>
+          <label class="field ss-qty"><span>${esc(tt('stockQty'))}</span><input id="ssQty" type="number" min="0" max="100000" value="${qty}" inputmode="numeric"></label>
+        </div>
+        <div id="ssLast" class="ss-last">${last ? lastHtml() : '<div class="skel"></div>'}</div>
+        <div class="btn-row"><button class="btn" type="button" id="ssOk">${ic('check', 18)}${esc(tt('confirmChange'))}</button></div>`;
+      $$('.chip', out).forEach((b) => { b.onclick = () => { pick = m.candidates.find((x) => x.code === b.dataset.code) || null; paint(); loadLast(); }; });
+      $$('.seg button', out).forEach((b) => { b.onclick = () => { act = b.dataset.act; paint(); }; });
+      const qi = $('#ssQty', out); if (qi) qi.oninput = () => { qty = Math.max(0, Math.min(100000, parseInt(qi.value, 10) || 0)); const nl = $('#ssNew', out); if (nl && last) nl.textContent = newQty(); };
+      const ok = $('#ssOk', out); if (ok) ok.onclick = save;
+    };
+
+    const lastHtml = () => {
+      const cur = last && last.current != null ? last.current : null;
+      const why = tt('ledgerWhy');
+      const os = tt('orderStatus') || {};
+      const rows = [];
+      rows.push(`<div class="ss-now"><span>${esc(tt('nowHas'))}</span><b>${cur == null ? esc(tt('untracked')) : cur}</b></div>
+        <div class="ss-now"><span>${esc(tt('willBe'))}</span><b id="ssNew" class="${act === 'remove' ? 'due' : 'ok'}">${newQty()}</b></div>`);
+      const acts = [];
+      if (last.orders.length) acts.push(`<p class="muted small" style="margin:6px 0 2px">${esc(tt('recentAct'))}</p><ul class="plain ledger">${last.orders.map((o) => `<li><span>${esc(o.id)} · ${esc(os[o.status] || o.status)} · qty ${o.qty} · ${esc(ago(o.at))}</span></li>`).join('')}</ul>`);
+      if (last.ledger.length) acts.push(`<ul class="plain ledger">${last.ledger.map((e) => `<li><span>${esc((why[e.reason] || e.reason))}${e.orderId ? ' · ' + esc(e.orderId) : ''} · ${esc(ago(e.at))}</span><b class="${e.delta < 0 ? 'due' : 'ok'}">${e.delta > 0 ? '+' : ''}${e.delta}${e.after != null ? ` <small class="muted">→ ${e.after}</small>` : ''}</b></li>`).join('')}</ul>`);
+      rows.push(acts.length ? acts.join('') : `<p class="muted small" style="margin:6px 0 0">${esc(tt('noRecent'))}</p>`);
+      return rows.join('');
+    };
+
+    const loadLast = async () => {
+      if (!pick) return;
+      const r = await api('/api/shop/stock/last?code=' + encodeURIComponent(pick.code));
+      if ($('#ssLast')) last = r.ok ? r.data : null; else return;
+      paint();
+    };
+
+    const match = async () => {
+      const inp = $('#ssText', box); const text = inp ? inp.value.trim() : '';
+      if (!text || busy) return;
+      busy = true;
+      const r = await api('/api/shop/stock/match', { text });
+      busy = false;
+      if (!r.ok) return toast(errText(r));
+      m = r.data; pick = m.candidates[0] || null; act = m.action || 'add'; qty = m.qty || 1;
+      last = null;
+      paint();
+      if (pick) loadLast();
+    };
+
+    const save = async () => {
+      if (!pick || busy) return;
+      busy = true;
+      const r = await api('/api/shop/stock', { rows: [{ code: pick.code, qty: newQty() }] });
+      busy = false;
+      toast(r.ok ? tt('stockSaved', r.data.saved) : errText(r));
+      if (r.ok) { m = null; pick = null; last = null; paint(); if (refresh) refresh(); }
+    };
+
+    box.innerHTML = `<div class="ss-row">
+        <button class="btn" type="button" id="ssMic">${ic('speaker', 20)}<span>${esc(tt('speak'))}</span></button>
+        <label class="field ss-txt"><input id="ssText" type="text" placeholder="${esc(tt('speakPart'))}" autocomplete="off"></label>
+      </div><div id="ssOut"></div>`;
+    const mic = $('#ssMic', box);
+    if (!A.Voice || !A.Voice.supported) mic.disabled = true;
+    mic.onclick = async () => {
+      const b = $('#ssMic', box); if (!b) return;
+      b.disabled = true; const lab = $('span', b); const was = lab.textContent; lab.textContent = tt('listening');
+      let r = null;
+      try { r = await A.Voice.listen(A.S.lang); } catch (e) { r = { error: 'fail' }; }
+      if (!$('#ssMic', box)) return;
+      b.disabled = false; lab.textContent = was;
+      if (r && r.text) { $('#ssText', box).value = r.text; match(); }
+      else toast(tt('speakBad'));
+    };
+    $('#ssText', box).onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); match(); } };
+  }
+
   // ---------------------------------------------------------------- rider ----
   async function renderDeliveries() {
     const u = await guard(['rider'], '#/deliveries');
     if (!u) return;
-    page(`<div class="greet">${avatar(u, 'lg')}<div><h1>${esc(tt('deliveries'))}</h1><p class="muted">${esc(u.name)}${u.rating ? ' · ' + stars(u.rating, u.ratingCount) : ''}</p></div></div>${u.approved ? '' : `<p class="banner">${esc(tt('notApproved'))}</p>`}<button class="btn ghost" data-go="#/rewards" type="button">${esc(tt('rewards'))}</button><div id="dl" class="stack">${skeleton(2)}</div>`);
-    $$('[data-go]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
+    page(`<div class="greet">${avatar(u, 'lg')}<div><h1>${esc(tt('deliveries'))}</h1><p class="muted">${esc(u.name)}${u.rating ? ' · ' + stars(u.rating, u.ratingCount) : ''}</p></div></div>${u.approved ? '' : `<p class="banner">${esc(tt('notApproved'))}</p>`}<div id="dl" class="stack">${skeleton(2)}</div>`);
     const load = async () => {
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#dl form')) return;
       const r = await api('/api/orders/mine');
@@ -1522,7 +1684,7 @@
     const r = await api('/api/plans');
     if (!r.ok) { page(`<p class="card">${esc(errText(r))}</p>`); return; }
     const { plans, ai, online } = r.data;
-    const root = page(`<div class="page-head"><h1>${esc(tt('plansTitle'))}</h1></div>
+    const root = page(`<div class="page-head">${backBtn()}<h1>${esc(tt('plansTitle'))}</h1></div>
       <section class="card hero-ai"><small>${esc(tt('myPlan'))}</small><b>${ai.remaining} <span>${esc(tt('left'))}</span></b>
         <p class="muted small">${ai.freeLeft}/${ai.freeLimit} ${esc(tt('free'))} ${esc(tt('perMonth'))}${ai.plan ? ` · ${ai.plan.left}/${ai.plan.quota} ${esc(plans.find((p) => p.id === ai.plan.id).hi && A.S.lang === 'hi' ? plans.find((p) => p.id === ai.plan.id).hi : plans.find((p) => p.id === ai.plan.id).en)} ${esc(tt('planUntil'))} ${esc(new Date(ai.plan.expiresAt).toLocaleDateString(A.S.lang === 'hi' ? 'hi-IN' : 'en-IN'))}` : ''}</p></section>
       <div class="plans">${plans.map((p) => `<div class="plan ${p.id === 'quarterly' ? 'best' : ''}"><div><b>${esc(A.S.lang === 'hi' ? p.hi : p.en)}</b><small>${p.quota} ${esc(tt('checks'))} · ${p.days} ${esc(tt('days'))}</small><small class="muted">₹${p.perCheck}/${esc(tt('checks'))}</small></div>
@@ -1565,6 +1727,7 @@
     if (path === 'work') return renderWork();
     if (path === 'orders') return renderOrders();
     if (path === 'shop') return renderShop();
+    if (path === 'stock') return renderStock();
     if (path === 'deliveries') return renderDeliveries();
     if (path === 'admin') return renderAdmin();
     if (path === 'ledger') return renderLedger();
