@@ -861,3 +861,8 @@ details.fold > :not(summary) { margin-top: 6px; }
 .ss-qty { flex: 0 1 120px; margin: 0; }
 .ss-last { display: grid; gap: 4px; margin-top: 10px; }
 .ss-now { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; }
+.ss-op { border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 8px; }
+.ss-op-head { margin: 0 0 6px; font-weight: 600; }
+.ss-name { margin: 8px 0 0; }
+.ai-tag { display: inline-block; font-size: 10px; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 999px; background: #0f766e; color: #fff; vertical-align: middle; }
+.chip.chip-new { border-style: dashed; }

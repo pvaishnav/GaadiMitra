@@ -83,7 +83,7 @@
       emiBtn: 'EMI / बाद में चुकाएं', emiTitle: 'EMI या बाद में भुगतान', noCost: 'नो-कॉस्ट EMI', months: 'महीने', perMonth2: '/माह', aprIs: 'ब्याज दर (APR)', kfs: 'Key Fact Statement देखें', lenderIs: 'ऋण देने वाला', applyBtn: 'आवेदन करें', emiTotal: 'कुल चुकाना', emiNoExtra: 'कोई अतिरिक्त ब्याज नहीं', emiDone: 'मंज़ूर हो गया। भुगतान दर्ज।', emiRejected: 'इस बार मंज़ूर नहीं हुआ। आप ऑनलाइन या नकद दे सकते हैं।', emiPending: 'आवेदन भेजा गया। लेंडर के जवाब का इंतज़ार।', emiNote: 'पैसा आप लेंडर को सीधे चुकाते हैं, Gaadi Mitra को नहीं।', creditCost: 'EMI सब्सिडी खर्च', creditVol: 'EMI से भुगतान',
       itemsLine: (i, d) => `सामान ${money(i)} · डिलीवरी ${d ? money(d) : 'मुफ़्त'}`, invoice: 'GST इनवॉइस', returnBtn: 'वापसी / गलत पार्ट', returnTitle: 'पार्ट वापस करें', reasons: { wrong_fit: 'गाड़ी में फिट नहीं हुआ', damaged: 'टूटा / खराब आया', not_as_described: 'जैसा बताया वैसा नहीं', not_needed: 'ज़रूरत नहीं रही (10% कटौती)' },
       retQty: 'कितने नग', retNote: 'बताइए क्या हुआ', retSend: 'अनुरोध भेजें', retSent: 'अनुरोध भेज दिया।', retStatus: { requested: 'वापसी: जवाब बाकी', approved: 'वापसी मंज़ूर: पार्ट लौटाइए', rejected: 'वापसी नामंज़ूर', received: 'पार्ट मिला: रिफ़ंड बाकी', refunded: 'रिफ़ंड हो गया' }, retWindow: (d) => `डिलीवरी के ${d} दिन के अंदर`,
-      stockTitle: 'स्टॉक', storesTitle: 'मेरी दुकानें', workingIn: 'अभी इस दुकान में', mainStore: 'मुख्य दुकान', addStore: 'नई दुकान जोड़ें', storeName: 'दुकान का नाम', storeCity: 'शहर', storeAddedLoc: 'नई दुकान की लोकेशन आपकी अभी की लोकेशन होगी — दुकान पर खड़े होकर जोड़ें।', storeAdded: 'दुकान जुड़ गई', stockFor: (n) => `${n} का स्टॉक`, stockLedger: 'स्टॉक का हिसाब', ledgerEmpty: 'अभी कोई बदलाव नहीं।', ledgerWhy: { count: 'गिनती', untrack: 'ट्रैक बंद', sale: 'बिक्री', transfer: 'दूसरी दुकान को भेजा', cancel: 'रद्द, वापस', return: 'वापसी', rollback: 'वापस रखा' }, fromStore: (n) => `${n} से मँगाना है`, arriveAt: 'पुष्टि के लिए ऊपर “{s}” दुकान चुनिए।', partsArrived: 'पार्ट आ गए', waitTransfer: 'दूसरी दुकान से पार्ट आने के बाद पैक करें', moreItems: (n) => `+ ${n} और`, cartProblem: 'ये पार्ट किसी एक दुकान के पास पूरे नहीं हैं। इन्हें हटाएँ या अलग से ऑर्डर करें:', pickLine: 'कौन-सा पार्ट वापस करना है?', otherState: 'दूसरे राज्य की दुकान के लिए अलग GST रजिस्ट्रेशन चाहिए — अपने CA से पूछें।', stockHelp: 'हर लाइन: कोड, संख्या (जैसे CI-40-9751, 12)। संख्या खाली छोड़ें तो ट्रैक नहीं होगा।', searchParts: 'खोजें — कोड या नाम', lowStock: 'कम है', stockUnits: 'यूनिट स्टॉक में', stockParts: 'पार्ट ट्रैक में', stockEmpty: 'कोई पार्ट ट्रैक नहीं है — नीचे बोलकर या टाइप करके जोड़ें।', stockManual: 'टाइप करके बदलाव', speakPart: 'बोलें: \"बत्तरी 12 जोड़ो\" या \"फिल्टर 2 कम\"', speak: 'बोलें', listening: 'सुन रहे हैं…', speakBad: 'आवाज़ नहीं आई — नीचे टाइप कीजिए।', speakMatchQ: 'यह सही पार्ट है? पुष्टि कीजिए', actAdd: 'जोड़ें (+)', actRemove: 'घटाएँ (−)', actSet: 'नई संख्या', stockQty: 'संख्या', confirmChange: 'पुष्टि करें और सेव करें', noMatch: 'कोई पार्ट नहीं मिला — नीचे \"टाइप करके बदलाव\" से जोड़ें।', nowHas: 'अभी स्टॉक में', willBe: 'सेव होने पर', recentAct: 'हाल में इस पार्ट पर', noRecent: 'कोई हाल की हलचल नहीं', untracked: 'अभी ट्रैक नहीं है', stockSave: 'स्टॉक सेव करें', stockSaved: (n) => `${n} पार्ट सेव`, returnsTitle: 'वापसी के अनुरोध', approve: 'मंज़ूर', rejectBtn: 'नामंज़ूर', gotBack: 'पार्ट वापस मिला', resell: 'दोबारा बिक सकता है?', refundRetry: 'पिछला रिफ़ंड अधूरा रहा ({n} लौट चुके)।', retryRefund: 'फिर से रिफ़ंड करें', refundBtn: 'रिफ़ंड करें', returnsTab: 'वापसी', retRate: 'वापसी दर', wrongFitTitle: 'सबसे ज़्यादा गलत-फिट', gstin: 'GSTIN (अगर है)', refRef: 'रिफ़ंड का रेफरेंस (नकद / UPI)', rejNote: 'नामंज़ूर करने की वजह',
+      stockTitle: 'स्टॉक', storesTitle: 'मेरी दुकानें', workingIn: 'अभी इस दुकान में', mainStore: 'मुख्य दुकान', addStore: 'नई दुकान जोड़ें', storeName: 'दुकान का नाम', storeCity: 'शहर', storeAddedLoc: 'नई दुकान की लोकेशन आपकी अभी की लोकेशन होगी — दुकान पर खड़े होकर जोड़ें।', storeAdded: 'दुकान जुड़ गई', stockFor: (n) => `${n} का स्टॉक`, stockLedger: 'स्टॉक का हिसाब', ledgerEmpty: 'अभी कोई बदलाव नहीं।', ledgerWhy: { count: 'गिनती', untrack: 'ट्रैक बंद', sale: 'बिक्री', transfer: 'दूसरी दुकान को भेजा', cancel: 'रद्द, वापस', return: 'वापसी', rollback: 'वापस रखा' }, fromStore: (n) => `${n} से मँगाना है`, arriveAt: 'पुष्टि के लिए ऊपर “{s}” दुकान चुनिए।', partsArrived: 'पार्ट आ गए', waitTransfer: 'दूसरी दुकान से पार्ट आने के बाद पैक करें', moreItems: (n) => `+ ${n} और`, cartProblem: 'ये पार्ट किसी एक दुकान के पास पूरे नहीं हैं। इन्हें हटाएँ या अलग से ऑर्डर करें:', pickLine: 'कौन-सा पार्ट वापस करना है?', otherState: 'दूसरे राज्य की दुकान के लिए अलग GST रजिस्ट्रेशन चाहिए — अपने CA से पूछें।', stockHelp: 'हर लाइन: कोड, संख्या (जैसे CI-40-9751, 12)। संख्या खाली छोड़ें तो ट्रैक नहीं होगा।', searchParts: 'खोजें — कोड या नाम', lowStock: 'कम है', stockUnits: 'यूनिट स्टॉक में', stockParts: 'पार्ट ट्रैक में', stockEmpty: 'कोई पार्ट ट्रैक नहीं है — नीचे बोलकर या टाइप करके जोड़ें।', stockManual: 'टाइप करके बदलाव', speakPart: 'बोलें: \"बत्तरी 12 जोड़ो\" या \"फिल्टर 2 कम\"', speak: 'बोलें', listening: 'सुन रहे हैं…', speakBad: 'आवाज़ नहीं आई — नीचे टाइप कीजिए।', speakMatchQ: 'यह सही पार्ट है? पुष्टि कीजिए', actAdd: 'जोड़ें (+)', actRemove: 'घटाएँ (−)', actSet: 'नई संख्या', stockQty: 'संख्या', confirmChange: 'पुष्टि करें और सेव करें', changeN: (n) => `बदलाव ${n}`, confirmAll: (n) => `${n} बदलाव पुष्टि करें और सेव करें`, customPart: 'नया पार्ट', newPartName: 'नए पार्ट का नाम', noMatch: 'कोई पार्ट नहीं मिला — नीचे \"टाइप करके बदलाव\" से जोड़ें।', nowHas: 'अभी स्टॉक में', willBe: 'सेव होने पर', recentAct: 'हाल में इस पार्ट पर', noRecent: 'कोई हाल की हलचल नहीं', untracked: 'अभी ट्रैक नहीं है', stockSave: 'स्टॉक सेव करें', stockSaved: (n) => `${n} पार्ट सेव`, returnsTitle: 'वापसी के अनुरोध', approve: 'मंज़ूर', rejectBtn: 'नामंज़ूर', gotBack: 'पार्ट वापस मिला', resell: 'दोबारा बिक सकता है?', refundRetry: 'पिछला रिफ़ंड अधूरा रहा ({n} लौट चुके)।', retryRefund: 'फिर से रिफ़ंड करें', refundBtn: 'रिफ़ंड करें', returnsTab: 'वापसी', retRate: 'वापसी दर', wrongFitTitle: 'सबसे ज़्यादा गलत-फिट', gstin: 'GSTIN (अगर है)', refRef: 'रिफ़ंड का रेफरेंस (नकद / UPI)', rejNote: 'नामंज़ूर करने की वजह',
       callMech: 'मैकेनिक बुलाएं', partsOrders: 'पार्ट ऑर्डर', staffOnly: 'यह हिस्सा स्टाफ़ के लिए है।', estimate: 'अंदाज़न खर्च',
     },
     en: {
@@ -149,7 +149,7 @@
       emiBtn: 'EMI / Pay later', emiTitle: 'EMI or pay later', noCost: 'No-cost EMI', months: 'months', perMonth2: '/month', aprIs: 'Interest rate (APR)', kfs: 'Read the Key Fact Statement', lenderIs: 'Lender', applyBtn: 'Apply', emiTotal: 'You repay in total', emiNoExtra: 'No extra interest', emiDone: 'Approved. Payment recorded.', emiRejected: 'Not approved this time. You can still pay online or in cash.', emiPending: 'Application sent. Waiting for the lender.', emiNote: 'You repay the lender directly, not Gaadi Mitra.', creditCost: 'No-cost EMI subsidy', creditVol: 'Paid by EMI',
       itemsLine: (i, d) => `Items ${money(i)} · Delivery ${d ? money(d) : 'free'}`, invoice: 'GST invoice', returnBtn: 'Return / wrong part', returnTitle: 'Return a part', reasons: { wrong_fit: 'Does not fit my vehicle', damaged: 'Arrived damaged', not_as_described: 'Not as described', not_needed: 'No longer needed (10% fee)' },
       retQty: 'How many', retNote: 'Tell us what happened', retSend: 'Send request', retSent: 'Request sent.', retStatus: { requested: 'Return: waiting for reply', approved: 'Return approved: send the part back', rejected: 'Return declined', received: 'Part received: refund pending', refunded: 'Refunded' }, retWindow: (d) => `within ${d} days of delivery`,
-      stockTitle: 'Stock', storesTitle: 'My stores', workingIn: 'Working in', mainStore: 'Main store', addStore: 'Add a store', storeName: 'Store name', storeCity: 'City', storeAddedLoc: 'The new store uses your current location, so add it while you are at that store.', storeAdded: 'Store added', stockFor: (n) => `Stock at ${n}`, stockLedger: 'Stock history', ledgerEmpty: 'No changes yet.', ledgerWhy: { count: 'Count', untrack: 'Stopped tracking', sale: 'Sale', transfer: 'Sent to another store', cancel: 'Cancelled, back', return: 'Returned', rollback: 'Put back' }, fromStore: (n) => `bring from ${n}`, arriveAt: 'To confirm, switch to “{s}” above.', partsArrived: 'Parts have arrived', waitTransfer: 'Pack after the parts from your other store arrive', moreItems: (n) => `+ ${n} more`, cartProblem: 'No single store has all of these. Remove them or order them separately:', pickLine: 'Which part are you returning?', otherState: 'A store in another state needs its own GST registration. Check with your CA first.', stockHelp: 'One line per part: code, quantity (e.g. CI-40-9751, 12). Leave the quantity empty to stop tracking.', searchParts: 'Search — code or name', lowStock: 'Low', stockUnits: 'Units in stock', stockParts: 'Parts tracked', stockEmpty: 'Nothing tracked yet — speak or type below to add parts.', stockManual: 'Change by typing', speakPart: 'Speak: “add 12 batteries” or “2 filters less”', speak: 'Speak', listening: 'Listening…', speakBad: 'Did not catch that — type it below instead.', speakMatchQ: 'The right part? Please confirm', actAdd: 'Add (+)', actRemove: 'Remove (−)', actSet: 'Set to', stockQty: 'Qty', confirmChange: 'Confirm & save', noMatch: 'No part matched — add it via “Change by typing” below.', nowHas: 'In stock now', willBe: 'After saving', recentAct: 'Recent activity on this part', noRecent: 'Nothing recent', untracked: 'Not tracked yet', stockSave: 'Save stock', stockSaved: (n) => `${n} parts saved`, returnsTitle: 'Return requests', approve: 'Approve', rejectBtn: 'Decline', gotBack: 'Part received', resell: 'Can it be resold?', refundRetry: 'Last refund did not finish ({n} already returned).', retryRefund: 'Retry refund', refundBtn: 'Refund', returnsTab: 'Returns', retRate: 'Return rate', wrongFitTitle: 'Most wrong-fit returns', gstin: 'GSTIN (if you have one)', refRef: 'Refund reference (cash / UPI)', rejNote: 'Why are you declining?',
+      stockTitle: 'Stock', storesTitle: 'My stores', workingIn: 'Working in', mainStore: 'Main store', addStore: 'Add a store', storeName: 'Store name', storeCity: 'City', storeAddedLoc: 'The new store uses your current location, so add it while you are at that store.', storeAdded: 'Store added', stockFor: (n) => `Stock at ${n}`, stockLedger: 'Stock history', ledgerEmpty: 'No changes yet.', ledgerWhy: { count: 'Count', untrack: 'Stopped tracking', sale: 'Sale', transfer: 'Sent to another store', cancel: 'Cancelled, back', return: 'Returned', rollback: 'Put back' }, fromStore: (n) => `bring from ${n}`, arriveAt: 'To confirm, switch to “{s}” above.', partsArrived: 'Parts have arrived', waitTransfer: 'Pack after the parts from your other store arrive', moreItems: (n) => `+ ${n} more`, cartProblem: 'No single store has all of these. Remove them or order them separately:', pickLine: 'Which part are you returning?', otherState: 'A store in another state needs its own GST registration. Check with your CA first.', stockHelp: 'One line per part: code, quantity (e.g. CI-40-9751, 12). Leave the quantity empty to stop tracking.', searchParts: 'Search — code or name', lowStock: 'Low', stockUnits: 'Units in stock', stockParts: 'Parts tracked', stockEmpty: 'Nothing tracked yet — speak or type below to add parts.', stockManual: 'Change by typing', speakPart: 'Speak: “add 12 batteries” or “2 filters less”', speak: 'Speak', listening: 'Listening…', speakBad: 'Did not catch that — type it below instead.', speakMatchQ: 'The right part? Please confirm', actAdd: 'Add (+)', actRemove: 'Remove (−)', actSet: 'Set to', stockQty: 'Qty', confirmChange: 'Confirm & save', changeN: (n) => `Change ${n}`, confirmAll: (n) => `Confirm & save ${n} changes`, customPart: 'new part', newPartName: 'Name of the new part', noMatch: 'No part matched — add it via “Change by typing” below.', nowHas: 'In stock now', willBe: 'After saving', recentAct: 'Recent activity on this part', noRecent: 'Nothing recent', untracked: 'Not tracked yet', stockSave: 'Save stock', stockSaved: (n) => `${n} parts saved`, returnsTitle: 'Return requests', approve: 'Approve', rejectBtn: 'Decline', gotBack: 'Part received', resell: 'Can it be resold?', refundRetry: 'Last refund did not finish ({n} already returned).', retryRefund: 'Retry refund', refundBtn: 'Refund', returnsTab: 'Returns', retRate: 'Return rate', wrongFitTitle: 'Most wrong-fit returns', gstin: 'GSTIN (if you have one)', refRef: 'Refund reference (cash / UPI)', rejNote: 'Why are you declining?',
       callMech: 'Call a mechanic', partsOrders: 'Parts orders', staffOnly: 'This section is for staff.', estimate: 'Estimate',
     },
   };
@@ -1301,60 +1301,83 @@
   }
 
   // ---------------------------------------------------------------- voice stock ----
-  // Speak a change ("बैटरी 12 जोड़ो", "2 filters kam") → match against known parts → confirm with
-  // recent activity shown (double-count guard) → save. Typing works the same way as a fallback.
+  // Speak one or more changes ("बैटरी 12 जोड़ो, 2 फ़िल्टर कम करो") → LLM parses every part in the
+  // utterance (regex fallback) → confirm each change with recent activity shown (double-count
+  // guard) → save all in one shot. Unknown parts can be confirmed as new (custom) parts.
   function speakStock(box, refresh) {
     if (!box) return;
-    let m = null;       // last /api/shop/stock/match result
-    let pick = null;    // chosen candidate { code, name }
-    let act = 'add';    // 'add' | 'remove' | 'set'
-    let qty = 1;
-    let last = null;    // /api/shop/stock/last for the chosen part
+    let m = null;    // last /api/shop/stock/match result
+    let ops = [];    // one entry per change: { action, qty, candidates, pick, name, last, lastLoading }
     let busy = false;
 
-    const newQty = () => {
-      const cur = last && last.current != null ? last.current : 0;
-      return act === 'set' ? qty : act === 'remove' ? Math.max(0, cur - qty) : cur + qty;
+    const newQty = (o) => {
+      const cur = o.last && o.last.current != null ? o.last.current : 0;
+      return o.action === 'set' ? o.qty : o.action === 'remove' ? Math.max(0, cur - o.qty) : cur + o.qty;
+    };
+
+    const lastHtml = (o) => {
+      const cur = o.last && o.last.current != null ? o.last.current : null;
+      const why = tt('ledgerWhy');
+      const os = tt('orderStatus') || {};
+      const rows = [`<div class="ss-now"><span>${esc(tt('nowHas'))}</span><b>${cur == null ? esc(tt('untracked')) : cur}</b></div>
+        <div class="ss-now"><span>${esc(tt('willBe'))}</span><b class="ss-new ${o.action === 'remove' ? 'due' : 'ok'}">${newQty(o)}</b></div>`];
+      const acts = [];
+      if (o.last.orders.length) acts.push(`<p class="muted small" style="margin:6px 0 2px">${esc(tt('recentAct'))}</p><ul class="plain ledger">${o.last.orders.map((x) => `<li><span>${esc(x.id)} · ${esc(os[x.status] || x.status)} · qty ${x.qty} · ${esc(ago(x.at))}</span></li>`).join('')}</ul>`);
+      if (o.last.ledger.length) acts.push(`<ul class="plain ledger">${o.last.ledger.map((e) => `<li><span>${esc((why[e.reason] || e.reason))}${e.orderId ? ' · ' + esc(e.orderId) : ''} · ${esc(ago(e.at))}</span><b class="${e.delta < 0 ? 'due' : 'ok'}">${e.delta > 0 ? '+' : ''}${e.delta}${e.after != null ? ` <small class="muted">→ ${e.after}</small>` : ''}</b></li>`).join('')}</ul>`);
+      rows.push(acts.length ? acts.join('') : `<p class="muted small" style="margin:6px 0 0">${esc(tt('noRecent'))}</p>`);
+      return rows.join('');
+    };
+
+    const opHtml = (o, i) => {
+      const acts = [['add', tt('actAdd')], ['remove', tt('actRemove')], ['set', tt('actSet')]];
+      const head = ops.length > 1 ? `<p class="muted small ss-op-head">${esc(tt('changeN', i + 1))}</p>` : '';
+      const chips = o.candidates.map((x) => `<button type="button" class="chip ${o.pick && o.pick.code === x.code ? 'on' : ''} ${x.source === 'custom' ? 'chip-new' : ''}" data-ss="${i}" data-code="${esc(x.code)}">${esc(String(x.name).slice(0, 48))}${x.source === 'custom' ? ` <small class="muted">· ${esc(tt('customPart'))}</small>` : ''} <small class="muted">${esc(x.code)}</small></button>`).join('');
+      const nameIn = o.pick && o.pick.source === 'custom' ? `<label class="field ss-name"><span>${esc(tt('newPartName'))}</span><input id="ssn${i}" type="text" maxlength="40" value="${esc(o.name || '')}" autocomplete="off"></label>` : '';
+      return `<div class="ss-op">${head}${chips ? `<div class="chips">${chips}</div>` : ''}${nameIn}
+        <div class="ss-row">
+          <div class="seg">${acts.map(([k, l]) => `<button type="button" data-ssact="${i}" data-act="${k}" aria-pressed="${o.action === k}">${esc(l)}</button>`).join('')}</div>
+          <label class="field ss-qty"><span>${esc(tt('stockQty'))}</span><input id="ssq${i}" type="number" min="0" max="100000" value="${o.qty}" inputmode="numeric"></label>
+        </div>
+        <div id="ssl${i}" class="ss-last">${o.lastLoading ? '<div class="skel"></div>' : o.last ? lastHtml(o) : ''}</div>
+      </div>`;
     };
 
     const paint = () => {
       const out = $('#ssOut', box); if (!out) return;
       if (!m) { out.innerHTML = ''; return; }
-      if (!m.candidates.length) { out.innerHTML = `<p class="muted small" style="margin:8px 0 0">${esc(tt('noMatch'))}</p>`; return; }
-      const acts = [['add', tt('actAdd')], ['remove', tt('actRemove')], ['set', tt('actSet')]];
-      out.innerHTML = `<p class="muted small" style="margin:10px 0 4px">${esc(tt('speakMatchQ'))}</p>
-        <div class="chips">${m.candidates.map((x) => `<button type="button" class="chip ${pick && pick.code === x.code ? 'on' : ''}" data-code="${esc(x.code)}">${esc(String(x.name).slice(0, 48))} <small class="muted">${esc(x.code)}</small></button>`).join('')}</div>
-        <div class="ss-row">
-          <div class="seg">${acts.map(([k, l]) => `<button type="button" data-act="${k}" aria-pressed="${act === k}">${esc(l)}</button>`).join('')}</div>
-          <label class="field ss-qty"><span>${esc(tt('stockQty'))}</span><input id="ssQty" type="number" min="0" max="100000" value="${qty}" inputmode="numeric"></label>
-        </div>
-        <div id="ssLast" class="ss-last">${last ? lastHtml() : '<div class="skel"></div>'}</div>
-        <div class="btn-row"><button class="btn" type="button" id="ssOk">${ic('check', 18)}${esc(tt('confirmChange'))}</button></div>`;
-      $$('.chip', out).forEach((b) => { b.onclick = () => { pick = m.candidates.find((x) => x.code === b.dataset.code) || null; paint(); loadLast(); }; });
-      $$('.seg button', out).forEach((b) => { b.onclick = () => { act = b.dataset.act; paint(); }; });
-      const qi = $('#ssQty', out); if (qi) qi.oninput = () => { qty = Math.max(0, Math.min(100000, parseInt(qi.value, 10) || 0)); const nl = $('#ssNew', out); if (nl && last) nl.textContent = newQty(); };
+      if (!ops.length) { out.innerHTML = `<p class="muted small" style="margin:8px 0 0">${esc(tt('noMatch'))}</p>`; return; }
+      const ai = m.source === 'llm' ? `<span class="ai-tag">AI</span> ` : '';
+      out.innerHTML = `<p class="muted small" style="margin:10px 0 4px">${ai}${esc(tt('speakMatchQ'))}</p>`
+        + ops.map(opHtml).join('')
+        + `<div class="btn-row"><button class="btn" type="button" id="ssOk">${ic('check', 18)}${esc(ops.length > 1 ? tt('confirmAll', ops.length) : tt('confirmChange'))}</button></div>`;
+      $$('.chip', out).forEach((b) => { b.onclick = () => {
+        const o = ops[+b.dataset.ss]; if (!o) return;
+        o.pick = o.candidates.find((x) => x.code === b.dataset.code) || o.candidates[0] || null;
+        o.name = o.pick && o.pick.source === 'custom' ? (o.pick.name || '') : '';
+        o.last = null; o.lastLoading = false;
+        paint(); if (o.pick) loadLast(o);
+      }; });
+      $$('[data-ssact]', out).forEach((b) => { b.onclick = () => { const o = ops[+b.dataset.ssact]; if (o) { o.action = b.dataset.act; paint(); } }; });
+      ops.forEach((o, i) => {
+        const qi = $(`#ssq${i}`, out);
+        if (qi) qi.oninput = () => {
+          o.qty = Math.max(0, Math.min(100000, parseInt(qi.value, 10) || 0));
+          const nb = $(`#ssl${i} .ss-new`, out); if (nb && o.last) nb.textContent = newQty(o);
+        };
+        const ni = $(`#ssn${i}`, out); if (ni) ni.oninput = () => { o.name = ni.value; };
+      });
       const ok = $('#ssOk', out); if (ok) ok.onclick = save;
     };
 
-    const lastHtml = () => {
-      const cur = last && last.current != null ? last.current : null;
-      const why = tt('ledgerWhy');
-      const os = tt('orderStatus') || {};
-      const rows = [];
-      rows.push(`<div class="ss-now"><span>${esc(tt('nowHas'))}</span><b>${cur == null ? esc(tt('untracked')) : cur}</b></div>
-        <div class="ss-now"><span>${esc(tt('willBe'))}</span><b id="ssNew" class="${act === 'remove' ? 'due' : 'ok'}">${newQty()}</b></div>`);
-      const acts = [];
-      if (last.orders.length) acts.push(`<p class="muted small" style="margin:6px 0 2px">${esc(tt('recentAct'))}</p><ul class="plain ledger">${last.orders.map((o) => `<li><span>${esc(o.id)} · ${esc(os[o.status] || o.status)} · qty ${o.qty} · ${esc(ago(o.at))}</span></li>`).join('')}</ul>`);
-      if (last.ledger.length) acts.push(`<ul class="plain ledger">${last.ledger.map((e) => `<li><span>${esc((why[e.reason] || e.reason))}${e.orderId ? ' · ' + esc(e.orderId) : ''} · ${esc(ago(e.at))}</span><b class="${e.delta < 0 ? 'due' : 'ok'}">${e.delta > 0 ? '+' : ''}${e.delta}${e.after != null ? ` <small class="muted">→ ${e.after}</small>` : ''}</b></li>`).join('')}</ul>`);
-      rows.push(acts.length ? acts.join('') : `<p class="muted small" style="margin:6px 0 0">${esc(tt('noRecent'))}</p>`);
-      return rows.join('');
-    };
-
-    const loadLast = async () => {
-      if (!pick) return;
-      const r = await api('/api/shop/stock/last?code=' + encodeURIComponent(pick.code));
-      if ($('#ssLast')) last = r.ok ? r.data : null; else return;
-      paint();
+    const loadLast = async (o) => {
+      if (!o.pick) return;
+      const i = ops.indexOf(o);
+      o.lastLoading = true;
+      const el = $(`#ssl${i}`, box); if (el) el.innerHTML = '<div class="skel"></div>';
+      const r = await api('/api/shop/stock/last?code=' + encodeURIComponent(o.pick.code));
+      if (!$(`#ssl${i}`, box)) return;
+      o.lastLoading = false; o.last = r.ok ? r.data : null;
+      $(`#ssl${i}`, box).innerHTML = o.last ? lastHtml(o) : '';
     };
 
     const match = async () => {
@@ -1364,19 +1387,36 @@
       const r = await api('/api/shop/stock/match', { text });
       busy = false;
       if (!r.ok) return toast(errText(r));
-      m = r.data; pick = m.candidates[0] || null; act = m.action || 'add'; qty = m.qty || 1;
-      last = null;
+      m = r.data;
+      const list = m.ops && m.ops.length ? m.ops : [{ action: m.action || 'add', qty: m.qty || 1, candidates: m.candidates || [] }];
+      ops = list.map((o) => {
+        const candidates = o.candidates || [];
+        const pick = candidates[0] || null;
+        return { action: o.action || 'add', qty: o.qty || 1, candidates, pick,
+          name: pick && pick.source === 'custom' ? (pick.name || '') : '', last: null, lastLoading: false };
+      });
       paint();
-      if (pick) loadLast();
+      ops.forEach((o) => { if (o.pick) loadLast(o); });
     };
 
     const save = async () => {
-      if (!pick || busy) return;
+      if (busy) return;
+      const rows = [];
+      for (const o of ops) {
+        if (!o.pick) return toast(tt('noMatch'));
+        const row = { code: o.pick.code, qty: newQty(o) };
+        if (o.pick.source === 'custom') {
+          const nm = String(o.name || '').trim();
+          if (!nm) return toast(tt('newPartName'));
+          row.name = nm.slice(0, 40);
+        }
+        rows.push(row);
+      }
       busy = true;
-      const r = await api('/api/shop/stock', { rows: [{ code: pick.code, qty: newQty() }] });
+      const r = await api('/api/shop/stock', { rows });
       busy = false;
       toast(r.ok ? tt('stockSaved', r.data.saved) : errText(r));
-      if (r.ok) { m = null; pick = null; last = null; paint(); if (refresh) refresh(); }
+      if (r.ok) { m = null; ops = []; paint(); if (refresh) refresh(); }
     };
 
     box.innerHTML = `<div class="ss-row">
