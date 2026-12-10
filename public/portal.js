@@ -265,6 +265,8 @@
     if (P.user) P.gone = false;
     afterSignIn(P.user);
     const dot = $('#acctDot'); if (dot) dot.hidden = !P.user;
+    const adminFoot = $('#adminFoot'); if (adminFoot) adminFoot.hidden = !(P.user && P.user.role === 'admin');
+    const adminDot = $('#adminFootDot'); if (adminDot) adminDot.hidden = !(P.user && P.user.role === 'admin');
     return P.user;
   }
 
@@ -563,10 +565,10 @@
     step1();
   }
 
-  /** Used by the voice flows: sign in without leaving the conversation. Resolves to the user or null. */
+  /** Used by the voice flows: sign in without leaving the conversation. Resolves to the user or null. With no role, any signed-in user passes. */
   function ensureLogin(role) {
     return new Promise(async (resolve) => {
-      const ok = (u) => u && (u.role === role || u.role === 'admin' || (role === 'customer' && ['customer', 'mechanic', 'shop'].includes(u.role)));
+      const ok = (u) => u && (!role || u.role === role || u.role === 'admin' || (role === 'customer' && ['customer', 'mechanic', 'shop'].includes(u.role)));
       if (!P.loaded) await loadMe();
       if (P.user) { if (ok(P.user)) return resolve(P.user); toast(tt('needRole', roleName(role))); return resolve(null); }
       const sheet = el(`<div class="sheet login-sheet"><div class="sheet-back"></div><div class="sheet-panel"><div class="sheet-grab"></div><h2>${esc(tt('loginTitle'))}</h2><p class="muted">${esc(tt('loginSub'))}</p><div class="lbox"></div><button class="btn ghost" type="button">${esc(tt('close'))}</button></div></div>`);
@@ -581,6 +583,18 @@
   /** Navigate, re-rendering even when the address is already the target. */
   const go = (h) => { if (location.hash === h) handle(h); else location.hash = h; };
   const homeOf = (u) => ({ customer: '#/me', mechanic: '#/work', shop: '#/shop', rider: '#/deliveries', admin: '#/admin', accountant: '#/ledger' }[u.role] || '#/me');
+
+  /** Kick off a voice order from anywhere: home is painted by the legacy UI, so poll until the driver entry exists. */
+  function startVoiceOrder() {
+    if (location.hash) location.hash = '';
+    let tries = 0;
+    const click = () => {
+      const d = $('#roleDriver');
+      if (d) d.click();
+      else if (tries++ < 30) setTimeout(click, 100);
+    };
+    click();
+  }
   const backBtn = () => `<button class="back-btn" data-back type="button" aria-label="${esc(tt('back'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
   document.addEventListener('click', (e) => {
     const b = e.target && e.target.closest && e.target.closest('[data-back]');
@@ -603,8 +617,9 @@
     if (!P.loaded) await loadMe();
     if (!P.user) { renderLogin(here, roles && roles[0]); return null; }
     if (roles && !roles.includes(P.user.role) && P.user.role !== 'admin') {
-      page(`<h1>${esc(roleName(roles[0]))}</h1><p class="card">${esc(tt('needRole', roles.map(roleName).join(', ')))}</p><button class="btn ghost" id="toHome" type="button">${esc(tt('back'))}</button>`);
+      page(`<h1>${esc(roleName(roles[0]))}</h1><p class="card">${esc(tt('needRole', roles.map(roleName).join(', ')))}</p><div class="btn-row"><button class="btn ghost" id="toHome" type="button">${esc(tt('back'))}</button><button class="btn" id="toSwitch" type="button">${esc(tt('logout'))}</button></div>`);
       $('#toHome').onclick = () => { location.hash = homeOf(P.user); };
+      $('#toSwitch').onclick = async () => { await api('/api/auth/logout', {}); P.user = null; Track.stop(); const dot = $('#acctDot'); if (dot) dot.hidden = true; location.hash = ''; renderLogin(here, roles && roles[0]); };
       return null;
     }
     return P.user;
@@ -739,7 +754,7 @@
         <form class="row2 form" id="vf"><input name="model" placeholder="${esc(tt('model'))}" maxlength="40" required><input name="reg" placeholder="${esc(tt('reg'))}" maxlength="15"><button class="btn small" type="submit">${esc(tt('addVehicle'))}</button></form>
         <div class="btn-row"><button class="btn ghost small" id="logout" type="button">${esc(tt('logout'))}</button><button class="link-btn danger" id="delAcct" type="button">${esc(tt('deleteAccount'))}</button></div>
       </details>`);
-    $$('[data-go]', root).forEach((b) => { b.onclick = () => { if (b.dataset.go === '#voice') { location.hash = ''; setTimeout(() => { const d = $('#roleDriver'); if (d) d.click(); }, 120); } else location.hash = b.dataset.go; }; });
+    $$('[data-go]', root).forEach((b) => { b.onclick = () => { if (b.dataset.go === '#voice') { startVoiceOrder(); } else location.hash = b.dataset.go; }; });
     bindProfileForms(u);
     const [jobs, orders] = await Promise.all([api('/api/jobs/mine'), api('/api/orders/mine')]);
     const items = [
@@ -1048,7 +1063,7 @@
     const u = await guard(['customer', 'mechanic', 'shop'], '#/orders');
     if (!u) return;
     page(`<div class="page-head"><h1>${esc(tt('myOrders'))}</h1><button class="btn small" id="newOrder" type="button">${ic('plus', 16)}${esc(tt('orderNew'))}</button></div><div id="olist" class="stack">${skeleton(2)}</div>`);
-    $('#newOrder').onclick = () => { location.hash = ''; setTimeout(() => { const d = $('#roleDriver'); if (d) d.click(); }, 120); };
+    $('#newOrder').onclick = () => startVoiceOrder();
     const load = async () => {
       const r = await api('/api/orders/mine');
       const box = $('#olist'); if (!box) return;
