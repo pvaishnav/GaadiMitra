@@ -1325,38 +1325,6 @@
     return mechanicFlow();
   }
 
-  // --------------------------------------------------------------- admin ----
-  async function renderAdmin() {
-    S.epoch++; ui.dock(false);
-    let r = await api('/api/admin');
-    if (r.status === 401) {
-      const pin = window.prompt('Admin PIN');
-      if (pin) { sessionStorage.setItem('gm_pin', pin); r = await api('/api/admin'); }
-    }
-    if (r.data && r.data.error === 'admin_disabled') { setStage('<h1>Admin</h1><p class="lede">The admin page is switched off. Set ADMIN_PIN on the server to turn it on.</p>'); return; }
-    if (!r.ok) { setStage('<h1>Admin</h1><p class="lede">Could not load data (PIN needed or server unreachable).</p>'); return; }
-    const d = r.data;
-    const table = (rows, cols, del) => rows.length
-      ? `<div class="table-wrap"><table><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}${del ? '<th></th>' : ''}</tr>${rows.map((x) => `<tr>${cols.map((c) => `<td>${esc(x[c])}</td>`).join('')}${del ? `<td><button class="del" type="button" data-t="${del}" data-id="${esc(x.id)}">Delete</button></td>` : ''}</tr>`).join('')}</table></div>`
-      : '<p class="muted">Nothing yet.</p>';
-    setStage(`<h1>Admin</h1><p class="muted">Storage: ${esc(d.storage)}</p>
-      <div class="totals">${Object.entries(d.totals).map(([k, v]) => `<div><b>${v}</b>${esc(k)}</div>`).join('')}</div>
-      <h2>Waitlist by state</h2>${table(Object.entries(d.waitlistByState).map(([state, n]) => ({ state, signups: n })), ['state', 'signups'])}
-      <h2>Was the diagnosis helpful?</h2>${table(d.feedback, ['symptom', 'helpful', 'notHelpful'])}
-      <h2>Waitlist</h2>${table(d.waitlist, ['id', 'state', 'phone', 'partId', 'vehicle'], 'waitlist')}
-      <h2>Orders</h2>${table(d.orders, ['id', 'part', 'qty', 'total', 'vehicle', 'delivery'], 'orders')}
-      <h2>Jobs logged by mechanics</h2>${table(d.jobs, ['id', 'owner', 'vehicle', 'work', 'amount'], 'jobs')}
-      <button class="link-btn" id="adminBack" type="button">← ${esc(t('driver'))} / ${esc(t('mechanic'))}</button>`);
-    $('#adminBack').onclick = () => { location.hash = ''; };
-    document.querySelectorAll('.del').forEach((b) => {
-      b.onclick = async () => {
-        if (!window.confirm('Delete ' + b.dataset.id + '?')) return;
-        await api('/api/admin/delete', { table: b.dataset.t, id: b.dataset.id });
-        renderAdmin();
-      };
-    });
-  }
-
   // ------------------------------------------------------------ settings ----
   function fillSheet() {
     $('#sheetTitle').textContent = t('settings');
@@ -1557,7 +1525,7 @@
       const clip = files.find((f) => f.kind !== 'photo');
       const images = [...(clip ? clip.images : []), ...files.filter((f) => f.kind === 'photo').flatMap((f) => f.images)].slice(0, 6);
       if (text.length < 4 && !clip && !images.length) { status(t('aiNeedInput')); $('#aiText').focus(); return; }
-      const u = window.GMPortal ? await window.GMPortal.ensureLogin('customer') : null;
+      const u = window.GMPortal ? await window.GMPortal.ensureLogin() : null;
       if (!u) { status(t('loginNeeded')); return; }
       busy(true); status(t('aiSending'));
       const r = await api('/api/diagnose-ai', { text, vehicle, lang: S.lang, state: S.state, audio: clip && clip.wav ? clip.wav : undefined, images: images.length ? images : undefined, mediaKind: clip ? clip.kind : (images.length ? 'photo' : undefined) });

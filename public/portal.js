@@ -27,6 +27,7 @@
       pMech: 'मैकेनिक', pMechS: 'पास के काम लें, कमाएं', pGarage: 'गैराज मालिक', pGarageS: 'टीम और ग्राहक संभालें',
       pShop: 'पार्ट दुकान / गोदाम', pShopS: 'ऑर्डर की कीमत, पैकिंग', pRider: 'डिलीवरी राइडर', pRiderS: 'डिलीवरी और कैश',
       roles: { customer: 'ग्राहक', mechanic: 'मैकेनिक', shop: 'पार्ट दुकान', rider: 'राइडर', admin: 'एडमिन', accountant: 'अकाउंटेंट' },
+      appNav: 'मुख्य मेन्यू', tabs: { me: 'होम', orders: 'ऑर्डर', help: 'मैकेनिक', rewards: 'इनाम', work: 'काम', shop: 'दुकान', stock: 'स्टॉक', deliveries: 'डिलीवरी', admin: 'एडमिन', ledger: 'खाते', garage: 'सर्विस बुक' },
       logout: 'लॉग आउट', deleteAccount: 'मेरा खाता हटाएं', deleteConfirm: 'आपका नाम, नंबर और गाड़ियाँ हटा दी जाएंगी। बिल और पेमेंट का रिकॉर्ड बिना नाम के रखा जाएगा। हटाएं?', deleted: 'खाता हट गया।', save: 'सेव करें', saved: 'सेव हो गया', back: 'वापस', cancel: 'रद्द करें', close: 'बंद करें',
       helpTitle: 'मैकेनिक बुलाइए', problem: 'दिक्कत', vehicle: 'गाड़ी', request: 'मैकेनिक भेजिए', findingLoc: 'आपकी लोकेशन ढूंढ रहे हैं…',
       locFound: (m) => `लोकेशन मिल गई (लगभग ${m} मीटर)`, nearby: (n) => `${n} मैकेनिक पास में ऑनलाइन`, noneNearby: 'अभी पास में कोई मैकेनिक ऑनलाइन नहीं है। फिर भी अनुरोध भेजिए, जैसे ही कोई ऑनलाइन होगा उसे दिखेगा।',
@@ -52,11 +53,15 @@
       shopTitle: 'दुकान के ऑर्डर', adminTitle: 'एडमिन', ledgerTitle: 'पेमेंट खाता', users: 'लोग', jobs: 'काम', payments: 'पेमेंट', ratings: 'रेटिंग', overview: 'सारांश',
       approve: 'मंज़ूर करें', approved: 'मंज़ूर', block: 'ब्लॉक', unblock: 'अनब्लॉक', hide: 'छिपाएं', hidden: 'छिपा', resolvePaid: 'पैसा मिला था', resolveVoid: 'पैसा नहीं मिला', reconcile: 'मिलान करें', reconciled: 'मिलान हुआ', csv: 'CSV डाउनलोड',
       vehicles: 'मेरी गाड़ियाँ', addVehicle: 'गाड़ी जोड़ें', model: 'मॉडल', reg: 'नंबर', needRole: (r) => `यह हिस्सा ${r} के लिए है।`, loginFirst: 'पहले लॉग इन कीजिए।',
+      garage: 'सर्विस बुक', garageS: 'सेवा इतिहास, खर्च और रिमाइंडर', sosBtn: 'SOS — तुरंत मैकेनिक', sosConfirm: 'SOS भेजें? पास के सभी मैकेनिकों को आपातकालीन अलर्ट जाएगा।', sosSent: 'SOS भेजा गया! पास के मैकेनिकों को अलर्ट मिल गया।',
+      payUpiTitle: 'सीधा UPI से भुगतान करें', payUpiNote: 'यूपीआई ऐप में भुगतान करने के बाद UTR नंबर भरें।', utr: 'UTR / ट्रांज़ैक्शन नंबर', upiPaid: 'भुगतान दर्ज हुआ — पुष्टि बाकी', upiId: 'UPI ID (जैसे name@upi)',
+      onDuty: 'काम पर (ऑन-ड्यूटी)', onDutySub: 'लाइव लोकेशन भेजते हैं; पास के काम पहले दिखेंगे', openNear: (n) => `${n} काम पास में`,
+      spendAll: 'कुल खर्च', thisMonth: 'इस महीने', lastService: 'पिछली सर्विस', upNext: 'अगली सर्विस', noService: 'अभी कोई सर्विस रिकॉर्ड नहीं।', repairs: 'मरम्मत', partsCount: 'पार्ट्स',
       hello: (n) => `नमस्ते, ${n}`, liveNow: 'अभी चल रहे', voiceDiag: 'बोलकर जांच', voiceDiagS: 'दिक्कत बोलिए, कारण और खर्च जानिए', callMechS: 'पास का मैकेनिक, लाइव ट्रैकिंग', ordersS: 'वेयरहाउस और पास की दुकानों से',
       recent: 'हाल की गतिविधि', profile: 'प्रोफ़ाइल और सेटिंग', min: 'मिनट', arriving: 'पहुँचने में', timeline: 'काम का ब्योरा', billTitle2: 'बिल',
       step: { requested: 'अनुरोध', accepted: 'तय', en_route: 'रास्ते में', arrived: 'पहुँचा', working: 'काम', billed: 'बिल', completed: 'पूरा', cancelled: 'रद्द', released: 'छोड़ा', paid: 'पेमेंट' },
       todayEarn: 'आज की कमाई', todayJobs: 'आज के काम', continueJob: 'काम जारी रखें', view: 'देखें', onlineSub: 'पास के काम आपको मिल रहे हैं', offlineSub: 'काम लेने के लिए ऑनलाइन हों',
-      newOffers: 'नए ऑर्डर', quoteReqs: 'कीमत के अनुरोध', quoteSend: 'कीमत भेजें', pass: 'मना करें', acceptOrder: 'ऑर्डर लें', etaHours: 'कितने घंटे में', timeLeft: 'बचा समय',
+      newOffers: 'नए ऑर्डर', quoteReqs: 'कीमत के अनुरोध', quoteSend: 'कीमत भेजें', pass: 'मना करें', acceptOrder: 'ऑर्डर लें', etaHours: 'कितने घंटे में', timeLeft: 'बचा समय', alertNewOrder: '🔔 नया ऑर्डर: {part} × {qty}',
       storeSetup: 'दुकान की सेटिंग', setLoc: 'दुकान की लोकेशन सेट करें', locSet: 'लोकेशन सेट', deliveryRadius: 'डिलीवरी दूरी (किमी)', warehouse: 'वेयरहाउस', salesToday: 'आज की बिक्री', pendingOffers: 'पैक / भेजना बाकी',
       waitingStore: (n) => `ऑर्डर ${n} को भेजा गया`, waitingQuotes: 'पास की दुकानें कीमत भेज रही हैं', cheapest: 'सबसे सस्ता', fastest: 'सबसे जल्दी', choose: 'चुनें', hoursEta: (h) => `${h} घंटे में`,
       pastOrders: 'पुराने ऑर्डर', off: (p) => `${p}% छूट`, inclGst: (r) => `${r}% GST सहित`, noStore: 'अभी कोई दुकान यह ऑर्डर नहीं ले सकी। थोड़ी देर बाद फिर कोशिश कीजिए।', orderNew: 'नया ऑर्डर',
@@ -82,7 +87,7 @@
       emiBtn: 'EMI / बाद में चुकाएं', emiTitle: 'EMI या बाद में भुगतान', noCost: 'नो-कॉस्ट EMI', months: 'महीने', perMonth2: '/माह', aprIs: 'ब्याज दर (APR)', kfs: 'Key Fact Statement देखें', lenderIs: 'ऋण देने वाला', applyBtn: 'आवेदन करें', emiTotal: 'कुल चुकाना', emiNoExtra: 'कोई अतिरिक्त ब्याज नहीं', emiDone: 'मंज़ूर हो गया। भुगतान दर्ज।', emiRejected: 'इस बार मंज़ूर नहीं हुआ। आप ऑनलाइन या नकद दे सकते हैं।', emiPending: 'आवेदन भेजा गया। लेंडर के जवाब का इंतज़ार।', emiNote: 'पैसा आप लेंडर को सीधे चुकाते हैं, Gaadi Mitra को नहीं।', creditCost: 'EMI सब्सिडी खर्च', creditVol: 'EMI से भुगतान',
       itemsLine: (i, d) => `सामान ${money(i)} · डिलीवरी ${d ? money(d) : 'मुफ़्त'}`, invoice: 'GST इनवॉइस', returnBtn: 'वापसी / गलत पार्ट', returnTitle: 'पार्ट वापस करें', reasons: { wrong_fit: 'गाड़ी में फिट नहीं हुआ', damaged: 'टूटा / खराब आया', not_as_described: 'जैसा बताया वैसा नहीं', not_needed: 'ज़रूरत नहीं रही (10% कटौती)' },
       retQty: 'कितने नग', retNote: 'बताइए क्या हुआ', retSend: 'अनुरोध भेजें', retSent: 'अनुरोध भेज दिया।', retStatus: { requested: 'वापसी: जवाब बाकी', approved: 'वापसी मंज़ूर: पार्ट लौटाइए', rejected: 'वापसी नामंज़ूर', received: 'पार्ट मिला: रिफ़ंड बाकी', refunded: 'रिफ़ंड हो गया' }, retWindow: (d) => `डिलीवरी के ${d} दिन के अंदर`,
-      stockTitle: 'स्टॉक', storesTitle: 'मेरी दुकानें', workingIn: 'अभी इस दुकान में', mainStore: 'मुख्य दुकान', addStore: 'नई दुकान जोड़ें', storeName: 'दुकान का नाम', storeCity: 'शहर', storeAddedLoc: 'नई दुकान की लोकेशन आपकी अभी की लोकेशन होगी — दुकान पर खड़े होकर जोड़ें।', storeAdded: 'दुकान जुड़ गई', stockFor: (n) => `${n} का स्टॉक`, stockLedger: 'स्टॉक का हिसाब', ledgerEmpty: 'अभी कोई बदलाव नहीं।', ledgerWhy: { count: 'गिनती', untrack: 'ट्रैक बंद', sale: 'बिक्री', transfer: 'दूसरी दुकान को भेजा', cancel: 'रद्द, वापस', return: 'वापसी', rollback: 'वापस रखा' }, fromStore: (n) => `${n} से मँगाना है`, arriveAt: 'पुष्टि के लिए ऊपर “{s}” दुकान चुनिए।', partsArrived: 'पार्ट आ गए', waitTransfer: 'दूसरी दुकान से पार्ट आने के बाद पैक करें', moreItems: (n) => `+ ${n} और`, cartProblem: 'ये पार्ट किसी एक दुकान के पास पूरे नहीं हैं। इन्हें हटाएँ या अलग से ऑर्डर करें:', pickLine: 'कौन-सा पार्ट वापस करना है?', otherState: 'दूसरे राज्य की दुकान के लिए अलग GST रजिस्ट्रेशन चाहिए — अपने CA से पूछें।', stockHelp: 'हर लाइन: कोड, संख्या (जैसे CI-40-9751, 12)। संख्या खाली छोड़ें तो ट्रैक नहीं होगा।', stockSave: 'स्टॉक सेव करें', stockSaved: (n) => `${n} पार्ट सेव`, returnsTitle: 'वापसी के अनुरोध', approve: 'मंज़ूर', rejectBtn: 'नामंज़ूर', gotBack: 'पार्ट वापस मिला', resell: 'दोबारा बिक सकता है?', refundRetry: 'पिछला रिफ़ंड अधूरा रहा ({n} लौट चुके)।', retryRefund: 'फिर से रिफ़ंड करें', refundBtn: 'रिफ़ंड करें', returnsTab: 'वापसी', retRate: 'वापसी दर', wrongFitTitle: 'सबसे ज़्यादा गलत-फिट', gstin: 'GSTIN (अगर है)', refRef: 'रिफ़ंड का रेफरेंस (नकद / UPI)', rejNote: 'नामंज़ूर करने की वजह',
+      stockTitle: 'स्टॉक', storesTitle: 'मेरी दुकानें', workingIn: 'अभी इस दुकान में', mainStore: 'मुख्य दुकान', addStore: 'नई दुकान जोड़ें', storeName: 'दुकान का नाम', storeCity: 'शहर', storeAddedLoc: 'नई दुकान की लोकेशन आपकी अभी की लोकेशन होगी — दुकान पर खड़े होकर जोड़ें।', storeAdded: 'दुकान जुड़ गई', stockFor: (n) => `${n} का स्टॉक`, stockLedger: 'स्टॉक का हिसाब', ledgerEmpty: 'अभी कोई बदलाव नहीं।', ledgerWhy: { count: 'गिनती', untrack: 'ट्रैक बंद', sale: 'बिक्री', transfer: 'दूसरी दुकान को भेजा', cancel: 'रद्द, वापस', return: 'वापसी', rollback: 'वापस रखा' }, fromStore: (n) => `${n} से मँगाना है`, arriveAt: 'पुष्टि के लिए ऊपर “{s}” दुकान चुनिए।', partsArrived: 'पार्ट आ गए', waitTransfer: 'दूसरी दुकान से पार्ट आने के बाद पैक करें', moreItems: (n) => `+ ${n} और`, cartProblem: 'ये पार्ट किसी एक दुकान के पास पूरे नहीं हैं। इन्हें हटाएँ या अलग से ऑर्डर करें:', pickLine: 'कौन-सा पार्ट वापस करना है?', otherState: 'दूसरे राज्य की दुकान के लिए अलग GST रजिस्ट्रेशन चाहिए — अपने CA से पूछें।', stockHelp: 'हर लाइन: कोड, संख्या (जैसे CI-40-9751, 12)। संख्या खाली छोड़ें तो ट्रैक नहीं होगा।', searchParts: 'खोजें — कोड या नाम', lowStock: 'कम है', stockUnits: 'यूनिट स्टॉक में', stockParts: 'पार्ट ट्रैक में', stockEmpty: 'कोई पार्ट ट्रैक नहीं है — नीचे बोलकर या टाइप करके जोड़ें।', stockManual: 'टाइप करके बदलाव', speakPart: 'बोलें: \"बत्तरी 12 जोड़ो\" या \"फिल्टर 2 कम\"', speak: 'बोलें', listening: 'सुन रहे हैं…', speakBad: 'आवाज़ नहीं आई — नीचे टाइप कीजिए।', speakMatchQ: 'यह सही पार्ट है? पुष्टि कीजिए', actAdd: 'जोड़ें (+)', actRemove: 'घटाएँ (−)', actSet: 'नई संख्या', stockQty: 'संख्या', confirmChange: 'पुष्टि करें और सेव करें', changeN: (n) => `बदलाव ${n}`, confirmAll: (n) => `${n} बदलाव पुष्टि करें और सेव करें`, customPart: 'नया पार्ट', newPartName: 'नए पार्ट का नाम', noMatch: 'कोई पार्ट नहीं मिला — नीचे \"टाइप करके बदलाव\" से जोड़ें।', nowHas: 'अभी स्टॉक में', willBe: 'सेव होने पर', recentAct: 'हाल में इस पार्ट पर', noRecent: 'कोई हाल की हलचल नहीं', untracked: 'अभी ट्रैक नहीं है', stockSave: 'स्टॉक सेव करें', stockSaved: (n) => `${n} पार्ट सेव`, returnsTitle: 'वापसी के अनुरोध', approve: 'मंज़ूर', rejectBtn: 'नामंज़ूर', gotBack: 'पार्ट वापस मिला', resell: 'दोबारा बिक सकता है?', refundRetry: 'पिछला रिफ़ंड अधूरा रहा ({n} लौट चुके)।', retryRefund: 'फिर से रिफ़ंड करें', refundBtn: 'रिफ़ंड करें', returnsTab: 'वापसी', retRate: 'वापसी दर', wrongFitTitle: 'सबसे ज़्यादा गलत-फिट', gstin: 'GSTIN (अगर है)', refRef: 'रिफ़ंड का रेफरेंस (नकद / UPI)', rejNote: 'नामंज़ूर करने की वजह',
       callMech: 'मैकेनिक बुलाएं', partsOrders: 'पार्ट ऑर्डर', staffOnly: 'यह हिस्सा स्टाफ़ के लिए है।', estimate: 'अंदाज़न खर्च',
     },
     en: {
@@ -92,6 +97,7 @@
       pMech: 'Mechanic', pMechS: 'Take nearby jobs, earn', pGarage: 'Garage owner', pGarageS: 'Your team and customers',
       pShop: 'Parts shop / godown', pShopS: 'Price, pack and dispatch orders', pRider: 'Delivery rider', pRiderS: 'Deliveries and cash',
       roles: { customer: 'Customer', mechanic: 'Mechanic', shop: 'Parts shop', rider: 'Rider', admin: 'Admin', accountant: 'Accountant' },
+      appNav: 'Main menu', tabs: { me: 'Home', orders: 'Orders', help: 'Mechanic', rewards: 'Rewards', work: 'Work', shop: 'Shop', stock: 'Stock', deliveries: 'Deliveries', admin: 'Admin', ledger: 'Ledger', garage: 'Service book' },
       logout: 'Sign out', deleteAccount: 'Delete my account', deleteConfirm: 'Your name, number and vehicles will be removed. Bills and payment records are kept without your name. Delete?', deleted: 'Account deleted.', save: 'Save', saved: 'Saved', back: 'Back', cancel: 'Cancel', close: 'Close',
       helpTitle: 'Call a mechanic', problem: 'Problem', vehicle: 'Vehicle', request: 'Send a mechanic', findingLoc: 'Finding your location…',
       locFound: (m) => `Location found (about ${m} m)`, nearby: (n) => `${n} mechanics online nearby`, noneNearby: 'No mechanic is online nearby right now. Send the request anyway: the next one to come online will see it.',
@@ -117,11 +123,15 @@
       shopTitle: 'Shop orders', adminTitle: 'Admin', ledgerTitle: 'Payments ledger', users: 'People', jobs: 'Jobs', payments: 'Payments', ratings: 'Ratings', overview: 'Overview',
       approve: 'Approve', approved: 'Approved', block: 'Block', unblock: 'Unblock', hide: 'Hide', hidden: 'Hidden', resolvePaid: 'Was paid', resolveVoid: 'Not paid', reconcile: 'Reconcile', reconciled: 'Reconciled', csv: 'Download CSV',
       vehicles: 'My vehicles', addVehicle: 'Add vehicle', model: 'Model', reg: 'Number', needRole: (r) => `This section is for: ${r}.`, loginFirst: 'Please sign in first.',
+      garage: 'Service book', garageS: 'Service history, spend and reminders', sosBtn: 'SOS — mechanic now', sosConfirm: 'Send SOS? All nearby mechanics get an emergency alert.', sosSent: 'SOS sent! Nearby mechanics alerted.',
+      payUpiTitle: 'Pay by direct UPI', payUpiNote: 'After paying in your UPI app, enter the UTR number.', utr: 'UTR / transaction number', upiPaid: 'Payment recorded — awaiting confirmation', upiId: 'UPI ID (e.g. name@upi)',
+      onDuty: 'On duty', onDutySub: 'Sends live location; nearby jobs come to you first', openNear: (n) => `${n} open jobs nearby`,
+      spendAll: 'Total spend', thisMonth: 'This month', lastService: 'Last service', upNext: 'Up next', noService: 'No service records yet.', repairs: 'Repairs', partsCount: 'Parts',
       hello: (n) => `Hello, ${n}`, liveNow: 'live now', voiceDiag: 'Voice check-up', voiceDiagS: 'Say the problem, get the cause and cost', callMechS: 'Nearby mechanic, live tracking', ordersS: 'From the warehouse and nearby stores',
       recent: 'Recent activity', profile: 'Profile and settings', min: 'min', arriving: 'Arriving in', timeline: 'Job timeline', billTitle2: 'Bill',
       step: { requested: 'Requested', accepted: 'Assigned', en_route: 'On the way', arrived: 'Arrived', working: 'Working', billed: 'Bill', completed: 'Done', cancelled: 'Cancelled', released: 'Released', paid: 'Paid' },
       todayEarn: "Today's earnings", todayJobs: 'Jobs today', continueJob: 'Continue job', view: 'View', onlineSub: 'Nearby jobs are coming to you', offlineSub: 'Go online to get jobs',
-      newOffers: 'New orders', quoteReqs: 'Quote requests', quoteSend: 'Send quote', pass: 'Pass', acceptOrder: 'Accept order', etaHours: 'Delivery in (hours)', timeLeft: 'Time left',
+      newOffers: 'New orders', quoteReqs: 'Quote requests', quoteSend: 'Send quote', pass: 'Pass', acceptOrder: 'Accept order', etaHours: 'Delivery in (hours)', timeLeft: 'Time left', alertNewOrder: '🔔 New order: {part} × {qty}',
       storeSetup: 'Store settings', setLoc: 'Set store location', locSet: 'Location set', deliveryRadius: 'Delivery radius (km)', warehouse: 'Warehouse', salesToday: "Today's sales", pendingOffers: 'To pack or dispatch',
       waitingStore: (n) => `Order sent to ${n}`, waitingQuotes: 'Nearby stores are sending prices', cheapest: 'Cheapest', fastest: 'Fastest', choose: 'Choose', hoursEta: (h) => `in ${h} h`,
       pastOrders: 'Past orders', off: (p) => `${p}% off`, inclGst: (r) => `incl. ${r}% GST`, noStore: 'No store could take this order right now. Please try again shortly.', orderNew: 'New order',
@@ -147,7 +157,7 @@
       emiBtn: 'EMI / Pay later', emiTitle: 'EMI or pay later', noCost: 'No-cost EMI', months: 'months', perMonth2: '/month', aprIs: 'Interest rate (APR)', kfs: 'Read the Key Fact Statement', lenderIs: 'Lender', applyBtn: 'Apply', emiTotal: 'You repay in total', emiNoExtra: 'No extra interest', emiDone: 'Approved. Payment recorded.', emiRejected: 'Not approved this time. You can still pay online or in cash.', emiPending: 'Application sent. Waiting for the lender.', emiNote: 'You repay the lender directly, not Gaadi Mitra.', creditCost: 'No-cost EMI subsidy', creditVol: 'Paid by EMI',
       itemsLine: (i, d) => `Items ${money(i)} · Delivery ${d ? money(d) : 'free'}`, invoice: 'GST invoice', returnBtn: 'Return / wrong part', returnTitle: 'Return a part', reasons: { wrong_fit: 'Does not fit my vehicle', damaged: 'Arrived damaged', not_as_described: 'Not as described', not_needed: 'No longer needed (10% fee)' },
       retQty: 'How many', retNote: 'Tell us what happened', retSend: 'Send request', retSent: 'Request sent.', retStatus: { requested: 'Return: waiting for reply', approved: 'Return approved: send the part back', rejected: 'Return declined', received: 'Part received: refund pending', refunded: 'Refunded' }, retWindow: (d) => `within ${d} days of delivery`,
-      stockTitle: 'Stock', storesTitle: 'My stores', workingIn: 'Working in', mainStore: 'Main store', addStore: 'Add a store', storeName: 'Store name', storeCity: 'City', storeAddedLoc: 'The new store uses your current location, so add it while you are at that store.', storeAdded: 'Store added', stockFor: (n) => `Stock at ${n}`, stockLedger: 'Stock history', ledgerEmpty: 'No changes yet.', ledgerWhy: { count: 'Count', untrack: 'Stopped tracking', sale: 'Sale', transfer: 'Sent to another store', cancel: 'Cancelled, back', return: 'Returned', rollback: 'Put back' }, fromStore: (n) => `bring from ${n}`, arriveAt: 'To confirm, switch to “{s}” above.', partsArrived: 'Parts have arrived', waitTransfer: 'Pack after the parts from your other store arrive', moreItems: (n) => `+ ${n} more`, cartProblem: 'No single store has all of these. Remove them or order them separately:', pickLine: 'Which part are you returning?', otherState: 'A store in another state needs its own GST registration. Check with your CA first.', stockHelp: 'One line per part: code, quantity (e.g. CI-40-9751, 12). Leave the quantity empty to stop tracking.', stockSave: 'Save stock', stockSaved: (n) => `${n} parts saved`, returnsTitle: 'Return requests', approve: 'Approve', rejectBtn: 'Decline', gotBack: 'Part received', resell: 'Can it be resold?', refundRetry: 'Last refund did not finish ({n} already returned).', retryRefund: 'Retry refund', refundBtn: 'Refund', returnsTab: 'Returns', retRate: 'Return rate', wrongFitTitle: 'Most wrong-fit returns', gstin: 'GSTIN (if you have one)', refRef: 'Refund reference (cash / UPI)', rejNote: 'Why are you declining?',
+      stockTitle: 'Stock', storesTitle: 'My stores', workingIn: 'Working in', mainStore: 'Main store', addStore: 'Add a store', storeName: 'Store name', storeCity: 'City', storeAddedLoc: 'The new store uses your current location, so add it while you are at that store.', storeAdded: 'Store added', stockFor: (n) => `Stock at ${n}`, stockLedger: 'Stock history', ledgerEmpty: 'No changes yet.', ledgerWhy: { count: 'Count', untrack: 'Stopped tracking', sale: 'Sale', transfer: 'Sent to another store', cancel: 'Cancelled, back', return: 'Returned', rollback: 'Put back' }, fromStore: (n) => `bring from ${n}`, arriveAt: 'To confirm, switch to “{s}” above.', partsArrived: 'Parts have arrived', waitTransfer: 'Pack after the parts from your other store arrive', moreItems: (n) => `+ ${n} more`, cartProblem: 'No single store has all of these. Remove them or order them separately:', pickLine: 'Which part are you returning?', otherState: 'A store in another state needs its own GST registration. Check with your CA first.', stockHelp: 'One line per part: code, quantity (e.g. CI-40-9751, 12). Leave the quantity empty to stop tracking.', searchParts: 'Search — code or name', lowStock: 'Low', stockUnits: 'Units in stock', stockParts: 'Parts tracked', stockEmpty: 'Nothing tracked yet — speak or type below to add parts.', stockManual: 'Change by typing', speakPart: 'Speak: “add 12 batteries” or “2 filters less”', speak: 'Speak', listening: 'Listening…', speakBad: 'Did not catch that — type it below instead.', speakMatchQ: 'The right part? Please confirm', actAdd: 'Add (+)', actRemove: 'Remove (−)', actSet: 'Set to', stockQty: 'Qty', confirmChange: 'Confirm & save', changeN: (n) => `Change ${n}`, confirmAll: (n) => `Confirm & save ${n} changes`, customPart: 'new part', newPartName: 'Name of the new part', noMatch: 'No part matched — add it via “Change by typing” below.', nowHas: 'In stock now', willBe: 'After saving', recentAct: 'Recent activity on this part', noRecent: 'Nothing recent', untracked: 'Not tracked yet', stockSave: 'Save stock', stockSaved: (n) => `${n} parts saved`, returnsTitle: 'Return requests', approve: 'Approve', rejectBtn: 'Decline', gotBack: 'Part received', resell: 'Can it be resold?', refundRetry: 'Last refund did not finish ({n} already returned).', retryRefund: 'Retry refund', refundBtn: 'Refund', returnsTab: 'Returns', retRate: 'Return rate', wrongFitTitle: 'Most wrong-fit returns', gstin: 'GSTIN (if you have one)', refRef: 'Refund reference (cash / UPI)', rejNote: 'Why are you declining?',
       callMech: 'Call a mechanic', partsOrders: 'Parts orders', staffOnly: 'This section is for staff.', estimate: 'Estimate',
     },
   };
@@ -195,9 +205,32 @@
   const roleName = (r) => tt('roles')[r] || r;
   const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
   // While signed out mid-session, only the sign-in screen may paint; late page loads must not cover it.
+  // ------------------------------------------------------------------- tabs ----
+  // One consistent top tab bar per persona so every section is two taps away from anywhere.
+  const TABS = {
+    customer: [['#/me', 'me'], ['#/orders', 'orders'], ['#/help', 'help'], ['#/garage', 'garage'], ['#/rewards', 'rewards']],
+    mechanic: [['#/work', 'work'], ['#/rewards', 'rewards']],
+    shop: [['#/shop', 'shop'], ['#/stock', 'stock'], ['#/rewards', 'rewards']],
+    rider: [['#/deliveries', 'deliveries'], ['#/rewards', 'rewards']],
+    admin: [['#/admin', 'admin'], ['#/ledger', 'ledger'], ['#/rewards', 'rewards']],
+    accountant: [['#/ledger', 'ledger']],
+  };
+  const tabActive = (h) => {
+    const hash = location.hash || '';
+    return hash === h || (h === '#/me' && hash.startsWith('#/job')) || (h === '#/shop' && hash.startsWith('#/stock'));
+  };
+  const ptabs = () => {
+    const u = P.user;
+    if (!u || !TABS[u.role]) return '';
+    return `<nav class="ptabs" aria-label="${esc(tt('appNav'))}">${TABS[u.role].map(([h, k]) => `<a href="${h}" class="${tabActive(h) ? 'on' : ''}" ${tabActive(h) ? 'aria-current="page"' : ''}>${esc(tt('tabs')[k])}</a>`).join('')}</nav>`;
+  };
+
   const page = (html) => {
     if (P.gone && !P.painting) return document.createElement('div');
-    A.setStage(`<div class="portal">${html}</div>`); return $('.portal');
+    A.setStage(`<div class="portal">${html}</div>`);
+    const root = $('.portal');
+    const nav = ptabs(); if (nav) root.insertAdjacentHTML('afterbegin', nav);
+    return root;
   };
   const every = (ms, fn) => { const id = setInterval(fn, ms); P.timers.push(id); return id; };
   const clearTimers = () => { P.timers.forEach(clearInterval); P.timers = []; };
@@ -240,6 +273,8 @@
     if (P.user) P.gone = false;
     afterSignIn(P.user);
     const dot = $('#acctDot'); if (dot) dot.hidden = !P.user;
+    const adminFoot = $('#adminFoot'); if (adminFoot) adminFoot.hidden = !(P.user && P.user.role === 'admin');
+    const adminDot = $('#adminFootDot'); if (adminDot) adminDot.hidden = !(P.user && P.user.role === 'admin');
     return P.user;
   }
 
@@ -451,6 +486,23 @@
     return f;
   }
 
+  // Direct-UPI pay: the customer opens their UPI app with the amount pre-filled (UPI intent deep
+  // link to the partner's saved UPI ID), then records the UTR here so the partner can confirm.
+  function upiForm(contextType, contextId, pay, after) {
+    const intent = `upi://pay?pa=${encodeURIComponent(pay.upi)}&pn=${encodeURIComponent(pay.name)}&am=${pay.amount}&cu=INR`;
+    const f = el(`<form class="card form pay-form"><h3>${esc(tt('payUpiTitle'))} · ${esc(money(pay.amount))}</h3>
+      <a class="btn" href="${intent}">${ic('bolt', 18)}${esc(tt('payUpiTitle'))} — ${esc(pay.name)}</a>
+      <p class="muted small">${esc(tt('payUpiNote'))}</p>
+      <label class="field"><span>${esc(tt('utr'))}</span><input name="utr" maxlength="35" required></label>
+      <button class="btn" type="submit">${esc(tt('record'))}</button></form>`);
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const r = await api('/api/payments/offline', { contextType, contextId, amount: pay.amount, method: 'upi_direct', reference: f.utr.value });
+      toast(r.ok ? tt('upiPaid') : errText(r)); if (r.ok && after) after();
+    };
+    return f;
+  }
+
   // -------------------------------------------------------------- ratings ----
   function ratingForm(contextType, contextId, person, after) {
     const f = el(`<form class="card form rate-form"><h3>${esc(tt('rateTitle', person.name))}</h3>
@@ -538,10 +590,10 @@
     step1();
   }
 
-  /** Used by the voice flows: sign in without leaving the conversation. Resolves to the user or null. */
+  /** Used by the voice flows: sign in without leaving the conversation. Resolves to the user or null. With no role, any signed-in user passes. */
   function ensureLogin(role) {
     return new Promise(async (resolve) => {
-      const ok = (u) => u && (u.role === role || u.role === 'admin' || (role === 'customer' && ['customer', 'mechanic', 'shop'].includes(u.role)));
+      const ok = (u) => u && (!role || u.role === role || u.role === 'admin' || (role === 'customer' && ['customer', 'mechanic', 'shop'].includes(u.role)));
       if (!P.loaded) await loadMe();
       if (P.user) { if (ok(P.user)) return resolve(P.user); toast(tt('needRole', roleName(role))); return resolve(null); }
       const sheet = el(`<div class="sheet login-sheet"><div class="sheet-back"></div><div class="sheet-panel"><div class="sheet-grab"></div><h2>${esc(tt('loginTitle'))}</h2><p class="muted">${esc(tt('loginSub'))}</p><div class="lbox"></div><button class="btn ghost" type="button">${esc(tt('close'))}</button></div></div>`);
@@ -557,6 +609,25 @@
   const go = (h) => { if (location.hash === h) handle(h); else location.hash = h; };
   const homeOf = (u) => ({ customer: '#/me', mechanic: '#/work', shop: '#/shop', rider: '#/deliveries', admin: '#/admin', accountant: '#/ledger' }[u.role] || '#/me');
 
+  /** Kick off a voice order from anywhere: home is painted by the legacy UI, so poll until the driver entry exists. */
+  function startVoiceOrder() {
+    if (location.hash) location.hash = '';
+    let tries = 0;
+    const click = () => {
+      const d = $('#roleDriver');
+      if (d) d.click();
+      else if (tries++ < 30) setTimeout(click, 100);
+    };
+    click();
+  }
+  const backBtn = () => `<button class="back-btn" data-back type="button" aria-label="${esc(tt('back'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest && e.target.closest('[data-back]');
+    if (!b) return;
+    e.preventDefault();
+    if (history.length > 1) history.back(); else location.hash = homeOf(P.user || { role: 'customer' });
+  });
+
   function renderLogin(next, wantRole, partner) {
     const side = partner || isPartnerRole(wantRole);
     P.painting = true;
@@ -571,8 +642,9 @@
     if (!P.loaded) await loadMe();
     if (!P.user) { renderLogin(here, roles && roles[0]); return null; }
     if (roles && !roles.includes(P.user.role) && P.user.role !== 'admin') {
-      page(`<h1>${esc(roleName(roles[0]))}</h1><p class="card">${esc(tt('needRole', roles.map(roleName).join(', ')))}</p><button class="btn ghost" id="toHome" type="button">${esc(tt('back'))}</button>`);
+      page(`<h1>${esc(roleName(roles[0]))}</h1><p class="card">${esc(tt('needRole', roles.map(roleName).join(', ')))}</p><div class="btn-row"><button class="btn ghost" id="toHome" type="button">${esc(tt('back'))}</button><button class="btn" id="toSwitch" type="button">${esc(tt('logout'))}</button></div>`);
       $('#toHome').onclick = () => { location.hash = homeOf(P.user); };
+      $('#toSwitch').onclick = async () => { await api('/api/auth/logout', {}); P.user = null; Track.stop(); const dot = $('#acctDot'); if (dot) dot.hidden = true; location.hash = ''; renderLogin(here, roles && roles[0]); };
       return null;
     }
     return P.user;
@@ -695,6 +767,7 @@
         <button class="action red" data-go="#/help" type="button"><span>${ic('wrench', 26)}</span><b>${esc(tt('callMech'))}</b><small>${esc(tt('callMechS'))}</small></button>
         <button class="action" data-go="#voice" type="button"><span>${ic('speaker', 26)}</span><b>${esc(tt('voiceDiag'))}</b><small>${esc(tt('voiceDiagS'))}</small></button>
         <button class="action" data-go="#/orders" type="button"><span>${ic('box', 26)}</span><b>${esc(tt('partsOrders'))}</b><small>${esc(tt('ordersS'))}</small></button>
+        <button class="action" data-go="#/garage" type="button"><span>${ic('truck', 26)}</span><b>${esc(tt('garage'))}</b><small>${esc(tt('garageS'))}</small></button>
         <button class="action" data-go="#/plans" type="button"><span>${ic('bolt', 26)}</span><b>${esc(tt('plansTitle'))}</b><small>${esc(tt('planNote').split('.')[0])}</small></button>
         <button class="action" data-go="#/rewards" type="button"><span>${ic('share', 26)}</span><b>${esc(tt('refTitle'))}</b><small>${esc(tt('rewards'))}</small></button>
       </div>
@@ -702,12 +775,13 @@
       <section><h2>${esc(tt('recent'))}</h2><div id="hist">${skeleton(3)}</div></section>
       <details class="card more"><summary>${esc(tt('profile'))}</summary>
         <form class="form" id="pf"><label class="field"><span>${esc(tt('yourName'))}</span><input name="name" value="${esc(u.name)}" maxlength="60"></label>
-        <label class="field"><span>${esc(tt('gstin'))}</span><input name="gstin" value="${esc(u.gstin || '')}" maxlength="15" autocapitalize="characters"></label><button class="btn" type="submit">${esc(tt('save'))}</button></form>
+        <label class="field"><span>${esc(tt('gstin'))}</span><input name="gstin" value="${esc(u.gstin || '')}" maxlength="15" autocapitalize="characters"></label>
+        <label class="field"><span>${esc(tt('upiId'))}</span><input name="upi" value="${esc(u.upi || '')}" maxlength="60" placeholder="name@upi" autocapitalize="none"></label><button class="btn" type="submit">${esc(tt('save'))}</button></form>
         <h3>${esc(tt('vehicles'))}</h3><ul class="plain" id="vlist">${u.vehicles.map((v, i) => `<li>${esc(v.model)} ${v.reg ? `· ${esc(v.reg)}` : ''} <button class="link-btn" data-del="${i}" type="button" aria-label="remove">×</button></li>`).join('')}</ul>
         <form class="row2 form" id="vf"><input name="model" placeholder="${esc(tt('model'))}" maxlength="40" required><input name="reg" placeholder="${esc(tt('reg'))}" maxlength="15"><button class="btn small" type="submit">${esc(tt('addVehicle'))}</button></form>
         <div class="btn-row"><button class="btn ghost small" id="logout" type="button">${esc(tt('logout'))}</button><button class="link-btn danger" id="delAcct" type="button">${esc(tt('deleteAccount'))}</button></div>
       </details>`);
-    $$('[data-go]', root).forEach((b) => { b.onclick = () => { if (b.dataset.go === '#voice') { location.hash = ''; setTimeout(() => { const d = $('#roleDriver'); if (d) d.click(); }, 120); } else location.hash = b.dataset.go; }; });
+    $$('[data-go]', root).forEach((b) => { b.onclick = () => { if (b.dataset.go === '#voice') { startVoiceOrder(); } else location.hash = b.dataset.go; }; });
     bindProfileForms(u);
     const [jobs, orders] = await Promise.all([api('/api/jobs/mine'), api('/api/orders/mine')]);
     const items = [
@@ -731,6 +805,7 @@
       const f = e.target; const body = { name: f.name.value };
       if (f.radiusKm) body.radiusKm = parseInt(f.radiusKm.value, 10);
       if (f.gstin) body.gstin = f.gstin.value;
+      if (f.upi) body.upi = f.upi.value;
       const r = await api('/api/me', body); toast(r.ok ? tt('saved') : errText(r)); if (r.ok) P.user = r.data;
     };
     const vf = $('#vf');
@@ -771,6 +846,7 @@
           <label class="field"><span>${esc(tt('vehicle'))}</span><input name="vehicle" maxlength="60" list="vlist2" value="${esc(h.vehicle || vehicles[0] || '')}"><datalist id="vlist2">${[...vehicles, ...A.S.cfg.vehicles.map((v) => v.name)].map((v) => `<option value="${esc(v)}">`).join('')}</datalist></label>
           ${h.estimate ? `<p class="est-line">${esc(tt('estimate'))}: <b>${money(h.estimate.min)} – ${money(h.estimate.max)}</b></p>` : ''}
           <button class="btn big red" type="submit" id="reqBtn" disabled>${ic('wrench', 20)}${esc(tt('request'))}</button>
+          <button class="btn big sos-btn" type="button" id="sosBtn" disabled>${ic('shake', 20)}${esc(tt('sosBtn'))}</button>
           <p class="muted small">${esc(tt('shareConsent'))}</p>
         </form>
       </div></div>`);
@@ -779,6 +855,7 @@
     if (l) {
       $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('locFound', Math.round(l.acc || 0)))}</span>`;
       $('#reqBtn').disabled = false;
+      $('#sosBtn').disabled = false;
       const n = await api(`/api/mechanics/nearby?lat=${l.lat}&lng=${l.lng}`);
       const nearest = n.ok && n.data.mechanics[0];
       drawMap($('#hMap'), { me: l, other: nearest ? nearest.approx : null, otherLabel: nearest ? nearest.name : '', km: nearest && nearest.km, eta: nearest && nearest.eta });
@@ -788,17 +865,22 @@
           : `<p class="warn-line">${esc(tt('noneNearby'))}</p>`;
       }
     } else { $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('geoFail'))}</span>`; $('#nearList').innerHTML = ''; drawMap($('#hMap'), {}); }
-    $('#hf').onsubmit = async (e) => {
-      e.preventDefault();
-      const f = e.target; const loc = P.lastLoc || (await getLoc());
+    const send = async (sos) => {
+      const f = $('#hf'); const loc = P.lastLoc || (await getLoc());
       if (!loc) return;
-      $('#reqBtn').disabled = true;
-      const r = await api('/api/jobs', { problem: f.problem.value, vehicle: f.vehicle.value, symptomId: h.symptomId, light: h.light, estimate: h.estimate, loc });
+      const btn = $(sos ? '#sosBtn' : '#reqBtn'); btn.disabled = true;
+      const r = await api('/api/jobs', { problem: f.problem.value, vehicle: f.vehicle.value, symptomId: h.symptomId, light: h.light, estimate: h.estimate, loc, sos });
       if (r.status === 409 && r.data.jobId) { location.hash = '#/job/' + r.data.jobId; return; }
-      $('#reqBtn').disabled = false;
+      btn.disabled = false;
       if (!r.ok) return toast(errText(r));
+      if (sos) toast(tt('sosSent'));
       P.pendingHelp = null;
       location.hash = '#/job/' + r.data.id;
+    };
+    $('#hf').onsubmit = (e) => { e.preventDefault(); send(false); };
+    $('#sosBtn').onclick = () => {
+      if (!$('#hf').problem.value.trim()) return toast(tt('problem'));
+      if (window.confirm(tt('sosConfirm'))) send(true);
     };
   }
 
@@ -894,6 +976,7 @@
         <div class="bill-total"><span>${esc(tt('paid'))} ${money(j.paidAmount)}</span><b class="${j.due > 0 ? 'due' : ''}">${esc(tt('due'))} ${money(j.due)}</b></div></div>`));
       if (j.due > 0 && j.you === 'customer') {
         if (j.online) { const b = el(`<button class="btn big" type="button">${ic('bolt', 20)}${esc(tt('payOnline'))}</button>`); b.onclick = () => payOnline('job', j.id, refresh); box.appendChild(b); } else box.appendChild(el(`<p class="muted small">${esc(tt('onlineOff'))}</p>`));
+        if (j.payUpi) box.appendChild(upiForm('job', j.id, j.payUpi, refresh));
         if (creditOn(j.due)) { const e = el(`<button class="btn ghost big" type="button">${ic('clock', 20)}${esc(tt('emiBtn'))}</button>`); e.onclick = () => creditSheet('job', j.id, refresh); box.appendChild(e); }
         box.appendChild(el(`<p class="muted small">${esc(tt('payCashNote'))}</p>`));
       }
@@ -930,6 +1013,7 @@
     const root = page(`<div class="greet">${avatar(u, 'lg')}<div><h1>${esc(tt('hello', u.name.split(' ')[0]))}</h1><p class="muted">${esc(tt('pMech'))}${u.rating ? ' · ' + stars(u.rating, u.ratingCount) : ''}</p></div></div>
       ${u.approved ? '' : `<p class="banner">${esc(tt('notApproved'))}</p>`}
       <div class="hero-card" id="onCard"><div><small id="onSub"></small><b id="onTxt"></b></div><button class="switch" id="onBtn" type="button" role="switch"><span></span></button></div>
+      <div class="hero-card" id="bdCard"><div><small id="bdSub">${esc(tt('onDutySub'))}</small><b id="bdTxt">${esc(tt('onDuty'))}</b></div><button class="switch" id="bdBtn" type="button" role="switch" aria-label="${esc(tt('onDuty'))}"><span></span></button></div>
       <div class="kpis">${kpi(tt('todayEarn'), '<span id="earnToday">—</span>')}${kpi(tt('earnings'), '<span id="earn">—</span>')}${kpi(tt('todayJobs'), '<span id="jobsToday">—</span>')}</div>
       <div id="active"></div>
       <section><div class="sec-head"><h2>${esc(tt('requests'))}</h2><span class="live-dot" id="nearLive"></span></div><div class="list" id="near">${skeleton(2)}</div></section>
@@ -939,10 +1023,9 @@
         <label class="field"><span>${esc(tt('custVeh'))}</span><input name="vehicle" maxlength="60"></label>
         <label class="field"><span>${esc(tt('jobProblem'))}</span><input name="problem" maxlength="200" required></label>
         <button class="btn" type="submit">${esc(tt('addBtn'))}</button></form></div></details>
-      <button class="btn" id="toRewards" type="button">${ic('check', 18)}${esc(tt('rewards'))}</button>
       <button class="btn ghost" id="voiceLog" type="button">${ic('speaker', 18)}${esc(tt('voiceLog'))}</button>
       <button class="btn ghost" id="aiAskWork" type="button">${ic('bolt', 18)}${esc(A.t('aiAsk'))}</button>
-      <details class="card more"><summary>${esc(tt('profile'))}</summary><form class="form" id="pf"><label class="field"><span>${esc(tt('yourName'))}</span><input name="name" value="${esc(u.name)}" maxlength="60"></label><label class="field"><span>${esc(tt('radius'))}</span><input name="radiusKm" type="number" min="1" max="100" value="${u.radiusKm}"></label><button class="btn" type="submit">${esc(tt('save'))}</button></form>
+      <details class="card more"><summary>${esc(tt('profile'))}</summary><form class="form" id="pf"><label class="field"><span>${esc(tt('yourName'))}</span><input name="name" value="${esc(u.name)}" maxlength="60"></label><label class="field"><span>${esc(tt('radius'))}</span><input name="radiusKm" type="number" min="1" max="100" value="${u.radiusKm}"></label><label class="field"><span>${esc(tt('upiId'))}</span><input name="upi" value="${esc(u.upi || '')}" maxlength="60" placeholder="name@upi" autocapitalize="none"></label><button class="btn" type="submit">${esc(tt('save'))}</button></form>
         <div class="btn-row"><button class="btn ghost small" id="logout" type="button">${esc(tt('logout'))}</button><button class="link-btn danger" id="delAcct" type="button">${esc(tt('deleteAccount'))}</button></div></details>`);
     bindProfileForms(u);
     let me = u;
@@ -962,7 +1045,29 @@
       const r = await api('/api/mechanic/status', { online: want, ...(l || {}) });
       if (r.ok) { me = r.data; P.user = r.data; paintOnline(); loadLists(); if (me.online) Presence.start(); else Presence.end(); } else toast(errText(r));
     };
-    $('#toRewards').onclick = () => { location.hash = '#/rewards'; };
+    // On-duty beacon: while on, ping live location every 30 s so nearby customers see fresh
+    // positions and SOS/radius alerts keep flowing.
+    const paintBeacon = (openJobs) => {
+      const on = !!P.beacon;
+      $('#bdTxt').textContent = on ? tt('openNear', openJobs || 0) : tt('onDuty');
+      $('#bdBtn').setAttribute('aria-checked', String(on));
+      $('#bdBtn').classList.toggle('on', on);
+      $('#bdCard').classList.toggle('on', on);
+    };
+    const beaconPing = async () => {
+      const l = await getLoc(); if (!l) return null;
+      const r = await api('/api/mechanic/beacon', l);
+      if (r.ok) paintBeacon(r.data.openJobs);
+      return r.ok ? r.data : null;
+    };
+    paintBeacon(0);
+    $('#bdBtn').onclick = async () => {
+      if (P.beacon) { P.beacon = false; paintBeacon(0); return; }
+      const r = await beaconPing();
+      if (!r) return toast(tt('geoFail'));
+      P.beacon = true; paintBeacon(r.openJobs);
+    };
+    every(30000, async () => { if (P.beacon) await beaconPing(); });
     $('#walkIn').ontoggle = async (e) => {
       if (!e.target.open || $('#custHint').textContent) return;
       const x = await api('/api/rewards'); if (x.ok) $('#custHint').textContent = tt('custHint', x.data.incentives.own, x.data.incentives.onboardBonus);
@@ -1012,13 +1117,44 @@
     every(60000, async () => { if (me.online) { const l = await getLoc(); if (l) { const r = await api('/api/mechanic/status', { online: true, ...l }); if (r.ok) me = r.data; } } });
   }
 
+  // ---------------------------------------------------- vehicle service book ----
+  async function renderGarage() {
+    const u = await guard(['customer'], '#/garage');
+    if (!u) return;
+    page(`<div class="page-head"><h1>${esc(tt('garage'))}</h1></div><p class="muted small">${esc(tt('garageS'))}</p>
+      <div class="kpis" id="gKpis">${skeleton(2)}</div>
+      <section><h2>${esc(tt('upNext'))}</h2><div id="gUp">${skeleton(1)}</div></section>
+      <section><h2>${esc(tt('vehicles'))}</h2><div class="stack" id="gVeh">${skeleton(2)}</div></section>
+      <section><h2>${esc(tt('recent'))}</h2><div id="gHist">${skeleton(3)}</div></section>`);
+    const [g, f] = await Promise.all([api('/api/garage'), api('/api/fleet')]);
+    if (!$('#gKpis')) return;
+    if (!g.ok) { $('#gKpis').innerHTML = ''; $('#gUp').innerHTML = `<p class="empty">${esc(errText(g))}</p>`; return; }
+    const t = f.ok ? f.data.totals : null;
+    $('#gKpis').innerHTML = t
+      ? `${kpi(tt('spendAll'), esc(compact(t.spend)))}${kpi(tt('thisMonth'), esc(compact(t.thisMonth)))}${kpi(tt('repairs'), String(t.repairs))}${kpi(tt('partsCount'), String(t.parts))}`
+      : '';
+    const up = g.data.upNext || [];
+    $('#gUp').innerHTML = up.length
+      ? `<div class="list">${up.map((r) => `<div class="row-card static"><span class="ri">${ic('wrench', 18)}</span><div><b>${esc(r.vehicle || '—')}</b><small>${esc(tt('upNext'))}: ${esc(r.due)}</small></div></div>`).join('')}</div>`
+      : `<p class="empty">${ic('check', 26)}<span>${esc(tt('noService'))}</span></p>`;
+    const veh = g.data.vehicles || [];
+    $('#gVeh').innerHTML = veh.length
+      ? veh.map((v) => `<div class="card"><div class="person-row"><span class="ri">${ic('truck', 20)}</span><div class="pr-main"><b>${esc(v.model || '—')}</b><small>${esc(v.reg || '')}${v.reg ? ' · ' : ''}${esc(tt('spendAll'))} ${money(v.spend || 0)} · ${v.services} ${esc(tt('repairs'))}${v.lastAt ? ' · ' + esc(tt('lastService')) + ' ' + esc(ago(v.lastAt)) : ''}</small></div></div>
+        ${(v.history || []).length ? `<ul class="plain cart-lines">${v.history.slice(0, 5).map((x) => `<li><span>${esc(x.kind === 'part' ? A.titleCase(x.title) : x.title)}</span><b>${money(x.amount || 0)}</b><small class="muted">${esc(ago(x.at))}</small></li>`).join('')}</ul>` : ''}</div>`).join('')
+      : `<p class="empty">${ic('truck', 26)}<span>${esc(tt('noService'))}</span></p>`;
+    const hist = g.data.history || [];
+    $('#gHist').innerHTML = hist.length
+      ? `<div class="list">${hist.slice(0, 12).map((x) => `<div class="row-card static"><span class="ri">${ic(x.kind === 'part' ? 'box' : 'wrench', 18)}</span><div><b>${esc(x.kind === 'part' ? A.titleCase(x.title) : x.title)}</b><small>${x.vehicle ? esc(x.vehicle) + ' · ' : ''}${money(x.amount || 0)} · ${esc(ago(x.at))}</small></div><span class="chip-status ${x.kind === 'part' ? 's-delivered' : 's-completed'}">${x.kind === 'part' ? esc(tt('delivered')) : esc(tt('done'))}</span></div>`).join('')}</div>`
+      : `<p class="empty">${ic('truck', 26)}<span>${esc(tt('noService'))}</span></p>`;
+  }
+
   // ------------------------------------------------------------- customer orders ----
   const ORDER_STEPS = ['placed', 'packed', 'out_for_delivery', 'delivered'];
   async function renderOrders() {
     const u = await guard(['customer', 'mechanic', 'shop'], '#/orders');
     if (!u) return;
     page(`<div class="page-head"><h1>${esc(tt('myOrders'))}</h1><button class="btn small" id="newOrder" type="button">${ic('plus', 16)}${esc(tt('orderNew'))}</button></div><div id="olist" class="stack">${skeleton(2)}</div>`);
-    $('#newOrder').onclick = () => { location.hash = ''; setTimeout(() => { const d = $('#roleDriver'); if (d) d.click(); }, 120); };
+    $('#newOrder').onclick = () => startVoiceOrder();
     const load = async () => {
       const r = await api('/api/orders/mine');
       const box = $('#olist'); if (!box) return;
@@ -1080,6 +1216,7 @@
     if (o.total != null) c.appendChild(el(`<div class="bill-total"><span>${esc(tt('total'))} ${money(o.total)}${o.gstRate ? ` <small class="muted">${esc(tt('inclGst', Math.round(o.gstRate * 100)))}</small>` : ''}</span><b class="${o.due > 0 ? 'due' : ''}">${esc(tt('due'))} ${money(o.due)}</b></div>`));
     if (o.total != null && o.due > 0 && !['cancelled', 'no_store'].includes(o.status)) {
       if (o.online) { const b = el(`<button class="btn" type="button">${ic('bolt', 18)}${esc(tt('payOnline'))}</button>`); b.onclick = () => payOnline('order', o.id, reload); c.appendChild(b); } else c.appendChild(el(`<p class="muted small">${esc(tt('onlineOff'))}</p>`));
+      if (o.payUpi) c.appendChild(upiForm('order', o.id, o.payUpi, reload));
       if (creditOn(o.due)) { const e = el(`<button class="btn ghost" type="button">${ic('clock', 18)}${esc(tt('emiBtn'))}</button>`); e.onclick = () => creditSheet('order', o.id, reload); c.appendChild(e); }
     }
     if (o.status === 'delivered') {
@@ -1103,45 +1240,28 @@
       <div class="kpis" id="sk">${kpi(tt('newOffers'), '—')}${kpi(tt('salesToday'), '—')}${kpi(tt('pendingOffers'), '—')}</div>
       <div id="sq" class="stack">${skeleton(3)}</div>
       <section id="retBox"></section>
-      <details class="card more"><summary id="stSum">${esc(tt('stockTitle'))}</summary><form class="form" id="stf"><p class="muted small">${esc(tt('stockHelp'))}</p>
-        <textarea name="rows" rows="5" placeholder="CI-40-9751, 12"></textarea><button class="btn" type="submit">${esc(tt('stockSave'))}</button></form><ul class="plain" id="stList"></ul>
-        <h3 class="ledger-h">${esc(tt('stockLedger'))}</h3><ul class="plain ledger" id="ledList"></ul></details>
       <details class="card more" ${u.loc ? '' : 'open'}><summary>${esc(tt('storeSetup'))}</summary>
         <div class="form"><button class="btn ghost" id="setLoc" type="button">${ic('pin', 18)}${esc(u.loc ? tt('locSet') + ' · ' + tt('setLoc') : tt('setLoc'))}</button>
         <form class="row2 form" id="rf"><label class="field"><span>${esc(tt('deliveryRadius'))}</span><input name="r" type="number" min="1" max="300" value="${u.radiusKm || 15}"></label><button class="btn small" type="submit">${esc(tt('save'))}</button></form>
-        <button class="btn" id="toRewards2" type="button">${esc(tt('rewards'))}</button>
         <div class="btn-row"><button class="btn ghost small" id="logout" type="button">${esc(tt('logout'))}</button><button class="link-btn danger" id="delAcct" type="button">${esc(tt('deleteAccount'))}</button></div></div></details>`);
     bindProfileForms(u);
-    $('#toRewards2').onclick = () => { location.hash = '#/rewards'; };
-    const loadStock = async () => {
-      const [r, l] = await Promise.all([api('/api/shop/stock'), api('/api/shop/ledger')]);
-      if ($('#stList')) $('#stList').innerHTML = (r.ok ? r.data : []).slice(0, 40).map((x) => `<li><span>${esc(x.name.slice(0, 38))} <small class="muted">${esc(x.code)}</small></span><b class="${x.qty <= 2 ? 'due' : ''}">${x.qty}</b></li>`).join('');
-      const why = tt('ledgerWhy');
-      if ($('#ledList')) $('#ledList').innerHTML = (l.ok && l.data.length ? l.data.slice(0, 30).map((e) => `<li><span>${esc((e.name || e.code).slice(0, 34))} <small class="muted">${esc(why[e.reason] || e.reason)}${e.orderId ? ' · ' + esc(e.orderId) : ''} · ${esc(ago(e.at))}</small></span><b class="${e.delta < 0 ? 'due' : 'ok'}">${e.delta > 0 ? '+' : ''}${e.delta == null ? '—' : e.delta}${e.after != null ? ` <small class="muted">→ ${e.after}</small>` : ''}</b></li>`).join('') : `<li class="muted small">${esc(tt('ledgerEmpty'))}</li>`);
-    };
-    // several stores: pick the one you are standing in; stock and history follow it, orders from every store still show here
+    // several stores: pick the one you are standing in; orders from every store still show here
     const loadStores = async () => {
       const r = await api('/api/shop/stores'); const bar = $('#storeBar'); if (!r.ok || !bar) return;
       const list = r.data; let cur = localStorage.getItem('gm_store');
       if (!list.some((s) => s.id === cur)) { localStorage.removeItem('gm_store'); cur = u.id; }
       const active = list.find((s) => s.id === cur) || list[0];
-      if ($('#stSum')) $('#stSum').textContent = list.length > 1 ? tt('stockFor', active.name) : tt('stockTitle');
       bar.innerHTML = `<div class="card store-bar">${list.length > 1 ? `<label class="field"><span>${esc(tt('workingIn'))}</span><select id="stSel">${list.map((s) => `<option value="${esc(s.id)}" ${s.id === active.id ? 'selected' : ''}>${esc(s.name)}${s.city ? ' · ' + esc(s.city) : ''}${s.main ? ' · ' + esc(tt('mainStore')) : ''}</option>`).join('')}</select></label>` : ''}
         <details class="more"><summary>${ic('plus', 16)}${esc(tt('addStore'))}</summary><form class="form" id="addSt"><p class="muted small">${esc(tt('storeAddedLoc'))}</p>
         <label class="field"><span>${esc(tt('storeName'))}</span><input name="n" required minlength="2" maxlength="60"></label>
         <div class="row2"><label class="field"><span>${esc(tt('storeCity'))}</span><input name="c" required minlength="2" maxlength="40"></label><label class="field"><span>${esc(tt('deliveryRadius'))}</span><input name="r" type="number" min="1" max="300" value="15"></label></div>
         <p class="muted small">${esc(tt('otherState'))}</p><button class="btn" type="submit">${ic('pin', 18)}${esc(tt('addStore'))}</button></form></details></div>`;
-      if ($('#stSel')) $('#stSel').onchange = (e) => { if (e.target.value === u.id) localStorage.removeItem('gm_store'); else localStorage.setItem('gm_store', e.target.value); loadStores(); loadStock(); };
+      if ($('#stSel')) $('#stSel').onchange = (e) => { if (e.target.value === u.id) localStorage.removeItem('gm_store'); else localStorage.setItem('gm_store', e.target.value); loadStores(); load(); };
       $('#addSt').onsubmit = async (e) => {
         e.preventDefault(); const loc = await getLoc(); if (!loc) return;
         const x = await api('/api/shop/stores', { name: e.target.n.value, city: e.target.c.value, radiusKm: parseInt(e.target.r.value, 10), loc });
-        toast(x.ok ? tt('storeAdded') : errText(x)); if (x.ok) { localStorage.setItem('gm_store', x.data.id); loadStores(); loadStock(); }
+        toast(x.ok ? tt('storeAdded') : errText(x)); if (x.ok) { localStorage.setItem('gm_store', x.data.id); loadStores(); load(); }
       };
-    };
-    $('#stf').onsubmit = async (e) => {
-      e.preventDefault();
-      const rows = e.target.rows.value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const [code, q] = l.split(/[,\t;]/).map((x) => x.trim()); return { code, qty: q === undefined || q === '' ? null : Number(q) }; });
-      const r = await api('/api/shop/stock', { rows }); toast(r.ok ? tt('stockSaved', r.data.saved) + (r.data.rejected.length ? ' · ? ' + r.data.rejected.join(', ') : '') : errText(r)); if (r.ok) { e.target.rows.value = ''; loadStock(); }
     };
     const loadReturns = async () => {
       const r = await api('/api/returns'); const box = $('#retBox'); if (!box) return;
@@ -1152,9 +1272,18 @@
       $$('[data-rr]', box).forEach((b) => { b.onclick = async () => { const note = window.prompt(tt('rejNote')); if (!note) return; const x = await api(`/api/returns/${b.dataset.rr}/decide`, { action: 'reject', note }); if (!x.ok) toast(errText(x)); loadReturns(); }; });
       $$('[data-rg]', box).forEach((b) => { b.onclick = async () => { const ok = window.confirm(tt('resell')); const x = await api(`/api/returns/${b.dataset.rg}/received`, { resellable: ok }); if (!x.ok) toast(errText(x)); loadReturns(); }; });
     };
-    loadStores(); loadStock(); loadReturns();
+    loadStores(); loadReturns();
     $('#setLoc').onclick = async () => { const l = await getLoc(); if (!l) return; const r = await api('/api/me', { loc: l }); toast(r.ok ? tt('locSet') : errText(r)); if (r.ok) P.user = r.data; };
     $('#rf').onsubmit = async (e) => { e.preventDefault(); const r = await api('/api/me', { radiusKm: parseInt(e.target.r.value, 10) }); toast(r.ok ? tt('saved') : errText(r)); };
+    // incoming-order alert: chime + toast + system notification when the queue gains a new offer/quote request
+    const seen = new Set(); let primed = false;
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+    const chime = () => { try { const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC(); [880, 1320].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.connect(g); g.connect(ac.destination); o.frequency.value = f; const t = ac.currentTime + i * 0.18; g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35); o.start(t); o.stop(t + 0.4); }); } catch {} };
+    const notifyNew = (list) => {
+      const msg = list.map((o) => tt('alertNewOrder').replace('{part}', A.titleCase(o.part)).replace('{qty}', o.qty)).join('  ·  ');
+      toast(msg); chime();
+      if ('Notification' in window && Notification.permission === 'granted') list.forEach((o) => { try { new Notification('GaadiMitra — ' + tt('newOffers'), { body: msg, tag: 'gm-shop' }); } catch {} });
+    };
     const load = async () => {
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#sq form')) return;
       const [q, rd] = await Promise.all([api('/api/orders/queue'), api('/api/riders')]);
@@ -1166,6 +1295,15 @@
       const ownedBy = (o) => (o.ownerId || o.shopId) === u.id;
       const offers = rows.filter((o) => o.status === 'awaiting_store' && o.offer && o.offer.mine);
       const quotes = rows.filter((o) => o.status === 'quoting' && o.quotes.some((x) => (x.ownerId || x.shopId) === u.id && x.status === 'pending'));
+      const pend = offers.map((o) => ['o', o.id]).concat(quotes.map((o) => ['q', o.id]));
+      const cur = new Set(pend.map((x) => x.join(':')));
+      if (!primed) { pend.forEach((x) => seen.add(x.join(':'))); primed = true; }
+      else {
+        const fresh = pend.filter((x) => !seen.has(x.join(':')));
+        pend.forEach((x) => seen.add(x.join(':')));
+        seen.forEach((k) => { if (!cur.has(k)) seen.delete(k); });
+        if (fresh.length) notifyNew(fresh.map((x) => offers.find((o) => o.id === x[1]) || quotes.find((o) => o.id === x[1])).filter(Boolean));
+      }
       const today = new Date().toISOString().slice(0, 10);
       const sales = rows.filter((o) => ownedBy(o) && o.total && String(o.acceptedAt || o.createdAt).startsWith(today)).reduce((a, o) => a + o.total, 0);
       $('#sk').innerHTML = kpi(tt('newOffers'), String(offers.length + quotes.length), '', offers.length + quotes.length ? 'hot' : '') + kpi(tt('salesToday'), money(sales)) + kpi(tt('pendingOffers'), String(rows.filter((o) => ownedBy(o) && ['placed', 'packed'].includes(o.status)).length));
@@ -1217,12 +1355,201 @@
     every(5000, load);
   }
 
+  // ---------------------------------------------------------------- stock ----
+  // One place for the shop's inventory: speak or type a change, confirm, and see the report.
+  async function renderStock() {
+    const u = await guard(['shop'], '#/stock');
+    if (!u) return;
+    page(`<div class="page-head">${backBtn()}<h1>${esc(tt('stockTitle'))}</h1></div>
+      <div id="storeBar"></div>
+      <div class="card" id="speakBox"></div>
+      <div id="sk" class="kpis"></div>
+      <label class="field"><input id="stQ" type="search" placeholder="${esc(tt('searchParts'))}" autocomplete="off"></label>
+      <ul class="plain stock-list" id="stList">${skeleton(4)}</ul>
+      <details class="card more"><summary>${esc(tt('stockLedger'))}</summary><ul class="plain ledger" id="ledList"></ul></details>
+      <details class="card more"><summary>${esc(tt('stockManual'))}</summary><form class="form" id="stf"><p class="muted small">${esc(tt('stockHelp'))}</p>
+        <textarea name="rows" rows="4" placeholder="CI-40-9751, 12"></textarea><button class="btn" type="submit">${esc(tt('stockSave'))}</button></form></details>`);
+
+    // store selector (same localStorage key as the shop page, so both follow the same store)
+    const storeSel = async () => {
+      const r = await api('/api/shop/stores'); const bar = $('#storeBar'); if (!r.ok || !bar) return;
+      const list = r.data; let cur = localStorage.getItem('gm_store');
+      if (!list.some((s) => s.id === cur)) { localStorage.removeItem('gm_store'); cur = u.id; }
+      bar.innerHTML = list.length > 1 ? `<div class="card store-bar"><label class="field"><span>${esc(tt('workingIn'))}</span><select id="stSel">${list.map((s) => `<option value="${esc(s.id)}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}${s.city ? ' · ' + esc(s.city) : ''}${s.main ? ' · ' + esc(tt('mainStore')) : ''}</option>`).join('')}</select></label></div>` : '';
+      if ($('#stSel')) $('#stSel').onchange = (e) => { if (e.target.value === u.id) localStorage.removeItem('gm_store'); else localStorage.setItem('gm_store', e.target.value); render(); };
+    };
+
+    let q = '';
+    const render = async () => {
+      const [r, l] = await Promise.all([api('/api/shop/stock'), api('/api/shop/ledger')]);
+      const items = r.ok ? r.data : [];
+      const shown = q ? items.filter((x) => (x.code + ' ' + x.name).toLowerCase().includes(q.toLowerCase())) : items;
+      const low = items.filter((x) => x.qty <= 2).length;
+      const k = $('#sk');
+      if (k) k.innerHTML = kpi(tt('stockParts'), items.length) + kpi(tt('lowStock'), low) + kpi(tt('stockUnits'), items.reduce((s, x) => s + (x.qty || 0), 0));
+      const list = $('#stList');
+      if (list) list.innerHTML = shown.length ? shown.slice(0, 100).map((x) => `<li><span>${esc(x.name.slice(0, 44))} <small class="muted">${esc(x.code)}</small></span><b class="${x.qty <= 2 ? 'due' : ''}">${x.qty}${x.qty <= 2 ? ` <small class="warn-t">${esc(tt('lowStock'))}</small>` : ''}</b></li>`).join('') : `<li class="muted small">${esc(tt('stockEmpty'))}</li>`;
+      const why = tt('ledgerWhy');
+      const led = $('#ledList');
+      if (led) led.innerHTML = (l.ok && l.data.length ? l.data.slice(0, 40).map((e) => `<li><span>${esc((e.name || e.code).slice(0, 34))} <small class="muted">${esc(why[e.reason] || e.reason)}${e.orderId ? ' · ' + esc(e.orderId) : ''} · ${esc(ago(e.at))}</small></span><b class="${e.delta < 0 ? 'due' : 'ok'}">${e.delta > 0 ? '+' : ''}${e.delta == null ? '—' : e.delta}${e.after != null ? ` <small class="muted">→ ${e.after}</small>` : ''}</b></li>`).join('') : `<li class="muted small">${esc(tt('ledgerEmpty'))}</li>`);
+    };
+
+    await storeSel();
+    await render();
+    every(15000, render);
+
+    $('#stQ').oninput = (e) => { q = e.target.value.trim(); render(); };
+    $('#stf').onsubmit = async (e) => {
+      e.preventDefault();
+      const rows = e.target.rows.value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const [code, qty] = l.split(/[,\t;]/).map((x) => x.trim()); return { code, qty: qty === undefined || qty === '' ? null : Number(qty) }; });
+      const r = await api('/api/shop/stock', { rows }); toast(r.ok ? tt('stockSaved', r.data.saved) + (r.data.rejected.length ? ' · ? ' + r.data.rejected.join(', ') : '') : errText(r)); if (r.ok) { e.target.rows.value = ''; render(); }
+    };
+    speakStock($('#speakBox'), render);
+  }
+
+  // ---------------------------------------------------------------- voice stock ----
+  // Speak one or more changes ("बैटरी 12 जोड़ो, 2 फ़िल्टर कम करो") → LLM parses every part in the
+  // utterance (regex fallback) → confirm each change with recent activity shown (double-count
+  // guard) → save all in one shot. Unknown parts can be confirmed as new (custom) parts.
+  function speakStock(box, refresh) {
+    if (!box) return;
+    let m = null;    // last /api/shop/stock/match result
+    let ops = [];    // one entry per change: { action, qty, candidates, pick, name, last, lastLoading }
+    let busy = false;
+
+    const newQty = (o) => {
+      const cur = o.last && o.last.current != null ? o.last.current : 0;
+      return o.action === 'set' ? o.qty : o.action === 'remove' ? Math.max(0, cur - o.qty) : cur + o.qty;
+    };
+
+    const lastHtml = (o) => {
+      const cur = o.last && o.last.current != null ? o.last.current : null;
+      const why = tt('ledgerWhy');
+      const os = tt('orderStatus') || {};
+      const rows = [`<div class="ss-now"><span>${esc(tt('nowHas'))}</span><b>${cur == null ? esc(tt('untracked')) : cur}</b></div>
+        <div class="ss-now"><span>${esc(tt('willBe'))}</span><b class="ss-new ${o.action === 'remove' ? 'due' : 'ok'}">${newQty(o)}</b></div>`];
+      const acts = [];
+      if (o.last.orders.length) acts.push(`<p class="muted small" style="margin:6px 0 2px">${esc(tt('recentAct'))}</p><ul class="plain ledger">${o.last.orders.map((x) => `<li><span>${esc(x.id)} · ${esc(os[x.status] || x.status)} · qty ${x.qty} · ${esc(ago(x.at))}</span></li>`).join('')}</ul>`);
+      if (o.last.ledger.length) acts.push(`<ul class="plain ledger">${o.last.ledger.map((e) => `<li><span>${esc((why[e.reason] || e.reason))}${e.orderId ? ' · ' + esc(e.orderId) : ''} · ${esc(ago(e.at))}</span><b class="${e.delta < 0 ? 'due' : 'ok'}">${e.delta > 0 ? '+' : ''}${e.delta}${e.after != null ? ` <small class="muted">→ ${e.after}</small>` : ''}</b></li>`).join('')}</ul>`);
+      rows.push(acts.length ? acts.join('') : `<p class="muted small" style="margin:6px 0 0">${esc(tt('noRecent'))}</p>`);
+      return rows.join('');
+    };
+
+    const opHtml = (o, i) => {
+      const acts = [['add', tt('actAdd')], ['remove', tt('actRemove')], ['set', tt('actSet')]];
+      const head = ops.length > 1 ? `<p class="muted small ss-op-head">${esc(tt('changeN', i + 1))}</p>` : '';
+      const chips = o.candidates.map((x) => `<button type="button" class="chip ${o.pick && o.pick.code === x.code ? 'on' : ''} ${x.source === 'custom' ? 'chip-new' : ''}" data-ss="${i}" data-code="${esc(x.code)}">${esc(String(x.name).slice(0, 48))}${x.source === 'custom' ? ` <small class="muted">· ${esc(tt('customPart'))}</small>` : ''} <small class="muted">${esc(x.code)}</small></button>`).join('');
+      const nameIn = o.pick && o.pick.source === 'custom' ? `<label class="field ss-name"><span>${esc(tt('newPartName'))}</span><input id="ssn${i}" type="text" maxlength="40" value="${esc(o.name || '')}" autocomplete="off"></label>` : '';
+      return `<div class="ss-op">${head}${chips ? `<div class="chips">${chips}</div>` : ''}${nameIn}
+        <div class="ss-row">
+          <div class="seg">${acts.map(([k, l]) => `<button type="button" data-ssact="${i}" data-act="${k}" aria-pressed="${o.action === k}">${esc(l)}</button>`).join('')}</div>
+          <label class="field ss-qty"><span>${esc(tt('stockQty'))}</span><input id="ssq${i}" type="number" min="0" max="100000" value="${o.qty}" inputmode="numeric"></label>
+        </div>
+        <div id="ssl${i}" class="ss-last">${o.lastLoading ? '<div class="skel"></div>' : o.last ? lastHtml(o) : ''}</div>
+      </div>`;
+    };
+
+    const paint = () => {
+      const out = $('#ssOut', box); if (!out) return;
+      if (!m) { out.innerHTML = ''; return; }
+      if (!ops.length) { out.innerHTML = `<p class="muted small" style="margin:8px 0 0">${esc(tt('noMatch'))}</p>`; return; }
+      const ai = m.source === 'llm' ? `<span class="ai-tag">AI</span> ` : '';
+      out.innerHTML = `<p class="muted small" style="margin:10px 0 4px">${ai}${esc(tt('speakMatchQ'))}</p>`
+        + ops.map(opHtml).join('')
+        + `<div class="btn-row"><button class="btn" type="button" id="ssOk">${ic('check', 18)}${esc(ops.length > 1 ? tt('confirmAll', ops.length) : tt('confirmChange'))}</button></div>`;
+      $$('.chip', out).forEach((b) => { b.onclick = () => {
+        const o = ops[+b.dataset.ss]; if (!o) return;
+        o.pick = o.candidates.find((x) => x.code === b.dataset.code) || o.candidates[0] || null;
+        o.name = o.pick && o.pick.source === 'custom' ? (o.pick.name || '') : '';
+        o.last = null; o.lastLoading = false;
+        paint(); if (o.pick) loadLast(o);
+      }; });
+      $$('[data-ssact]', out).forEach((b) => { b.onclick = () => { const o = ops[+b.dataset.ssact]; if (o) { o.action = b.dataset.act; paint(); } }; });
+      ops.forEach((o, i) => {
+        const qi = $(`#ssq${i}`, out);
+        if (qi) qi.oninput = () => {
+          o.qty = Math.max(0, Math.min(100000, parseInt(qi.value, 10) || 0));
+          const nb = $(`#ssl${i} .ss-new`, out); if (nb && o.last) nb.textContent = newQty(o);
+        };
+        const ni = $(`#ssn${i}`, out); if (ni) ni.oninput = () => { o.name = ni.value; };
+      });
+      const ok = $('#ssOk', out); if (ok) ok.onclick = save;
+    };
+
+    const loadLast = async (o) => {
+      if (!o.pick) return;
+      const i = ops.indexOf(o);
+      o.lastLoading = true;
+      const el = $(`#ssl${i}`, box); if (el) el.innerHTML = '<div class="skel"></div>';
+      const r = await api('/api/shop/stock/last?code=' + encodeURIComponent(o.pick.code));
+      if (!$(`#ssl${i}`, box)) return;
+      o.lastLoading = false; o.last = r.ok ? r.data : null;
+      $(`#ssl${i}`, box).innerHTML = o.last ? lastHtml(o) : '';
+    };
+
+    const match = async () => {
+      const inp = $('#ssText', box); const text = inp ? inp.value.trim() : '';
+      if (!text || busy) return;
+      busy = true;
+      const r = await api('/api/shop/stock/match', { text });
+      busy = false;
+      if (!r.ok) return toast(errText(r));
+      m = r.data;
+      const list = m.ops && m.ops.length ? m.ops : [{ action: m.action || 'add', qty: m.qty || 1, candidates: m.candidates || [] }];
+      ops = list.map((o) => {
+        const candidates = o.candidates || [];
+        const pick = candidates[0] || null;
+        return { action: o.action || 'add', qty: o.qty || 1, candidates, pick,
+          name: pick && pick.source === 'custom' ? (pick.name || '') : '', last: null, lastLoading: false };
+      });
+      paint();
+      ops.forEach((o) => { if (o.pick) loadLast(o); });
+    };
+
+    const save = async () => {
+      if (busy) return;
+      const rows = [];
+      for (const o of ops) {
+        if (!o.pick) return toast(tt('noMatch'));
+        const row = { code: o.pick.code, qty: newQty(o) };
+        if (o.pick.source === 'custom') {
+          const nm = String(o.name || '').trim();
+          if (!nm) return toast(tt('newPartName'));
+          row.name = nm.slice(0, 40);
+        }
+        rows.push(row);
+      }
+      busy = true;
+      const r = await api('/api/shop/stock', { rows });
+      busy = false;
+      toast(r.ok ? tt('stockSaved', r.data.saved) : errText(r));
+      if (r.ok) { m = null; ops = []; paint(); if (refresh) refresh(); }
+    };
+
+    box.innerHTML = `<div class="ss-row">
+        <button class="btn" type="button" id="ssMic">${ic('speaker', 20)}<span>${esc(tt('speak'))}</span></button>
+        <label class="field ss-txt"><input id="ssText" type="text" placeholder="${esc(tt('speakPart'))}" autocomplete="off"></label>
+      </div><div id="ssOut"></div>`;
+    const mic = $('#ssMic', box);
+    if (!A.Voice || !A.Voice.supported) mic.disabled = true;
+    mic.onclick = async () => {
+      const b = $('#ssMic', box); if (!b) return;
+      b.disabled = true; const lab = $('span', b); const was = lab.textContent; lab.textContent = tt('listening');
+      let r = null;
+      try { r = await A.Voice.listen(A.S.lang); } catch (e) { r = { error: 'fail' }; }
+      if (!$('#ssMic', box)) return;
+      b.disabled = false; lab.textContent = was;
+      if (r && r.text) { $('#ssText', box).value = r.text; match(); }
+      else toast(tt('speakBad'));
+    };
+    $('#ssText', box).onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); match(); } };
+  }
+
   // ---------------------------------------------------------------- rider ----
   async function renderDeliveries() {
     const u = await guard(['rider'], '#/deliveries');
     if (!u) return;
-    page(`<div class="greet">${avatar(u, 'lg')}<div><h1>${esc(tt('deliveries'))}</h1><p class="muted">${esc(u.name)}${u.rating ? ' · ' + stars(u.rating, u.ratingCount) : ''}</p></div></div>${u.approved ? '' : `<p class="banner">${esc(tt('notApproved'))}</p>`}<button class="btn ghost" data-go="#/rewards" type="button">${esc(tt('rewards'))}</button><div id="dl" class="stack">${skeleton(2)}</div>`);
-    $$('[data-go]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
+    page(`<div class="greet">${avatar(u, 'lg')}<div><h1>${esc(tt('deliveries'))}</h1><p class="muted">${esc(u.name)}${u.rating ? ' · ' + stars(u.rating, u.ratingCount) : ''}</p></div></div>${u.approved ? '' : `<p class="banner">${esc(tt('notApproved'))}</p>`}<div id="dl" class="stack">${skeleton(2)}</div>`);
     const load = async () => {
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#dl form')) return;
       const r = await api('/api/orders/mine');
@@ -1504,7 +1831,7 @@
     const r = await api('/api/plans');
     if (!r.ok) { page(`<p class="card">${esc(errText(r))}</p>`); return; }
     const { plans, ai, online } = r.data;
-    const root = page(`<div class="page-head"><h1>${esc(tt('plansTitle'))}</h1></div>
+    const root = page(`<div class="page-head">${backBtn()}<h1>${esc(tt('plansTitle'))}</h1></div>
       <section class="card hero-ai"><small>${esc(tt('myPlan'))}</small><b>${ai.remaining} <span>${esc(tt('left'))}</span></b>
         <p class="muted small">${ai.freeLeft}/${ai.freeLimit} ${esc(tt('free'))} ${esc(tt('perMonth'))}${ai.plan ? ` · ${ai.plan.left}/${ai.plan.quota} ${esc(plans.find((p) => p.id === ai.plan.id).hi && A.S.lang === 'hi' ? plans.find((p) => p.id === ai.plan.id).hi : plans.find((p) => p.id === ai.plan.id).en)} ${esc(tt('planUntil'))} ${esc(new Date(ai.plan.expiresAt).toLocaleDateString(A.S.lang === 'hi' ? 'hi-IN' : 'en-IN'))}` : ''}</p></section>
       <div class="plans">${plans.map((p) => `<div class="plan ${p.id === 'quarterly' ? 'best' : ''}"><div><b>${esc(A.S.lang === 'hi' ? p.hi : p.en)}</b><small>${p.quota} ${esc(tt('checks'))} · ${p.days} ${esc(tt('days'))}</small><small class="muted">₹${p.perCheck}/${esc(tt('checks'))}</small></div>
@@ -1546,7 +1873,9 @@
     if (path === 'job' && arg) return renderJob(arg);
     if (path === 'work') return renderWork();
     if (path === 'orders') return renderOrders();
+    if (path === 'garage') return renderGarage();
     if (path === 'shop') return renderShop();
+    if (path === 'stock') return renderStock();
     if (path === 'deliveries') return renderDeliveries();
     if (path === 'admin') return renderAdmin();
     if (path === 'ledger') return renderLedger();

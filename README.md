@@ -6,7 +6,7 @@ A voice-first platform for India's commercial vehicles. Drivers describe a probl
 docker compose up --build        # then open http://localhost:3000
 ```
 
-No keys are needed to start. No npm dependencies. Without Docker: `node server.js` (Node 18+). `npm test` runs 95 tests.
+No keys are needed to start. No npm dependencies. Without Docker: `node server.js` (Node 18+). `npm test` runs 126 tests.
 
 ## Revenue, rewards and AI check-ups
 
@@ -243,7 +243,7 @@ lib/engine.js, kb.js   diagnosis and per-cause pricing
 lib/prices.json        supplier price list (made by tools/import_price_list.py)
 lib/catalogue.js       CI catalogue fitment and search (catalogue.json from tools/extract_catalogue.py)
 lib/store.js           file or hosted (Redis) storage with locks
-public/app.js          voice assistant
+public/ui.js           voice assistant
 public/native.js       bridge to the Android/iOS apps (no-op in browsers)
 public/portal.js       persona screens, live map, checkout, ratings
 mobile/                Android and iOS apps (Capacitor)
