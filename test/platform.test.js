@@ -258,6 +258,34 @@ test('unpriced catalogue parts: up to 3 stores quote once, the customer picks, t
   assert.strictEqual((await rider.api('/api/ratings', { contextType: 'order', contextId: o.id, toUserId: cust.user.id, stars: 5 })).status, 201);
 });
 
+test('a store with no rider delivers the order itself, closed with the customer code', async () => {
+  const o = (await cust.api('/api/orders', { state: 'Chhattisgarh', catalogueCode: 'CI-28-8815', qty: 1, vehicle: 'Tata Ace', loc: RAIPUR })).data;
+  await shop.api(`/api/orders/${o.id}/quote`, { unitPrice: 500, etaHours: 2 });
+  await shop2.api(`/api/orders/${o.id}/quote`, { decline: true });
+  await cust.api(`/api/orders/${o.id}/choose`, { shopId: shop.user.id });
+  await shop.api(`/api/orders/${o.id}/status`, { status: 'packed' });
+  assert.strictEqual((await shop.api(`/api/orders/${o.id}/status`, { status: 'out_for_delivery' })).data.error, 'bad_rider', 'no rider and no self flag');
+  assert.strictEqual((await shop2.api(`/api/orders/${o.id}/status`, { status: 'out_for_delivery', self: true })).status, 409, 'only the delivering store');
+  const out = (await shop.api(`/api/orders/${o.id}/status`, { status: 'out_for_delivery', self: true })).data;
+  assert.strictEqual(out.status, 'out_for_delivery');
+  assert.strictEqual(out.selfDelivery, true);
+  assert.strictEqual(out.riderId, null);
+  assert.strictEqual(out.deliveryCode, undefined, 'the store does not see the code');
+  const moving = (await shop.api(`/api/orders/${o.id}/location`, { lat: 21.2400, lng: 81.6320 })).data;
+  assert.match(moving.directions, /google\.com\/maps/);
+  const track = (await cust.api('/api/orders/' + o.id)).data;
+  assert.ok(track.km > 0 && track.eta >= 1, 'the customer can follow the store');
+  const code = track.deliveryCode;
+  assert.match(code, /^\d{4}$/);
+  assert.strictEqual((await rider.api(`/api/orders/${o.id}/status`, { status: 'delivered', code })).status, 409, 'a rider not on the order cannot close it');
+  assert.strictEqual((await shop.api(`/api/orders/${o.id}/status`, { status: 'delivered', code })).data.error, 'collect_payment');
+  assert.strictEqual((await shop.api('/api/payments/offline', { contextType: 'order', contextId: o.id, amount: 500, method: 'cash' })).status, 201);
+  assert.strictEqual((await shop.api(`/api/orders/${o.id}/status`, { status: 'delivered', code: code === '0000' ? '1111' : '0000' })).data.error, 'bad_delivery_code');
+  const done = (await shop.api(`/api/orders/${o.id}/status`, { status: 'delivered', code })).data;
+  assert.strictEqual(done.status, 'delivered');
+  assert.strictEqual(done.deliveredBy.method, 'code');
+});
+
 test('owner dashboard numbers', async () => {
   const k = (await admin.api('/api/admin/kpis')).data;
   assert.strictEqual(k.series.length, 14);

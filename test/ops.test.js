@@ -158,10 +158,24 @@ test('returns: "not needed" costs a restocking fee, and the window closes', asyn
   assert.strictEqual((await cust.api(`/api/orders/${old.id}/return`, { reason: 'wrong_fit' })).data.error, 'return_closed');
 });
 
-test('GSTIN on the buyer profile is validated and shown on the invoice', async () => {
+test('the invoice is fixed at delivery: a GSTIN added later does not rewrite it; an out-of-state GSTIN means IGST', async () => {
   assert.strictEqual((await cust.api('/api/me', { gstin: '123' })).data.error, 'bad_gstin');
   assert.strictEqual((await cust.api('/api/me', { gstin: '22BBBBB1111B1Z6' })).status, 200);
-  assert.match((await cust.api(`/api/orders/${delivered.id}/invoice`)).data, /GSTIN: 22BBBBB1111B1Z6/);
+  const old = (await cust.api(`/api/orders/${delivered.id}/invoice`)).data;
+  assert.match(old, /Unregistered buyer/, 'issued before the GSTIN was added: unchanged');
+  const deliver = async () => {
+    const o = (await order(cust, 'CI-40-9751', 1)).data;
+    await wh.api(`/api/orders/${o.id}/offer`, { action: 'accept' }); await wh.api(`/api/orders/${o.id}/status`, { status: 'packed' });
+    await wh.api(`/api/orders/${o.id}/status`, { status: 'out_for_delivery', riderId: rider.user.id }); await rider.api(`/api/orders/${o.id}/status`, await dcode(o.id));
+    return (await cust.api(`/api/orders/${o.id}/invoice`)).data;
+  };
+  const local = await deliver();
+  assert.match(local, /GSTIN: 22BBBBB1111B1Z6/); assert.match(local, /CGST 9%/); assert.match(local, /Place of supply: Chhattisgarh \(22\)/);
+  await cust.api('/api/me', { gstin: '27CCCCC2222C1Z7' });
+  const inter = await deliver();
+  assert.match(inter, /Place of supply: Maharashtra \(27\)/); assert.match(inter, /IGST 18%/); assert.doesNotMatch(inter, /CGST/);
+  assert.match(inter, /Inter-state supply: IGST charged/);
+  await cust.api('/api/me', { gstin: '' });
 });
 
 test('a disputed cash payment stops counting until staff decide', async () => {

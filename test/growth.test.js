@@ -209,7 +209,7 @@ test('payouts: a verified mechanic asks for its balance on UPI; staff pay it wit
   assert.deepStrictEqual([v.balance, v.available, v.kycOk], [300, 300, true]);
   assert.strictEqual((await mC.api('/api/payouts/request', { amount: 100, upi: 'c@okaxis' })).data.error, 'kyc_required');
   assert.strictEqual((await mA.api('/api/payouts/request', { amount: 100, upi: 'not a upi' })).data.error, 'bad_upi');
-  assert.strictEqual((await mA.api('/api/payouts/request', { amount: 50, upi: 'alpha@okaxis' })).data.error, 'below_minimum');
+  assert.strictEqual((await mA.api('/api/payouts/request', { amount: 50, upi: 'alpha@okaxis' })).data.error, 'payout_below_min');
   assert.strictEqual((await mA.api('/api/payouts/request', { amount: 301, upi: 'alpha@okaxis' })).data.error, 'exceeds_balance');
   assert.strictEqual((await mA.api('/api/payouts/request', { amount: 250, upi: 'alpha@okaxis' })).status, 201);
   assert.strictEqual((await mA.api('/api/payouts/request', { amount: 50, upi: 'alpha@okaxis' })).data.error, 'payout_pending', 'one request at a time');
@@ -220,6 +220,20 @@ test('payouts: a verified mechanic asks for its balance on UPI; staff pay it wit
   assert.strictEqual((await admin.api('/api/admin/settlements/' + mA.user.id, { reference: 'UTR 998877' })).status, 201);
   const after = (await mA.api('/api/rewards')).data.payout;
   assert.deepStrictEqual([after.balance, after.open, after.history[0].status], [50, null, 'paid']);
+});
+
+test('payouts: staff can decline a request with a reason, and the money becomes available again', async () => {
+  const start = (await mB.api('/api/rewards')).data.payout.balance;
+  await require('../lib/store').add('wallet', { id: 'WL-T2', userId: mB.user.id, kind: 'referral_verified', amount: 200 - Math.min(0, start), refId: 't2', createdAt: new Date().toISOString() });
+  const before = (await mB.api('/api/rewards')).data.payout.available;
+  assert.ok(before >= 200);
+  assert.strictEqual((await mB.api('/api/payouts/request', { amount: 120, upi: 'bravo@okaxis' })).status, 201);
+  assert.strictEqual((await mB.api('/api/rewards')).data.payout.available, before - 120);
+  assert.strictEqual((await admin.api('/api/admin/settlements/' + mB.user.id, { reject: true })).data.error, 'note_required');
+  assert.strictEqual((await admin.api('/api/admin/settlements/' + mB.user.id, { reject: true, note: 'UPI name does not match KYC' })).data.status, 'rejected');
+  const v = (await mB.api('/api/rewards')).data.payout;
+  assert.deepStrictEqual([v.open, v.available, v.history[0].status, v.history[0].note], [null, before, 'rejected', 'UPI name does not match KYC']);
+  assert.strictEqual((await admin.api('/api/admin/settlements/' + mB.user.id, { reject: true, note: 'again' })).status, 404, 'nothing left to decline');
 });
 
 test('reputation blends app score and ratings, and shows a tier on public profiles', async () => {

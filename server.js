@@ -419,7 +419,10 @@ function serveStatic(req, res, pathname, status) {
 }
 
 // ------------------------------------------------------------------ server --
+// launch checks (lib/launch.js): unsafe production settings stop the server, or on Vercel answer 503
+const launch = require('./lib/launch').check(process.env, store.kind);
 const server = http.createServer(async (req, res) => {
+  if (launch.errors.length) return send(req, res, 503, { error: { code: 'not_configured', message: 'This server is not configured for production. See the server log.' } });
   const started = Date.now();
   const id = crypto.randomBytes(4).toString('hex');
   const ip = clientIp(req, TRUST_PROXY);
@@ -482,6 +485,11 @@ server.requestTimeout = 20000;
 // `node server.js` child is the main module and still listens).
 const IN_TEST = !!process.env.NODE_TEST_CONTEXT && require.main !== module;
 if (!IN_TEST) {
+  launch.warnings.forEach((w) => log('warn', w));
+  if (launch.errors.length) {
+    launch.errors.forEach((e) => log('error', (process.env.VERCEL ? 'not serving: ' : 'not starting: ') + e));
+    if (!process.env.VERCEL) process.exit(1); // on Vercel every request answers 503 instead (see the request handler)
+  }
   server.on('error', (err) => {
     log('error', 'server listen error', { code: err.code, err: err.message, port: PORT });
   });

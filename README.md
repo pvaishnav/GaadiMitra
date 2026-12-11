@@ -3,10 +3,11 @@
 A voice-first platform for India's commercial vehicles. Drivers describe a problem in Hindi or English, get the likely cause and a narrow price estimate, call a nearby mechanic and **track them live**, order the right part from the CI catalogue, and **pay by UPI, card or cash**. Every persona has its own screens, and everyone **rates** everyone they worked with.
 
 ```bash
-docker compose up --build        # then open http://localhost:3000
+node server.js                    # try it: open http://localhost:3000 (Node 18+)
+SESSION_SECRET=$(openssl rand -hex 32) ADMIN_PHONES=98xxxxxxxx docker compose up --build   # production-style
 ```
 
-No keys are needed to start. No npm dependencies. Without Docker: `node server.js` (Node 18+). `npm test` runs 126 tests.
+No keys are needed to try it locally. No npm dependencies. `npm test` runs the test suite. In production (`NODE_ENV=production`, Docker or Vercel) the server refuses to start with unsafe settings and says why: see `lib/launch.js`.
 
 ## Revenue, rewards and AI check-ups
 
@@ -67,7 +68,7 @@ The report shows matches, wording mismatches to check, duplicates, and parts wit
 ## Pitch demo (one phone, two minutes)
 
 ```bash
-DEMO_MODE=1 docker compose up      # or: DEMO_MODE=1 node server.js
+DEMO_MODE=1 node server.js        # in Docker: add TRIAL_MODE=1 (a production container refuses demo settings without it)
 ```
 
 Demo mode seeds a Raipur network:
@@ -175,7 +176,7 @@ Copy `env.example` to `.env`. Everything is optional for a demo.
 |---|---|
 | `SESSION_SECRET` | **Required in production.** Signs sign-in sessions |
 | `ADMIN_PHONES`, `ACCOUNTANT_PHONES` | Who becomes admin or accountant |
-| `OTP_DEMO`, `AUTO_APPROVE` | Demo switches, default **on** in docker-compose. **Turn both off for a launch** |
+| `OTP_DEMO`, `AUTO_APPROVE`, `TRIAL_MODE` | Demo switches, **off** by default. A production server refuses to start with them (or `DEMO_MODE`) unless `TRIAL_MODE=1`, which is for a private trial only |
 | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_OTP_TEMPLATE` | Sign-in codes on WhatsApp (Meta Cloud API, approved authentication template). Tried first; SMS is the fallback and the "No WhatsApp? Send by SMS" button |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` | Real SMS codes (India also needs a DLT-registered sender and template) |
 | `GOOGLE_MAPS_API_KEY` | Live map |
