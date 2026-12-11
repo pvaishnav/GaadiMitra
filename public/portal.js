@@ -390,12 +390,12 @@
   const gmLink = (l) => `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`;
 
   /** Draws you and the other person; falls back to a distance card with a Maps link. */
-  async function drawMap(box, { me, other, otherLabel, km, eta, trail }) {
+  async function drawMap(box, { me, other, otherLabel, km, eta, trail, meEmoji, otherEmoji }) {
     if (!box) return;
     const line = km != null ? (eta ? tt('away', km, eta) : tt('kmOnly', km)) : '';
     const ok = await Maps.load();
     if (!ok || !window.google) {
-      vectorMap(box, { me, other, trail, otherLabel });
+      vectorMap(box, { me, other, trail, otherLabel, otherEmoji });
       let cap = box.nextElementSibling;
       if (cap && cap.classList.contains('map-cap')) cap.innerHTML = line ? `<span>${esc(line)}</span>${other ? `<a target="_blank" rel="noopener" href="${gmLink(other)}">${esc(tt('openMaps'))}</a>` : ''}` : '';
       return;
@@ -407,14 +407,32 @@
       box._m = new g.Map(box, { center: other || me || { lat: 21.25, lng: 81.63 }, zoom: 14, disableDefaultUI: true, zoomControl: true, gestureHandling: 'greedy', clickableIcons: false });
       box._mk = {};
     }
-    const put = (k, pos, label, color) => {
+    // Glide a marker from its current position to the new one so live GPS updates look like smooth movement.
+    const glide = (mk, to) => {
+      const prev = mk.getPosition();
+      if (!prev) { mk.setPosition(to); return; }
+      const from = { lat: prev.lat(), lng: prev.lng() };
+      if (Math.abs(from.lat - to.lat) < 1e-7 && Math.abs(from.lng - to.lng) < 1e-7) return;
+      const t0 = performance.now(), dur = 2200;
+      cancelAnimationFrame(mk._anim);
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        mk.setPosition({ lat: from.lat + (to.lat - from.lat) * k, lng: from.lng + (to.lng - from.lng) * k });
+        if (k < 1) mk._anim = requestAnimationFrame(step);
+      };
+      mk._anim = requestAnimationFrame(step);
+    };
+    const put = (k, pos, label, color, emoji) => {
       if (!pos) return;
       const ll = { lat: pos.lat, lng: pos.lng };
-      if (!box._mk[k]) box._mk[k] = new g.Marker({ map: box._m, position: ll, label: { text: label, color: '#fff', fontWeight: '700' }, icon: { path: g.SymbolPath.CIRCLE, scale: 12, fillColor: color, fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3 } });
-      else box._mk[k].setPosition(ll);
+      if (!box._mk[k]) {
+        box._mk[k] = emoji
+          ? new g.Marker({ map: box._m, position: ll, label: { text: emoji, fontSize: '16px' }, icon: { path: g.SymbolPath.CIRCLE, scale: 14, fillColor: color, fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2 } })
+          : new g.Marker({ map: box._m, position: ll, label: { text: label, color: '#fff', fontWeight: '700' }, icon: { path: g.SymbolPath.CIRCLE, scale: 12, fillColor: color, fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3 } });
+      } else glide(box._mk[k], ll);
     };
-    put('me', me, A.S.lang === 'hi' ? 'आप' : 'You', '#1b5aa6');
-    put('other', other, otherLabel ? otherLabel.slice(0, 1) : 'M', '#0f5a3e');
+    put('me', me, A.S.lang === 'hi' ? 'आप' : 'You', '#1b5aa6', meEmoji);
+    put('other', other, otherLabel ? otherLabel.slice(0, 1) : 'M', '#0f5a3e', otherEmoji);
     if (trail && trail.length > 1) {
       const path = trail.map((t) => ({ lat: t.lat, lng: t.lng }));
       if (!box._line) box._line = new g.Polyline({ map: box._m, path, strokeColor: '#0f5a3e', strokeOpacity: 0.6, strokeWeight: 4 });
@@ -726,7 +744,7 @@
    * A drawn city map used when no Google Maps key is set: streets, a river, the route and live markers
    * that glide as positions update. Positions are real; the streets are decorative.
    */
-  function vectorMap(box, { me, other, trail, otherLabel }) {
+  function vectorMap(box, { me, other, trail, otherLabel, otherEmoji }) {
     const pts = [me, other, ...(trail || [])].filter(Boolean);
     box.classList.add('vector');
     if (!pts.length) { box.innerHTML = `<div class="map-empty">${ic('pin', 28)}</div>`; return; }
@@ -753,7 +771,7 @@
         <rect width="${W}" height="${H}" class="vm-land"/>${blocks.join('')}${river}${minor.join('')}${roads.join('')}
         <path class="vm-route" d=""/><polyline class="vm-trail" points=""/>
         <g class="vm-me"><circle r="18" class="vm-halo"/><circle r="8" class="vm-dot"/></g>
-        <g class="vm-other"><circle r="22" class="vm-pulse"/><circle r="15" class="vm-badge"/><text class="vm-letter" text-anchor="middle" dy="5">${esc(initials(otherLabel) || 'M')}</text></g>
+        <g class="vm-other"><circle r="22" class="vm-pulse"/><circle r="15" class="vm-badge"/><text class="vm-letter" text-anchor="middle" dy="5">${esc(otherEmoji || initials(otherLabel) || 'M')}</text></g>
       </svg>`;
     }
     const xy = (p) => [((p.lng - b.minLng) / b.sLng) * W, ((b.maxLat - p.lat) / b.sLat) * H];
@@ -892,7 +910,7 @@
       $('#sosBtn').disabled = false;
       const n = await api(`/api/mechanics/nearby?lat=${l.lat}&lng=${l.lng}`);
       const nearest = n.ok && n.data.mechanics[0];
-      drawMap($('#hMap'), { me: l, other: nearest ? nearest.approx : null, otherLabel: nearest ? nearest.name : '', km: nearest && nearest.km, eta: nearest && nearest.eta });
+      drawMap($('#hMap'), { me: l, other: nearest ? nearest.approx : null, otherLabel: nearest ? nearest.name : '', km: nearest && nearest.km, eta: nearest && nearest.eta, otherEmoji: nearest ? '🔧' : null });
       if (n.ok) {
         $('#nearList').innerHTML = n.data.count
           ? `<p class="ok-line">${esc(tt('nearby', n.data.count))}</p><div class="mech-strip">${n.data.mechanics.slice(0, 4).map((m) => `<div class="mech-chip">${avatar(m)}<div><b>${esc(m.name.split(' ')[0])}</b><small>${esc(m.km)} km · ${esc(m.eta)} ${esc(tt('min'))}</small>${m.rating ? `<small class="r">★ ${m.rating}</small>` : ''}</div></div>`).join('')}</div>`
@@ -949,7 +967,7 @@
       const meIsMech = j.you === 'mechanic' || j.you === 'candidate';
       const meLoc = meIsMech ? (j.mechanicLoc || P.lastLoc) : j.customerLoc;
       const other = meIsMech ? j.customerLoc : j.mechanicLoc;
-      drawMap($('#jMap'), { me: meLoc, other, otherLabel: meIsMech ? (j.customer && j.customer.name) : (j.mechanic && j.mechanic.name), km: j.km, eta: j.eta, trail: j.trail });
+      drawMap($('#jMap'), { me: meLoc, other, otherLabel: meIsMech ? (j.customer && j.customer.name) : (j.mechanic && j.mechanic.name), km: j.km, eta: j.eta, trail: j.trail, meEmoji: meIsMech ? '🔧' : '🏠', otherEmoji: meIsMech ? '🏠' : '🛵' });
       const peer = meIsMech ? j.customer : j.mechanic;
       $('#jPeople').innerHTML = peer ? `<div class="person-row">${avatar(peer, 'lg')}<div class="pr-main"><b>${esc(peer.name)}</b> ${tierBadge(peer)} ${peer.verified && peer.role !== 'customer' ? `<span class="badge ok">${ic('check', 12)}${esc(tt('verified'))}</span>` : ''}<div>${stars(peer.rating, peer.ratingCount)}</div></div>
           ${peer.phone ? `<a class="round-btn" href="tel:+91${esc(peer.phone)}" aria-label="${esc(tt('call'))}">${ic('phone', 20)}</a>` : ''}${j.directions ? `<a class="round-btn blue" target="_blank" rel="noopener" href="${esc(j.directions)}" aria-label="${esc(tt('navigate'))}">${ic('pin', 20)}</a>` : ''}</div>`
@@ -1242,7 +1260,7 @@
     if (o.status === 'out_for_delivery') {
       const m = el('<div class="map-wrap"><div class="map-box small"></div><div class="map-cap"></div></div>');
       c.appendChild(m);
-      drawMap($('.map-box', m), { me: o.deliveryLoc, other: o.riderLoc, otherLabel: o.rider ? o.rider.name : o.shop && o.shop.name, km: o.km, eta: o.eta });
+      drawMap($('.map-box', m), { me: o.deliveryLoc, other: o.riderLoc, otherLabel: o.rider ? o.rider.name : o.shop && o.shop.name, km: o.km, eta: o.eta, meEmoji: '🏠', otherEmoji: '🛵' });
       if (o.rider) c.appendChild(el(`<div class="person-row small">${avatar(o.rider)}<div class="pr-main"><b>${esc(o.rider.name)}</b><div>${stars(o.rider.rating, o.rider.ratingCount)}</div></div>${o.rider.phone ? `<a class="round-btn" href="tel:+91${esc(o.rider.phone)}">${ic('phone', 18)}</a>` : ''}</div>`));
     }
     if (o.deliveryCode) c.appendChild(el(`<div class="dcode"><span>${esc(tt('dCode'))}</span><b>${esc(o.deliveryCode)}</b><small>${esc(tt('dCodeTell'))}</small></div>`));
@@ -1628,7 +1646,7 @@
   // whoever carries the parts (a rider, or the store itself): map, call, directions, cash at the door, the customer's code
   function deliverControls(o, c, load) {
     const m = el('<div class="map-wrap"><div class="map-box small"></div></div>'); c.appendChild(m);
-    drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: o.deliveryLoc, otherLabel: o.customer && o.customer.name, km: o.km, eta: o.eta });
+    drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: o.deliveryLoc, otherLabel: o.customer && o.customer.name, km: o.km, eta: o.eta, meEmoji: '🛵', otherEmoji: '🏠' });
     const row = el('<div class="btn-row"></div>');
     if (o.customer && o.customer.phone) row.appendChild(el(`<a class="btn ghost small" href="tel:+91${esc(o.customer.phone)}">${ic('phone', 16)}${esc(tt('call'))}</a>`));
     if (o.directions) row.appendChild(el(`<a class="btn ghost small" target="_blank" rel="noopener" href="${esc(o.directions)}">${ic('pin', 16)}${esc(tt('navigate'))}</a>`));
@@ -1698,7 +1716,7 @@
 
     const tripMap = (c, o, to, label, km) => {
       const m = el('<div class="map-wrap"><div class="map-box small"></div><div class="map-cap"></div></div>'); c.appendChild(m);
-      drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: to, otherLabel: label, km });
+      drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: to, otherLabel: label, km, meEmoji: '🛵' });
     };
     const paintTrip = (o) => {
       const box = $('#trip');
