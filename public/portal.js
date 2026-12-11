@@ -4,6 +4,7 @@
  *   #/help   #/job/<id>                call a mechanic, live tracking, bill, pay, rate (customer and mechanic)
  *   #/work                             mechanic: go online, nearby requests, active jobs, earnings
  *   #/orders                           customer: parts orders, rider tracking, pay, rate
+ *   #/garages                          customer: nearby garages and parts shops on a map
  *   #/shop   #/deliveries              parts shop queue, rider deliveries
  *   #/admin  #/ledger                  owner console, accountant ledger
  * Google Maps is used when a key is configured; otherwise a distance and arrival card with a
@@ -31,6 +32,8 @@
       logout: 'लॉग आउट', deleteAccount: 'मेरा खाता हटाएं', deleteConfirm: 'आपका नाम, नंबर और गाड़ियाँ हटा दी जाएंगी। बिल और पेमेंट का रिकॉर्ड बिना नाम के रखा जाएगा। हटाएं?', deleted: 'खाता हट गया।', save: 'सेव करें', saved: 'सेव हो गया', back: 'वापस', cancel: 'रद्द करें', close: 'बंद करें',
       helpTitle: 'मैकेनिक बुलाइए', problem: 'दिक्कत', vehicle: 'गाड़ी', request: 'मैकेनिक भेजिए', findingLoc: 'आपकी लोकेशन ढूंढ रहे हैं…',
       locFound: (m) => `लोकेशन मिल गई (लगभग ${m} मीटर)`, nearby: (n) => `${n} मैकेनिक पास में ऑनलाइन`, noneNearby: 'अभी पास में कोई मैकेनिक ऑनलाइन नहीं है। फिर भी अनुरोध भेजिए, जैसे ही कोई ऑनलाइन होगा उसे दिखेगा।',
+      nearGarages: 'पास के गैराज', nearGaragesS: 'गैराज और पार्ट दुकानें, लोकेशन के साथ', garagesTitle: 'पास के गैराज और दुकानें',
+      gGarage: 'गैराज', gShop: 'पार्ट दुकान', garagesFound: (n) => `${n} गैराज/दुकानें मिलीं`, noneGarages: 'इतनी दूरी में कोई गैराज या दुकान नहीं मिली।', onlineNow: 'अभी ऑनलाइन',
       shareConsent: 'मैकेनिक तक पहुँचने के लिए आपकी लाइव लोकेशन इस काम के दौरान ही शेयर होगी।',
       live: 'लाइव लोकेशन शेयर हो रही है', stop: 'बंद करें', geoDenied: 'लोकेशन की अनुमति नहीं मिली। फ़ोन की सेटिंग में अनुमति दीजिए।', geoFail: 'लोकेशन नहीं मिली। खुले में आकर फिर कोशिश कीजिए।', noGeo: 'इस फ़ोन में लोकेशन नहीं है।',
       jobStatus: { requested: 'मैकेनिक खोज रहे हैं', accepted: 'मैकेनिक ने काम लिया', en_route: 'मैकेनिक रास्ते में है', arrived: 'मैकेनिक पहुँच गया', working: 'काम चल रहा है', billed: 'बिल तैयार है', completed: 'काम पूरा', cancelled: 'रद्द' },
@@ -117,6 +120,8 @@
       logout: 'Sign out', deleteAccount: 'Delete my account', deleteConfirm: 'Your name, number and vehicles will be removed. Bills and payment records are kept without your name. Delete?', deleted: 'Account deleted.', save: 'Save', saved: 'Saved', back: 'Back', cancel: 'Cancel', close: 'Close',
       helpTitle: 'Call a mechanic', problem: 'Problem', vehicle: 'Vehicle', request: 'Send a mechanic', findingLoc: 'Finding your location…',
       locFound: (m) => `Location found (about ${m} m)`, nearby: (n) => `${n} mechanics online nearby`, noneNearby: 'No mechanic is online nearby right now. Send the request anyway: the next one to come online will see it.',
+      nearGarages: 'Nearby garages', nearGaragesS: 'Garages and parts shops with locations', garagesTitle: 'Nearby garages & shops',
+      gGarage: 'Garage', gShop: 'Parts shop', garagesFound: (n) => `${n} garages/shops found`, noneGarages: 'No garage or parts shop found within this distance.', onlineNow: 'Online now',
       shareConsent: 'Your live location is shared with the mechanic only while this job is open.',
       live: 'Sharing live location', stop: 'Stop', geoDenied: 'Location permission was denied. Allow it in your phone settings.', geoFail: 'Could not get your location. Try again in the open.', noGeo: 'This device has no location.',
       jobStatus: { requested: 'Finding a mechanic', accepted: 'Mechanic assigned', en_route: 'Mechanic on the way', arrived: 'Mechanic has arrived', working: 'Work in progress', billed: 'Bill ready', completed: 'Job done', cancelled: 'Cancelled' },
@@ -389,8 +394,8 @@
   };
   const gmLink = (l) => `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`;
 
-  /** Draws you and the other person; falls back to a distance card with a Maps link. */
-  async function drawMap(box, { me, other, otherLabel, km, eta, trail, meEmoji, otherEmoji }) {
+  /** Draws you and the other person; falls back to a distance card with a Maps link. `pins` add extra directory markers. */
+  async function drawMap(box, { me, other, otherLabel, km, eta, trail, meEmoji, otherEmoji, pins }) {
     if (!box) return;
     const line = km != null ? (eta ? tt('away', km, eta) : tt('kmOnly', km)) : '';
     const ok = await Maps.load();
@@ -433,12 +438,14 @@
     };
     put('me', me, A.S.lang === 'hi' ? 'आप' : 'You', '#1b5aa6', meEmoji);
     put('other', other, otherLabel ? otherLabel.slice(0, 1) : 'M', '#0f5a3e', otherEmoji);
+    for (const p of pins || []) put(p.k, p.pos, (p.label || '?').slice(0, 1), p.color, p.emoji);
     if (trail && trail.length > 1) {
       const path = trail.map((t) => ({ lat: t.lat, lng: t.lng }));
       if (!box._line) box._line = new g.Polyline({ map: box._m, path, strokeColor: '#0f5a3e', strokeOpacity: 0.6, strokeWeight: 4 });
       else box._line.setPath(path);
     }
-    if (me && other && !box._fitted) { const b = new g.LatLngBounds(); b.extend(me); b.extend(other); box._m.fitBounds(b, 60); box._fitted = true; }
+    const fitPts = [me, other, ...(pins || []).map((p) => p.pos)].filter(Boolean);
+    if (fitPts.length > 1 && !box._fitted) { const b = new g.LatLngBounds(); for (const p of fitPts) b.extend(p); box._m.fitBounds(b, 60); box._fitted = true; }
     let cap = box.nextElementSibling;
     if (cap && cap.classList.contains('map-cap')) cap.textContent = line;
   }
@@ -817,6 +824,7 @@
       <div id="live"></div>
       <div class="actions-grid">
         <button class="action red" data-go="#/help" type="button"><span>${ic('wrench', 26)}</span><b>${esc(tt('callMech'))}</b><small>${esc(tt('callMechS'))}</small></button>
+        <button class="action" data-go="#/garages" type="button"><span>${ic('pin', 26)}</span><b>${esc(tt('nearGarages'))}</b><small>${esc(tt('nearGaragesS'))}</small></button>
         <button class="action" data-go="#voice" type="button"><span>${ic('speaker', 26)}</span><b>${esc(tt('voiceDiag'))}</b><small>${esc(tt('voiceDiagS'))}</small></button>
         <button class="action" data-go="#/orders" type="button"><span>${ic('box', 26)}</span><b>${esc(tt('partsOrders'))}</b><small>${esc(tt('ordersS'))}</small></button>
         <button class="action" data-go="#/garage" type="button"><span>${ic('truck', 26)}</span><b>${esc(tt('garage'))}</b><small>${esc(tt('garageS'))}</small></button>
@@ -934,6 +942,40 @@
       if (!$('#hf').problem.value.trim()) return toast(tt('problem'));
       if (window.confirm(tt('sosConfirm'))) send(true);
     };
+  }
+
+  // ------------------------------------------------- nearby garages & shops ----
+  // Directory browse for customers: approved garages (mechanics) and parts shops with a
+  // location near you, on a map and as a list. Mechanic positions stay coarse by design.
+  async function renderGarages() {
+    const u = await guard(null, '#/garages');
+    if (!u) return;
+    const root = page(`<div class="page-head">${backBtn()}<h1>${esc(tt('garagesTitle'))}</h1></div>
+      <div class="map-box tall" id="gMap"></div>
+      <p class="muted small" id="gNote">${esc(tt('findingLoc'))}</p>
+      <div id="gList">${skeleton(2)}</div>`);
+    const l = await getLoc();
+    if (P.page !== '#/garages') return;
+    if (!l) {
+      $('#gNote').textContent = tt('geoFail');
+      $('#gList').innerHTML = '';
+      drawMap($('#gMap'), {});
+      return;
+    }
+    const r = await api(`/api/garages/nearby?lat=${l.lat}&lng=${l.lng}`);
+    if (P.page !== '#/garages') return;
+    if (!r.ok) { $('#gNote').textContent = errText(r); $('#gList').innerHTML = ''; drawMap($('#gMap'), { me: l }); return; }
+    const list = r.data.garages;
+    const pins = list.map((g, i) => ({ k: 'pin' + i, pos: g.loc, label: g.name, color: g.type === 'shop' ? '#6d28d9' : '#a04b00', emoji: g.type === 'shop' ? '🏪' : '🔧' }));
+    drawMap($('#gMap'), { me: l, pins });
+    $('#gNote').textContent = list.length ? tt('garagesFound', list.length) : tt('noneGarages');
+    $('#gList').innerHTML = list.length
+      ? `<div class="stack">${list.map((g, i) => `<div class="row-card" data-g="${i}"><span class="ri">${ic(g.type === 'shop' ? 'box' : 'wrench', 18)}</span><div><b>${esc(g.name)}</b><small>${esc(tt(g.type === 'shop' ? 'gShop' : 'gGarage'))} · ${esc(tt('kmOnly', g.km))}${g.online ? ' · ' + esc(tt('onlineNow')) : ''}${g.rating ? ` · ${A.STAR}${g.rating}` : ''}</small></div><a class="btn-icon" target="_blank" rel="noopener" href="${gmLink(g.loc)}">${ic('pin', 18)}${esc(tt('openMaps'))}</a></div>`).join('')}</div>`
+      : '';
+    // Tapping a row centres the map on that garage or shop.
+    $$('[data-g]', root).forEach((row) => {
+      row.onclick = () => { const box = $('#gMap'); const g = list[Number(row.dataset.g)]; if (box && box._m && g) box._m.panTo(g.loc); };
+    });
   }
 
   // ---------------------------------------------------------------- job page ----
@@ -2141,6 +2183,7 @@
     if (path === 'work') return renderWork();
     if (path === 'orders') return renderOrders();
     if (path === 'garage') return renderGarage();
+    if (path === 'garages') return renderGarages();
     if (path === 'shop') return renderShop();
     if (path === 'stock') return renderStock();
     if (path === 'deliveries') return renderDeliveries();
