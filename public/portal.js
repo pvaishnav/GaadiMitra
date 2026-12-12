@@ -217,7 +217,7 @@
   const errText = (r) => { const code = r && r.data && r.data.error; return (ERR[A.S.lang] && ERR[A.S.lang][code]) || ERR.en[code] || (code === 'network' ? tt('netBody') : tt('somethingWrong')); };
 
   // --------------------------------------------------------------- state ----
-  const P = { user: null, loaded: false, pendingHelp: null, lastLoc: null, timers: [], page: '' };
+  const P = { user: null, loaded: false, pendingHelp: null, lastLoc: null, timers: [], page: '', voiceOrder: false };
   // If the session ends mid-page (logged out elsewhere, expired), go to sign-in and come back to the same card.
   const api = async (path, body) => {
     const r = await A.api(path, body);
@@ -734,6 +734,9 @@
   /** Kick off a voice order from anywhere: home is painted by the legacy UI, so poll until the driver entry exists.
    *  The legacy UI may first show its language/state onboarding, so keep polling (up to ~30 s) and stop if the user navigates away. */
   function startVoiceOrder() {
+    // The home page redirects signed-in people away from the landing; this flag lets the
+    // landing stay painted once so the driver entry can start the voice flow.
+    P.voiceOrder = true;
     if (location.hash) location.hash = '';
     let tries = 0;
     const click = () => {
@@ -2345,6 +2348,8 @@
   window.GMPortal = {
     handle,
     homeExtras,
+    homeFor: homeOf,
+    voicePending: () => { const v = P.voiceOrder; P.voiceOrder = false; return v; },
     leave() { clearTimers(); Track.stop(); P.page = ''; },
     ensureLogin,
     user: () => P.user,

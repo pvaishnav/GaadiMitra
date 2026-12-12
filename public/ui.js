@@ -991,11 +991,18 @@
     if ($('#aiBtn')) $('#aiBtn').onclick = () => { location.hash = '#/ai'; };
     document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
     $('#changeSetup').onclick = renderState;
-    // homeExtras() resolves once /api/me is known: signed-in customers get no Mechanic card (they have no use for it); mechanics and others keep it.
+    // homeExtras() resolves once /api/me is known: signed-in people skip the public landing and go
+    // straight to their own home (#/me for customers, #/work for mechanics, …). A voice order in
+    // flight keeps the landing painted so its driver entry can start the flow.
     if (window.GMPortal) window.GMPortal.homeExtras().then(() => {
       const u = window.GMPortal.user && window.GMPortal.user();
-      const mb = $('#roleMechanic');
-      if (mb && u && u.role === 'customer') mb.hidden = true;
+      if (!u || location.hash.startsWith('#/')) return;
+      if (window.GMPortal.voicePending && window.GMPortal.voicePending()) {
+        const mb = $('#roleMechanic'); if (mb) mb.hidden = true;
+        return;
+      }
+      if (window.GMPortal.homeFor) { location.hash = window.GMPortal.homeFor(u); return; }
+      const mb = $('#roleMechanic'); if (mb && u.role === 'customer') mb.hidden = true;
     });
   }
 
