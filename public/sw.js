@@ -1,6 +1,6 @@
 /* Service worker: lets the app install to the home screen and open its shell without a network.
    Answers (/api/*) are never cached, so prices and diagnoses are always fresh. */
-const VERSION = 'gm-v50';
+const VERSION = 'gm-v51';
 const SHELL = ['./', 'index.html', 'styles.css?v=33', 'ui.js?v=23', 'portal.js?v=43', 'pcm-worklet.js', 'native.js?v=15', 'shared/lang.js?v=15', 'manifest.webmanifest',
   'fonts/poppins-400.woff', 'fonts/poppins-500.woff', 'fonts/poppins-700.woff', 'icons/icon-192.png'];
 

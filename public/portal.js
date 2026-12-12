@@ -56,6 +56,8 @@
       shopTitle: 'दुकान के ऑर्डर', adminTitle: 'एडमिन', ledgerTitle: 'पेमेंट खाता', users: 'लोग', jobs: 'काम', payments: 'पेमेंट', ratings: 'रेटिंग', overview: 'सारांश',
       approve: 'मंज़ूर करें', approved: 'मंज़ूर', block: 'ब्लॉक', unblock: 'अनब्लॉक', hide: 'छिपाएं', hidden: 'छिपा', resolvePaid: 'पैसा मिला था', resolveVoid: 'पैसा नहीं मिला', reconcile: 'मिलान करें', reconciled: 'मिलान हुआ', csv: 'CSV डाउनलोड',
       vehicles: 'मेरी गाड़ियाँ', addVehicle: 'गाड़ी जोड़ें', model: 'मॉडल', reg: 'नंबर', needRole: (r) => `यह हिस्सा ${r} के लिए है।`, loginFirst: 'पहले लॉग इन कीजिए।',
+      photoAdd: 'फोटो से जोड़ें', photoHint: 'गाड़ी की फोटो भेजिए — AI मॉडल और साल खुद भर देगा। सेव करने से पहले सुधार सकते हैं।', identifying: 'गाड़ी पहचानी जा रही है…', cantIdentify: 'फोटो से पहचान नहीं हो पाई। विवरण खुद भर दीजिए।',
+      year: 'साल', fuel: 'ईंधन', pickVehicle: 'कौन सी गाड़ी?', otherVehicle: 'दूसरी गाड़ी…',
       garage: 'सर्विस बुक', garageS: 'सेवा इतिहास, खर्च और रिमाइंडर',
       payUpiTitle: 'सीधा UPI से भुगतान करें', payUpiNote: 'यूपीआई ऐप में भुगतान करने के बाद UTR नंबर भरें।', utr: 'UTR / ट्रांज़ैक्शन नंबर', upiPaid: 'भुगतान दर्ज हुआ — पुष्टि बाकी', upiId: 'UPI ID (जैसे name@upi)',
       onDuty: 'काम पर (ऑन-ड्यूटी)', onDutySub: 'लाइव लोकेशन भेजते हैं; पास के काम पहले दिखेंगे', openNear: (n) => `${n} काम पास में`,
@@ -144,6 +146,8 @@
       shopTitle: 'Shop orders', adminTitle: 'Admin', ledgerTitle: 'Payments ledger', users: 'People', jobs: 'Jobs', payments: 'Payments', ratings: 'Ratings', overview: 'Overview',
       approve: 'Approve', approved: 'Approved', block: 'Block', unblock: 'Unblock', hide: 'Hide', hidden: 'Hidden', resolvePaid: 'Was paid', resolveVoid: 'Not paid', reconcile: 'Reconcile', reconciled: 'Reconciled', csv: 'Download CSV',
       vehicles: 'My vehicles', addVehicle: 'Add vehicle', model: 'Model', reg: 'Number', needRole: (r) => `This section is for: ${r}.`, loginFirst: 'Please sign in first.',
+      photoAdd: 'Add from photo', photoHint: 'Send a photo of your vehicle — AI fills model and year. You can correct it before saving.', identifying: 'Identifying your vehicle…', cantIdentify: 'Could not identify from the photo. Please fill in the details.',
+      year: 'Year', fuel: 'Fuel', pickVehicle: 'Which vehicle?', otherVehicle: 'Other vehicle…',
       garage: 'Service book', garageS: 'Service history, spend and reminders',
       payUpiTitle: 'Pay by direct UPI', payUpiNote: 'After paying in your UPI app, enter the UTR number.', utr: 'UTR / transaction number', upiPaid: 'Payment recorded — awaiting confirmation', upiId: 'UPI ID (e.g. name@upi)',
       onDuty: 'On duty', onDutySub: 'Sends live location; nearby jobs come to you first', openNear: (n) => `${n} open jobs nearby`,
@@ -199,6 +203,11 @@
     },
   };
   const tt = (k, ...a) => { const L = A.S.lang; const v = (TT[L] && TT[L][k] != null) ? TT[L][k] : TT.en[k]; return typeof v === 'function' ? v(...a) : v; };
+  // fuel whitelist shared with the server (lib/platform.js): value + en/hi label
+  const FUELS = [['petrol', 'Petrol', 'पेट्रोल'], ['diesel', 'Diesel', 'डीज़ल'], ['cng', 'CNG', 'सीएनजी'], ['electric', 'Electric', 'इलेक्ट्रिक'], ['hybrid', 'Hybrid', 'हाइब्रिड'], ['lpg', 'LPG', 'एलपीजी']];
+  // One display string for a registered vehicle, e.g. "Honda City 2019 · MP04AB1234".
+  // Sent to mechanics/shops on jobs and orders; keeps model and reg findable by the server's history match.
+  const vehLabel = (v) => [v.model, v.year].filter(Boolean).join(' ') + (v.reg ? ` · ${v.reg}` : '');
   const ERR = {
     hi: { active_order: 'पहले चल रहा ऑर्डर पूरा या रद्द करें।', change_role_first: 'पहले इनकी भूमिका बदलें।', reason_required: 'वजह लिखना ज़रूरी है।', hand_over_cash: 'पहले राइड का नकद दुकानों को सौंपिए।', amount_changed: 'रकम बदल गई है, दोबारा देखिए।', trip_taken: 'यह डिलीवरी किसी और राइडर ने ले ली।', too_far: 'आप इस दुकान से बहुत दूर हैं।', search_open: 'राइडर खोजे जा रहे हैं, थोड़ा रुकिए।', rider_busy: 'यह राइडर अभी दूसरी डिलीवरी पर है।', collect_at_door: 'पैसा पार्ट देते समय दरवाज़े पर लें।', payout_below_min: 'यह रकम न्यूनतम निकासी से कम है।', bad_transition: 'यह अभी नहीं हो सकता। स्क्रीन ताज़ा कीजिए।', tracking_stopped: 'यह ट्रिप खत्म हो चुकी है।', go_online: 'पहले ऑनलाइन हों।', finish_current_trip: 'पहले चल रही ट्रिप पूरी करें।', rider_assigned: 'राइडर आ रहा है, वही पार्ट ले जाएगा।', kyc_required: 'पहले KYC पूरा कीजिए।', bad_upi: 'UPI ID सही नहीं (जैसे name@okaxis)।', payout_pending: 'एक अनुरोध पहले से बाकी है।', reference_required: 'UTR / रेफरेंस डालिए।', refund_failed: 'Razorpay ने रिफ़ंड नहीं किया। थोड़ी देर में दोबारा कोशिश कीजिए।', refund_in_progress: 'रिफ़ंड चल रहा है, एक मिनट रुकिए।', wrong_store: 'यह ऑर्डर दूसरी दुकान से डिलीवर होगा। पहले वह दुकान चुनिए।', dispute_closed: 'शिकायत का समय (3 दिन) निकल गया। सहायता से संपर्क कीजिए।', resolve_dispute_first: 'पहले विवाद सुलझाइए।', bad_delivery_code: 'कोड गलत है। ग्राहक से दोबारा पूछिए।', collect_payment: 'पहले पेमेंट दर्ज कीजिए, फिर डिलीवर कीजिए।', login_required: 'पहले लॉग इन कीजिए।', forbidden: 'यह आपके खाते के लिए नहीं है।', not_approved: 'खाता मंज़ूरी का इंतज़ार कर रहा है।', location_required: 'लोकेशन चाहिए।', already_taken: 'यह काम किसी और ने ले लिया।', online_payments_off: 'ऑनलाइन पेमेंट चालू नहीं है।', rate_limited: 'बहुत जल्दी-जल्दी। थोड़ा रुकिए।', bad_code: 'कोड गलत है।', sms_not_configured: 'SMS चालू नहीं है। एडमिन से बात कीजिए।', nothing_due: 'कुछ बाकी नहीं।', network: 'नेटवर्क में दिक्कत।', bad_phone: 'सही 10 अंकों का नंबर डालिए।', name_required: 'नाम लिखिए।', role_required: 'चुनिए कि आप कौन हैं।', bad_amount: 'रकम सही नहीं।', below_minimum: 'इतने छोटे ऑर्डर नहीं लेते। कम से कम रकम बढ़ाइए।', out_of_stock: 'स्टॉक में नहीं है।', return_closed: 'वापसी का समय निकल गया।', return_exists: 'इस ऑर्डर की वापसी पहले से दर्ज है।', bad_reason: 'वजह चुनिए।', bad_gstin: 'GSTIN सही नहीं।', issued_by_store: 'इनवॉइस दुकान खुद देगी।', not_delivered: 'पहले डिलीवरी होनी चाहिए।', note_required: 'वजह लिखिए।', refund_failed: 'रिफ़ंड नहीं हो पाया। फिर कोशिश कीजिए।', reference_required_for_manual_refund: 'नकद रिफ़ंड का रेफरेंस लिखिए।', credit_off: 'EMI अभी उपलब्ध नहीं।', consent_required: 'पहले सहमति दीजिए।', amount_out_of_range: 'इस रकम पर EMI नहीं मिलेगी।', credit_in_progress: 'इस बिल का आवेदन पहले से चल रहा है।', not_ready: 'दुकान के ऑर्डर लेने के बाद EMI मिलेगी।', bad_offer: 'ऑफ़र सही नहीं।', bad_id: 'पहचान पत्र का विवरण सही नहीं।', address_required: 'पता लिखिए।', already_verified: 'KYC पहले से पूरा है।', own_number: 'अपना नंबर नहीं जोड़ सकते।', bad_plan: 'प्लान सही नहीं।', exceeds_balance: 'रकम बाकी से ज़्यादा है।', offer_gone: 'यह ऑर्डर अब आपके पास नहीं है।', quote_closed: 'कीमत का समय खत्म।', bad_price: 'कीमत सही नहीं।', active_job: 'पहले चल रहा काम पूरा या रद्द कीजिए।', already_rated: 'रेटिंग पहले दे दी।', document_required: 'पहचान पत्र की फ़ोटो लगाइए।', bad_file_type: 'सिर्फ़ JPG, PNG, WebP या PDF।', file_too_large: 'फ़ाइल 2 MB से बड़ी है।', bad_file: 'फ़ाइल पढ़ी नहीं जा सकी।', digilocker_not_configured: 'DigiLocker अभी चालू नहीं।', digilocker_failed: 'DigiLocker से जवाब नहीं मिला। फिर कोशिश कीजिए।', digilocker_denied: 'DigiLocker में अनुमति नहीं दी गई।', digilocker_in_use: 'यह DigiLocker खाता दूसरे खाते से जुड़ा है।', bad_state: 'लिंक पुराना हो गया। फिर कोशिश कीजिए।', not_enough_credits: 'क्रेडिट कम हैं।', bad_reward_form: 'विकल्प सही नहीं।' },
     en: { active_order: 'Finish or cancel the open order first.', change_role_first: 'Change this person\'s role first.', reason_required: 'A reason is required.', hand_over_cash: 'Hand over the cash you collected to the stores first.', amount_changed: 'The amount changed. Check it again.', trip_taken: 'Another rider took this delivery.', too_far: 'You are too far from this store.', search_open: 'Riders are being asked. Please wait.', rider_busy: 'This rider is on another delivery.', collect_at_door: 'Take the money at the door, when you hand over the parts.', payout_below_min: 'This is below the minimum withdrawal.', bad_transition: 'That can\'t be done right now. Refresh the screen.', tracking_stopped: 'This trip has ended.', go_online: 'Go online first.', finish_current_trip: 'Finish your current trip first.', rider_assigned: 'A rider is on the way and will pick it up.', kyc_required: 'Finish KYC first.', bad_upi: 'That UPI ID is not valid (like name@okaxis).', payout_pending: 'You already have a request waiting.', reference_required: 'Enter the UTR / reference.', refund_failed: 'Razorpay did not complete the refund. Try again in a moment.', refund_in_progress: 'A refund is already running. Wait a minute.', wrong_store: 'Another of your stores delivers this order. Switch to it first.', dispute_closed: 'The 3-day window to dispute has passed. Please contact support.', resolve_dispute_first: 'Settle the dispute first.', bad_delivery_code: 'Wrong code. Ask the customer again.', collect_payment: 'Record the payment first, then mark delivered.', login_required: 'Please sign in first.', forbidden: 'This is not for your account.', not_approved: 'Your account is waiting for approval.', location_required: 'Location is needed.', already_taken: 'Another mechanic took this job.', online_payments_off: 'Online payment is not switched on.', rate_limited: 'Too fast. Please wait a moment.', bad_code: 'Wrong code.', sms_not_configured: 'SMS is not set up. Contact the admin.', nothing_due: 'Nothing is due.', network: 'Network problem.', bad_phone: 'Enter a valid 10-digit number.', name_required: 'Enter your name.', role_required: 'Choose who you are.', bad_amount: 'Amount is not valid.', below_minimum: 'This order is below the minimum order value.', out_of_stock: 'Out of stock.', return_closed: 'The return window has closed.', return_exists: 'A return is already open for this order.', bad_reason: 'Please choose a reason.', bad_gstin: 'That GSTIN is not valid.', issued_by_store: 'The store issues its own invoice.', not_delivered: 'The order must be delivered first.', note_required: 'Please write a reason.', refund_failed: 'The refund did not go through. Try again.', reference_required_for_manual_refund: 'Enter a reference for the cash refund.', credit_off: 'EMI is not available right now.', consent_required: 'Please give your consent first.', amount_out_of_range: 'EMI is not available for this amount.', credit_in_progress: 'An application for this bill is already in progress.', not_ready: 'EMI is available once a store has taken the order.', bad_offer: 'That offer is not valid.', bad_id: 'ID details are not valid.', address_required: 'Please enter the address.', already_verified: 'KYC is already verified.', own_number: 'You cannot add your own number.', bad_plan: 'That plan is not valid.', exceeds_balance: 'Amount is more than the balance.', offer_gone: 'This order is no longer with you.', quote_closed: 'The quote window has closed.', bad_price: 'Price is not valid.', active_job: 'Finish or cancel your active job first.', already_rated: 'Already rated.', document_required: 'Please add a photo of your ID.', bad_file_type: 'Only JPG, PNG, WebP or PDF files.', file_too_large: 'The file is larger than 2 MB.', bad_file: 'Could not read that file.', digilocker_not_configured: 'DigiLocker is not switched on yet.', digilocker_failed: 'DigiLocker did not respond. Please try again.', digilocker_denied: 'Permission was not given in DigiLocker.', digilocker_in_use: 'This DigiLocker account is linked to another account.', bad_state: 'That link has expired. Please try again.', not_enough_credits: 'Not enough credits.', bad_reward_form: 'That option is not valid.' },
@@ -832,14 +841,20 @@
         <button class="action" data-go="#/plans" type="button"><span>${ic('bolt', 26)}</span><b>${esc(tt('plansTitle'))}</b><small>${esc(tt('planNote').split('.')[0])}</small></button>
         <button class="action" data-go="#/rewards" type="button"><span>${ic('share', 26)}</span><b>${esc(tt('refTitle'))}</b><small>${esc(tt('rewards'))}</small></button>
       </div>
-      ${u.vehicles.length ? `<section><h2>${esc(tt('vehicles'))}</h2><div class="veh-row">${u.vehicles.map((v) => `<span class="veh">${ic('truck', 18)}<b>${esc(v.model)}</b><small>${esc(v.reg || '')}</small></span>`).join('')}</div></section>` : ''}
+      ${u.vehicles.length ? `<section><h2>${esc(tt('vehicles'))}</h2><div class="veh-row">${u.vehicles.map((v) => `<span class="veh">${ic('truck', 18)}<b>${esc(v.model)}</b><small>${esc([v.year, v.fuel, v.reg].filter(Boolean).join(' · '))}</small></span>`).join('')}</div></section>` : ''}
       <section><h2>${esc(tt('recent'))}</h2><div id="hist">${skeleton(3)}</div></section>
       <details class="card more"><summary>${esc(tt('profile'))}</summary>
         <form class="form" id="pf"><label class="field"><span>${esc(tt('yourName'))}</span><input name="name" value="${esc(u.name)}" maxlength="60"></label>
         <label class="field"><span>${esc(tt('gstin'))}</span><input name="gstin" value="${esc(u.gstin || '')}" maxlength="15" autocapitalize="characters"></label>
         <label class="field"><span>${esc(tt('upiId'))}</span><input name="upi" value="${esc(u.upi || '')}" maxlength="60" placeholder="name@upi" autocapitalize="none"></label><button class="btn" type="submit">${esc(tt('save'))}</button></form>
-        <h3>${esc(tt('vehicles'))}</h3><ul class="plain" id="vlist">${u.vehicles.map((v, i) => `<li>${esc(v.model)} ${v.reg ? `· ${esc(v.reg)}` : ''} <button class="link-btn" data-del="${i}" type="button" aria-label="remove">×</button></li>`).join('')}</ul>
-        <form class="row2 form" id="vf"><input name="model" placeholder="${esc(tt('model'))}" maxlength="40" required><input name="reg" placeholder="${esc(tt('reg'))}" maxlength="15"><button class="btn small" type="submit">${esc(tt('addVehicle'))}</button></form>
+        <h3>${esc(tt('vehicles'))}</h3><ul class="plain" id="vlist">${u.vehicles.map((v, i) => `<li>${esc(v.model)}${v.year ? ` · ${esc(v.year)}` : ''} ${v.reg ? `· ${esc(v.reg)}` : ''}${v.fuel ? ` · ${esc(v.fuel)}` : ''} <button class="link-btn" data-del="${i}" type="button" aria-label="remove">×</button></li>`).join('')}</ul>
+        <p class="muted small" id="vHint">${esc(tt('photoHint'))}</p>
+        <div class="btn-row"><button class="btn ghost small" id="vPhoto" type="button">${ic('truck', 16)}${esc(tt('photoAdd'))}</button></div>
+        <input type="file" id="vFile" accept="image/jpeg,image/png,image/webp" capture="environment" multiple hidden>
+        <p class="ok-line" id="vMsg" hidden></p>
+        <form class="form" id="vf"><div class="row2"><input name="model" placeholder="${esc(tt('model'))}" maxlength="40" required><input name="reg" placeholder="${esc(tt('reg'))}" maxlength="15" autocapitalize="characters"></div>
+          <div class="row2"><input name="year" type="number" min="1980" max="2100" placeholder="${esc(tt('year'))}"><select name="fuel"><option value="">${esc(tt('fuel'))}</option>${FUELS.map((f) => `<option value="${f[0]}">${esc(A.S.lang === 'hi' ? f[2] : f[1])}</option>`).join('')}</select></div>
+          <button class="btn small" type="submit">${esc(tt('addVehicle'))}</button></form>
         <div class="btn-row"><button class="btn ghost small" id="logout" type="button">${esc(tt('logout'))}</button><button class="link-btn danger" id="delAcct" type="button">${esc(tt('deleteAccount'))}</button></div>
       </details>`);
     $$('[data-go]', root).forEach((b) => { b.onclick = () => { if (b.dataset.go === '#voice') { startVoiceOrder(); } else location.hash = b.dataset.go; }; });
@@ -871,7 +886,33 @@
     };
     const vf = $('#vf');
     if (vf) {
-      vf.onsubmit = async (e) => { e.preventDefault(); const r = await api('/api/me', { vehicles: [...u.vehicles, { model: e.target.model.value, reg: e.target.reg.value }] }); if (r.ok) { P.user = r.data; renderMe(); } else toast(errText(r)); };
+      const saveVeh = async (veh) => {
+        const r = await api('/api/me', { vehicles: [...u.vehicles, veh] });
+        if (r.ok) { P.user = r.data; renderMe(); toast(tt('saved')); } else toast(errText(r));
+      };
+      vf.onsubmit = async (e) => {
+        e.preventDefault(); const f = e.target;
+        const year = parseInt(f.year.value, 10);
+        await saveVeh({ model: f.model.value, reg: f.reg.value, year: year || null, fuel: f.fuel.value || null });
+      };
+      // Photo-based registration: send 1-3 photos to AI, prefill the editable form with what it finds.
+      const vFile = $('#vFile');
+      $('#vPhoto').onclick = () => vFile.click();
+      vFile.onchange = async () => {
+        const files = [...vFile.files].slice(0, 3); vFile.value = '';
+        if (!files.length) return;
+        const msg = $('#vMsg'); msg.hidden = false; msg.className = 'muted small'; msg.textContent = tt('identifying');
+        const images = await Promise.all(files.map((f) => new Promise((res) => { const rd = new FileReader(); rd.onload = () => res(rd.result); rd.readAsDataURL(f); })));
+        const r = await api('/api/vehicles/identify', { images });
+        const s = r.ok && r.data.identified && r.data.suggestion;
+        if (s) {
+          // Prefill the confirm form; the person always reviews before saving.
+          vf.model.value = s.model || ''; if (s.year) vf.year.value = s.year; if (s.fuel) vf.fuel.value = s.fuel;
+          msg.className = 'ok-line'; msg.textContent = `${s.model}${s.year ? ' ' + s.year : ''}${s.color ? ' · ' + s.color : ''}${r.data.reason === 'unconfigured' ? '' : ` (${Math.round((s.confidence || 0) * 100)}%)`}`;
+        } else {
+          msg.className = 'warn-line'; msg.textContent = tt('cantIdentify');
+        }
+      };
       $$('[data-del]').forEach((b) => { b.onclick = async () => { const r = await api('/api/me', { vehicles: u.vehicles.filter((v, i) => i !== Number(b.dataset.del)) }); if (r.ok) { P.user = r.data; renderMe(); } }; });
     }
     const del = $('#delAcct');
@@ -896,7 +937,13 @@
     const active = mine.ok && mine.data.find((j) => j.you === 'customer' && !['completed', 'cancelled'].includes(j.status));
     if (active) { location.hash = '#/job/' + active.id; return; }
     const h = P.pendingHelp || {};
-    const vehicles = (u.vehicles || []).map((v) => v.model);
+    const myVeh = u.vehicles || [];
+    const vehOpts = myVeh.map(vehLabel);
+    // With registered vehicles, offer a picker (they flow to the mechanic enriched with year/reg);
+    // otherwise fall back to free text over the fleet list.
+    const vehField = myVeh.length
+      ? `<label class="field"><span>${esc(tt('vehicle'))}</span><select name="vehPick" id="vehPick">${vehOpts.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join('')}<option value="">${esc(tt('otherVehicle'))}</option></select><input name="vehicle" maxlength="60" placeholder="${esc(tt('model'))}" hidden></label>`
+      : `<label class="field"><span>${esc(tt('vehicle'))}</span><input name="vehicle" maxlength="60" list="vlist2" value="${esc(h.vehicle || '')}"><datalist id="vlist2">${A.S.cfg.vehicles.map((v) => `<option value="${esc(v.name)}">`).join('')}</datalist></label>`;
     const root = page(`<div class="track"><div class="map-box tall" id="hMap"></div>
       <div class="sheet-card">
         <h1>${esc(tt('helpTitle'))}</h1>
@@ -904,7 +951,7 @@
         <div id="nearList">${skeleton(2)}</div>
         <form class="form" id="hf">
           <label class="field"><span>${esc(tt('problem'))}</span><textarea name="problem" maxlength="300" rows="2" required>${esc(h.problem || '')}</textarea></label>
-          <label class="field"><span>${esc(tt('vehicle'))}</span><input name="vehicle" maxlength="60" list="vlist2" value="${esc(h.vehicle || vehicles[0] || '')}"><datalist id="vlist2">${[...vehicles, ...A.S.cfg.vehicles.map((v) => v.name)].map((v) => `<option value="${esc(v)}">`).join('')}</datalist></label>
+          ${vehField}
           ${h.estimate ? `<p class="est-line">${esc(tt('estimate'))}: <b>${money(h.estimate.min)} – ${money(h.estimate.max)}</b></p>` : ''}
           <button class="btn big red" type="submit" id="reqBtn" disabled>${ic('wrench', 20)}${esc(tt('request'))}</button>
           <p class="muted small">${esc(tt('shareConsent'))}</p>
@@ -935,12 +982,25 @@
           : `<p class="warn-line">${esc(tt('noneNearby'))}</p>`;
       }
     }
+    // Wire the picker: "Other vehicle…" reveals a free-text field; a pending-help vehicle that is not
+    // one of the registered ones lands there pre-filled (e.g. from the voice flow).
+    const pick = $('#vehPick');
+    if (pick) {
+      const other = $('input[name="vehicle"]');
+      const sync = () => { other.hidden = pick.value !== ''; };
+      if (h.vehicle && !vehOpts.some((v) => v.toLowerCase() === h.vehicle.toLowerCase())) {
+        pick.value = ''; other.value = h.vehicle; other.hidden = false;
+      }
+      pick.onchange = sync;
+    }
     await initLoc();
     const send = async () => {
       const f = $('#hf'); const loc = P.lastLoc || (await getLoc());
       if (!loc) return;
       const btn = $('#reqBtn'); btn.disabled = true;
-      const r = await api('/api/jobs', { problem: f.problem.value, vehicle: f.vehicle.value, symptomId: h.symptomId, light: h.light, estimate: h.estimate, loc });
+      const pk = $('#vehPick');
+      const veh = pk ? (pk.value || f.vehicle.value) : f.vehicle.value;
+      const r = await api('/api/jobs', { problem: f.problem.value, vehicle: veh, symptomId: h.symptomId, light: h.light, estimate: h.estimate, loc });
       if (r.status === 409 && r.data.jobId) { location.hash = '#/job/' + r.data.jobId; return; }
       btn.disabled = false;
       if (!r.ok) return toast(errText(r));

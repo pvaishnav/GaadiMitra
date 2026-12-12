@@ -977,11 +977,16 @@
   // --------------------------------------------------------- driver flow ----
   const vehicleIcon = { ace: 'pickup', t407: 'truck', leyland: 'truck', eicher: 'truck', bharatbenz: 'truck', bolero: 'pickup', jeeto: 'pickup', eeco: 'van', tempo: 'van', ape: 'auto', bajaj: 'auto', truck: 'truck' };
   const vehicleChips = () => S.cfg.vehicles.map((v) => ({ icon: vehicleIcon[v.id] || 'truck', label: S.lang === 'hi' ? v.hi : v.name, text: v.name }));
+  // Signed-in customers' own registered vehicles go first; picking one sends its model (and year) to the job/order.
+  const registeredVehicleChips = () => {
+    const u = window.GMPortal && window.GMPortal.user && window.GMPortal.user();
+    return ((u && u.vehicles) || []).map((v) => ({ icon: 'truck', label: `${v.model}${v.reg ? ` (${v.reg})` : ''}`, text: [v.model, v.year].filter(Boolean).join(' ') }));
+  };
   const symptomChips = () => S.cfg.symptomChips.map((c) => ({ icon: c.icon, label: pick(c), text: c.text }));
 
   async function askVehicle() {
     for (;;) {
-      const r = await askFree(t('askVehicle'), { chips: vehicleChips(), alwaysChips: true });
+      const r = await askFree(t('askVehicle'), { chips: [...registeredVehicleChips(), ...vehicleChips()], alwaysChips: true });
       const v = GM.detectVehicle(r.text);
       if (v) return v.name;
       if (await confirmSay(t('confirmVehicle', r.text))) return r.text;
