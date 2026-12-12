@@ -1,7 +1,7 @@
 'use strict';
 // Service requests: a customer with a breakdown or a missing part, routed to nearby
 // mechanics (live location) or shops (static location) within their acceptance radius
-// (mechanics default to 100 km; the far-mechanic case below sets an explicit 10 km),
+// (mechanics default to 10000 km; the far-mechanic case below sets an explicit 10 km),
 // accept by availability, live GPS tracking for the customer, push alerts only in radius.
 const test = require('node:test');
 const assert = require('node:assert');
@@ -69,7 +69,7 @@ const RAIPUR = { lat: 21.2514, lng: 81.6296 };
 const KM17 = { lat: 21.2361, lng: 81.6337 };
 const KM99 = { lat: 21.3404, lng: 81.6296 };
 const KM14 = { lat: 21.3764, lng: 81.6296 };
-const KM40 = { lat: 21.6094, lng: 81.6296 }; // ~40 km: inside the 100 km mechanic default, outside the old 10 km
+const KM40 = { lat: 21.6094, lng: 81.6296 }; // ~40 km: inside the 10000 km mechanic default, outside the old 10 km
 const FAR = { lat: 22.0797, lng: 82.1409 };
 
 let cust, mechNear, mechEdge, mechFar, mechMid, shopIn, shopFar, shopNoLoc, rider, jobWinner, order;
@@ -105,7 +105,7 @@ test('breakdown request: only online mechanics within their radius get the alert
   assert.ok(alerts(T('mNear'), 'newJob').length >= 1, 'mechanic 1.7 km away is alerted');
   assert.ok(alerts(T('mEdge'), 'newJob').length >= 1, 'mechanic 9.9 km away (inside 10) is alerted');
   assert.strictEqual(alerts(T('mFar'), 'newJob').length, 0, 'mechanic 14 km away (radius 10) is NOT alerted');
-  assert.ok(alerts(T('mMid'), 'newJob').length >= 1, 'mechanic 40 km away is alerted under the 100 km default');
+  assert.ok(alerts(T('mMid'), 'newJob').length >= 1, 'mechanic 40 km away is alerted under the 10000 km default');
   // the nearby feed agrees with the alert rule
   const near = (await mechNear.api('/api/jobs/nearby')).data;
   assert.ok(near.some((j) => j.id === r.data.id), 'job visible to the nearby mechanic');

@@ -1,7 +1,7 @@
 /* Service worker: lets the app install to the home screen and open its shell without a network.
    Answers (/api/*) are never cached, so prices and diagnoses are always fresh. */
-const VERSION = 'gm-v73';
-const SHELL = ['./', 'index.html', 'styles.css?v=46', 'ui.js?v=44', 'portal.js?v=51', 'pcm-worklet.js', 'native.js?v=17', 'shared/lang.js?v=15', 'manifest.webmanifest',
+const VERSION = 'gm-v74';
+const SHELL = ['./', 'index.html', 'styles.css?v=46', 'ui.js?v=44', 'portal.js?v=52', 'pcm-worklet.js', 'native.js?v=17', 'shared/lang.js?v=15', 'manifest.webmanifest',
   'fonts/poppins-400.woff', 'fonts/poppins-500.woff', 'fonts/poppins-700.woff', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {

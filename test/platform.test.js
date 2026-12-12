@@ -87,6 +87,9 @@ test('admin approves mechanics, shop and rider; only admins can', async () => {
   assert.strictEqual((await mech.api('/api/mechanic/status', { online: true, ...RAIPUR })).data.error, 'not_approved');
   assert.strictEqual((await cust.api('/api/admin/users/' + mech.user.id, { approved: true })).status, 403);
   for (const p of [mech, mech2, shop, shop2, rider]) assert.strictEqual((await admin.api('/api/admin/users/' + p.user.id, { approved: true })).data.approved, true);
+  // the far mechanic keeps a tight 10 km radius so the out-of-range dispatch case stays testable
+  // under the 10000 km platform default
+  assert.strictEqual((await mech2.api('/api/me', { radiusKm: 10 })).data.radiusKm, 10);
   assert.strictEqual((await mech.api('/api/mechanic/status', { online: true, ...NEAR })).data.online, true);
   assert.strictEqual((await mech2.api('/api/mechanic/status', { online: true, ...FAR })).data.online, true);
 });
