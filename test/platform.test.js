@@ -175,14 +175,17 @@ test('mechanic bills; customer pays part online (signature checked) and the rest
   assert.strictEqual(badHook.status, 400);
   const hook = await fetch(base + '/api/payments/razorpay/webhook', { method: 'POST', headers: { 'content-type': 'application/json', 'x-razorpay-signature': wsig }, body: event });
   assert.strictEqual(hook.status, 200);
-  const done = (await cust.api('/api/jobs/' + job.id)).data;
+  let done = (await cust.api('/api/jobs/' + job.id)).data;
+  assert.deepStrictEqual([done.paidAmount, done.pendingAmount, done.status, done.payState], [3000, 600, 'billed', 'confirming'], 'the webhook counted once; the cash waits for the customer');
+  // the customer confirms the cash the mechanic recorded: only now is the repair finished
+  assert.strictEqual((await mech.api(`/api/payments/${cash.data.id}/confirm`, {})).status, 403);
+  assert.strictEqual((await cust.api(`/api/payments/${cash.data.id}/confirm`, {})).data.status, 'confirmed');
+  assert.strictEqual((await cust.api(`/api/payments/${cash.data.id}/confirm`, {})).data.status, 'confirmed', 'a second tap is harmless');
+  done = (await cust.api('/api/jobs/' + job.id)).data;
   assert.strictEqual(done.paidAmount, 3600);
   assert.strictEqual(done.status, 'completed');
   assert.strictEqual((await mech.api(`/api/jobs/${job.id}/accept`, {})).data.error, 'bad_transition', 'an old alert cannot reopen a completed job');
   assert.strictEqual((await mech.api(`/api/jobs/${job.id}/location`, { lat: 21.25, lng: 81.63 })).data.error, 'tracking_stopped', 'live location stops when the job ends');
-  // the customer confirms the cash the mechanic recorded
-  assert.strictEqual((await mech.api(`/api/payments/${cash.data.id}/confirm`, {})).status, 403);
-  assert.strictEqual((await cust.api(`/api/payments/${cash.data.id}/confirm`, {})).data.status, 'confirmed');
 });
 
 test('accepting a cancelled job does not claim another mechanic took it', async () => {

@@ -167,12 +167,13 @@ test('walk-in customers: the mechanic onboards them, bills in the app, pays only
   assert.strictEqual(walkin.user.name, 'Walk In Customer', 'signing in finds the pre-registered account');
   const seenByCustomer = (await walkin.api('/api/jobs/' + job.id)).data;
   assert.strictEqual(seenByCustomer.bill.total, 3000); assert.strictEqual(seenByCustomer.fee, undefined, 'the customer never sees the platform fee');
-  // cash recorded by the mechanic completes the job but does NOT earn the onboarding bonus until the customer confirms
+  // cash recorded by the mechanic waits for the customer: the job is not finished and earns no onboarding bonus yet
   const pay = (await mA.api('/api/payments/offline', { contextType: 'job', contextId: job.id, amount: 3000, method: 'cash' })).data;
   let r = (await mA.api('/api/rewards')).data;
   assert.strictEqual(r.wallet.bonus, 50, 'no onboarding bonus yet');
-  assert.strictEqual((await mA.api('/api/jobs/' + job.id)).data.status, 'completed');
+  assert.deepStrictEqual([(await mA.api('/api/jobs/' + job.id)).data.status, (await mA.api('/api/jobs/' + job.id)).data.payState], ['billed', 'confirming']);
   await walkin.api(`/api/payments/${pay.id}/confirm`, {});
+  assert.strictEqual((await mA.api('/api/jobs/' + job.id)).data.status, 'completed', 'confirmed by the customer: the repair is finished');
   r = (await mA.api('/api/rewards')).data;
   assert.strictEqual(r.wallet.bonus, 100, 'confirmed by the customer: onboarding bonus ₹50');
   assert.strictEqual(r.referrals.onboardedCustomers, 1);
@@ -193,7 +194,8 @@ test('platform-sourced jobs pay the full fee; parts bought through us carry none
   assert.strictEqual(b.fee.catalogueTotal, 500); assert.strictEqual(b.fee.base, 1500, 'no fee on parts bought through us');
   assert.strictEqual(b.fee.pct, 10, 'KYC verified (-2): 12 to 10');
   assert.strictEqual(b.fee.amount, 150);
-  await mB.api('/api/payments/offline', { contextType: 'job', contextId: j.id, amount: 2000, method: 'upi_direct', reference: 'u1' });
+  const upi = (await mB.api('/api/payments/offline', { contextType: 'job', contextId: j.id, amount: 2000, method: 'upi_direct', reference: 'u1' })).data;
+  await c2.api(`/api/payments/${upi.id}/confirm`, {}); // the customer confirms what the mechanic recorded
   const st = (await admin.api('/api/admin/settlements')).data;
   const row = st.find((x) => x.id === mA.user.id);
   assert.strictEqual(row.balance, 10);
@@ -347,4 +349,14 @@ test('deleting an account removes ID photos still waiting for review', async () 
   assert.strictEqual((await admin.api(q.docs[0].url)).status, 200);
   assert.strictEqual((await u.api('/api/me/delete', { confirm: 'DELETE' })).status, 200);
   assert.strictEqual((await admin.api(q.docs[0].url)).status, 404);
+});
+
+test('a driver cannot take referral rewards as cash (nobody could withdraw it); free checks by default', async () => {
+  const d = await signIn('9833300091', 'customer', 'Cashless Driver');
+  const r = (await d.api('/api/rewards')).data.refReward;
+  assert.deepStrictEqual([r.as, r.forms], ['checks', ['credits', 'checks']]);
+  assert.strictEqual((await d.api('/api/rewards/ref-reward-as', { as: 'cash' })).status, 400);
+  assert.strictEqual((await d.api('/api/rewards/ref-reward-as', { as: 'credits' })).data.as, 'credits');
+  const m = await signIn('9833300092', 'mechanic', 'Cash Mech');
+  assert.deepStrictEqual((await m.api('/api/rewards')).data.refReward.forms, ['cash', 'credits', 'checks']);
 });

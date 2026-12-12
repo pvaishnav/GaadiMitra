@@ -24,8 +24,9 @@ test('mechanic accept stays single-flight across taps and dashboard polling, the
           html = value;
           if (key === '#near') button = { dataset: { accept: 'JB-1' }, disabled: false };
         },
-        textContent: '', classList: { add() {}, remove() {}, toggle() {} },
-        setAttribute() {}, insertAdjacentHTML() {}, remove() {},
+        textContent: '', classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, dataset: {}, hidden: false, style: {},
+        setAttribute() {}, removeAttribute() {}, insertAdjacentHTML() {}, remove() {}, replaceChildren() {}, prepend() {}, appendChild() {}, scrollIntoView() {}, focus() {},
+        querySelector: () => null, closest: () => null,
         querySelectorAll: (selector) => selector === '[data-accept]' && button ? [button] : [],
       });
     }
@@ -44,13 +45,16 @@ test('mechanic accept stays single-flight across taps and dashboard polling, the
           return { ok: true, data: [{ id: 'JB-1', problem: 'Flat tyre', km: 1, createdAt: new Date().toISOString() }] };
         }
         if (url.endsWith('/accept')) { accepts++; return pending; }
+        if (url === '/api/service-log' || url === '/api/reminders') return { ok: true, data: [] }; // the mechanic's own voice log, shown on #/work
         throw new Error('Unexpected request: ' + url);
       },
     },
   };
   vm.runInNewContext(source, {
     window, location, navigator: {},
-    document: { querySelector: node, querySelectorAll: () => [], addEventListener() {} },
+    document: { querySelector: node, querySelectorAll: () => [], addEventListener() {},
+      body: { classList: { add() {}, remove() {}, toggle() {} }, appendChild() {} }, createElement: () => ({ innerHTML: '', firstElementChild: null }) },
+    CSS: { escape: String }, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     setInterval(fn, ms) { timers.set(ms, fn); return ms; }, clearInterval() {},
     setTimeout: () => 0, clearTimeout() {},
   });
@@ -66,5 +70,5 @@ test('mechanic accept stays single-flight across taps and dashboard polling, the
   await first;
   assert.equal(nearbyReads, 3, 'refresh after a stale offer loses to another mechanic');
   assert.equal(button.disabled, false);
-  assert.equal(node('#toast').textContent, 'Another mechanic took this job.');
+  assert.match(node('#toast').textContent, /^Another mechanic took this job\./);
 });

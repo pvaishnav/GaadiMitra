@@ -16,6 +16,6 @@
   .copy { border:1px solid var(--green); background:#fff; color:var(--green); border-radius:6px; padding:2px 8px; font-size:12px; cursor:pointer; margin-left:6px; }
   .copy.done { background:var(--green); color:#fff; }
   .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; background:#e5efe9; color:var(--dark); white-space:nowrap; }
-  .muted { color:#68756e; font-size:13px; }
-  footer { text-align:center; color:#68756e; font-size:12px; padding:10px; }
+  .muted { color:#5b6861; font-size:13px; }
+  footer { text-align:center; color:#5b6861; font-size:12px; padding:10px; }
   a { color:var(--green); }

@@ -23,32 +23,32 @@
       heroLede: 'सही कारण, सही खर्च और सही पार्ट, एक ही बातचीत में।',
       pill1: 'बोलकर काम', pill2: 'कोई साइन-अप नहीं', pill3: 'हिन्दी + English',
       driver: 'ड्राइवर', mechanic: 'मैकेनिक',
-      roleDriverSub: 'दिक्कत बताएं, खर्च जानें, पार्ट मंगाएं',
+      roleDriverSub: 'दिक्कत बताएँ, खर्च जानें, पार्ट मँगाएँ',
       roleMechSub: 'पास के काम लें, लाइव लोकेशन, बिल और पेमेंट',
-      sosTitle: 'गाड़ी रुक गई? मैकेनिक बुलाइए', sosSub: 'पास का मैकेनिक, लाइव लोकेशन के साथ', alsoFor: 'इनके लिए भी:', roleShop: 'पार्ट दुकान', roleRider: 'डिलीवरी', roleAdmin: 'एडमिन',
+      sosTitle: 'गाड़ी रुकी? मैकेनिक बुलाएँ', sosSub: 'पास का मैकेनिक, लाइव लोकेशन के साथ', alsoFor: 'इनके लिए भी:', roleShop: 'पार्ट दुकान', roleRider: 'डिलीवरी', roleAdmin: 'एडमिन',
       how1: 'बोलिए', how1s: 'अपनी भाषा में दिक्कत बताइए',
-      how2: 'जानिए', how2s: 'कारण, सुरक्षा और खर्च',
-      how3: 'मंगाइए', how3s: 'सही पार्ट, उसी बातचीत में',
+      how2: 'जानिए', how2s: 'संभावित कारण, सुरक्षा और अंदाज़न खर्च',
+      how3: 'मँगाइए', how3s: 'सही पार्ट, उसी बातचीत में',
       change: 'बदलें', privacy: 'गोपनीयता',
       stepProblem: 'दिक्कत', stepVehicle: 'गाड़ी', stepResult: 'नतीजा', stepPart: 'पार्ट',
       stepVehicleAsk: 'गाड़ी चुनें', cancelFlow: 'रद्द करें',
       stepJob: 'काम', stepConfirm: 'पुष्टि', stepSaved: 'दर्ज',
       askProblem: 'गाड़ी में क्या दिक्कत है? माइक दबाकर बोलिए।',
       askProblemAgain: 'फिर से बताइए। जैसे: इंजन से खट-खट की आवाज़ आ रही है।',
-      unknownSymptom: 'यह दिक्कत मुझे समझ नहीं आई।', askAi: (n) => `AI से जांच करवाएं? इसमें आपकी ${n} में से एक जांच लगेगी।`, aiThinking: 'AI देख रहा है…', aiQuota: 'इस महीने की मुफ़्त AI जांच खत्म। प्लान लेकर और जांच पाएं।', aiOff: 'अभी AI जांच उपलब्ध नहीं है। थोड़ा अलग तरह से बताइए।', aiNotVehicle: 'यह गाड़ी की दिक्कत नहीं लगी। गाड़ी की दिक्कत बताइए।', aiTag: 'AI अनुमान', aiNote: 'यह AI का अनुमान है, पक्का निदान नहीं। पार्ट और कीमत मैकेनिक से पक्की करवाइए।', aiLeft: (n) => `अब ${n} AI जांच बाकी`, seePlans: 'प्लान देखें',
-      aiAsk: 'AI से पूछें', aiHomeTitle: 'AI जांच', aiHomeSub: 'बोलें, लिखें या इंजन की आवाज़ / वीडियो / फ़ोटो भेजें', aiTitle: 'गाड़ी की जांच',
+      unknownSymptom: 'यह दिक्कत मुझे समझ नहीं आई।', askAi: (n) => `AI से जाँच करवाएँ? इसमें आपकी ${n} में से एक जाँच लगेगी।`, aiThinking: 'AI देख रहा है…', aiQuota: 'इस महीने की मुफ़्त AI जाँच खत्म। प्लान लेकर और जाँच पाएँ।', aiOff: 'अभी AI जाँच उपलब्ध नहीं है। थोड़ा अलग तरह से बताइए।', aiNotVehicle: 'यह गाड़ी की दिक्कत नहीं लगी। गाड़ी की दिक्कत बताइए।', aiTag: 'AI अनुमान', aiNote: 'यह AI का अनुमान है, पक्का निदान नहीं। पार्ट और कीमत मैकेनिक से पक्की करवाइए।', aiLeft: (n) => `अब ${n} AI जाँच बाकी`, seePlans: 'प्लान देखें',
+      aiAsk: 'गाड़ी जाँच', aiHomeTitle: 'AI जाँच', aiHomeSub: 'बोलें, लिखें या इंजन की आवाज़ / वीडियो / फ़ोटो भेजें', aiTitle: 'गाड़ी की जाँच',
       aiLedeCust: 'बोलिए, गाड़ी में क्या हुआ।',
-      aiLedeMech: 'खराबी लिखिए या बोलिए, या आवाज़, वीडियो या फ़ोटो जोड़िए। AI जांचने के तरीके, ठीक करने के कदम और पार्ट बताएगा।',
+      aiLedeMech: 'खराबी लिखिए या बोलिए, या आवाज़, वीडियो या फ़ोटो जोड़िए। AI जाँचने के तरीके, ठीक करने के कदम और पार्ट बताएगा।',
       aiVehicle: 'गाड़ी (जैसे टाटा ऐस)', aiProblem: 'दिक्कत क्या है?', aiProblemPh: 'जैसे: ठंडे इंजन में खटखट की आवाज़', aiSpeak: 'बोलकर लिखें', aiListening: 'सुन रहे हैं…',
       aiAttach: 'आवाज़ / वीडियो / फ़ोटो जोड़ें', aiCamera: 'फ़ोटो / वीडियो लें', aiAttachHint: 'एक आवाज़ या वीडियो और 4 फ़ोटो तक भेज सकते हैं। आवाज़ और तस्वीरें सिर्फ़ संकेत हैं।',
-      aiSubmit: 'जांच करें', aiPreparing: 'फ़ाइल तैयार हो रही है…', aiSending: 'भेज रहे हैं, AI देख रहा है…', aiNeedInput: 'दिक्कत बताइए या कोई फ़ाइल जोड़िए।',
+      aiSubmit: 'जाँच करें', aiPreparing: 'फ़ाइल तैयार हो रही है…', aiSending: 'भेज रहे हैं, AI देख रहा है…', aiNeedInput: 'दिक्कत बताइए या कोई फ़ाइल जोड़िए।',
       aiTooBig: 'फ़ाइल बहुत बड़ी है (25 MB तक)।', aiOneClip: 'एक ही आवाज़ या वीडियो जोड़ सकते हैं।', aiTooMany: '4 फ़ोटो तक जोड़ सकते हैं।', aiBadFile: 'यह फ़ाइल नहीं खुली। दूसरी फ़ाइल आज़माइए।',
-      aiNoAudioTrack: 'वीडियो की आवाज़ नहीं पढ़ पाए, सिर्फ़ तस्वीरें भेजेंगे।', aiNoSpeech: 'आवाज़ साफ़ नहीं आई। बटन दबाकर फिर से बोलिए, या लिखकर बताइए।', aiServerBig: 'फ़ाइल बहुत बड़ी है, छोटी क्लिप भेजिए।', aiSlow: 'एक घंटे में बहुत जांचें हो गईं। थोड़ी देर बाद कोशिश करें।',
-      aiKindAudio: 'आवाज़', aiKindVideo: 'वीडियो', aiKindPhoto: 'फ़ोटो', aiFrames: (n) => `${n} तस्वीरें`, aiSecs: (n) => `${n} सेकंड`, aiRemove: 'हटाएं',
-      aiSafeLabel: 'गाड़ी चलाना', aiSafe_yes: 'चला सकते हैं', aiSafe_short_distance: 'धीरे, पास के गैराज तक ही', aiSafe_no: 'गाड़ी न चलाएं',
-      aiUrgLabel: 'कब ठीक कराएं', aiUrg_now: 'अभी', aiUrg_today: 'आज ही', aiUrg_this_week: 'इस हफ़्ते', aiUrg_when_convenient: 'जब सुविधा हो',
-      aiNextStep: 'अगला कदम', aiAdvice: 'अभी क्या करें', aiMediaNotes: 'आवाज़ / तस्वीरों से', aiHeard: 'रिकॉर्डिंग में सुना', aiChecks: 'पक्का करने के लिए जांचें', aiFix: 'ठीक करने के कदम', aiParts: 'पार्ट',
-      aiTime: (a, b) => `समय: ${a}–${b} घंटे`, aiPitfalls: 'ध्यान रखें', aiBackJob: 'काम पर वापस', aiAgain: 'नई जांच', aiChatPh: 'अपना जवाब लिखें…', aiWait: 'एक मिनट, देख रहा हूँ।', aiSend: 'भेजें', aiChatFull: 'पक्का नहीं कह पाए। मैकेनिक से दिखवाइए, या नई जांच शुरू कीजिए।', aiBusy: 'अभी बहुत भीड़ है। थोड़ी देर बाद कोशिश करें।', aiActCall: 'मैकेनिक बुलाएँ', aiActJob: 'काम खोलें', aiMechMode: 'मैकेनिक के लिए तकनीकी जवाब', aiEstimate: 'खर्च का अंदाज़ा',
+      aiNoAudioTrack: 'वीडियो की आवाज़ नहीं पढ़ पाए, सिर्फ़ तस्वीरें भेजेंगे।', aiNoSpeech: 'आवाज़ साफ़ नहीं आई। बटन दबाकर फिर से बोलिए, या लिखकर बताइए।', aiServerBig: 'फ़ाइल बहुत बड़ी है, छोटी क्लिप भेजिए।', aiSlow: 'एक घंटे में बहुत जाँचें हो गईं। थोड़ी देर बाद कोशिश करें।',
+      aiKindAudio: 'आवाज़', aiKindVideo: 'वीडियो', aiKindPhoto: 'फ़ोटो', aiFrames: (n) => `${n} तस्वीरें`, aiSecs: (n) => `${n} सेकंड`, aiRemove: 'हटाएँ',
+      aiSafeLabel: 'गाड़ी चलाना', aiSafe_yes: 'चला सकते हैं', aiSafe_short_distance: 'धीरे, पास के गैराज तक ही', aiSafe_no: 'गाड़ी न चलाएँ',
+      aiUrgLabel: 'कब ठीक कराएँ', aiUrg_now: 'अभी', aiUrg_today: 'आज ही', aiUrg_this_week: 'इस हफ़्ते', aiUrg_when_convenient: 'जब सुविधा हो',
+      aiNextStep: 'अगला कदम', aiAdvice: 'अभी क्या करें', aiMediaNotes: 'आवाज़ / तस्वीरों से', aiHeard: 'रिकॉर्डिंग में सुना', aiChecks: 'पक्का करने के लिए जाँचें', aiFix: 'ठीक करने के कदम', aiParts: 'पार्ट',
+      aiTime: (a, b) => `समय: ${a}–${b} घंटे`, aiPitfalls: 'ध्यान रखें', aiBackJob: 'काम पर वापस', aiAgain: 'नई जाँच', aiChatPh: 'अपना जवाब लिखें…', aiWait: 'एक मिनट, देख रहा हूँ।', aiSend: 'भेजें', aiChatFull: 'पक्का नहीं कह पाए। मैकेनिक से दिखवाइए, या नई जाँच शुरू कीजिए।', aiBusy: 'अभी बहुत भीड़ है। थोड़ी देर बाद कोशिश करें।', aiActCall: 'मैकेनिक बुलाएँ', aiActJob: 'काम खोलें', aiMechMode: 'मैकेनिक के लिए तकनीकी जवाब', aiEstimate: 'खर्च का अंदाज़ा',
       understood: (x) => `मैंने समझा: ${x}। सही है?`,
       retry: 'ठीक है, फिर से बोलिए।',
       unclear: 'आवाज़ साफ़ नहीं आई। फ़ोन पास रखकर बोलिए।',
@@ -59,24 +59,24 @@
       confirmVehicle: (v) => `${v}। यही गाड़ी है?`,
       askWhen: 'आवाज़ गरम होने पर आती है या हमेशा?',
       whenHot: 'गरम होने पर', whenAlways: 'हमेशा',
-      danger: 'गाड़ी को तुरंत किसी सुरक्षित जगह रोक दीजिए।', dangerTitle: 'रुकिए', dangerDo1: 'गाड़ी तुरंत किसी सुरक्षित जगह रोक दीजिए।', dangerDo2: 'इंजन बंद कीजिए। गाड़ी मत चलाइए।', dangerCall: 'मैकेनिक को यहाँ बुलाएं', dangerWhy: 'क्यों? (वजह और खर्च)',
+      danger: 'गाड़ी को तुरंत किसी सुरक्षित जगह रोक दीजिए।', dangerTitle: 'रुकिए', dangerDo1: 'गाड़ी तुरंत किसी सुरक्षित जगह रोक दीजिए।', dangerDo2: 'इंजन बंद कीजिए। गाड़ी मत चलाइए।', dangerCall: 'मैकेनिक को यहाँ बुलाएँ', dangerWhy: 'क्यों? (वजह और खर्च)',
       aiSpeakBig: 'बोलिए', aiStill: 'अभी देख रहा हूँ…', aiTypeInstead: 'लिखकर बताइए', aiMediaOne: 'फ़ोटो / वीडियो / आवाज़ भेजें', aiLimits: '1 आवाज़ या वीडियो, 4 फ़ोटो तक',
       hazFire: 'गाड़ी से दूर हटिए। बीड़ी-सिगरेट या आग पास न लाइए।', hazBrake: 'हैज़र्ड लाइट जलाइए, पीछे चेतावनी तिकोन रखिए।', hazTyre: 'धीरे से किनारे लगाइए, हैज़र्ड लाइट जलाइए।', hazGeneric: 'हैज़र्ड लाइट जलाइए और सड़क से हटकर खड़े रहिए।',
-      call112: '112 पर कॉल', call101: '101 फ़ायर', moreDetails: 'और जानकारी (पार्ट और गैराज)', aiDown: 'AI अभी बंद है। मैकेनिक बुलाइए या थोड़ी देर बाद कोशिश कीजिए।', aiSignNote: 'पहली बार आपका फ़ोन नंबर चाहिए होगा।',
+      call112: '112 पर कॉल', call101: '101 फ़ायर', moreDetails: 'और जानकारी (पार्ट और गैराज)', aiDown: 'AI अभी बंद है। मैकेनिक बुलाएँ या थोड़ी देर बाद कोशिश कीजिए।', aiSignNote: 'पहली बार आपका फ़ोन नंबर चाहिए होगा।',
       aiYou: 'आप', aiBot: 'गाड़ी मित्र', aiIntro: 'गाड़ी में क्या हुआ? बड़ा बटन दबाकर बोलिए।', aiSeconds: (n) => `${n} सेकंड…`, aiConfirmSaid: 'यही कहा? ठीक हो तो भेजें दबाइए।',
-      fbYes: 'मदद मिली', fbNo: 'मदद नहीं मिली', signStop: 'रुकिए', signWarn: 'सावधान', signOk: 'ठीक है', aiTryThese: 'या इनमें से चुनें', aiReplay: 'फिर से सुनें', aiCancel: 'रद्द करें', aiTooLong: 'जवाब आने में बहुत देर हो रही है। मैकेनिक बुलाइए या फिर से कोशिश कीजिए।',
+      fbYes: 'मदद मिली', fbNo: 'मदद नहीं मिली', signStop: 'रुकिए', signWarn: 'सावधान', signOk: 'ठीक है', aiTryThese: 'या इनमें से चुनें', aiReplay: 'फिर से सुनें', aiCancel: 'रद्द करें', aiTooLong: 'जवाब आने में बहुत देर हो रही है। मैकेनिक बुलाएँ या फिर से कोशिश कीजिए।',
       lightGreen: 'गाड़ी चलाना ठीक है।', lightAmber: 'जल्दी किसी गैराज में दिखाइए।', lightRed: 'गाड़ी तुरंत रोकिए।',
-      verdictGreen: 'चलाना ठीक है', verdictAmber: 'जल्दी गैराज में दिखाएं', verdictRed: 'तुरंत रुकिए',
+      verdictGreen: 'चलाना ठीक है', verdictAmber: 'जल्दी गैराज में दिखाएँ', verdictRed: 'तुरंत रुकिए',
       causes: 'संभावित कारण और खर्च', causesSay: 'संभावित कारण हैं:',
       mostLikely: 'सबसे संभावित',
       estLabel: 'अंदाज़न खर्च (पार्ट + मज़दूरी)',
       estSub: (x) => `सबसे संभावित कारण: ${x}`,
       estParts: (n) => `इसमें लगभग ${n} का पार्ट शामिल है`,
       estNote: 'रायपुर की आम कीमतें। असली खर्च गैराज और पार्ट की कंपनी पर निर्भर करता है।', estNoteList: 'पार्ट की कीमत हमारी सूची से (छूट और GST सहित) + मज़दूरी का अनुमान।', listTag: 'सूची कीमत',
-      noPrice: 'इस हालत में मरम्मत नहीं, मदद बुलाइए और गाड़ी बंद रखिए।',
+      noPrice: 'इस हालत में मरम्मत नहीं, मदद बुलाएँ और गाड़ी बंद रखिए।',
       costSay: (a, b) => `सबसे संभावित कारण पर अंदाज़न खर्च ${a} से ${b} रुपये।`,
       garages: 'पास के भरोसेमंद गैराज', garagesSoon: 'इस शहर के गैराज जल्द जुड़ेंगे।',
-      getMechanic: 'मैकेनिक बुलाएं', loginNeeded: 'आगे बढ़ने के लिए पहले लॉग इन कीजिए।',
+      getMechanic: 'मैकेनिक बुलाएँ', loginNeeded: 'आगे बढ़ने के लिए पहले लॉग इन कीजिए।',
       dispatching: 'मैकेनिक बुला रहा हूँ…', dispatchAsk: 'क्या मैं मैकेनिक बुलाऊँ? आपकी लाइव लोकेशन भेजी जाएगी।',
       dispatchSent: 'मैकेनिक बुला लिया गया है। लाइव ट्रैकिंग खोल रहा हूँ।', dispatchFailed: 'मैकेनिक बुलाया नहीं जा सका। फॉर्म खोल रहा हूँ।',
       dispatchNoLoc: 'लोकेशन नहीं मिली। फॉर्म में खुद लोकेशन साझा कीजिए।', activeJob: 'आपका मैकेनिक पहले से बुला हुआ है। उसी की ट्रैकिंग खोल रहा हूँ।',
@@ -86,13 +86,13 @@
       typeShop: 'पार्ट्स दुकान', typeGarage: 'गैराज',
       catTitle: (v) => (v ? `कैटलॉग में ${v} के लिए पार्ट` : 'कैटलॉग के यूनिवर्सल पार्ट'),
       catNote: 'CI कैटलॉग 2025, सूची कीमत 1 अक्टूबर 2026 की। GST अलग से।', inclGst: 'GST सहित', off: (p) => `${p}% छूट`, plusGst: '+ GST', payable: 'कुल देय',
-      fitExact: 'इस गाड़ी के लिए', fitRelated: 'मिलते मॉडल का, जांच लें', fitUniversal: 'यूनिवर्सल',
+      fitExact: 'इस गाड़ी के लिए', fitRelated: 'मिलते मॉडल का, जाँच लें', fitUniversal: 'यूनिवर्सल',
       pickCatalogue: 'कैटलॉग में ये पार्ट मिले। सही वाला चुनिए।',
-      catOrderRead: (veh, part, code, qty, when, total) => `${veh ? veh + ' के लिए ' : ''}${part}, कोड ${code}, ${qty} नग, डिलीवरी ${when}। ${total ? `छूट के बाद कुल ${total} रुपये, GST मिलाकर।` : 'कीमत दुकानें बताएंगी।'} ऑर्डर करें?`,
+      catOrderRead: (veh, part, code, qty, when, total) => `${veh ? veh + ' के लिए ' : ''}${part}, कोड ${code}, ${qty} नग, डिलीवरी ${when}। ${total ? `छूट के बाद कुल ${total} रुपये, GST मिलाकर।` : 'कीमत दुकानें बताएँगी।'} ऑर्डर करें?`,
       catOrderDone: (digits, priced) => `ऑर्डर दर्ज हो गया। ऑर्डर नंबर ${digits}। ${priced ? 'वेयरहाउस पुष्टि करके भेजेगा।' : 'पास की दुकानें कीमत भेजेंगी, आप चुन लीजिए।'}`,
-      code: 'कोड', pack: 'पैक', fitsLabel: 'फ़िट', price: 'कीमत', pricePending: 'दुकानें कीमत बताएंगी',
+      code: 'कोड', pack: 'पैक', fitsLabel: 'फ़िट', price: 'कीमत', pricePending: 'दुकानें कीमत बताएँगी',
       fbAsk: 'क्या यह मददगार था?', fbThanks: 'धन्यवाद! इससे हम और बेहतर बनेंगे।',
-      orderBtn: 'पार्ट मंगाएं', newIssue: 'नई दिक्कत',
+      orderBtn: 'पार्ट मँगाएँ', newIssue: 'नई दिक्कत',
       askOrder: 'कौन सा पार्ट चाहिए? बोलिए, जैसे: टाटा एस के लिए क्लच प्लेट, कल तक चाहिए।',
       pickPart: 'कौन सा पार्ट? नीचे से चुनिए।',
       noPart: 'यह पार्ट नहीं मिला। नाम फिर से बताइए।',
@@ -105,7 +105,7 @@
       soon: 'आपके शहर में पार्ट ऑर्डर जल्द शुरू होगा। शुरू होने पर खबर दें?',
       privacyNote: 'आपका नंबर सिर्फ़ सेवा शुरू होने की सूचना के लिए रखा जाएगा, और आप कभी भी हटवा सकते हैं।',
       askPhone: 'अपना फ़ोन नंबर बोलिए।', phoneRead: (d) => `नंबर ${d}। सही है?`,
-      phoneBad: 'दस अंक नहीं मिले। फिर से बोलिए।', waitDone: 'ठीक है, सेवा शुरू होते ही बताएंगे।',
+      phoneBad: 'दस अंक नहीं मिले। फिर से बोलिए।', waitDone: 'ठीक है, सेवा शुरू होते ही बताएँगे।',
       askJob: 'काम बोलिए, जैसे: रमेश की टाटा एस, क्लच प्लेट बदली, दो हज़ार।',
       askJobAgain: 'ठीक है। सही बात फिर से बोलिए।',
       askAmount: 'कितने रुपये लिए?', askOwner: 'किसकी गाड़ी है?', askWork: 'क्या काम किया?',
@@ -118,12 +118,12 @@
       tapMic: 'बोलने के लिए माइक दबाइए', listening: 'सुन रहा हूँ…', speaking: 'बोल रहा हूँ…', thinking: 'समझ रहा हूँ…',
       sttUse: (p) => `${p} से सुनें (बेहतर पहचान)`, sttChain: (c) => `आवाज़ पहचान: ${c}`,
       typeHint: 'यहाँ लिखकर बताइए',
-      noVoice: 'इस ब्राउज़र में आवाज़ पहचान नहीं है। Chrome या Edge इस्तेमाल करें, या नीचे लिखकर बताएं।',
-      insecure: 'माइक के लिए localhost या https चाहिए। अभी आप लिखकर बता सकते हैं।',
+      noVoice: 'इस ब्राउज़र में आवाज़ पहचान नहीं है। Chrome या Edge इस्तेमाल करें, या नीचे लिखकर बताएँ।',
+      insecure: 'इस पेज पर आवाज़ नहीं चलेगी। आप लिखकर बता सकते हैं।',
       micDenied: 'माइक की अनुमति नहीं मिली। ऊपर ताले के निशान पर दबाकर माइक चालू कीजिए, या लिखकर बताइए।',
       micProblem: 'माइक या नेटवर्क में दिक्कत है। माइक दबाइए या लिखकर बताइए।',
       noTts: 'हिंदी आवाज़ नहीं मिली। जवाब स्क्रीन पर पढ़िए, या सेटिंग देखिए।',
-      netErr: 'नेटवर्क में दिक्कत है। फिर से कोशिश कीजिए।', netDownTitle: 'सर्वर से जुड़ नहीं पाए', netDownBody: 'इंटरनेट देखिए और नीचे का बटन दबाइए। नेटवर्क आते ही ऐप अपने-आप खुल जाएगा।', retry: 'फिर कोशिश करें',
+      netErr: 'नेटवर्क में दिक्कत है। फिर से कोशिश कीजिए।', netDownTitle: 'सर्वर से जुड़ नहीं पाए', netDownBody: 'इंटरनेट देखिए और नीचे का बटन दबाइए। नेटवर्क आते ही ऐप अपने-आप खुल जाएगा।', retryBtn: 'फिर कोशिश करें',
       offline: 'इंटरनेट नहीं है। जवाब के लिए नेटवर्क चाहिए।',
       busy: 'अभी बहुत लोग इस्तेमाल कर रहे हैं। थोड़ी देर बाद कोशिश कीजिए।',
       settings: 'सेटिंग', langLbl: 'भाषा', stateLbl: 'राज्य', voiceGroup: 'आवाज़ और बोलना', voice: 'आवाज़', speed: 'बोलने की रफ़्तार', studio: 'स्टूडियो आवाज़ इस्तेमाल करें',
@@ -132,6 +132,7 @@
       hintNone: 'इस डिवाइस में हिंदी आवाज़ नहीं मिली। Chrome या Edge में बेहतर आवाज़ें मिलती हैं।',
       hintUsing: (n) => `अभी इस्तेमाल हो रही आवाज़: ${n}`,
       hintStudio: 'स्टूडियो आवाज़ सर्वर से आ रही है।',
+      askYes: 'हाँ', askNo: 'नहीं', closeLbl: 'बंद करें',
     },
     en: {
       chooseLang: 'Choose your language',
@@ -144,7 +145,7 @@
       roleMechSub: 'Take nearby jobs, live location, bills and payments',
       sosTitle: 'Vehicle stopped? Call a mechanic', sosSub: 'A nearby mechanic, with live location', alsoFor: 'Also for:', roleShop: 'Parts shop', roleRider: 'Delivery rider', roleAdmin: 'Admin',
       how1: 'Say it', how1s: 'Describe it in your own words',
-      how2: 'Know it', how2s: 'Cause, safety and cost',
+      how2: 'Know it', how2s: 'Likely cause, safety and estimated cost',
       how3: 'Get it', how3s: 'The right part, same conversation',
       change: 'Change', privacy: 'Privacy',
       stepProblem: 'Problem', stepVehicle: 'Vehicle', stepResult: 'Result', stepPart: 'Part',
@@ -153,7 +154,7 @@
       askProblem: 'What is wrong with the vehicle? Tap the mic and speak.',
       askProblemAgain: 'Tell me again. For example: knocking noise from the engine.',
       unknownSymptom: "I couldn't understand this problem.", askAi: (n) => `Check this with AI? It uses one of your ${n} check-ups.`, aiThinking: 'AI is looking…', aiQuota: 'Your free AI check-ups for this month are used up. Get a plan for more.', aiOff: 'AI check-up is not available right now. Try describing it differently.', aiNotVehicle: 'That does not sound like a vehicle problem. Describe the problem with the vehicle.', aiTag: 'AI estimate', aiNote: 'This is an AI estimate, not a certain diagnosis. Confirm the part and price with a mechanic.', aiLeft: (n) => `${n} AI check-ups left`, seePlans: 'See plans',
-      aiAsk: 'Ask AI', aiHomeTitle: 'AI check-up', aiHomeSub: 'Speak, type, or send the engine sound / a video / photos', aiTitle: 'Vehicle check',
+      aiAsk: 'Vehicle check', aiHomeTitle: 'AI check-up', aiHomeSub: 'Speak, type, or send the engine sound / a video / photos', aiTitle: 'Vehicle check',
       aiLedeCust: 'Say what happened to the vehicle.',
       aiLedeMech: 'Describe the fault, or attach a sound clip, a video or photos. The AI suggests checks to confirm it, repair steps and parts.',
       aiVehicle: 'Vehicle (e.g. Tata Ace)', aiProblem: 'What is the problem?', aiProblemPh: 'e.g. knocking from the engine when cold', aiSpeak: 'Dictate', aiListening: 'Listening…',
@@ -236,11 +237,11 @@
       sttUse: (p) => `Listen with ${p} (better recognition)`, sttChain: (c) => `Speech recognition: ${c}`,
       typeHint: 'Or type here',
       noVoice: 'Voice recognition is not available in this browser. Use Chrome or Edge, or type below.',
-      insecure: 'The mic needs localhost or https. You can type instead for now.',
+      insecure: "Voice isn't available on this page. You can type instead.",
       micDenied: 'Mic permission was not given. Tap the lock icon at the top to allow the mic, or type instead.',
       micProblem: 'Mic or network problem. Tap the mic again or type.',
       noTts: 'No English voice found. Read the replies on screen, or check settings.',
-      netErr: 'Network problem. Please try again.', netDownTitle: 'Could not reach the server', netDownBody: 'Check the internet and tap the button. The app opens by itself when the network is back.', retry: 'Try again',
+      netErr: 'Network problem. Please try again.', netDownTitle: 'Could not reach the server', netDownBody: 'Check the internet and tap the button. The app opens by itself when the network is back.', retryBtn: 'Try again',
       offline: 'You are offline. A network connection is needed for answers.',
       busy: 'Many people are using the app right now. Please try again shortly.',
       settings: 'Settings', langLbl: 'Language', stateLbl: 'State', voiceGroup: 'Voice and speech', voice: 'Voice', speed: 'Speaking speed', studio: 'Use studio voice',
@@ -249,8 +250,147 @@
       hintNone: 'No voice found for this language on this device. Chrome and Edge usually have better voices.',
       hintUsing: (n) => `Voice in use: ${n}`,
       hintStudio: 'The studio voice is streamed from the server.',
+      askYes: 'Yes', askNo: 'No', closeLbl: 'Close',
     },
   };
+  // ---- strings added in the 2026-12 UX pass: one block per area, so parallel edits never touch the same lines ----
+  // [area: home, onboarding, driver voice flow, diagnosis card, settings]
+  Object.assign(T.hi, {
+    homeLede: 'बोलकर बताइए, संभावित कारण और अंदाज़न खर्च जानिए।',
+    adminLink: 'एडमिन', dangerMovingTitle: 'अभी ये कीजिए', checkTitle: 'गाड़ी जाँच', checkSub: 'दिक्कत बोलिए, संभावित कारण और अंदाज़न खर्च जानिए', photoCheck: 'फ़ोटो या आवाज़ भेजें',
+    forMech: 'मैकेनिक के लिए', forShop: 'पार्ट दुकान के लिए', stateNow: (s) => `राज्य: ${s}`,
+    nextPick: 'आगे क्या करें? नीचे से चुनिए।',
+    resumeTitle: 'जहाँ छोड़ा था, वहीं से आगे बढ़ें?', resumeGo: 'आगे बढ़ें', resumeNew: 'नई जाँच शुरू करें', resumeSaid: (x) => `आपने बताया था: “${x}”`,
+    sttBetter: 'बेहतर आवाज़ पहचान (इंटरनेट से)',
+    helpLbl: 'सहायता', helpTitle: 'सहायता', helpEmergency: 'दुर्घटना, आग या चोट हो तो तुरंत 112 पर कॉल कीजिए।',
+    helpSupport: 'गाड़ी मित्र सहायता', helpCall: 'सहायता को कॉल करें', helpWa: 'WhatsApp पर लिखें', helpTipsTitle: 'कैसे करें',
+    tipCall: 'गाड़ी रुक गई? होम पर पीला बटन “मैकेनिक बुलाएँ” दबाइए। पास का मैकेनिक आपकी लोकेशन पर आएगा।',
+    tipCheck: '“गाड़ी जाँच” दबाइए और माइक पर दिक्कत बोलिए। चाहें तो लिखकर भी बता सकते हैं।',
+    tipPay: 'काम पूरा होने पर बिल आता है। ऑनलाइन पे कीजिए, या नकद / UPI दीजिए; मैकेनिक उसे दर्ज करेगा, फिर आप पुष्टि कीजिए।',
+    tipCancel: 'रद्द करना हो तो मैकेनिक के काम शुरू करने से पहले ट्रैकिंग पेज पर “अनुरोध रद्द करें” दबाइए।',
+    tipLang: 'भाषा बदलनी हो तो ऊपर “EN” बटन दबाइए। राज्य, दिखावट और आवाज़ सेटिंग में बदलिए।',
+    homeLbl: 'गाड़ी मित्र होम', acctLbl: 'खाता', settingsLbl: 'सेटिंग, भाषा और राज्य', micLbl: 'बोलें', typeLbl: 'लिखकर बताइए',
+    errBelowMin: (min) => `कम से कम ${min} रुपये का ऑर्डर होना चाहिए, इसलिए यह ऑर्डर नहीं हुआ।`,
+    errNotServiceable: 'आपके राज्य में अभी पार्ट की डिलीवरी नहीं होती। सेटिंग में अपना राज्य देखिए।',
+    errSeparately: 'दुकानें पहले इस पार्ट की कीमत बताएँगी, इसलिए इसका ऑर्डर अलग से कीजिए।',
+    errUnknownPart: 'यह पार्ट हमारी सूची में नहीं मिला। नाम फिर से बताइए।',
+    errBlocked: 'आपका खाता अभी रोका गया है। ऊपर सहायता बटन दबाकर हमसे बात कीजिए।',
+    errNotApproved: 'आपका खाता अभी मंज़ूरी का इंतज़ार कर रहा है। मंज़ूरी मिलते ही यह काम हो पाएगा।',
+    errOutOfStock: 'यह पार्ट अभी किसी दुकान में स्टॉक में नहीं है। थोड़ी देर बाद फिर कोशिश कीजिए।',
+    errOwnerReq: 'गाड़ी के मालिक का नाम नहीं मिला।', errVehicleReq: 'गाड़ी का नाम नहीं मिला।',
+    errBadAmount: 'रकम सही नहीं लगी। 1 रुपये से 5 लाख रुपये के बीच बताइए।',
+    errRateLimited: 'बहुत बार कोशिश हुई। एक मिनट रुककर फिर कीजिए।',
+    errForbidden: 'यह काम आपके खाते से नहीं हो सकता।', errBadQty: 'संख्या 1 से 50 के बीच बताइए।',
+    errServer: 'हमारी तरफ़ से कुछ गड़बड़ हुई। थोड़ी देर बाद फिर कोशिश कीजिए।',
+    orderNoLoc: 'आपकी लोकेशन नहीं मिली। ऑर्डर हो जाएगा, डिलीवरी के लिए ऑर्डर पेज से अपनी लोकेशन भेज दीजिए।',
+    logSaved: 'दर्ज हो गया', logDone: 'हो गया, काम पर लौटें', logRetry: 'दर्ज नहीं हो पाया। फिर से कोशिश करूँ?', logLast: 'इस गाड़ी के पिछले काम',
+    whyMech: 'मैकेनिक आपको फ़ोन कर सके, इसलिए आपका नंबर चाहिए।', whyOrder: 'पार्ट पहुँचाने के लिए आपका नंबर चाहिए।',
+    whyGarages: 'पास के गैराज दिखाने के लिए एक बार अपना नंबर डालिए।', whyAi: 'गाड़ी जाँच आगे बढ़ाने के लिए एक बार अपना नंबर डालिए।', whyLog: 'काम दर्ज करने के लिए अपने मैकेनिक खाते से लॉग इन कीजिए।',
+    looks: 'दिखावट', themeAuto: 'अपने-आप', themeDay: 'दिन', themeNight: 'रात', bigText: 'बड़े अक्षर',
+    slow: 'धीरे', fast: 'तेज़', trySpeed: 'सुनकर देखें', speedSample: 'मैं इस रफ़्तार से बोलूँगा।',
+    langSwitch: 'हिन्दी में बदलें', stepsLbl: 'कदम', stepOf: (a, b) => `कदम ${a}, कुल ${b}`, stepDoneSr: '(पूरा)',
+    acctShort: 'खाता', setShort: 'सेटिंग', backOut: 'वापस होम पर',
+    leaveCheckT: 'गाड़ी जाँच छोड़ें?', leaveCheckB: 'आपने जो बताया है वह रखा रहेगा; बाद में वहीं से आगे बढ़ सकते हैं।',
+    leaveLogT: 'काम दर्ज करना छोड़ें?', leaveLogB: 'यह काम अभी दर्ज नहीं हुआ है।', leaveYes: 'हाँ, छोड़ें', leaveNo: 'नहीं, जारी रखें',
+    tipMOnline: '“काम” पेज पर “ऑनलाइन हों” दबाइए। पास का अनुरोध आते ही “काम लें” दबाइए।',
+    tipMBill: 'काम पूरा होने पर “बिल भेजें” दबाइए। अपने लिए काम “बोलकर काम दर्ज करें” से भी लिख सकते हैं।',
+    tipMCash: 'ग्राहक ने नकद या सीधे UPI दिया? “पेमेंट दर्ज करें” दबाइए, फिर ग्राहक पुष्टि करेगा।',
+    tipMCustomer: 'ग्राहक को फ़ोन करना हो या रास्ता देखना हो, तो काम खोलकर फ़ोन या नक्शे का बटन दबाइए।',
+    tipSAccept: 'नया ऑर्डर आए तो “ऑर्डर लें” दबाइए, या कीमत भेजिए। समय पर जवाब न मिले तो ऑर्डर दूसरी दुकान को चला जाता है।',
+    tipSPack: 'पार्ट पैक करके “पैक हो गया दर्ज करें”, फिर “राइडर को दें” दबाइए। चाहें तो खुद भी पहुँचा सकते हैं।',
+    tipSCash: 'राइडर के लाए नकद को “राइडर से नकद” में मिलाकर दर्ज कीजिए।',
+    tipSReturn: 'ग्राहक पार्ट लौटाए तो दुकान पेज पर दर्ज कीजिए कि पार्ट मिल गया, और वह दोबारा बिक सकता है या नहीं।',
+    tipROnline: 'डिलीवरी अनुरोध देखने के लिए “ऑनलाइन हों” दबाइए, फिर “डिलीवरी लें”।',
+    tipRCode: 'पार्ट देते समय ग्राहक से 4 अंकों का डिलीवरी कोड पूछिए और डालिए।',
+    tipRCash: 'ग्राहक से लिया नकद “दुकान को सौंपें” वाले हिसाब से दुकान को दीजिए।',
+    tipAAttn: '“ध्यान दीजिए” में अटके काम, ऑर्डर और पेमेंट सबसे ऊपर दिखते हैं; पहले उन्हें देखिए।',
+    tipARefund: '“वापसी” में लौटा पार्ट दुकान पर पहुँच जाए, तब “रिफ़ंड करें” दबाइए।',
+    tipAReconcile: '“खाते” में हर पेमेंट को बैंक से “मिलान करें”, फिर CSV निकालिए।',
+  });
+  Object.assign(T.en, {
+    adminLink: 'Admin', dangerMovingTitle: 'Do this now',
+    homeLede: 'Say what is wrong. Get the likely cause and a cost estimate.',
+    checkTitle: 'Vehicle check', checkSub: 'Say the problem, get the likely cause and estimated cost', photoCheck: 'Send a photo or sound',
+    forMech: 'For mechanics', forShop: 'For parts shops', stateNow: (s) => `State: ${s}`,
+    nextPick: 'What next? Pick one below.',
+    resumeTitle: 'Continue where you left off?', resumeGo: 'Continue', resumeNew: 'Start a new check', resumeSaid: (x) => `You said: “${x}”`,
+    sttBetter: 'Better voice recognition (uses the internet)',
+    helpLbl: 'Help', helpTitle: 'Help', helpEmergency: 'Accident, fire or injury? Call 112 right away.',
+    helpSupport: 'Gaadi Mitra support', helpCall: 'Call support', helpWa: 'Message on WhatsApp', helpTipsTitle: 'How to',
+    tipCall: 'Vehicle stopped? Tap the yellow “Call a mechanic” button on home. A nearby mechanic comes to your location.',
+    tipCheck: 'Tap “Vehicle check” and say the problem into the mic. You can also type it.',
+    tipPay: 'When the work is done, you get the bill. Pay online, or pay the mechanic in cash or UPI; he records it and you confirm.',
+    tipCancel: 'To cancel, tap “Cancel request” on the tracking screen before the mechanic starts work.',
+    tipLang: 'To change the language, tap “हिं” at the top. State, appearance and voice are in settings.',
+    homeLbl: 'Gaadi Mitra home', acctLbl: 'Account', settingsLbl: 'Settings, language and state', micLbl: 'Speak', typeLbl: 'Type instead',
+    errBelowMin: (min) => `The minimum order is ${min} rupees, so this order was not placed.`,
+    errNotServiceable: "We don't deliver parts in your state yet. Check your state in settings.",
+    errSeparately: 'Stores quote a price for this part first, so order it on its own.',
+    errUnknownPart: 'That part is not in our list. Say the name again.',
+    errBlocked: 'Your account is on hold. Tap Help at the top to contact us.',
+    errNotApproved: 'Your account is still waiting for approval. You can do this once it is approved.',
+    errOutOfStock: 'No store has this part in stock right now. Please try again a little later.',
+    errOwnerReq: "I didn't get the owner's name.", errVehicleReq: "I didn't get the vehicle.",
+    errBadAmount: 'That amount does not look right. Say an amount between 1 rupee and 5 lakh rupees.',
+    errRateLimited: 'Too many tries in a short time. Wait a minute and try again.',
+    errForbidden: 'Your account cannot do this.', errBadQty: 'Say a quantity between 1 and 50.',
+    errServer: 'Something went wrong on our side. Please try again in a little while.',
+    orderNoLoc: "I couldn't get your location. The order will go ahead; send your location for delivery from the order screen.",
+    logSaved: 'Saved', logDone: 'Done, back to work', logRetry: 'It was not saved. Shall I try again?', logLast: 'Earlier jobs on this vehicle',
+    whyMech: 'We need your number so the mechanic can call you.', whyOrder: 'We need your number to deliver the part.',
+    whyGarages: 'Enter your number once to see garages near you.', whyAi: 'Enter your number once to continue the vehicle check.', whyLog: 'Sign in with your mechanic account to log jobs.',
+    looks: 'Appearance', themeAuto: 'Auto', themeDay: 'Day', themeNight: 'Night', bigText: 'Larger text',
+    slow: 'Slow', fast: 'Fast', trySpeed: 'Try', speedSample: 'This is how fast I will speak.',
+    langSwitch: 'Switch to English', stepsLbl: 'Steps', stepOf: (a, b) => `Step ${a} of ${b}`, stepDoneSr: '(done)',
+    acctShort: 'Account', setShort: 'Settings', backOut: 'Back to home',
+    leaveCheckT: 'Leave the vehicle check?', leaveCheckB: 'What you said is kept; you can carry on from there later.',
+    leaveLogT: 'Stop logging this job?', leaveLogB: 'This job is not saved yet.', leaveYes: 'Yes, leave', leaveNo: 'No, carry on',
+    tipMOnline: 'On the Work screen tap “Go online”. When a nearby request comes, tap “Accept job”.',
+    tipMBill: 'When the work is done, tap “Send bill”. You can also keep your own record with “Log a job by voice”.',
+    tipMCash: 'Paid in cash or direct UPI? Tap “Record a payment”; the customer then confirms it.',
+    tipMCustomer: 'To call the customer or see the way, open the job and tap the phone or map button.',
+    tipSAccept: 'When a new order comes, tap “Accept order” or send a price. If you do not answer in time, it goes to another store.',
+    tipSPack: 'Pack the parts, tap “Mark packed”, then “Give to rider”. You can also deliver it yourselves.',
+    tipSCash: 'Check cash brought by riders under “Cash from riders” and record it.',
+    tipSReturn: 'When a customer returns a part, record on the Shop screen that it arrived, and whether it can be sold again.',
+    tipROnline: 'Tap “Go online” to see delivery requests, then “Accept”.',
+    tipRCode: 'When you hand over the parts, ask the customer for the 4-digit delivery code and enter it.',
+    tipRCash: 'Hand the cash you collected to the store, as shown under “Hand over to the store”.',
+    tipAAttn: 'Stuck jobs, orders and payments show first under “Needs attention”: start there.',
+    tipARefund: 'Under “Returns”, tap “Refund” once the returned part has reached the store.',
+    tipAReconcile: 'In the Ledger, “Reconcile” each payment against the bank, then export the CSV.',
+  });
+  // [area: AI agent chat (#/ai)]
+  Object.assign(T.hi, {
+    aiTitle: 'गाड़ी जाँच', aiMechMode: 'गाड़ी जाँच · मैकेनिक के लिए', aiSignNote: 'जाँच के लिए एक बार अपना फ़ोन नंबर डालना होगा।',
+    aiOff: 'अभी AI जाँच नहीं हो पा रही। मैकेनिक बुलाइए या थोड़ी देर बाद फिर कोशिश कीजिए।',
+    agBack: 'वापस', agOffTitle: 'AI से गाड़ी जाँच अभी चालू नहीं है।', agOffBody: 'आप अपनी दिक्कत सीधे मैकेनिक को बता सकते हैं।', agOffMech: 'काम के पन्ने पर लौटकर ग्राहक से बात कीजिए।',
+    agChecked: 'देखा:', agSrc_rules: 'आम खराबियाँ', agSrc_parts: 'पार्ट सूची', agSrc_status: 'आपका काम/ऑर्डर', agSrc_jobs: 'पिछले काम', agSrc_vehicles: 'आपकी गाड़ी',
+    agRetry: 'फिर कोशिश करें', agFollow: 'और पूछें', agNoAccept: 'अभी किसी मैकेनिक ने आपकी मांग नहीं ली है। ज़रूरत हो तो 112 पर कॉल कीजिए।',
+    agRateQ: 'क्या यह जवाब काम आया?', agRateYes: 'हाँ, काम आया', agRateNo: 'नहीं', agRateWhy: 'क्या गलत था?', agRateThanks: 'धन्यवाद। इससे जवाब बेहतर होंगे।', agRateFail: 'राय नहीं भेज पाए। बाद में फिर कोशिश कीजिए।',
+    agWhy_wrong_cause: 'गलत कारण', agWhy_wrong_price: 'गलत दाम', agWhy_wrong_part: 'गलत पार्ट', agWhy_not_clear: 'समझ नहीं आया', agWhy_other: 'कुछ और',
+    agWaitTitle: (s) => `${s} में पार्ट आने पर बताएँ?`, agWaitBody: (p) => `आपके इलाके में पार्ट की डिलीवरी शुरू होते ही हम ${p} पर एक SMS भेजेंगे।`, agWaitYes: 'हाँ, बताइए', agWaitNo: 'अभी नहीं',
+    agProblemH: 'क्या दिक्कत है?', agVehicleH: 'कौन सी गाड़ी?', agVehPick: 'गाड़ी चुनें (ज़रूरी नहीं)', agYours: 'आपकी', agChange: 'बदलें',
+    aiSafe_unknown: 'जाँच तक: लोड और हाईवे नहीं', aiCheckFirst: 'पहले देखें', mechVerdict_red: 'गाड़ी न चलने दें', mechVerdict_amber: 'आज ही ठीक करें', mechVerdict_green: 'अभी कोई खतरा नहीं',
+    aiNoteMech: 'AI का अंदाज़ा: पार्ट के दाम कैटलॉग से मिलाइए।', mechSafeLabel: 'चलाना', mechSafe_yes: 'चल सकती है', mechSafe_short_distance: 'सिर्फ़ थोड़ी दूर, बिना लोड', mechSafe_no: 'न चलाएँ', mechSafe_unknown: 'जाँच तक: लोड और हाईवे नहीं', agDegraded: 'AI अभी व्यस्त है: यह जवाब ऐप की अपनी जाँच से है।', agAskAiAgain: 'AI से फिर पूछें', agOrderThis: 'मँगाएँ', aboutPrice: (a, b) => `अंदाज़न ${a}–${b}`, agUseBill: 'बिल में डालें', agBillDone: 'पार्ट बिल में डाल दिए। भेजने से पहले दाम जाँच लीजिए।', agElse: 'कुछ और पूछना है',
+    agMovingTitle: 'गाड़ी रुक नहीं रही: पहले यह कीजिए', agUnsafe: 'यह गाड़ी अभी चलाने लायक नहीं है।', agHearAll: 'पूरा सुनें', agAttach: 'फ़ोटो, आवाज़ या वीडियो जोड़ें',
+    agComposerPh: 'लिखें या बोलें…', agCheckOrder: 'जाँच का क्रम', agHearStep: (n) => `कदम ${n} सुनें`, agFirst: (x) => `पहले: ${x}`, agWhy: 'क्यों',
+  });
+  Object.assign(T.en, {
+    aiTitle: 'Vehicle check', aiMechMode: 'Vehicle check · for mechanics', aiSignNote: 'You will need to enter your phone number once.',
+    aiOff: 'The AI check is not working right now. Call a mechanic, or try again in a little while.',
+    agBack: 'Back', agOffTitle: "Vehicle check by AI isn't switched on.", agOffBody: 'You can describe the problem to a mechanic.', agOffMech: 'Go back to the job and ask the customer.',
+    agChecked: 'Checked:', agSrc_rules: 'common faults', agSrc_parts: 'parts list', agSrc_status: 'your job/order', agSrc_jobs: 'your past jobs', agSrc_vehicles: 'your vehicle',
+    agRetry: 'Try again', agFollow: 'Ask a follow-up', agNoAccept: 'No mechanic has accepted your request yet. Call 112 if you need to.',
+    agRateQ: 'Was this answer helpful?', agRateYes: 'Yes, helpful', agRateNo: 'No', agRateWhy: 'What was wrong?', agRateThanks: 'Thank you. This helps us improve the answers.', agRateFail: 'Could not send that. Please try again later.',
+    agWhy_wrong_cause: 'Wrong cause', agWhy_wrong_price: 'Wrong price', agWhy_wrong_part: 'Wrong part', agWhy_not_clear: 'Not clear', agWhy_other: 'Something else',
+    agWaitTitle: (s) => `Tell you when parts reach ${s}?`, agWaitBody: (p) => `We will send one SMS to ${p} when parts delivery starts in your area.`, agWaitYes: 'Yes, tell me', agWaitNo: 'Not now',
+    agProblemH: "What's wrong?", agVehicleH: 'Which vehicle?', agVehPick: 'Pick the vehicle (optional)', agYours: 'yours', agChange: 'change',
+    aiSafe_unknown: 'Until checked: no load, no highway', aiCheckFirst: 'Check first', mechVerdict_red: 'Do not let it be driven', mechVerdict_amber: 'Fix it today', mechVerdict_green: 'No danger right now',
+    aiNoteMech: 'AI estimate: check part prices against the catalogue.', mechSafeLabel: 'Driving', mechSafe_yes: 'Can be driven', mechSafe_short_distance: 'Short distance only, no load', mechSafe_no: 'Not to be driven', mechSafe_unknown: 'Until checked: no load, no highway', agDegraded: 'The AI is busy right now: this answer is from the app\'s own checks.', agAskAiAgain: 'Ask the AI again', agOrderThis: 'Order', aboutPrice: (a, b) => `about ${a}–${b}`, agUseBill: 'Use in bill', agBillDone: 'Parts added to the bill draft. Check the prices before you send it.', agElse: 'Ask something else',
+    agMovingTitle: "The vehicle won't stop: do this first", agUnsafe: 'This vehicle is not safe to drive right now.', agHearAll: 'Hear it all', agAttach: 'Add a photo, sound or video',
+    agComposerPh: 'Type or speak…', agCheckOrder: 'Check in this order', agHearStep: (n) => `Hear step ${n}`, agFirst: (x) => `First: ${x}`, agWhy: 'Why',
+  });
   const STATE_HI = { Karnataka: 'कर्नाटक', Chhattisgarh: 'छत्तीसगढ़', 'Madhya Pradesh': 'मध्य प्रदेश', Odisha: 'ओडिशा', Jharkhand: 'झारखंड', 'Uttar Pradesh': 'उत्तर प्रदेश', Bihar: 'बिहार', Other: 'अन्य' };
 
   // --------------------------------------------------------------- state ----
@@ -278,7 +418,10 @@
   const money = (n) => '₹' + n.toLocaleString('en-IN');
   const vName = (name) => { const v = S.cfg && S.cfg.vehicles.find((x) => x.name === name); return v && S.lang === 'hi' ? v.hi : name; };
   const partOf = (id) => S.cfg.parts.find((p) => p.id === id);
-  const titleCase = (x) => String(x || '').toLowerCase().replace(/(^|[\s(/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  // "ENGINE OIL 15W40" -> "Engine Oil 15W40": grades, specs and acronyms (15W40, 12V, BS6, AdBlue, CNG) keep their capitals
+  const KEEP_CASE = { adblue: 'AdBlue', cng: 'CNG', lpg: 'LPG', crdi: 'CRDI', bs4: 'BS4', bs6: 'BS6', abs: 'ABS', led: 'LED', ac: 'AC', dc: 'DC', ecu: 'ECU' };
+  const titleCase = (x) => String(x || '').toLowerCase().replace(/(^|[\s(/-])([a-z])/g, (m, a, b) => a + b.toUpperCase())
+    .replace(/\b(?:\d+[a-z]+\d*|[a-z]{1,3}\d+[a-z]?)\b/gi, (w) => w.toUpperCase()).replace(/\b[a-z]+\b/gi, (w) => KEEP_CASE[w.toLowerCase()] || w);
   const fitLabel = (f) => ({ exact: t('fitExact'), related: t('fitRelated'), universal: t('fitUniversal') }[f] || '');
   const codeDigits = (c) => c.replace(/^CI-/, '').replace(/-/g, ' ').split('').join(' ').replace(/\s+/g, ' ');
   const catIcon = (name) => {
@@ -290,7 +433,50 @@
     if (/MIRROR|ORVM/.test(n)) return 'mirror'; if (/WINDOW|W\.R/.test(n)) return 'window'; if (/HANDLE|LATCH|DOOR/.test(n)) return 'door'; if (/LOCK|KEY|IGNITION/.test(n)) return 'key';
     return 'box';
   };
-  const catChip = (c) => ({ icon: catIcon(c.name), label: `${titleCase(c.name)} · ${c.code}`, cat: c });
+  // Catalogue names are English trade names ("FUEL TANK CAP", "CAP ONLY FOR"): in Hindi, the stocked part's own Hindi
+  // name when it is the same part, else word by word from a small parts glossary (words it does not know stay as they are).
+  const PART_HI = { clutch: 'क्लच', cable: 'केबल', plate: 'प्लेट', pressure: 'प्रेशर', brake: 'ब्रेक', pad: 'पैड', liner: 'लाइनर', shoe: 'शू', spring: 'स्प्रिंग',
+    fuel: 'फ्यूल', diesel: 'डीज़ल', tank: 'टंकी', cap: 'ढक्कन', handle: 'हैंडल', door: 'दरवाज़ा', lock: 'लॉक', latch: 'लैच', key: 'चाबी', keys: 'चाबी',
+    mirror: 'मिरर', glass: 'कांच', window: 'खिड़की', winder: 'वाइंडर', regulator: 'रेगुलेटर', wiper: 'वाइपर', blade: 'ब्लेड', arm: 'आर्म', motor: 'मोटर',
+    horn: 'हॉर्न', switch: 'स्विच', relay: 'रिले', bulb: 'बल्ब', lamp: 'लैंप', light: 'लाइट', headlight: 'हेडलाइट', head: 'हेड', tail: 'टेल', side: 'साइड',
+    indicator: 'इंडिकेटर', flasher: 'फ्लैशर', filter: 'फ़िल्टर', oil: 'ऑयल', air: 'एयर', hose: 'पाइप', pipe: 'पाइप', radiator: 'रेडिएटर', water: 'वाटर',
+    pump: 'पंप', belt: 'बेल्ट', fan: 'फैन', bearing: 'बेयरिंग', seal: 'सील', gasket: 'गैसकेट', shock: 'शॉक', absorber: 'एब्ज़ॉर्बर', shocker: 'शॉकर',
+    paddle: 'पैडल', pedal: 'पैडल', accelerator: 'एक्सीलेटर', gear: 'गियर', lever: 'लीवर', knob: 'नॉब', bush: 'बुश', seat: 'सीट', cover: 'कवर',
+    bonnet: 'बोनट', silencer: 'साइलेंसर', exhaust: 'एग्ज़ॉस्ट', engine: 'इंजन', mounting: 'माउंटिंग', rubber: 'रबर', kit: 'किट', set: 'सेट', wheel: 'व्हील',
+    cylinder: 'सिलेंडर', master: 'मास्टर', sensor: 'सेंसर', battery: 'बैटरी', terminal: 'टर्मिनल', starter: 'स्टार्टर', cabin: 'केबिन', outer: 'बाहरी',
+    inner: 'अंदरूनी', front: 'आगे', rear: 'पीछे', and: 'और', with: 'के साथ', outside: 'बाहरी', inside: 'अंदरूनी', fluid: 'फ़्लूइड', bottle: 'बोतल',
+    big: 'बड़ा', small: 'छोटा', long: 'लंबा', chrome: 'क्रोम', black: 'काला' };
+  const DANGLE = /\s*\b(for|of|with|w\/|and|&|to)$/i;
+  const cleanCat = (name) => String(name || '').replace(/\s+/g, ' ').trim().replace(/[.,/-]+$/, '').replace(/\bASSY\b\.?/gi, '').replace(/\s+\bonly\b(?=\s|$)/gi, '').replace(/\s+/g, ' ').trim();
+  /** Hindi word by word: known part words translated, the rest (models, sizes) kept; brackets and commas stay where they were. */
+  const hiWords = (s) => String(s).split(' ').map((w) => {
+    const m = w.match(/^([^a-z0-9]*)(.*?)([^a-z0-9]*)$/i); const k = m[2].toLowerCase();
+    return Object.prototype.hasOwnProperty.call(PART_HI, k) ? m[1] + PART_HI[k] + m[3] : titleCase(w);
+  }).filter(Boolean).join(' ');
+  /** A catalogue part's name for chips and cards, in the reader's language: no "ASSY.", and a name that stops at "… ONLY FOR"
+   *  takes its object from the spec ("CAP ONLY FOR" + "CLUTCH FLUID BOTTLE …" → "Cap for Clutch Fluid Bottle"). */
+  function catName(c, lang) {
+    let n = cleanCat(c && c.name);
+    let dangled = false;
+    for (let i = 0; i < 3 && DANGLE.test(n); i++) { n = n.replace(DANGLE, '').trim(); dangled = true; }
+    const what = dangled && c.spec ? String(c.spec).replace(/[(),]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 3).join(' ') : '';
+    if ((lang || S.lang) !== 'hi') return titleCase(n) + (what ? ' for ' + titleCase(what) : '');
+    const kb = ((S.cfg && S.cfg.parts) || []).find((p) => p.en && p.en.toLowerCase() === n.toLowerCase());
+    const base = kb && kb.hi ? kb.hi : hiWords(n);
+    return what ? `${hiWords(what)} का ${base}` : base;
+  }
+  /** Shortened on a word boundary with an ellipsis, never mid-word. */
+  const clipWords = (s, max) => {
+    const x = String(s || '').trim();
+    if (x.length <= max) return x;
+    const cut = x.lastIndexOf(' ', max - 1);
+    return x.slice(0, cut > max * 0.4 ? cut : max - 1).replace(/[\s,.·/(-]+$/, '') + '…';
+  };
+  // chips name the part (and its fit, briefly); the catalogue code is for the order card and the trade, not for a chip
+  const catChip = (c) => {
+    const named = catName(c); const usedSpec = DANGLE.test(cleanCat(c.name));
+    return { icon: catIcon(c.name), label: clipWords(`${named}${c.spec && !usedSpec ? ' · ' + titleCase(c.spec) : ''}`, 34), cat: c };
+  };
 
   /** Rupee amounts the way people say them: 2500 -> "ढाई हज़ार". */
   function spoken(n) {
@@ -331,7 +517,8 @@
       if (st && path.startsWith('/api/shop/')) headers['x-store'] = st;
       const r = await fetch(path, { method: body ? 'POST' : 'GET', headers, body: body ? JSON.stringify(body) : undefined, signal: tsig(apiTimeout(path, body)) }); // a stalled connection ends in a retry, not a frozen screen
       const data = await r.json().catch(() => ({}));
-      return { ok: r.ok, status: r.status, data };
+      // a rate limit says when to come back (seconds); screens that retry by themselves wait that long
+      return { ok: r.ok, status: r.status, data, ...(r.status === 429 ? { retryAfter: Number(r.headers.get('retry-after')) || null } : {}) };
     } catch (e) {
       return { ok: false, status: 0, data: { error: 'network' } };
     }
@@ -382,16 +569,36 @@
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     share: '<path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    dots: '<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>',
     refresh: '<path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    stop: '<path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     phone: '<path d="M5 3.5h3.5l2 5-2.5 1.6a11.5 11.5 0 0 0 5.4 5.4l1.6-2.5 5 2V18a2.5 2.5 0 0 1-2.5 2.5A16.5 16.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
     infinity: '<path d="M7 8a4 4 0 1 0 0 8c3 0 7-8 10-8a4 4 0 1 1 0 8c-3 0-7-8-10-8z"/>',
+    hazard: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/>',
+    home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
+    qr: '<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><path d="M6.5 6.5h1M16.5 6.5h1M6.5 16.5h1M14 14h2.5v2.5M20.5 14v.5M14 20.5h.5M17.5 17.5h3v3"/>',
+    card: '<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
+    store: '<path d="M4 9.5V20h16V9.5"/><path d="M3 9.5 5 4h14l2 5.5c0 1.4-1.1 2.5-2.5 2.5S16 10.9 16 9.5c0 1.4-1.1 2.5-2.5 2.5S11 10.9 11 9.5c0 1.4-1.1 2.5-2.5 2.5S6 10.9 6 9.5c0 1.4-1.3 2.5-3 0z"/><path d="M10 20v-5h4v5"/>',
+    gift: '<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5C10.5 5 7.5 4.5 7 6.5s2.5 2 5 2zM12 8.5c1.5-3.5 4.5-4 5-2s-2.5 2-5 2z"/>',
+    rupee: '<path d="M7 4.5h10M7 9h10M7 4.5h3.5a4.5 4.5 0 0 1 0 9H7l7.5 7"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8v.4M12 16.6v.4"/>',
+    book: '<path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8.5h6"/>',
+    clutch: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6.2" r=".9"/><circle cx="17.8" cy="12" r=".9"/><circle cx="12" cy="17.8" r=".9"/><circle cx="6.2" cy="12" r=".9"/>',
+    gearshift: '<circle cx="6" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="18" cy="5" r="1.7"/><circle cx="6" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><path d="M6 6.7v10.6M12 6.7v10.6M18 6.7V12H6"/>',
+    steering: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M3.2 11h6.6M14.2 11h6.6M12 14.2V21"/>',
+    chat: '<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6z"/><path d="M9 10.5h6M9 13.5h4"/>',
+    signpost: '<path d="M12 21v-9M12 5V3"/><path d="M5 5h12.5l3 3.5-3 3.5H5z"/>',
+    stetho: '<path d="M5 3h2M13 3h2M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',
+    route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
   };
   const ic = (name, size) => `<svg viewBox="0 0 24 24" width="${size || 22}" height="${size || 22}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || P.box}</svg>`;
   const STAR = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.2l-5.7 3.1 1.1-6.3L2.8 9.5l6.4-.9z"/></svg>';
   const AVATAR = '<svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d6b43"/><rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="#fff" stroke-width="1.5"/><g fill="#ffc21a"><rect x="9" y="16" width="3" height="8" rx="1.5"/><rect x="14.5" y="12" width="3" height="16" rx="1.5"/><rect x="20" y="9" width="3" height="22" rx="1.5"/><rect x="25.5" y="13" width="3" height="14" rx="1.5"/></g></svg>';
-  const TRUCK_ART = '<svg class="hero-art" viewBox="0 0 320 110" width="320" height="110" aria-hidden="true"><rect x="0" y="100" width="320" height="10" fill="#07301f"/><path d="M0 105h320" stroke="#ffc21a" stroke-width="2" stroke-dasharray="16 14"/><rect x="22" y="26" width="150" height="66" rx="9" fill="#ffc21a"/><rect x="32" y="36" width="130" height="46" rx="6" fill="none" stroke="#0a3d2b" stroke-opacity=".28" stroke-width="3"/><path d="M180 44h44a10 10 0 0 1 8 4l22 28a10 10 0 0 1 2 6v10h-76z" fill="#ffffff"/><path d="M192 54h28l16 20h-44z" fill="#0f5a3e"/><rect x="236" y="82" width="22" height="6" rx="3" fill="#ffc21a"/><circle cx="62" cy="94" r="15" fill="#052a1b"/><circle cx="62" cy="94" r="6" fill="#dff1e7"/><circle cx="124" cy="94" r="15" fill="#052a1b"/><circle cx="124" cy="94" r="6" fill="#dff1e7"/><circle cx="214" cy="94" r="15" fill="#052a1b"/><circle cx="214" cy="94" r="6" fill="#dff1e7"/></svg>';
 
   /** Road-sign result badges: STOP octagon, warning triangle, "all clear" circle. */
   function signSvg(light) {
@@ -758,20 +965,71 @@
 
   // ------------------------------------------------------------------ ui ----
   const ui = {
+    /**
+     * Makes a sheet or modal behave like a dialog: focus moves in (the first control, which is the safe
+     * choice in a confirm), Tab stays inside, Esc calls onEsc, and focus goes back where it was afterwards.
+     * Returns release(), which the caller runs when it closes the dialog any other way.
+     */
+    modal(panel, onEsc) {
+      const back = document.activeElement;
+      if (!panel.hasAttribute('role')) panel.setAttribute('role', 'dialog');
+      panel.setAttribute('aria-modal', 'true');
+      const focusables = () => [...panel.querySelectorAll('button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null);
+      let done = false;
+      const key = (e) => {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (onEsc) onEsc(); return; }
+        if (e.key !== 'Tab') return;
+        const f = focusables(); if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      };
+      document.addEventListener('keydown', key, true);
+      // leaving the page (a link, Back, a redirect) closes the sheet too: a dialog never stays over the next screen
+      const onNav = () => { if (onEsc) onEsc(); };
+      window.addEventListener('hashchange', onNav);
+      setTimeout(() => {
+        if (done) return;
+        const target = panel.querySelector('[autofocus]') || focusables()[0];
+        if (target) target.focus({ preventScroll: true }); else { panel.setAttribute('tabindex', '-1'); panel.focus({ preventScroll: true }); }
+      }, 40);
+      return () => { if (done) return; done = true; document.removeEventListener('keydown', key, true); window.removeEventListener('hashchange', onNav); if (back && back.focus && document.contains(back)) back.focus({ preventScroll: true }); };
+    },
+    /** An in-app yes/no question in the app's language (never the browser's OK/Cancel). Resolves true or false. */
+    ask({ title, body, yes, no, danger }) {
+      return new Promise((resolve) => {
+        const wrap = document.createElement('div'); wrap.className = 'sheet ask-sheet';
+        wrap.innerHTML = `<div class="sheet-back"></div><div class="sheet-panel" role="alertdialog" aria-labelledby="askT"${body ? ' aria-describedby="askB"' : ''}><div class="sheet-grab"></div><h2 id="askT">${esc(title)}</h2>${body ? `<p id="askB" class="ask-body">${esc(body)}</p>` : ''}<div class="sheet-actions"><button class="btn ghost" type="button" data-a="no">${esc(no || t('askNo'))}</button><button class="btn${danger ? ' red' : ''}" type="button" data-a="yes">${esc(yes || t('askYes'))}</button></div></div>`;
+        document.body.appendChild(wrap);
+        let release = () => {};
+        const finish = (v) => { if (!wrap.isConnected) return; wrap.remove(); window.removeEventListener('hashchange', onNav); release(); resolve(v); };
+        const onNav = () => finish(false); // leaving the screen answers "no": a question never floats over another page
+        window.addEventListener('hashchange', onNav);
+        release = ui.modal(wrap.querySelector('.sheet-panel'), () => finish(false));
+        wrap.querySelector('.sheet-back').onclick = () => finish(false);
+        wrap.querySelector('[data-a="no"]').onclick = () => finish(false);
+        wrap.querySelector('[data-a="yes"]').onclick = () => finish(true);
+      });
+    },
     status(s) { const n = $('#status'); if (n) n.textContent = s || ''; },
     mic(on) { const m = $('#mic'); if (m) m.classList.toggle('listening', on); if (on) ui.status(t('listening')); },
     dock(show) { $('#dock').hidden = !show; document.body.classList.toggle('no-dock', !show); },
     chips(items, onPick) {
       const box = $('#chips');
       box.innerHTML = '';
-      box.hidden = !items || !items.length;
+      const n = (items || []).length;
+      box.hidden = !n;
+      // up to four choices sit in a grid, all visible at once; longer lists scroll sideways with a fade that shows there is more
+      box.className = 'chips' + (!n ? '' : n <= 4 ? ' chips-grid' + (n % 2 ? ' chips-odd' : '') : ' chips-scroll');
       (items || []).forEach((it) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'chip';
+        b.type = 'button'; b.className = 'chip' + (it.tone ? ' chip-' + it.tone : '');
         b.innerHTML = `<span class="chip-ic">${ic(it.icon || 'box', 22)}</span><span>${esc(it.label)}</span>`;
         b.onclick = () => onPick(it);
         box.appendChild(b);
       });
+      box.scrollLeft = 0;
+      const edge = () => { box.classList.toggle('at-end', box.scrollLeft + box.clientWidth >= box.scrollWidth - 4); box.classList.toggle('scrolled', box.scrollLeft > 4); };
+      box.onscroll = n > 4 ? edge : null;
+      if (n > 4) requestAnimationFrame(edge);
     },
     confirm(show, onPick) {
       $('#confirmRow').hidden = !show;
@@ -788,7 +1046,7 @@
       $('#log').appendChild(row);
       row.scrollIntoView({ block: 'end', behavior: 'smooth' });
     },
-    bubble(kind, text) {
+    bubble(kind, text, opts) {
       ui.typing(false);
       const row = document.createElement('div');
       row.className = 'msg ' + kind;
@@ -800,13 +1058,13 @@
         av.className = 'avatar'; av.innerHTML = AVATAR;
         row.appendChild(av);
         const r = document.createElement('button');
-        r.type = 'button'; r.className = 'replay'; r.setAttribute('aria-label', 'Replay'); r.innerHTML = ic('speaker', 16);
+        r.type = 'button'; r.className = 'replay'; r.setAttribute('aria-label', t('aiReplay')); r.innerHTML = ic('speaker', 16);
         r.onclick = () => Voice.speak(text, S.lang);
         b.appendChild(r);
       }
       row.appendChild(b);
       $('#log').appendChild(row);
-      row.scrollIntoView({ block: 'end', behavior: 'smooth' });
+      if (!(opts && opts.noScroll)) row.scrollIntoView({ block: 'end', behavior: 'smooth' });
       return row;
     },
     card(html, cls) {
@@ -833,10 +1091,23 @@
     ui.typing(true);
     try {
       const r = await api(path, body);
-      if (r.status === 429) await say(t('busy'));
+      if (r.status === 429) { await say(t(/^\/api\/(agent|diagnose)/.test(path) ? 'busy' : 'errRateLimited')); r.said = true; }
       return r;
     } finally { ui.typing(false); }
   }
+
+  // Server error codes the voice steps can meet, said so the person knows what to do next.
+  const ERR_KEYS = { not_serviceable: 'errNotServiceable', order_separately: 'errSeparately', unknown_part: 'errUnknownPart', blocked: 'errBlocked', not_approved: 'errNotApproved',
+    out_of_stock: 'errOutOfStock', owner_required: 'errOwnerReq', vehicle_required: 'errVehicleReq', bad_amount: 'errBadAmount', rate_limited: 'errRateLimited',
+    login_required: 'loginNeeded', forbidden: 'errForbidden', bad_quantity: 'errBadQty', bad_phone: 'phoneBad' };
+  /** "Network problem" only when no answer came back at all; otherwise what the server actually said. */
+  function errText(r) {
+    if (!r || r.status === 0) return t('netErr');
+    const e = r.data && r.data.error;
+    if (e === 'below_minimum') return t('errBelowMin', r.data.min);
+    return ERR_KEYS[e] ? t(ERR_KEYS[e]) : t('errServer');
+  }
+  async function sayErr(r) { if (!(r && r.said)) await say(errText(r)); }
 
   // ----------------------------------------------- one turn of conversation --
   /** Bot says something: shown as text and spoken aloud. */
@@ -845,6 +1116,14 @@
     ui.bubble('bot', text);
     ui.status(t('speaking'));
     await Voice.speak(text, S.lang);
+    if (ep !== S.epoch) throw ABORT;
+  }
+  /** Spoken only: for what a card on screen already shows, so no bubble pushes the card away. */
+  async function narrate(text) {
+    const ep = S.epoch;
+    if (!text) return;
+    ui.status(t('speaking'));
+    try { await Voice.speak(text, S.lang); } catch (e) { /* no voice: the card does the talking */ }
     if (ep !== S.epoch) throw ABORT;
   }
 
@@ -913,7 +1192,7 @@
     let tries = 0;
     for (;;) {
       const r = await getInput({ confirm: true });
-      if (r.yes !== undefined) { ui.bubble('me', r.yes ? '✓' : '✕'); return r.yes; }
+      if (r.yes !== undefined) { ui.bubble('me', r.yes ? t('askYes') : t('askNo')); return r.yes; }
       if (r.text) {
         const yn = GM.yesNo(r.text);
         ui.bubble('me', r.text);
@@ -935,63 +1214,76 @@
   }
 
   // -------------------------------------------------------------- screens ----
-  function setStage(html) { $('#stage').innerHTML = html; window.scrollTo(0, 0); }
+  function setStage(html) {
+    if (document.body.classList.contains('lang-pick')) { document.body.classList.remove('lang-pick'); if ($('#helpLbl')) $('#helpLbl').textContent = t('helpLbl'); }
+    document.body.classList.remove('has-tabbar'); $('#stage').innerHTML = html; window.scrollTo(0, 0);
+  }
   function syncLangUi() {
     document.documentElement.lang = S.lang;
     document.querySelectorAll('[data-l]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === S.lang)));
     $('#typeInput').placeholder = t('typeHint');
     $('#privacyLink').textContent = t('privacy');
+    // the header and dock are static HTML: their names follow the language too, for screen readers
+    [['#homeBtn', 'homeLbl'], ['#accountBtn', 'acctLbl'], ['#settingsBtn', 'settingsLbl'], ['#mic', 'micLbl'], ['#noBtn', 'askNo'], ['#yesBtn', 'askYes'], ['#typeInput', 'typeLbl'], ['#typeForm .send', 'aiSend']]
+      .forEach(([sel, key]) => { const el = $(sel); if (el) el.setAttribute('aria-label', t(key)); });
+    if ($('#helpLbl')) $('#helpLbl').textContent = document.body.classList.contains('lang-pick') ? 'सहायता · Help' : t('helpLbl');
+    if ($('#acctWord')) $('#acctWord').textContent = t('acctShort');
+    if ($('#setWord')) $('#setWord').textContent = t('setShort');
+    if ($('#adminFoot')) $('#adminFoot').textContent = t('adminLink');
+    // the header toggle shows the language it switches TO, named in that language
+    const to = S.lang === 'hi' ? 'en' : 'hi'; const lb = $('#langBtn');
+    if (lb) { lb.setAttribute('lang', to); lb.setAttribute('aria-label', T[to].langSwitch); $('#langBtnLbl').textContent = to === 'en' ? 'EN' : 'हिं'; }
     ui.banner();
   }
 
   function renderLang() {
     ui.dock(false);
-    setStage(`<h1>${esc(T.hi.chooseLang)}<span class="sub-h1">Choose your language</span></h1>
+    // before a language is chosen everything is in both; a breakdown is one tap away even here
+    setStage(`<h1>${esc(T.hi.chooseLang)}<span class="sub-h1" lang="en">${esc(T.en.chooseLang)}</span></h1>
       <div class="pick-grid">
-        <button class="pick big" data-lang="hi">हिन्दी</button>
-        <button class="pick big alt" data-lang="en">English</button>
-      </div>`);
+        <button class="pick big" data-lang="hi" type="button" lang="hi">हिन्दी</button>
+        <button class="pick big alt" data-lang="en" type="button" lang="en">English</button>
+      </div>
+      <button class="me-cta hazard lang-sos" id="sosBtn" type="button"><span class="me-cta-ic">${ic('hazard', 28)}</span><span><b lang="hi">${esc(T.hi.sosTitle)}</b><small lang="en">${esc(T.en.sosTitle)}</small></span>${ic('chev', 22)}</button>`);
     document.querySelectorAll('[data-lang]').forEach((b) => {
-      b.onclick = () => { S.lang = b.dataset.lang; store.set('lang', S.lang); syncLangUi(); renderState(); };
+      b.onclick = () => { S.lang = b.dataset.lang; store.set('lang', S.lang); syncLangUi(); renderHome(); };
     });
+    $('#sosBtn').onclick = () => { location.hash = '#/help'; };
+    // no language picked yet: the header's toggle would ask the same question, and Help is named in both
+    document.body.classList.add('lang-pick'); syncLangUi();
   }
 
+  /** The state picker, behind "Change" on home (the state defaults to the first configured one). */
   function renderState() {
     ui.dock(false);
     setStage(`<h1>${esc(t('chooseState'))}</h1>
-      <div class="pick-grid">${S.cfg.states.map((s) => `<button class="pick" data-state="${esc(s)}">${esc(stateName(s))}</button>`).join('')}</div>`);
+      <div class="pick-grid">${S.cfg.states.map((s) => `<button class="pick${s === S.state ? ' on' : ''}" data-state="${esc(s)}" type="button"${s === S.state ? ' aria-current="true"' : ''}>${esc(stateName(s))}</button>`).join('')}</div>`);
     document.querySelectorAll('[data-state]').forEach((b) => {
       b.onclick = () => { S.state = b.dataset.state; store.set('state', S.state); renderHome(); };
     });
   }
 
   function renderHome() {
-    S.epoch++; S.queued = null; Voice.stop(); Voice.stopSpeak();
+    S.epoch++; S.queued = null; S.flow = ''; Voice.stop(); Voice.stopSpeak();
     if (S.pending) S.pending.settle({ abort: true });
     syncLangUi(); ui.dock(false);
-    setStage(`<section class="hero">
-        <h1>${esc(t('heroTitle'))}</h1><p>${esc(t('heroLede'))}</p>
-        <ul class="hero-pills"><li>${ic('check', 14)}${esc(t('pill1'))}</li><li>${ic('check', 14)}${esc(t('pill2'))}</li><li>${ic('check', 14)}${esc(t('pill3'))}</li></ul>
-        ${TRUCK_ART}
-      </section>
-      <div class="roles">
-        <button class="role primary" id="roleDriver" type="button"><span class="role-ic">${ic('truck', 28)}</span><span class="role-body"><span class="role-title">${esc(t('driver'))}</span><span class="role-sub">${esc(t('roleDriverSub'))}</span></span><span class="chev">${ic('chev', 22)}</span></button>
-        <button class="role" id="roleMechanic" type="button"><span class="role-ic">${ic('wrench', 28)}</span><span class="role-body"><span class="role-title">${esc(t('mechanic'))}</span><span class="role-sub">${esc(t('roleMechSub'))}</span></span><span class="chev">${ic('chev', 22)}</span></button>
+    // the task order: a breakdown first, then the voice check, then everything else
+    const tiles = [
+      // Vehicle check IS the chat (it takes photos and sounds too): no second tile for it; without AI the wizard is the check
+      ['garagesBtn', 'pin', t('nearGarages'), '#/garages'],
+      ['roleMechanic', 'wrench', t('forMech'), '#/work'],
+      ['roleShop', 'store', t('forShop'), '#/shop'],
+    ];
+    setStage(`<section class="home-head"><h1>${esc(t('heroTitle'))}</h1><p class="lede">${esc(t('homeLede'))}</p></section>
+      <div class="me-primary home-primary">
+        <button class="me-cta hazard" id="sosBtn" type="button"><span class="me-cta-ic">${ic('hazard', 28)}</span><span><b>${esc(t('sosTitle'))}</b><small>${esc(t('sosSub'))}</small></span>${ic('chev', 22)}</button>
+        <button class="me-cta" id="roleDriver" type="button"><span class="me-cta-ic">${ic('mic', 28)}</span><span><b>${esc(t('checkTitle'))}</b><small>${esc(t('checkSub'))}</small></span>${ic('chev', 22)}</button>
       </div>
-      ${S.cfg && S.cfg.ai ? `<button class="ai-entry" id="aiBtn" type="button"><span class="ai-entry-ic">${ic('bolt', 24)}</span><span><b>${esc(t('aiHomeTitle'))}</b><small>${esc(t('aiHomeSub'))}</small></span><span class="chev">${ic('chev', 22)}</span></button>` : ''}
-      <button class="sos" id="sosBtn" type="button"><span class="sos-ic">${ic('wrench', 26)}</span><span><b>${esc(t('sosTitle'))}</b><small>${esc(t('sosSub'))}</small></span><span class="chev">${ic('chev', 22)}</span></button>
-      <section class="how"><ol>
-        <li><b>${esc(t('how1'))}</b>${esc(t('how1s'))}</li>
-        <li><b>${esc(t('how2'))}</b>${esc(t('how2s'))}</li>
-        <li><b>${esc(t('how3'))}</b>${esc(t('how3s'))}</li>
-      </ol></section>
-      <div class="more-roles"><span>${esc(t('alsoFor'))}</span><button class="pill-btn" data-go="#/shop" type="button">${esc(t('roleShop'))}</button></div>
-      <div class="state-line">${ic('pin', 18)}<span>${esc(stateName(S.state || 'Other'))}</span><button class="pill-btn" id="changeSetup" type="button">${esc(t('change'))}</button></div>`);
-    $('#roleDriver').onclick = () => { Voice.speak(t('driver'), S.lang); runFlow(driverFlow); };
-    $('#roleMechanic').onclick = () => { Voice.speak(t('mechanic'), S.lang); location.hash = '#/work'; };
+      <div class="home-more${tiles.length === 4 ? ' four' : ''}">${tiles.map(([id, icon, label, go]) => `<button class="home-tile" id="${id}" data-go="${go}" type="button"><span class="ti">${ic(icon, 20)}</span><span>${esc(label)}</span></button>`).join('')}</div>
+      <div class="state-line"><span>${esc(t('stateNow', stateName(S.state || 'Other')))}</span><button class="pill-btn" id="changeSetup" type="button">${esc(t('change'))}</button></div>`);
+    $('#roleDriver').onclick = startDriverFlow;
     $('#sosBtn').onclick = () => { location.hash = '#/help'; };
-    if ($('#aiBtn')) $('#aiBtn').onclick = () => { location.hash = '#/ai'; };
-    document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
+    document.querySelectorAll('.home-more [data-go]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
     $('#changeSetup').onclick = renderState;
     // homeExtras() resolves once /api/me is known: signed-in people skip the public landing and go
     // straight to their own home (#/me for customers, #/work for mechanics, …). A voice order in
@@ -1008,32 +1300,86 @@
     });
   }
 
-  function startLog(labels) {
-    setStage(`<ol class="stepper" id="stepper">${labels.map((l, i) => `<li><span class="dot">${i + 1}</span><span class="lab">${esc(l)}</span></li>`).join('')}</ol><div class="log" id="log" aria-live="polite"></div>`);
+  /** Vehicle check (the voice flow) lives at #voice, so a reload or the back button can return to it. */
+  function startDriverFlow() {
+    // with AI on, Vehicle check is the conversation (#/ai); an old wizard session left half-way is still offered at #voice
+    if (S.cfg && (S.cfg.agent || S.cfg.ai) && !loadDrive()) {
+      try { sessionStorage.removeItem('gm_voice_go'); } catch (e) { /* ignore */ } // the mark is for #voice: a later trip home must not land there
+      if (location.hash === '#/ai') route(); else location.hash = '#/ai';
+      return;
+    }
+    const saved = loadDrive();
+    // a check left half-way (said something, no result yet) is offered again ("continue where you left off"); otherwise a fresh start
+    S.freshDrive = !(S.cfg && (S.cfg.agent || S.cfg.ai)) && !(saved && saved.text && !saved.d);
+    if (location.hash === '#voice') route(); else location.hash = '#voice';
+  }
+
+  const STEP_ICONS = { 4: ['mic', 'truck', 'signpost', 'box'], 3: ['wrench', 'chat', 'book'] };
+  /** The conversation's stepper: an icon for every step, the current step's name, and "2/4". Steps a conversation
+   *  jumps over (no vehicle question for a stop-now) are skipped, not ticked. */
+  function startLog(labels, icons) {
+    const icn = icons || STEP_ICONS[labels.length] || labels.map(() => 'chev');
+    setStage(`<div class="stepper" id="stepper"><button class="back-btn step-back" id="stepBack" type="button" aria-label="${esc(t('backOut'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><ol aria-label="${esc(t('stepsLbl'))}">${labels.map((l, i) => `<li data-icon="${esc(icn[i] || 'chev')}"><span class="dot" aria-hidden="true">${ic(icn[i] || 'chev', 14)}</span><span class="lab">${esc(l)}</span><span class="sr-only st-sr"></span></li>`).join('')}</ol><span class="step-count" aria-hidden="true"></span></div><div class="log" id="log" aria-live="polite"></div>`);
+    $('#stepBack').onclick = leaveConversation;
     ui.dock(true);
     syncLangUi();
     setStep(0);
     ui.status(t('tapMic'));
   }
+  /** The stepper's back button: home (the role's home when signed in). Asks first only when an answer is half-given. */
+  async function leaveConversation() {
+    const typed = !!($('#typeInput') && $('#typeInput').value.trim());
+    const listening = !!(S.pending && S.pending.listening);
+    const s = S.flow === 'driver' ? loadDrive() : null;
+    const half = typed || listening || (S.flow === 'driver' && s && s.text && !s.d) || (S.flow === 'mechanic' && S.logHalf);
+    if (half) {
+      const log = S.flow === 'mechanic';
+      if (!(await ui.ask({ title: t(log ? 'leaveLogT' : 'leaveCheckT'), body: t(log ? 'leaveLogB' : 'leaveCheckB'), yes: t('leaveYes'), no: t('leaveNo') }))) return;
+    }
+    if (typed) $('#typeInput').value = '';
+    const u = window.GMPortal && window.GMPortal.user && window.GMPortal.user();
+    const home = u ? roleHome(u) : '';
+    leaveFlow();
+    if (location.hash === home && window.GMPortal && home) window.GMPortal.handle(home);
+    else if (!home && atRoot()) route(); else location.hash = home;
+  }
+  function stepCount() {
+    const all = [...document.querySelectorAll('#stepper li')]; const shown = all.filter((li) => !li.hidden);
+    const cur = shown.findIndex((li) => li.classList.contains('is-active'));
+    const box = document.querySelector('#stepper .step-count'); if (box) box.textContent = `${cur + 1}/${shown.length}`;
+    const ol = document.querySelector('#stepper ol'); if (ol && cur >= 0) ol.setAttribute('aria-label', `${t('stepsLbl')}: ${t('stepOf', cur + 1, shown.length)}`);
+  }
   function setStep(n) {
     document.querySelectorAll('#stepper li').forEach((li, k) => {
-      li.className = k < n ? 'is-done' : (k === n ? 'is-active' : '');
+      if (k === n) li.dataset.seen = '1';
+      const skipped = k < n && !li.dataset.seen;
+      li.hidden = skipped;
+      li.className = skipped ? 'is-skipped' : k < n ? 'is-done' : (k === n ? 'is-active' : '');
+      if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       const dot = li.querySelector('.dot');
-      if (dot) dot.innerHTML = k < n ? ic('check', 14) : String(k + 1);
+      if (dot) dot.innerHTML = ic(li.dataset.icon || 'chev', 14); // every step keeps its picture; done ones are filled green
+      const sr = li.querySelector('.st-sr'); if (sr) sr.textContent = k < n && !skipped ? ' ' + t('stepDoneSr') : '';
     });
+    stepCount();
+  }
+  /** A stop-now result has nothing to buy: the "Part" step goes away. */
+  function dropPartStep() {
+    const steps = document.querySelectorAll('#stepper li');
+    if (steps.length === 4) { steps[3].remove(); stepCount(); }
   }
 
   /** Stop any voice conversation (used when switching to a portal page). */
   function leaveFlow() {
-    S.epoch++; S.queued = null; Voice.stop(); Voice.stopSpeak();
+    S.epoch++; S.queued = null; S.flow = ''; Voice.stop(); Voice.stopSpeak();
     if (S.pending) S.pending.settle({ abort: true });
     ui.dock(false);
   }
 
-  async function runFlow(fn) {
+  async function runFlow(fn, name) {
     const ep = ++S.epoch;
+    S.flow = name || 'flow';
     try { await fn(); } catch (e) { if (e !== ABORT) console.error(e); }
-    if (ep === S.epoch) ui.status('');
+    if (ep === S.epoch) { ui.status(''); S.flow = ''; }
   }
 
   /** A quiet cancel row above a voice flow, so a person can leave at any point. */
@@ -1081,15 +1427,44 @@
   const answerIcon = (q) => { // a picture only when it says something; otherwise no icon rather than a meaningless one
     const map = [[/^\s*(haan|ha|haa|yes|ji|हाँ|हां|जी)\b/i, 'check'], [/^\s*(nahi|nahin|no|नहीं|ना)\b/i, 'close'], [/dhua|smoke|धुआ/i, 'smoke'], [/garam|hot|गरम/i, 'thermo'],
       [/awaaz|sound|आवाज़|आवाज/i, 'speaker'], [/brake|ब्रेक/i, 'brake'], [/tyre|tire|pahiya|wheel|टायर|पहिया/i, 'tyre'], [/battery|बैटरी/i, 'battery'], [/oil|tel|तेल|ऑयल/i, 'drop'],
-      [/engine|इंजन/i, 'engine'], [/clutch|gear|क्लच|गियर/i, 'gear'], [/light|batti|लाइट|बत्ती/i, 'light'], [/steering|स्टीयरिंग/i, 'wrench']];
+      [/engine|इंजन/i, 'engine'], [/clutch|क्लच/i, 'clutch'], [/gear|गियर/i, 'gearshift'], [/light|batti|लाइट|बत्ती/i, 'light'], [/steering|स्टीयरिंग/i, 'steering']];
     const hit = map.find(([re]) => re.test(q)); return hit ? hit[1] : null;
   };
   // Signed-in customers' own registered vehicles go first; picking one sends its model (and year) to the job/order.
   const registeredVehicleChips = () => {
     const u = window.GMPortal && window.GMPortal.user && window.GMPortal.user();
-    return ((u && u.vehicles) || []).map((v) => ({ icon: 'truck', label: `${v.model}${v.reg ? ` (${v.reg})` : ''}`, text: [v.model, v.year].filter(Boolean).join(' ') }));
+    return ((u && u.vehicles) || []).map((v) => ({ icon: 'truck', label: `${v.model}${v.reg ? ` (${v.reg})` : ''}`, text: [v.model, v.year].filter(Boolean).join(' '), reg: v.reg || '' }));
   };
-  const symptomChips = () => S.cfg.symptomChips.map((c) => ({ icon: c.icon, label: pick(c), text: c.text }));
+  const CHIP_ICON = { clutch: 'clutch', gearbox: 'gearshift' }; // the server gives both the same gear; they are different problems
+  const symptomChips = () => S.cfg.symptomChips.map((c) => ({ icon: CHIP_ICON[c.id] || c.icon, label: pick(c), text: c.text }));
+
+  // A check in progress survives a reload or a trip to another screen (this tab only): what was said, the vehicle, the result.
+  const DRIVE_KEY = 'gm_drive';
+  const keepDrive = (patch) => {
+    try { const cur = JSON.parse(sessionStorage.getItem(DRIVE_KEY) || '{}'); sessionStorage.setItem(DRIVE_KEY, JSON.stringify({ ...cur, ...patch, at: Date.now() })); } catch (e) { /* storage full or blocked */ }
+  };
+  const loadDrive = () => {
+    try { const s = JSON.parse(sessionStorage.getItem(DRIVE_KEY) || 'null'); return s && (s.text || s.d) && Date.now() - s.at < 6 * 3600000 ? s : null; } catch (e) { return null; }
+  };
+  const dropDrive = () => { try { sessionStorage.removeItem(DRIVE_KEY); } catch (e) { /* ignore */ } };
+
+  /** "Continue where you left off?" with what was said (or the result), and a way to start over. */
+  function renderResume(s) {
+    ui.dock(false);
+    const d = s.d;
+    const verdict = d ? (d.status === 'danger' ? t('dangerTitle') : { green: t('verdictGreen'), amber: t('verdictAmber'), red: t('verdictRed') }[d.safeToDrive === 'no' ? 'red' : d.light]) : '';
+    const veh = (d && d.vehicle) || s.vehicleText;
+    setStage(`<section class="card resume">
+        <h1>${esc(t('resumeTitle'))}</h1>
+        ${d ? `<div class="resume-sum">${signSvg(d.status === 'danger' || d.safeToDrive === 'no' ? 'red' : d.light)}<div><b>${esc(verdict)}</b><small>${esc(pick(d.symptom))}${veh ? ' · ' + esc(vName(veh)) : ''}</small></div></div>`
+    : `<p class="lede">${esc(t('resumeSaid', s.text))}${veh ? ' · ' + esc(vName(veh)) : ''}</p>`}
+        <div class="resume-actions"><button class="btn big" id="resumeGo" type="button">${esc(t('resumeGo'))}${ic('chev', 20)}</button>
+        <button class="btn ghost big" id="resumeNew" type="button">${ic('refresh', 20)}${esc(t('resumeNew'))}</button></div>
+      </section>`);
+    $('#resumeGo').onclick = () => runFlow(() => driverFlow(s), 'driver');
+    $('#resumeNew').onclick = () => { dropDrive(); runFlow(() => driverFlow(), 'driver'); };
+    try { $('#resumeGo').focus({ preventScroll: true }); } catch (e) { /* old browser */ }
+  }
 
   async function askVehicle() {
     for (;;) {
@@ -1111,16 +1486,26 @@
     }
   }
 
-  async function driverFlow() {
+  async function driverFlow(resume) {
     startLog([t('stepProblem'), t('stepVehicle'), t('stepResult'), t('stepPart')]);
-    addFlowCancel(() => closeFlow(''));
-    const sess = { vehicleText: '', whenText: '' };
-    let text = ''; let sure = false; let confirmed = false; let first = true; let d = null;
+    const r0 = resume || {};
+    if (!resume) dropDrive();
+    if (r0.text) ui.bubble('me', r0.text);
+    if (r0.d) { // the result was already on screen before the reload: show it again (quietly) with its next steps
+      if (r0.vehicleText) setStep(1); // the vehicle was asked before the reload: a done step, not a skipped one
+      setStep(2);
+      await showDiagnosis(r0.d, { quiet: true });
+      return driverActions(r0.d);
+    }
+    const sess = { vehicleText: r0.vehicleText || '', whenText: r0.whenText || '' };
+    if (r0.forceVehicle) { setStep(1); sess.vehicleText = await askVehicle(); keepDrive({ text: r0.text, sure: true, confirmed: true, vehicleText: sess.vehicleText, whenText: sess.whenText, d: null }); } // "change the vehicle" on the result
+    let text = r0.text || ''; let sure = !!r0.sure; let confirmed = !!r0.confirmed; let first = !text; let d = null;
     for (;;) {
       if (!text) {
         setStep(0);
-        const a = await askFree(first ? t('askProblem') : t('askProblemAgain'), { chips: symptomChips() });
+        const a = await askFree(first ? t('askProblem') : t('askProblemAgain'), { chips: symptomChips(), alwaysChips: true }); // the pictures from the start: tapping beats two failed tries
         text = a.text; sure = sureOf(a); confirmed = false; first = false;
+        keepDrive({ text, sure, confirmed: false, vehicleText: sess.vehicleText, whenText: sess.whenText, d: null });
       }
       const r = await ask('/api/diagnose', { text, vehicleText: sess.vehicleText, whenText: sess.whenText, state: S.state });
       if (!r.ok) { await say(t('netErr')); text = ''; continue; }
@@ -1135,12 +1520,14 @@
       if (d.status !== 'danger' && !confirmed && !sure) {
         if (!(await confirmSay(t('understood', pick(d.symptom))))) { await say(t('retry')); text = ''; continue; }
       }
-      confirmed = true;
-      if (d.status === 'need_vehicle') { setStep(1); sess.vehicleText = await askVehicle(); continue; }
-      if (d.status === 'need_when') { setStep(1); sess.whenText = await askWhen(); continue; }
+      confirmed = true; keepDrive({ confirmed: true });
+      if (d.status === 'need_vehicle') { setStep(1); sess.vehicleText = await askVehicle(); keepDrive({ vehicleText: sess.vehicleText }); continue; }
+      if (d.status === 'need_when') { setStep(1); sess.whenText = await askWhen(); keepDrive({ whenText: sess.whenText }); continue; }
       break;
     }
-    await showDiagnosis(d);
+    keepDrive({ d });
+    // the vehicle on the result can be corrected: the same words, checked again for the vehicle picked
+    await showDiagnosis(d, { changeVehicle: () => runFlow(() => driverFlow({ text, sure: true, confirmed: true, whenText: sess.whenText, forceVehicle: true }), 'driver') });
     return driverActions(d);
   }
 
@@ -1150,13 +1537,13 @@
    * Returns 'done' | 'retry' | 'fallback' (agent off: use the one-shot check below).
    */
   async function tryAgent(said, sess) {
-    if (!(await signedIn())) return 'retry'; // signedIn() already said why
+    if (!(await signedIn('customer', 'whyAi'))) return 'retry'; // signedIn() already said why
     let sid; let text = said; let retried = false; let turnId = ''; let firstTry = 0;
     const newTurnId = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
     for (let i = 0; ; i++) { // every answer is sent; the server ends the chat (diagnosis, plain reply or turn cap)
       ui.status(t('aiThinking'));
       if (!retried) turnId = newTurnId(); // a resend keeps its id, so the server returns the stored answer instead of running it twice
-      const req = ask('/api/agent/turn', { sessionId: sid, turnId, text, vehicle: i === 0 ? sess.vehicleText || '' : '', lang: S.lang, state: S.state });
+      const req = ask('/api/agent/turn', { sessionId: sid, turnId, text, vehicle: i === 0 ? sess.vehicleText || '' : '', lang: S.lang, state: S.state, actions: AGENT_ACTS });
       if (i === 0) await say(t('aiWait')); // a listening driver hears that something is happening during the 10-20 s
       const r = await req;
       ui.status('');
@@ -1174,7 +1561,6 @@
       retried = false;
       if (!r.ok) { if (r.status !== 429) await say(t(r.status === 0 ? 'netErr' : 'aiOff')); return 'retry'; }
       if (d.status === 'unavailable' || d.status === 'unsupported_role') { if (!sid) return 'fallback'; await say(t('aiOff')); return 'retry'; }
-      if (d.status === 'busy' && !sid) return 'fallback'; // the agent's daily budget is used up: the one-shot check still answers
       if (d.status === 'expired') { await say(t('aiChatFull')); return 'retry'; }
       if (d.status === 'busy' || d.status === 'in_progress') { await say(t('aiBusy')); return 'retry'; }
       if (d.status === 'no_speech') { await say(t('aiNoSpeech')); return 'retry'; }
@@ -1183,15 +1569,21 @@
       if (d.diagnosis) {
         const dg = d.diagnosis;
         if (dg.vehicle) sess.vehicleText = dg.vehicle;
-        await showDiagnosis(dg);
-        if (dg.ai && dg.status !== 'danger') await say(t('aiNote')); // never weaken a stop-now with "this is only an estimate"
-        await driverActions(dg);
+        keepDrive({ d: dg, vehicleText: sess.vehicleText });
+        await showDiagnosis(dg, { note: true }); // "only an estimate" is spoken there, never after a stop-now
+        await driverActions(dg, d.actions);
         return 'done';
       }
       if (!d.reply) return 'retry';
       const asks = d.asking === true || !!(d.quickReplies && d.quickReplies.length);
-      if (!asks) { await say(d.reply); return 'retry'; } // e.g. not a vehicle problem: ask for the problem again
-      if (i >= 5) { await say(d.reply); return 'retry'; } // runaway guard: never ask a 6th question
+      if (!asks) { // a plain answer: the chat goes on (anything said next stays in it); its buttons are only offers
+        if (i >= 25) { await say(d.reply); return 'retry'; }
+        const r2 = await askFree(d.reply, { chips: [...agentChips(d.actions || [], false), { icon: 'refresh', label: t('newIssue'), value: 'new' }], alwaysChips: !!(d.actions && d.actions.length) });
+        if (r2.choice && r2.choice.value === 'agent') { await runAgentAction(r2.choice.act, { problem: said, vehicle: sess.vehicleText || '' }); return 'done'; }
+        if (r2.choice && r2.choice.value === 'new') return 'retry';
+        text = r2.text; continue;
+      }
+      if (i >= 25) { await say(d.reply); return 'retry'; } // runaway guard: a very long chat ends
       setStep(1);
       const chips = (d.quickReplies || []).map((q) => ({ icon: answerIcon(q) || 'chev', label: q, text: q }));
       text = (await askFree(d.reply, chips.length ? { chips, alwaysChips: true } : {})).text;
@@ -1202,10 +1594,11 @@
   async function tryAi(said, sess) {
     const vehicleText = sess.vehicleText;
     const cfg = S.cfg;
-    if (!cfg || !cfg.ai || !window.GMPortal || !said || said.length < 4) return 'no';
+    if (!cfg || !(cfg.ai || cfg.agent) || !window.GMPortal || !said || said.length < 4) return 'no';
     if (cfg.agent) { const a = await tryAgent(said, sess); if (a !== 'fallback') return a; }
+    if (!cfg.ai) { await say(t('aiOff')); return 'retry'; } // only the agent was on, and it could not answer now
     if (!(await confirmSay(t('askAi', cfg.ai.freeLimit)))) return 'no';
-    if (!(await signedIn())) return 'no';
+    if (!(await signedIn('customer', 'whyAi'))) return 'no';
     if (!vehicleText) { setStep(1); sess.vehicleText = await askVehicle(); } // the answer depends on the vehicle: ask first, not after
     ui.status(t('aiThinking'));
     const r = await ask('/api/diagnose-ai', { text: said, vehicle: sess.vehicleText || '', lang: S.lang, state: S.state });
@@ -1215,72 +1608,95 @@
     if (d.status === 'quota') { await say(t('aiQuota')); location.hash = '#/plans'; return 'done'; }
     if (d.status === 'not_vehicle') { await say(t('aiNotVehicle')); return 'retry'; }
     if (d.status === 'unavailable') { await say(t('aiOff')); return 'retry'; }
-    await showDiagnosis(d);
-    if (d.status !== 'danger') await say(t('aiNote') + (d.remaining != null ? ' ' + t('aiLeft', d.remaining) : ''));
+    keepDrive({ d, vehicleText: sess.vehicleText });
+    await showDiagnosis(d, { note: true });
     await driverActions(d);
     return 'done';
   }
 
   /** Help comes to the vehicle: hand the problem to the call-a-mechanic screen. */
-  function callMechanicFor(d) {
-    if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: pick(d.symptom) + (d.vehicle ? ' · ' + d.vehicle : ''), symptomId: d.symptom.id, light: d.light, estimate: d.cost && d.status !== 'danger' ? { min: d.cost.min, max: d.cost.max } : null, vehicle: d.vehicle || '' });
+  /**
+   * The plate of the person's registered vehicle a request is about, so the help form selects exactly that one: a plate (or its
+   * last 4, as "…1102") said in the chat, else the one registered vehicle whose model matches; '' when unsure.
+   */
+  function vehicleRegFor(vehicle, said) {
+    const u = window.GMPortal && window.GMPortal.user && window.GMPortal.user();
+    const vs = ((u && u.vehicles) || []).filter((v) => v && v.reg);
+    if (!vs.length) return '';
+    const plate = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const words = `${vehicle || ''} ${said || ''}`; const flat = plate(words);
+    const tails = (words.match(/…\s?([0-9]{4})/g) || []).map((x) => x.replace(/\D/g, ''));
+    const byPlate = vs.filter((v) => flat.includes(plate(v.reg)) || tails.includes(plate(v.reg).slice(-4)));
+    if (byPlate.length === 1) return byPlate[0].reg;
+    const low = String(vehicle || '').toLowerCase().trim();
+    const byModel = low ? vs.filter((v) => v.model && (low.includes(String(v.model).toLowerCase()) || String(v.model).toLowerCase().includes(low))) : [];
+    return byModel.length === 1 ? byModel[0].reg : '';
+  }
+  function callMechanicFor(d, reg) {
+    if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: pick(d.symptom) + (d.vehicle ? ' · ' + d.vehicle : ''), symptomId: d.symptom.id, light: d.light, estimate: d.cost && d.status !== 'danger' ? { min: d.cost.min, max: d.cost.max } : null, vehicle: d.vehicle || '', vehicleReg: reg || vehicleRegFor(d.vehicle) || undefined });
     location.hash = '#/help'; // leaving the flow also stops any narration still playing
   }
+
+  /** A price: an AI estimate reads as one ("about ₹X–Y"), a list or rules price as it is. */
+  const priceText = (cost) => (!cost ? '' : cost.priceSource === 'ai' ? t('aboutPrice', money(cost.min), money(cost.max)) : money(cost.min) + '–' + money(cost.max));
+  /**
+   * The emergency plan of a danger card (public/shared/emergency.js, the same for the wizard, the chat and what is spoken): from the
+   * server, or for an older saved card from its symptom.
+   */
+  const emergencyOf = (d) => d.emergency || (window.GMEmergency ? window.GMEmergency.plan({ symptomId: d.symptom && d.symptom.id, moving: d.moving ? true : undefined,
+    extra: d.ai && !d.stopAdvice && d.advice && d.advice.hi && d.advice.en ? d.advice : null }) : null);
+  const emergencyBody = (e, d, help) => window.GMEmergency.html(e, d, { lang: S.lang, esc, icon: ic, sign: signSvg, money, price: priceText, vName, help });
+  const emergencySpoken = (e) => (e ? [...(e.steps[S.lang === 'en' ? 'en' : 'hi'] || []), ...(e.after ? [pick(e.after)] : [])] : [t('dangerDo1'), t('dangerDo2')]);
 
   /**
    * A stop-now result is its own screen: the sign, two things to do, one big button. Causes and cost fold behind "Why?".
    * It is painted BEFORE anything is spoken (the studio voice can take seconds on 2G) and has nothing to buy on it.
    */
   async function dangerScreen(d) {
-    setStep(2);
-    const extra = d.ai && !d.stopAdvice && d.advice && pick(d.advice) ? pick(d.advice) : ''; // a specific line from the model, e.g. "do not open the radiator cap"
-    const sid = (d.symptom && d.symptom.id) || '';
-    const fireLike = /fire|smoke|fuel_leak|gas_smell/.test(sid);
-    const hazard = t(fireLike ? 'hazFire' : /brake|steering|throttle/.test(sid) ? 'hazBrake' : /tyre/.test(sid) ? 'hazTyre' : 'hazGeneric');
-    const card = ui.card(`
-      <div class="board-head">${signSvg('red')}<div><div class="board-sub">${esc(pick(d.symptom))}${d.vehicle ? ' · ' + esc(vName(d.vehicle)) : ''}</div><h2 class="board-verdict" role="alert">${esc(t('dangerTitle'))}</h2></div></div>
-      <div class="board-body">
-        <ol class="danger-steps"><li>${esc(t('dangerDo1'))}</li><li>${esc(t('dangerDo2'))}</li><li>${esc(hazard)}</li>${extra ? `<li>${esc(extra)}</li>` : ''}</ol>
-        <div class="danger-hazard"><a href="tel:112">${ic('phone', 20)}${esc(t('call112'))}</a>${fireLike ? `<a href="tel:101">${ic('phone', 20)}${esc(t('call101'))}</a>` : ''}</div>
-        <button class="btn big danger-call" type="button" data-help>${ic('wrench', 24)}<span>${esc(t('dangerCall'))}</span></button>
-        <details class="fold"><summary>${esc(t('dangerWhy'))}</summary>
-          <ol class="causes">${d.causes.map((c, i) => `<li><span class="n">${i + 1}</span><div><div class="cause-text">${esc(pick(c))}</div></div><span class="cause-price">${c.cost ? money(c.cost.min) + '–' + money(c.cost.max) : ''}</span></li>`).join('')}</ol>
-        </details>
-      </div>`, 'board board-red danger-screen');
+    setStep(2); dropPartStep();
+    // still moving (brakes gone, throttle stuck): switching off first would take the power steering and brake help away; air brakes
+    // are not pumped. The steps, the card and the voice all come from one plan.
+    const e = emergencyOf(d);
+    const card = e ? ui.card(emergencyBody(e, d, true), 'board board-red danger-screen')
+      : ui.card(`<div class="board-head">${signSvg('red')}<div><h2 class="board-verdict" role="alert">${esc(t('dangerTitle'))}</h2></div></div><div class="board-body"><ol class="danger-steps"><li>${esc(t('dangerDo1'))}</li><li>${esc(t('dangerDo2'))}</li></ol><div class="danger-hazard"><a href="tel:112">${ic('phone', 20)}${esc(t('call112'))}</a></div><button class="btn big danger-call" type="button" data-help>${ic('hazard', 24)}<span>${esc(t('dangerCall'))}</span></button></div>`, 'board board-red danger-screen');
     card.querySelector('[data-help]').onclick = () => callMechanicFor(d);
     // keep the sign in view and give it focus: no narration bubbles are added under it
-    card.tabIndex = -1; card.scrollIntoView({ block: 'start', behavior: 'smooth' }); try { card.focus({ preventScroll: true }); } catch (e) { /* old browser */ }
-    const speakOnly = async (x) => { try { await Voice.speak(x, S.lang); } catch (e) { /* no voice */ } };
-    await speakOnly(t('dangerDo1')); // "stop in a safe place"
-    await speakOnly(t('dangerDo2')); // "switch off the engine, do not drive"
-    await speakOnly(hazard);
-    if (extra) await speakOnly(extra);
+    card.tabIndex = -1; card.scrollIntoView({ block: 'start', behavior: 'smooth' }); try { card.focus({ preventScroll: true }); } catch (err) { /* old browser */ }
+    const speakOnly = async (x) => { try { await Voice.speak(x, S.lang); } catch (err) { /* no voice */ } };
+    for (const x of emergencySpoken(e)) await speakOnly(x); // "stop in a safe place", "switch off"… or, still moving, "keep the engine on…"
   }
 
-  async function showDiagnosis(d) {
+  async function showDiagnosis(d, opts) {
+    const o = opts || {};
     if (d.status === 'danger') return dangerScreen(d);
     if (d.safeToDrive === 'no' && d.light !== 'red') d = { ...d, light: 'red' }; // "Do not drive" never sits under a green or amber sign
     setStep(2);
+    if (d.light === 'red') dropPartStep();
+    const aiOnly = d.ai && !d.rules && !d.degraded; // the app's own check (degraded) is not "AI"
+    // the board's "Call a mechanic": as the caller says (the chat passes the agent's own: an open job, or none in an advice-only chat)
+    const help = o.help === undefined ? {} : o.help;
     const verdict = { green: t('verdictGreen'), amber: t('verdictAmber'), red: t('verdictRed') }[d.light];
     const spokenLight = { green: t('lightGreen'), amber: t('lightAmber'), red: t('lightRed') }[d.light];
     const top = d.causes[0];
+    const left = d.remaining != null ? `<div class="estimate-note">${esc(t('aiLeft', d.remaining))}</div>` : '';
     const estimate = d.cost
       ? `<div class="estimate"><div class="estimate-label">${esc(t('estLabel'))}</div>
-          <div class="estimate-val">${money(d.cost.min)} – ${money(d.cost.max)}</div>
+          <div class="estimate-val">${esc(d.cost.priceSource === 'ai' ? t('aboutPrice', money(d.cost.min), money(d.cost.max)) : money(d.cost.min) + ' – ' + money(d.cost.max))}</div>
           <div class="estimate-sub">${esc(t('estSub', pick(top)))}${d.cost.includesParts ? ' · ' + esc(t('estParts', money(d.cost.parts))) : ''}</div>
-          <div class="estimate-note">${esc(d.ai && !d.rules && d.status !== 'danger' ? t('aiNote') : t(d.cost.priceSource === 'list' ? 'estNoteList' : 'estNote'))}</div></div>`
-      : `<div class="estimate"><div class="estimate-sub">${esc(t('noPrice'))}</div></div>`;
+          <div class="estimate-note">${esc(aiOnly ? t('aiNote') : t(d.cost.priceSource === 'list' ? 'estNoteList' : 'estNote'))}</div>${left}</div>`
+      : `<div class="estimate"><div class="estimate-sub">${esc(t('noPrice'))}</div>${aiOnly ? `<div class="estimate-note">${esc(t('aiNote'))}</div>` : ''}${left}</div>`;
     const causes = d.causes.map((c, i) => `<li class="${i === 0 ? 'top' : ''}"><span class="n">${i + 1}</span>
-        <div><div class="cause-text">${esc(pick(c))}${d.ai && !d.rules && d.status !== 'danger' && i === 0 ? ` <span class="ai-tag">${esc(t('aiTag'))}</span>` : ''}</div>${i === 0 ? `<span class="cause-tag">${esc(t('mostLikely'))}</span>` : ''}</div>
-        <span class="cause-price">${c.cost ? money(c.cost.min) + '–' + money(c.cost.max) : '—'}${c.cost && c.cost.priceSource === 'list' ? `<small class="list-tag">${esc(t('listTag'))}</small>` : ''}</span></li>`).join('');
+        <div><div class="cause-text">${esc(pick(c))}${aiOnly && i === 0 ? ` <span class="ai-tag">${esc(t('aiTag'))}</span>` : ''}</div>${i === 0 ? `<span class="cause-tag">${esc(t('mostLikely'))}</span>` : ''}
+        ${c.why || (c.checks && c.checks[0]) ? `<div class="cause-why">${c.why ? esc(c.why) : ''}${c.checks && c.checks[0] ? `${c.why ? '<br>' : ''}<b>${esc(t('aiCheckFirst'))}:</b> ${esc(c.checks[0])}` : ''}</div>` : ''}</div>
+        <span class="cause-price">${c.cost ? esc(priceText(c.cost)) : '—'}${c.cost && c.cost.priceSource === 'list' ? `<small class="list-tag">${esc(t('listTag'))}</small>` : ''}</span></li>`).join('');
     const garages = d.garages.length
       ? `<div><h3>${esc(t('garages'))}</h3>${d.garages.map((g) => `<div class="garage"><span class="pin">${ic('pin', 20)}</span><span><div class="garage-name">${esc(g.name)}</div><div class="garage-area">${esc(g.area)}</div></span><span class="stars">${STAR}${g.rating}</span></div>`).join('')}</div>`
       : `<p class="muted">${esc(t('garagesSoon'))}</p>`;
     const card = ui.card(`
-      <div class="board-head">${signSvg(d.light)}<div><div class="board-sub">${esc(pick(d.symptom))}${d.vehicle ? ' · ' + esc(vName(d.vehicle)) : ''}</div><div class="board-verdict">${esc(verdict)}</div></div></div>
+      <div class="board-head">${signSvg(d.light)}<div><div class="board-sub">${esc(pick(d.symptom))}${d.vehicle ? (o.changeVehicle ? ` · <button type="button" class="link-btn board-veh" data-veh-change>${esc(vName(d.vehicle))} · ${esc(t('agChange'))}</button>` : ' · ' + esc(vName(d.vehicle))) : ''}</div><h2 class="board-verdict">${esc(verdict)}</h2></div></div>
       <div class="board-body">
         ${aiExtras(d)}
-        <button class="btn board-call" type="button" data-help>${ic('wrench', 20)}<span>${esc(t('getMechanic'))}</span></button>
+        ${help ? `<button class="btn ${help.secondary ? 'ghost ai-card-call' : 'board-call' + (d.light === 'red' ? ' red' : '')}" type="button" data-help>${ic(help.icon || 'hazard', 20)}<span>${esc(help.label || t('getMechanic'))}</span></button>` : ''}
         ${estimate}
         <div><h3>${esc(t('causes'))}</h3><ol class="causes">${causes}</ol></div>
         ${catBlock(d) || d.garages.length ? `<details class="fold"><summary>${esc(t('moreDetails'))}</summary>${catBlock(d)}${garages}</details>` : garages}
@@ -1288,7 +1704,9 @@
           <button type="button" data-fb="1" aria-label="${esc(t('fbYes'))}">${ic('thumb', 20)}</button>
           <button type="button" data-fb="0" aria-label="${esc(t('fbNo'))}" class="down">${ic('thumb', 20)}</button></div>
       </div>`, 'board board-' + d.light);
-    card.querySelector('[data-help]').onclick = () => callMechanicFor(d); // no need to sit through the narration first
+    card.scrollIntoView({ block: 'start', behavior: 'smooth' }); // the sign and the verdict lead, not the bottom of a tall card
+    const vc = card.querySelector('[data-veh-change]'); if (vc) vc.onclick = () => o.changeVehicle();
+    const hb = card.querySelector('[data-help]'); if (hb) hb.onclick = () => (help.run ? help.run() : callMechanicFor(d)); // no need to sit through the narration first
     card.querySelectorAll('[data-fb]').forEach((b) => {
       b.onclick = async () => {
         const helpful = b.dataset.fb === '1';
@@ -1297,20 +1715,26 @@
         api('/api/feedback', { helpful, symptom: d.symptom.id, vehicle: d.vehicle || '', light: d.light });
       };
     });
-    if (d.status !== 'danger') await say(spokenLight);
-    if (d.ai && d.advice && pick(d.advice) && !(d.status === 'danger' && d.stopAdvice)) await say(pick(d.advice)); // e.g. "do not open the radiator cap while hot"; not the stop sentence again after "danger"
-    await say(`${t('causesSay')} ${d.causes.map((c) => pick(c)).join(', ')}.`);
-    if (d.cost && d.status !== 'danger') await say(t('costSay', spoken(d.cost.min), spoken(d.cost.max))); // in an emergency the price can wait (it is on the card)
-    if (d.ai && d.safeToDrive && d.status !== 'danger') await say(t('aiSafe_' + d.safeToDrive));
-    if (d.ai && d.nextStep && pick(d.nextStep) && pick(d.nextStep) !== pick(d.advice || {})) await say(pick(d.nextStep)); // not the same sentence twice
+    // Everything below is on the card already, so it is spoken without adding bubbles that would push the card away.
+    await narrate(spokenLight);
+    if (!o.quiet) {
+      if (d.ai && d.advice && pick(d.advice)) await narrate(pick(d.advice)); // e.g. "do not open the radiator cap while hot"
+      await narrate(`${t('causesSay')} ${d.causes.map((c) => pick(c)).join(', ')}.`);
+      if (d.cost) await narrate(t('costSay', spoken(d.cost.min), spoken(d.cost.max)));
+      if (d.ai && d.safeToDrive) await narrate(t('aiSafe_' + d.safeToDrive));
+      if (d.ai && d.nextStep && pick(d.nextStep) && pick(d.nextStep) !== pick(d.advice || {})) await narrate(pick(d.nextStep)); // not the same sentence twice
+      if (o.note && d.ai) await narrate(t('aiNote') + (d.remaining != null ? ' ' + t('aiLeft', d.remaining) : ''));
+    }
+    ui.bubble('bot', t('nextPick'), { noScroll: true }); // the one line under the card: where to go next (the dock below)
+    await narrate(t('nextPick'));
   }
 
   /** AI answers: safe to drive, urgency, next step, what the sound / pictures suggested. */
-  function aiExtras(d) {
+  function aiExtras(d, mech) {
     if (!d.ai || !d.safeToDrive) return '';
     const heard = d.input && d.input.transcript;
     return `${d.advice && pick(d.advice) ? `<p class="ai-advice"><b>${esc(t('aiAdvice'))}:</b> ${esc(pick(d.advice))}</p>` : ''}
-      <dl class="kv ai-kv"><dt>${esc(t('aiSafeLabel'))}</dt><dd class="safe-${esc(d.safeToDrive)}">${esc(t('aiSafe_' + d.safeToDrive))}</dd>
+      <dl class="kv ai-kv"><dt>${esc(t(mech ? 'mechSafeLabel' : 'aiSafeLabel'))}</dt><dd class="safe-${esc(d.safeToDrive)}">${esc(t((mech ? 'mechSafe_' : 'aiSafe_') + d.safeToDrive))}</dd>
         <dt>${esc(t('aiUrgLabel'))}</dt><dd>${esc(t('aiUrg_' + d.urgency))}</dd>
         ${d.nextStep && pick(d.nextStep) && pick(d.nextStep) !== pick(d.advice || {}) ? `<dt>${esc(t('aiNextStep'))}</dt><dd>${esc(pick(d.nextStep))}</dd>` : ''}</dl>
       ${d.mediaNotes ? `<p class="ai-media-note"><b>${esc(t('aiMediaNotes'))}:</b> ${esc(d.mediaNotes)}</p>` : ''}
@@ -1327,25 +1751,32 @@
     const trade = d.persona === 'mechanic'; // codes, list price and GST are for the trade; a driver sees one price
     return `<div><h3>${esc(t('catTitle', d.vehicle ? vName(d.vehicle) : ''))}</h3><ul class="catlist">${d.catalogue.map((c) => `<li>
         <span class="cat-ic">${ic(catIcon(c.name), 20)}</span>
-        <div><div class="cat-name">${esc(titleCase(c.name))}</div><div class="cat-spec">${esc(titleCase(c.spec || c.fitsText))}</div>${trade ? `<span class="cat-code">${esc(c.code)}</span>` : ''}</div>
+        <div><div class="cat-name">${esc(catName(c))}</div><div class="cat-spec">${esc(titleCase(c.spec || c.fitsText))}</div>${trade ? `<span class="cat-code">${esc(c.code)}</span>` : ''}</div>
         <span class="cat-side">${c.price ? (trade ? priceTag(c.price) : `<b class="pt">${money(c.price.total)}</b>`) : ''}<span class="fit fit-${esc(c.fit)}">${esc(fitLabel(c.fit))}</span></span></li>`).join('')}</ul>
       ${trade ? `<p class="estimate-note">${esc(t('catNote'))}</p>` : ''}</div>`;
   }
 
-  async function driverActions(d) {
+  async function driverActions(d, acts) {
+    // a card from the chat agent brings its own buttons (fitted, priced, with the card's urgency): one bar, no second set
+    const agentActs = Array.isArray(acts) && acts.length ? acts : null;
     for (;;) {
       ui.status('');
       const unsafe = d.status === 'danger' || d.light === 'red' || d.safeToDrive === 'no'; // the vehicle must not move: no "order a part" next to "stop"
-      const c = await chooseOne(unsafe
-        ? [{ icon: 'wrench', label: t('dangerCall'), value: 'help' }, { icon: 'pin', label: t('nearGarages'), value: 'garages' }, { icon: 'refresh', label: t('newIssue'), value: 'new' }]
-        : [{ icon: 'wrench', label: t('getMechanic'), value: 'help' }, { icon: 'box', label: t('orderBtn'), value: 'order' }, { icon: 'pin', label: t('nearGarages'), value: 'garages' }, { icon: 'refresh', label: t('newIssue'), value: 'new' }]);
+      if (agentActs && d.status === 'danger' && agentActs.some((a) => a.type === 'open_job' && a.params && a.params.status === 'requested')) ui.status(t('agNoAccept'));
+      // the card on screen has its own "Call a mechanic" (the board's button): the bar below does not repeat it
+      const c = await chooseOne(agentActs
+        ? [...agentChips(agentActs.filter((a) => a.type !== 'call_mechanic'), unsafe), ...(agentActs.some((a) => a.type === 'nearby_garages') ? [] : [{ icon: 'pin', label: t('nearGarages'), value: 'garages' }]), { icon: 'refresh', label: t('newIssue'), value: 'new' }]
+        : unsafe
+          ? [{ icon: 'pin', label: t('nearGarages'), value: 'garages' }, { icon: 'refresh', label: t('newIssue'), value: 'new' }]
+          : [{ icon: 'box', label: t('orderBtn'), value: 'order' }, { icon: 'pin', label: t('nearGarages'), value: 'garages' }, { icon: 'refresh', label: t('newIssue'), value: 'new' }]);
       if (c.value === 'new') { if (d.fromChat) { setTimeout(() => aiPage(''), 0); return; } return driverFlow(); } // a chat result: a new AI check, not the rules flow
       if (c.value === 'garages') { await garageSearch(); continue; }
-      if (c.value === 'help') {
+      if (c.value === 'help' || (c.value === 'agent' && c.act.type === 'call_mechanic')) {
         if (await dispatchMechanic(d)) return;
         fallbackHelp(d);
         return;
       }
+      if (c.value === 'agent') { if (await runAgentAction(c.act, { problem: pick(d.symptom), vehicle: d.vehicle || '' })) return; continue; }
       await orderFlow(d);
     }
   }
@@ -1366,7 +1797,7 @@
   /** Voice-native dispatch: sign in, confirm, share the live location, create the job and open tracking.
    *  Returns false when it could not dispatch, so the caller can fall back to the help form. */
   async function dispatchMechanic(d) {
-    if (!(await signedIn())) return false;
+    if (!(await signedIn('customer', 'whyMech'))) return false;
     if (!(await confirmSay(t('dispatchAsk')))) return false;
     const loc = await getLoc();
     if (!loc) { await say(t('dispatchNoLoc')); return false; }
@@ -1380,6 +1811,7 @@
     ui.status('');
     if (r.status === 409 && r.data && r.data.jobId) { await say(t('activeJob')); location.hash = '#/job/' + r.data.jobId; return true; }
     if (!r.ok) { await say(t('dispatchFailed')); return false; }
+    dropDrive(); // the job screen keeps the problem from here on
     await say(t('dispatchSent'));
     location.hash = '#/job/' + r.data.id;
     return true;
@@ -1387,13 +1819,13 @@
 
   /** Fallback: hand the diagnosis to the portal's call-a-mechanic form, as before. */
   function fallbackHelp(d) {
-    if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: pick(d.symptom) + (d.vehicle ? ' · ' + d.vehicle : ''), symptomId: d.symptom.id, light: d.light, estimate: d.cost ? { min: d.cost.min, max: d.cost.max } : null, vehicle: d.vehicle || '' });
+    if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: pick(d.symptom) + (d.vehicle ? ' · ' + d.vehicle : ''), symptomId: d.symptom.id, light: d.light, estimate: d.cost ? { min: d.cost.min, max: d.cost.max } : null, vehicleReg: vehicleRegFor(d.vehicle) || undefined, vehicle: d.vehicle || '' });
     location.hash = '#/help';
   }
 
   /** Voice garage search: locate the customer, list nearby garages and part shops, speak the nearest. */
   async function garageSearch() {
-    if (!(await signedIn())) return;
+    if (!(await signedIn('customer', 'whyGarages'))) return;
     const loc = await getLoc();
     if (!loc) { await say(t('needLoc')); return; }
     ui.status(t('garagesFinding'));
@@ -1401,8 +1833,9 @@
     ui.status('');
     if (!r.ok || !r.data.count) { await say(t('garagesNone')); return; }
     const gs = r.data.garages;
-    ui.card(`<div><h3>${esc(t('garages'))}</h3>${gs.slice(0, 5).map((g) => `<div class="garage"><span class="pin">${ic('pin', 20)}</span><span><div class="garage-name">${esc(g.name)}</div><div class="garage-area">${esc(g.km)} km · ${esc(g.type === 'shop' ? t('typeShop') : t('typeGarage'))}</div></span></div>`).join('')}</div>`);
-    await say(`${t('garagesSay', gs.length)} ${t('garagesTop', gs.slice(0, 3).map((g) => `${g.name}, ${g.km} km`).join(', '))}`);
+    const km = (n) => (S.lang === 'hi' ? `${n} किमी` : `${n} km`);
+    ui.card(`<div><h3>${esc(t('garages'))}</h3>${gs.slice(0, 5).map((g) => `<div class="garage"><span class="pin">${ic('pin', 20)}</span><span><div class="garage-name">${esc(g.name)}</div><div class="garage-area">${esc(km(g.km))} · ${esc(g.type === 'shop' ? t('typeShop') : t('typeGarage'))}</div></span></div>`).join('')}</div>`);
+    await say(`${t('garagesSay', gs.length)} ${t('garagesTop', gs.slice(0, 3).map((g) => `${g.name}, ${km(g.km)}`).join(', '))}`);
     if (await confirmSay(t('garagesOpenAsk'))) location.hash = '#/garages';
   }
 
@@ -1426,7 +1859,7 @@
       if (r.choice && r.choice.cat) return orderCatalogue(r.choice.cat, await standaloneVehicle(opts, d.vehicle), 1, 'tomorrow');
       if (r.choice) { ord = { matches: [partOf(r.choice.partId)], clear: true, qty: 1, delivery: 'tomorrow', vehicle: null }; break; }
       const p = await ask('/api/parse-order', { text: r.text + (d.vehicle && !GM.detectVehicle(r.text) ? ' ' + d.vehicle : '') });
-      if (!p.ok) { await say(t('netErr')); continue; }
+      if (!p.ok) { await sayErr(p); continue; }
       if (!p.data.matches.length && p.data.catalogue.length) {
         // not in our priced list, but the catalogue has it: let the person pick the exact part
         await say(t('pickCatalogue'));
@@ -1462,10 +1895,11 @@
           await say(t('cartNow', cart.length, spoken(cartTotal())));
         }
       }
-      if (!(await signedIn())) return;
+      if (!(await signedIn('customer', 'whyOrder'))) return;
+      const loc = await orderLoc();
       let r;
       for (;;) {
-        r = await ask('/api/orders', { state: S.state, items: cart.map((l) => ({ partId: l.part.id, qty: l.qty })), vehicle, delivery: ord.delivery, loc: window.GMPortal && window.GMPortal.lastLoc() });
+        r = await ask('/api/orders', { state: S.state, items: cart.map((l) => ({ partId: l.part.id, qty: l.qty })), vehicle, delivery: ord.delivery, loc });
         const err = r.data && r.data.error;
         if (!r.ok && err === 'cart_not_coverable' && cart.length > 1) {
           const bad = new Set((r.data.lines || []).map((l) => l.code));
@@ -1478,7 +1912,7 @@
         if (!r.ok && err === 'below_minimum') { await say(t('cartMin', r.data.min)); return; }
         break;
       }
-      if (!r.ok) { await say(t('netErr')); return; }
+      if (!r.ok) { await sayErr(r); return; }
       const rows = cart.length > 1 ? cart.map((l) => `${esc(pick(l.part))} × ${l.qty}`).join('<br>') : `${esc(pick(part))} × ${r.data.qty}`;
       ui.card(`<div class="receipt-top"><span class="ok">${ic('check', 20)}</span><div><div class="muted">${esc(t('orderNo'))}</div><div class="receipt-no">${esc(r.data.id)}</div></div></div>
         <dl class="kv spaced"><dt>${esc(t('part'))}</dt><dd>${rows}</dd><dt>${esc(t('total'))}</dt><dd>${money(r.data.total)}</dd><dt>${esc(t('delivery'))}</dt><dd>${esc(when)}</dd></dl>`, 'card receipt');
@@ -1493,24 +1927,34 @@
   async function nextPart(vehicle) {
     const r = await askFree(t('askOrder'));
     const p = await ask('/api/parse-order', { text: r.text + (vehicle && !GM.detectVehicle(r.text) ? ' ' + vehicle : '') });
-    if (!p.ok) { await say(t('netErr')); return null; }
+    if (!p.ok) { await sayErr(p); return null; }
     if (!p.data.matches.length) { await say(t('noPart')); return null; }
     const part = p.data.clear ? p.data.matches[0] : await pickPart(p.data.matches);
     return part ? { part, qty: p.data.qty || 1 } : null;
   }
 
   /** Orders and help requests need an account: ask the person to sign in without losing the conversation. */
-  async function signedIn(role) {
+  async function signedIn(role, why) {
     if (!window.GMPortal) return false;
-    const u = await window.GMPortal.ensureLogin(role || 'customer');
+    // say why the number is needed before the sign-in sheet asks for it (only when it will actually ask)
+    const cur = window.GMPortal.user && window.GMPortal.user();
+    if (!cur && why) await say(t(why));
+    const u = await window.GMPortal.ensureLogin(role || 'customer', why ? t(why) : undefined);
     if (!u) { await say(t('loginNeeded')); return false; }
     return true;
+  }
+
+  /** Where the parts go: the phone's position now (asked for if needed). The order still goes ahead without it. */
+  async function orderLoc() {
+    const loc = await getLoc();
+    if (!loc) await say(t('orderNoLoc'));
+    return loc || null;
   }
 
   /** Order a part from the CI catalogue. The catalogue has no prices, so the store confirms the price. */
   async function orderCatalogue(c, vehicle, qty, delivery) {
     const when = t(delivery);
-    const name = titleCase(c.name);
+    const name = catName(c);
     if (S.state !== S.cfg.orderState) return joinWaitlist(name, c.code, vehicle);
     ui.card(`<dl class="kv"><dt>${esc(t('part'))}</dt><dd>${esc(name)}${c.spec ? ' · ' + esc(titleCase(c.spec)) : ''}</dd>
       <dt>${esc(t('code'))}</dt><dd>${esc(c.code)}</dd>
@@ -1518,9 +1962,10 @@
       <dt>${esc(t('vehicle'))}</dt><dd>${esc(vehicle ? vName(vehicle) : '—')}</dd><dt>${esc(t('qty'))}</dt><dd>${qty}</dd>
       <dt>${esc(t('price'))}</dt><dd>${c.price ? priceLines(c.price, qty) : esc(t('pricePending'))}</dd><dt>${esc(t('delivery'))}</dt><dd>${esc(when)}</dd></dl>`);
     if (!(await confirmSay(t('catOrderRead', vehicle ? vName(vehicle) : '', name, codeDigits(c.code), qty, when, c.price ? c.price.total * qty : 0)))) { await say(t('orderCancelled')); return; }
-    if (!(await signedIn())) return;
-    const r = await ask('/api/orders', { state: S.state, catalogueCode: c.code, qty, vehicle, delivery, loc: window.GMPortal && window.GMPortal.lastLoc() });
-    if (!r.ok) { await say(t('netErr')); return; }
+    if (!(await signedIn('customer', 'whyOrder'))) return;
+    const loc = await orderLoc();
+    const r = await ask('/api/orders', { state: S.state, catalogueCode: c.code, qty, vehicle, delivery, loc });
+    if (!r.ok) { await sayErr(r); return; }
     ui.card(`<div class="receipt-top"><span class="ok">${ic('check', 20)}</span><div><div class="muted">${esc(t('orderNo'))}</div><div class="receipt-no">${esc(r.data.id)}</div></div></div>
       <dl class="kv spaced"><dt>${esc(t('part'))}</dt><dd>${esc(name)} × ${r.data.qty}</dd><dt>${esc(t('code'))}</dt><dd>${esc(c.code)}</dd><dt>${esc(t('price'))}</dt><dd>${r.data.total != null && r.data.listPrice ? priceLines({ list: r.data.listPrice, base: r.data.netPrice, total: r.data.unitPrice, discountPct: r.data.discountPct }, r.data.qty) : r.data.total != null ? money(r.data.total) : esc(t('pricePending'))}</dd><dt>${esc(t('delivery'))}</dt><dd>${esc(when)}</dd></dl>`, 'card receipt');
     await say(t('catOrderDone', r.data.id.replace(/\D/g, '').split('').join(' '), r.data.total != null));
@@ -1538,7 +1983,7 @@
       if (await confirmSay(t('phoneRead', phone.split('').join(' ')))) break;
     }
     const w = await ask('/api/waitlist', { phone, state: S.state, partId, vehicle, consent: true });
-    if (!w.ok) { await say(t('netErr')); return; }
+    if (!w.ok) { await sayErr(w); return; }
     ui.card(`<div class="receipt-top"><span class="ok">${ic('check', 20)}</span><div><div class="receipt-no">${esc(t('waitlisted'))}</div><div class="muted">${esc(stateName(S.state))} · ${esc(partLabel)}</div></div></div>`, 'card receipt');
     await say(t('waitDone'));
   }
@@ -1561,7 +2006,7 @@
       const m = p.ok && p.data.matches[0];
       const c = p.ok && !m && p.data.catalogue[0];
       draft.work = m ? { en: 'replaced ' + m.en.toLowerCase(), hi: m.hi + ' बदली' }
-        : c ? { en: 'replaced ' + c.name.toLowerCase() + ' (' + c.code + ')', hi: titleCase(c.name) + ' बदला (' + c.code + ')' }
+        : c ? { en: 'replaced ' + catName(c, 'en').toLowerCase() + ' (' + c.code + ')', hi: catName(c, 'hi') + ' बदला (' + c.code + ')' }
           : { en: r.text, hi: r.text };
       if (m) draft.partId = m.id;
     }
@@ -1575,13 +2020,13 @@
 
   async function mechanicFlow() {
     startLog([t('stepJob'), t('stepConfirm'), t('stepSaved')]);
-    if (!(await signedIn('mechanic'))) return;
+    if (!(await signedIn('mechanic', 'whyLog'))) return;
     const draft = { owner: null, vehicle: null, work: null, partId: null, amount: null };
-    let first = true;
+    let first = true; S.logHalf = false;
     for (;;) {
       setStep(0);
       const r = await askFree(first ? t('askJob') : t('askJobAgain'));
-      first = false;
+      first = false; S.logHalf = true; // something is said and not saved yet: leaving asks first
       const p = await ask('/api/parse-job', { text: r.text });
       if (p.ok) ['owner', 'vehicle', 'work', 'partId', 'amount'].forEach((k) => { if (p.data[k]) draft[k] = p.data[k]; }); // keep earlier details
       for (const k of ['owner', 'vehicle', 'work', 'amount']) { while (!draft[k]) await fillField(k, draft); }
@@ -1589,22 +2034,38 @@
       jobCard(draft);
       if (await confirmSay(t('jobRead', draft.owner, vName(draft.vehicle), pick(draft.work), spoken(draft.amount)))) break;
     }
-    const saved = await ask('/api/service-log', { owner: draft.owner, vehicle: draft.vehicle, work: draft.work.en, partId: draft.partId || '', amount: draft.amount });
-    if (!saved.ok) { await say(t('netErr')); return; }
+    // a refused entry names what is wrong and asks for just that; a dropped connection can be tried again
+    let saved;
+    for (;;) {
+      const both = draft.work.hi && draft.work.en && draft.work.hi !== draft.work.en; // a known part: both languages are known
+      saved = await ask('/api/service-log', { owner: draft.owner, vehicle: draft.vehicle, work: pick(draft.work), workI18n: both ? { hi: draft.work.hi, en: draft.work.en } : undefined, partId: draft.partId || '', amount: draft.amount });
+      if (saved.ok) { S.logHalf = false; break; }
+      await sayErr(saved);
+      const field = { owner_required: 'owner', vehicle_required: 'vehicle', bad_amount: 'amount' }[saved.data && saved.data.error];
+      if (field) { draft[field] = null; while (!draft[field]) await fillField(field, draft); jobCard(draft); continue; }
+      const transient = saved.status === 0 || saved.status >= 500;
+      if (!transient || !(await confirmSay(t('logRetry')))) return mechanicNext();
+    }
     setStep(2);
+    ui.card(`<div class="receipt-top"><span class="ok">${ic('check', 20)}</span><div><div class="muted">${esc(t('logSaved'))}</div><div class="receipt-no">${money(draft.amount)} · ${esc(vName(draft.vehicle))}</div><div class="muted">${esc(draft.owner)} · ${esc(pick(draft.work))}</div></div></div>`, 'card receipt');
     await say(t('jobSaved'));
     const bill = t('bill', draft.owner, vName(draft.vehicle), pick(draft.work), draft.amount);
     ui.card(`<h3>${esc(t('billReady'))}</h3><a class="btn-link" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(bill)}">${ic('share', 18)}${esc(t('shareBill'))}</a>`);
     const h = await ask(`/api/history?vehicle=${encodeURIComponent(draft.vehicle)}&owner=${encodeURIComponent(draft.owner)}`);
-    if (h.ok && h.data.length) {
-      ui.card(`<h3>${esc(t('history'))}</h3><ul class="hist">${h.data.map((j) => `<li>${esc(j.createdAt.slice(0, 10))} · ${esc(j.work)} · ${money(j.amount)}</li>`).join('')}</ul>`);
+    if (h.ok && h.data.length > 1) { // the entry just saved plus earlier ones on this vehicle
+      ui.card(`<h3>${esc(t('logLast'))}</h3><ul class="hist">${h.data.slice(0, 5).map((j) => `<li>${esc(j.createdAt.slice(0, 10))} · ${esc((j.workI18n && j.workI18n[S.lang]) || j.work)} · ${money(j.amount)}</li>`).join('')}</ul>`);
     }
     if (await confirmSay(t('askReminder'))) {
       const rm = await ask('/api/reminders', { jobId: saved.data.id, months: 3 });
-      if (rm.ok) await say(t('reminderSet'));
+      if (rm.ok) await say(t('reminderSet')); else await sayErr(rm);
     }
+    return mechanicNext();
+  }
+  /** After an entry: log the next job, or go back to the work screen. */
+  async function mechanicNext() {
     ui.status('');
-    await chooseOne([{ icon: 'plus', label: t('nextJob'), value: 'next' }]);
+    const c = await chooseOne([{ icon: 'plus', label: t('nextJob'), value: 'next', tone: 'primary' }, { icon: 'check', label: t('logDone'), value: 'done' }]);
+    if (c.value === 'done') { location.hash = '#/work'; return; }
     return mechanicFlow();
   }
 
@@ -1620,7 +2081,17 @@
     $('#lblVoice').textContent = t('voice');
     $('#lblSpeed').textContent = t('speed');
     $('#lblStudio').textContent = t('studio');
-    $('#testVoice').textContent = t('testVoice');
+    $('#testVoice').textContent = t('trySpeed');
+    $('#lblSlow').textContent = t('slow'); $('#lblFast').textContent = t('fast');
+    $('#speedRange').setAttribute('aria-valuetext', S.rate < 0.9 ? t('slow') : S.rate > 1.0 ? t('fast') : Math.round(S.rate * 100) + '%');
+    $('#lblLooks').textContent = t('looks');
+    const looks = window.GMLooks ? window.GMLooks.theme() : 'auto';
+    document.querySelectorAll('[data-theme-set]').forEach((b) => {
+      b.querySelector('span').textContent = t({ auto: 'themeAuto', light: 'themeDay', dark: 'themeNight' }[b.dataset.themeSet]);
+      b.setAttribute('aria-pressed', String(b.dataset.themeSet === looks));
+    });
+    $('#lblBig').textContent = t('bigText');
+    $('#bigToggle').checked = !!(window.GMLooks && window.GMLooks.big());
     $('#closeSheet').textContent = t('close');
     // One list, no repeats: studio voices (if the server has them), then Indian phone voices, then the rest.
     const sel = $('#voiceSelect');
@@ -1642,14 +2113,19 @@
     $('#speedRange').value = S.rate;
     $('#studioRow').hidden = true; // picking a studio or phone voice above is the switch
     $('#sttRow').hidden = !(S.cfg && S.cfg.stt);
-    if (S.cfg && S.cfg.stt) { $('#lblStt').textContent = t('sttUse', STT_NAMES[S.cfg.stt.primary] || S.cfg.stt.primary); $('#sttToggle').checked = S.cloudStt; }
-    $('#sttHint').textContent = Voice.chain() ? t('sttChain', Voice.chain()) : '';
+    if (S.cfg && S.cfg.stt) { $('#lblStt').textContent = t('sttBetter'); $('#sttToggle').checked = S.cloudStt; }
+    // which services and which phone voice are in use is for support, not for drivers: only with ?debug=1
+    const debug = /[?&]debug=1\b/.test(location.search);
+    $('#sttHint').textContent = debug && Voice.chain() ? t('sttChain', Voice.chain()) : '';
+    $('#sttHint').hidden = !$('#sttHint').textContent;
     const v = Voice.chosenVoice(S.lang);
-    $('#voiceHint').textContent = (studioOn && S.studio && !(Voice.studioPauseUntil > Date.now())) ? t('hintStudio') : (v ? t('hintUsing', v.name) : t('hintNone'));
+    $('#voiceHint').textContent = (studioOn && S.studio && !(Voice.studioPauseUntil > Date.now())) ? (debug ? t('hintStudio') : '') : (v ? (debug ? t('hintUsing', v.name) : '') : t('hintNone'));
+    $('#voiceHint').hidden = !$('#voiceHint').textContent;
   }
   function bindSettings() {
-    $('#settingsBtn').onclick = () => { fillSheet(); $('#sheet').hidden = false; };
-    const close = () => { $('#sheet').hidden = true; Voice.stopSpeak(); };
+    let release = null;
+    const close = () => { $('#sheet').hidden = true; Voice.stopSpeak(); if (release) { release(); release = null; } };
+    $('#settingsBtn').onclick = () => { fillSheet(); $('#sheet').hidden = false; release = ui.modal($('#sheet .sheet-panel'), close); };
     $('#closeSheet').onclick = close; $('#sheetBack').onclick = close;
     $('#voiceSelect').onchange = (e) => {
       const [kind, ...rest] = e.target.value.split(':'); const v = rest.join(':');
@@ -1659,10 +2135,45 @@
       store.set('studio', S.studio ? '1' : '0');
       fillSheet(); Voice.speak(t('testPhrase'), S.lang); // let them hear the voice they just picked
     };
-    $('#speedRange').oninput = (e) => { S.rate = parseFloat(e.target.value); store.set('rate', S.rate); };
+    $('#speedRange').oninput = (e) => { S.rate = parseFloat(e.target.value); store.set('rate', S.rate); e.target.setAttribute('aria-valuetext', S.rate < 0.9 ? t('slow') : S.rate > 1.0 ? t('fast') : Math.round(S.rate * 100) + '%'); };
+    $('#speedRange').onchange = () => { Voice.ttsDead = 0; Voice.stopSpeak(); Voice.speak(t('speedSample'), S.lang); }; // hear the new speed straight away
+    document.querySelectorAll('[data-theme-set]').forEach((b) => { b.onclick = () => { if (window.GMLooks) window.GMLooks.set({ theme: b.dataset.themeSet }); fillSheet(); }; });
+    $('#bigToggle').onchange = (e) => { if (window.GMLooks) window.GMLooks.set({ big: e.target.checked }); };
     $('#studioToggle').onchange = (e) => { S.studio = e.target.checked; Voice.studioFails = 0; Voice.studioPauseUntil = 0; store.set('studio', S.studio ? '1' : '0'); fillSheet(); };
     $('#sttToggle').onchange = (e) => { S.cloudStt = e.target.checked; Voice.cloudPauseUntil = 0; Voice.cloudFails = 0; store.set('stt', S.cloudStt ? '1' : '0'); fillSheet(); };
-    $('#testVoice').onclick = () => { Voice.ttsDead = 0; Voice.speak(t('testPhrase'), S.lang); };
+    $('#testVoice').onclick = () => { Voice.ttsDead = 0; Voice.stopSpeak(); Voice.speak(t('testPhrase'), S.lang); };
+  }
+
+  /** Help sheet (header button, and GMApp.openHelp() from any screen): 112, our support line when set, and how-to tips. */
+  function openHelp() {
+    if (document.querySelector('.help-sheet')) return;
+    const sup = (S.cfg && S.cfg.support) || {};
+    const wrap = document.createElement('div'); wrap.className = 'sheet help-sheet';
+    const role = (window.GMPortal && window.GMPortal.user && window.GMPortal.user() || {}).role || 'customer';
+    // tips for the work this person actually does; 112 and our support line stay on top for everyone
+    const TIPS = {
+      customer: [['hazard', 'tipCall'], ['mic', 'tipCheck'], ['rupee', 'tipPay'], ['close', 'tipCancel'], ['help', 'tipLang']],
+      mechanic: [['wrench', 'tipMOnline'], ['book', 'tipMBill'], ['rupee', 'tipMCash'], ['phone', 'tipMCustomer'], ['help', 'tipLang']],
+      shop: [['store', 'tipSAccept'], ['box', 'tipSPack'], ['rupee', 'tipSCash'], ['refresh', 'tipSReturn'], ['help', 'tipLang']],
+      rider: [['pin', 'tipROnline'], ['key', 'tipRCode'], ['rupee', 'tipRCash'], ['help', 'tipLang']],
+      staff: [['clock', 'tipAAttn'], ['refresh', 'tipARefund'], ['book', 'tipAReconcile'], ['help', 'tipLang']],
+    };
+    const tips = TIPS[role === 'admin' || role === 'accountant' ? 'staff' : role] || TIPS.customer;
+    wrap.innerHTML = `<div class="sheet-back"></div><div class="sheet-panel" role="dialog" aria-labelledby="helpT"><div class="sheet-grab"></div>
+      <h2 id="helpT" tabindex="-1" autofocus>${esc(t('helpTitle'))}</h2>
+      <section class="help-sos"><p>${esc(t('helpEmergency'))}</p><div class="danger-hazard"><a href="tel:112">${ic('phone', 20)}${esc(t('call112'))}</a></div></section>
+      ${sup.phone || sup.whatsapp ? `<section class="help-us"><h3>${esc(t('helpSupport'))}</h3><div class="help-links">
+        ${sup.phone ? `<a class="btn ghost" href="tel:${esc(sup.phone)}">${ic('phone', 20)}${esc(t('helpCall'))}</a>` : ''}
+        ${sup.whatsapp ? `<a class="btn ghost" href="https://wa.me/${esc(sup.whatsapp)}" target="_blank" rel="noopener">${ic('chat', 20)}${esc(t('helpWa'))}</a>` : ''}</div></section>` : ''}
+      <section><h3>${esc(t('helpTipsTitle'))}</h3><ul class="help-tips">${tips.map(([icon, key]) => `<li><span class="ti">${ic(icon, 18)}</span><span>${esc(t(key))}</span></li>`).join('')}</ul></section>
+      <div class="sheet-actions"><button class="btn" type="button" data-close>${esc(t('close'))}</button></div></div>`;
+    document.body.appendChild(wrap);
+    let release = () => {};
+    const close = () => { if (!wrap.isConnected) return; wrap.remove(); window.removeEventListener('hashchange', close); release(); };
+    window.addEventListener('hashchange', close); // a link inside the sheet (or Back) moves on: the sheet never stays over the next page
+    release = ui.modal(wrap.querySelector('.sheet-panel'), close);
+    wrap.querySelector('.sheet-back').onclick = close;
+    wrap.querySelector('[data-close]').onclick = close;
   }
 
   // ------------------------------------------------- AI check-up with media ----
@@ -1728,68 +2239,131 @@
     });
   }
 
+  // --------------------------------------------------- the agent's buttons ----
+  /** The buttons this app version can run. Sent with every agent turn, so the server never offers one it cannot (shared/agent-actions.js). */
+  const AGENT_ACTS = window.GMAgentActions ? window.GMAgentActions.TYPES.slice() : ['call_mechanic', 'open_job'];
+  const agentLabel = (a) => (window.GMAgentActions && window.GMAgentActions.label(a.type, S.lang, a.params)) || a.label || '';
+  const agentIcon = (a) => ((window.GMAgentActions && window.GMAgentActions.ACTIONS[a.type]) || {}).icon || 'chev';
+  /** Agent buttons as dock choices (voice flow, a driver's card): the main one first. */
+  const agentChips = (acts, unsafe) => (acts || []).map((a, i) => ({ icon: agentIcon(a), label: agentLabel(a), value: 'agent', act: a, ...(i === 0 ? { tone: unsafe ? 'danger' : 'primary' } : {}) }));
+  /**
+   * Runs one of the agent's buttons after the person tapped it; nothing runs before. The server checked it is theirs and that the
+   * part fits; the APIs behind each one check again. ctx = { problem, vehicle } when there is no card. Returns true when it left the page.
+   */
+  async function runAgentAction(a, ctx) {
+    const p = a.params || {}; const c = ctx || {};
+    switch (a.type) {
+      case 'call_mechanic': { // the card's urgency goes with the request: a red card files a red job
+        const problem = p.problem ? pick(p.problem) : String(c.problem || '');
+        const vehicle = p.vehicle || c.vehicle || '';
+        const vehicleReg = c.vehicleReg || vehicleRegFor(vehicle, c.said) || undefined; // the registered vehicle, matched by plate in the help form
+        if (window.GMPortal) window.GMPortal.setPendingHelp({ source: 'agent', problem: (problem + (vehicle && problem.indexOf(vehicle) < 0 ? ' · ' + vehicle : '')).slice(0, 200), symptomId: p.symptomId || 'ai', light: p.light || 'amber', estimate: p.estimate || null, vehicle, vehicleReg });
+        location.hash = '#/help'; return true;
+      }
+      case 'open_job':
+        if (!p.id) return false;
+        location.hash = '#/job/' + encodeURIComponent(p.id); return true;
+      case 'order_part': // the order sheet shows the part, fresh price, delivery fee, total and day, and asks before it orders
+        if (window.GMPortal && typeof window.GMPortal.orderPart === 'function') {
+          window.GMPortal.orderPart({ code: p.code, partId: p.kind === 'part' ? p.code : undefined, kind: p.kind, qty: p.qty || 1, vehicle: p.vehicle || c.vehicle || '', source: 'agent' });
+          return false;
+        }
+        location.hash = '#/orders'; return true;
+      case 'join_waitlist': {
+        const u = window.GMPortal && window.GMPortal.user();
+        if (!u || !u.phone) { toast(t('loginNeeded')); return false; }
+        if (!(await ui.ask({ title: t('agWaitTitle', stateName(S.state || '')), body: t('agWaitBody', u.phone), yes: t('agWaitYes'), no: t('agWaitNo') }))) return false;
+        const r = await api('/api/waitlist', { phone: u.phone, state: S.state, partId: p.code || '', vehicle: p.vehicle || c.vehicle || '', consent: true });
+        toast(r.ok ? t('waitDone') : t('netErr')); return false;
+      }
+      default: {
+        const hash = window.GMAgentActions && (window.GMAgentActions.ACTIONS[a.type] || {}).hash;
+        if (!hash) return false;
+        location.hash = hash; return true;
+      }
+    }
+  }
+
   async function aiPage(jobId) {
     ui.dock(false); syncLangUi();
-    const me = window.GMPortal && window.GMPortal.user();
+    // the mode (driver or mechanic) needs the signed-in person: a refresh must not show a mechanic the driver's page
+    let me = window.GMPortal && window.GMPortal.user();
+    if (!me && window.GMPortal) {
+      setStage(`<section class="ai-page" aria-busy="true"><div class="ai-top"><h1>${ic('stetho', 26)} ${esc(t('aiTitle'))}</h1></div></section>`);
+      me = await whoAmI();
+      if (!/^#\/ai/.test(location.hash)) return; // left meanwhile
+    }
     const mech = !!(me && me.role === 'mechanic');
+    const goBack = () => {
+      if (jobId) { location.hash = '#/job/' + encodeURIComponent(jobId); return; }
+      if (history.length > 1) history.back(); else location.hash = me && me.role !== 'customer' ? roleHome(me) : '';
+    };
+    const backBtn = `<button class="back-btn ai-back${jobId ? ' with-text' : ''}" id="aiBackBtn" type="button"${jobId ? '' : ` aria-label="${esc(t('agBack'))}"`}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${jobId ? `<span>${esc(t('aiBackJob'))}</span>` : ''}</button>`;
+    const head = `<div class="ai-top">${backBtn}<h1>${ic('stetho', 26)} ${esc(t('aiTitle'))}</h1></div>`;
+    // neither the chat agent nor the one-shot check is on: say so plainly, with the way forward
+    if (!S.cfg || !(S.cfg.agent || S.cfg.ai)) {
+      setStage(`<section class="ai-page">${head}
+        <div class="card ai-off"><p class="ai-off-title">${esc(t('agOffTitle'))}</p><p class="muted">${esc(t(mech ? 'agOffMech' : 'agOffBody'))}</p>
+          <div class="ai-actions">${mech ? '' : `<button class="btn ai-act-main" type="button" id="aiOffCall">${ic('wrench', 20)}<span>${esc(t('getMechanic'))}</span></button>`}
+          <button class="btn ghost ai-act" type="button" id="aiOffBack">${esc(jobId ? t('aiBackJob') : t('agBack'))}</button></div></div></section>`);
+      $('#aiBackBtn').onclick = goBack; $('#aiOffBack').onclick = goBack;
+      if ($('#aiOffCall')) $('#aiOffCall').onclick = () => { location.hash = '#/help'; };
+      return;
+    }
     const files = []; // { kind: 'audio' | 'video' | 'photo', name, wav, seconds, images: [] }
+    // the person's own vehicles first, then the common ones
+    const vchips = [...(mech ? [] : registeredVehicleChips()), ...vehicleChips()].filter((v, k, a) => a.findIndex((x) => x.text === v.text) === k).slice(0, 6);
     setStage(`<section class="ai-page">
-      <h1>${ic('bolt', 26)} ${esc(t('aiTitle'))}</h1>
-      <p class="lede">${esc(t(mech ? 'aiLedeMech' : 'aiLedeCust'))}</p>
-      ${mech ? `<p class="badge ok ai-mode">${ic('wrench', 14)}${esc(t('aiMechMode'))}</p>` : ''}
-      ${me ? '' : `<p class="muted small-note">${esc(t('aiSignNote'))}</p>`}
-      <form class="card form ai-form" id="aiForm" novalidate>
-        <button class="btn big ai-mic" id="aiDictate" type="button">${ic('mic', 26)}<span>${esc(t('aiSpeakBig'))}</span></button>
-        <button class="btn ghost ai-typetoggle" id="aiTypeToggle" type="button" aria-expanded="false" aria-controls="aiTypeArea">${esc(t('aiTypeInstead'))}</button>
-        ${mech ? '' : `<div class="ai-starters"><span class="muted small-note">${esc(t('aiTryThese'))}</span>${symptomChips().slice(0, 4).map((c) => `<button type="button" class="chip" data-start="${esc(c.text)}"><span class="chip-ic">${ic(c.icon, 20)}</span><span>${esc(c.label)}</span></button>`).join('')}</div>`}
-        <div class="ai-typearea" id="aiTypeArea" hidden>
-        <label class="field"><span>${esc(t('aiVehicle'))}</span><input id="aiVehicle" name="vehicle" maxlength="40" autocomplete="off"></label>
-        <div class="ai-vchips" role="group" aria-label="${esc(t('aiVehicle'))}">${vehicleChips().slice(0, 6).map((v) => `<button type="button" class="chip" data-veh="${esc(v.text)}"><span class="chip-ic">${ic(v.icon, 20)}</span><span>${esc(v.label)}</span></button>`).join('')}</div>
-        <label class="field"><span>${esc(t('aiProblem'))}</span><textarea id="aiText" name="text" rows="3" maxlength="500" placeholder="${esc(t('aiProblemPh'))}"></textarea></label>
-        <div class="ai-row">
-          <label class="btn ghost small file-btn">${ic('camera', 18)}<span>${esc(t('aiMediaOne'))}</span><input id="aiFiles" type="file" accept="audio/*,video/*,image/*" multiple class="visually-hidden-input"></label>
-        </div>
-        <p class="muted small-note">${esc(t('aiLimits'))}</p>
-        <p class="muted small-note" id="aiHint" hidden>${esc(t('aiAttachHint'))}</p>
-        <ul class="ai-files" id="aiList" aria-live="polite"></ul>
-        </div>
-        <button class="btn big" id="aiGo" type="submit" hidden>${ic('check', 20)}${esc(t('aiSubmit'))}</button>
-      </form>
+      ${head}
+      <div class="ai-unsafe" id="aiUnsafe" role="status" hidden>${ic('hazard', 22)}<span>${esc(t('agUnsafe'))}</span><a class="btn small red" href="tel:112">${ic('phone', 16)}112</a></div>
       <div class="ai-chathead" id="aiChatHead" hidden><span class="ai-vehtag" id="aiVehTag"></span><button class="btn ghost small" id="aiNewCheck" type="button">${ic('refresh', 18)}${esc(t('aiAgain'))}</button></div>
+      <div class="ai-intro" id="aiIntro">
+        <p class="lede">${esc(t(mech ? 'aiLedeMech' : 'aiLedeCust'))}</p>
+        ${mech ? `<p class="badge ok ai-mode">${ic('wrench', 14)}${esc(t('aiMechMode'))}</p>` : ''}
+        <button class="btn big ai-mic" id="aiDictate" type="button">${ic('mic', 26)}<span>${esc(t('aiSpeakBig'))}</span></button>
+        ${mech ? '' : `<h2 class="ai-group-h" id="aiProbH">${esc(t('agProblemH'))}</h2><div class="ai-starters" role="group" aria-labelledby="aiProbH">${symptomChips().slice(0, 4).map((c) => `<button type="button" class="chip" data-start="${esc(c.text)}"><span class="chip-ic">${ic(c.icon, 20)}</span><span>${esc(c.label)}</span></button>`).join('')}</div>`}
+        <h2 class="ai-group-h" id="aiVehH">${esc(t('agVehicleH'))}</h2>
+        <button type="button" class="chip ai-veh-cur" id="aiVehCur" aria-expanded="false" aria-controls="aiVehList" aria-describedby="aiVehH"><span class="chip-ic">${ic('truck', 20)}</span><span id="aiVehCurText"></span></button>
+        <div class="ai-vchips" id="aiVehList" role="group" aria-labelledby="aiVehH" hidden>${vchips.map((v) => `<button type="button" class="chip" data-veh="${esc(v.text)}" data-reg="${esc(v.reg || '')}" data-label="${esc(v.label)}" aria-pressed="false"><span class="chip-ic">${ic(v.icon, 20)}</span><span>${esc(v.label)}</span></button>`).join('')}</div>
+        ${me ? '' : `<p class="muted small-note">${esc(t('aiSignNote'))}</p>`}
+      </div>
       <div id="aiChat" class="ai-chat" aria-live="polite"></div>
       <div id="aiQuick" class="ai-quick"></div>
-      <form class="ai-chatform" id="aiChatForm" hidden novalidate>
-        <input id="aiChatText" maxlength="500" autocomplete="off" placeholder="${esc(t('aiChatPh'))}" aria-label="${esc(t('aiChatPh'))}">
-        <button class="btn ai-mic-small" id="aiChatMic" type="button">${ic('mic', 22)}<span>${esc(t('aiSpeakBig'))}</span></button>
-        <button class="btn small" id="aiChatGo" type="submit">${esc(t('aiSend'))}</button>
-      </form>
       <p class="ai-status" id="aiStatus" role="status" aria-live="polite"></p>
       <button class="btn ghost small" id="aiCancel" type="button" hidden>${esc(t('aiCancel'))}</button>
-      <div id="aiActions" class="ai-row ai-actions"></div>
-      <div id="aiResult"></div></section>`);
+      <div id="aiActions" class="ai-actions"></div>
+      <div id="aiAfter" class="ai-after"></div>
+      <p class="muted small-note" id="aiHint" hidden>${esc(t('aiAttachHint'))}</p>
+      <ul class="ai-files" id="aiList" aria-live="polite"></ul>
+      <form class="ai-chatform" id="aiChatForm" novalidate>
+        <label class="ai-round ai-attach"><span class="sr-only">${esc(t('agAttach'))}</span>${ic('camera', 22)}<input id="aiFiles" type="file" accept="audio/*,video/*,image/*" multiple class="visually-hidden-input"></label>
+        <input id="aiChatText" maxlength="500" autocomplete="off" placeholder="${esc(t('agComposerPh'))}" aria-label="${esc(t('agComposerPh'))}">
+        <button class="ai-round ai-mic-small" id="aiChatMic" type="button" aria-label="${esc(t('aiSpeakBig'))}" hidden>${ic('mic', 22)}</button>
+        <button class="ai-round ai-send" id="aiChatGo" type="submit" aria-label="${esc(t('aiSend'))}">${ic('chev', 22)}</button>
+      </form></section>`);
+    $('#aiBackBtn').onclick = goBack;
     const status = (m) => { const el = $('#aiStatus'); if (!el) return; el.textContent = m || ''; el.classList.remove('is-alert'); };
     /** A problem the person must know about: shown as an alert and spoken (many drivers listen, not read). */
     const alertMsg = (k) => { const el = $('#aiStatus'); if (!el) return; el.textContent = t(k); el.classList.add('is-alert'); try { Voice.speak(t(k), S.lang); } catch (e) { /* no voice */ } };
-    const busy = (on) => { if (!$('#aiForm')) return; ['#aiGo', '#aiFiles', '#aiDictate'].forEach((q) => { if ($(q)) $(q).disabled = on; }); $('#aiForm').classList.toggle('is-busy', on); };
     let preparing = 0;
+    let pickedVehicle = ''; let vehicleSent = ''; let pickedReg = ''; // a registered vehicle's chip carries its plate
 
-    if (jobId) {
+    if (jobId) { // a mechanic's job: its problem and vehicle are ready to send
       const r = await api('/api/jobs/' + encodeURIComponent(jobId));
-      if (r.ok && r.data) { $('#aiText').value = String(r.data.problem || '').slice(0, 500); $('#aiVehicle').value = String(r.data.vehicle || '').slice(0, 40); }
+      if (!$('#aiChatText')) return; // left meanwhile
+      if (r.ok && r.data) { $('#aiChatText').value = String(r.data.problem || '').slice(0, 500); pickedVehicle = String(r.data.vehicle || '').slice(0, 60); }
     }
 
-    const fileMsg = (k) => { alertMsg(k); }; // stays until the next action, unlike a 3 s toast
-    const openType = () => { $('#aiTypeArea').hidden = false; $('#aiTypeToggle').setAttribute('aria-expanded', 'true'); };
-    const syncGo = () => { $('#aiGo').hidden = !($('#aiText').value.trim().length >= 4 || files.length); }; // "Check now" only once there is something to check
+    // ---- attachments: a photo, the engine sound or a short video go with the next message
+    const fileMsg = (k) => { alertMsg(k); };
     const paint = () => {
-      $('#aiHint').hidden = !files.length; syncGo();
+      $('#aiHint').hidden = !files.length;
       $('#aiList').innerHTML = files.map((f, k) => `<li><span class="ai-file-ic">${ic(f.kind === 'photo' ? 'image' : f.kind === 'video' ? 'video' : 'speaker', 18)}</span>
         <span class="ai-file-name"><b>${esc(t(f.kind === 'audio' ? 'aiKindAudio' : f.kind === 'video' ? 'aiKindVideo' : 'aiKindPhoto'))}</b> ${esc(f.name)}
-        <small class="muted">${[f.seconds ? t('aiSecs', f.seconds) : '', ''].filter(Boolean).join(' · ')}</small></span>
+        <small class="muted">${f.seconds ? esc(t('aiSecs', f.seconds)) : ''}</small></span>
         <button class="link-btn" type="button" data-rm="${k}" aria-label="${esc(t('aiRemove') + ' ' + f.name)}">${esc(t('aiRemove'))}</button></li>`).join('');
       document.querySelectorAll('[data-rm]').forEach((b) => { b.onclick = () => { files.splice(Number(b.dataset.rm), 1); paint(); }; });
     };
-
     const add = async (list) => {
       for (const file of list) {
         const type = file.type || '';
@@ -1798,7 +2372,7 @@
         if (file.size > AI_FILE_MAX) { fileMsg('aiTooBig'); continue; }
         if (kind !== 'photo' && files.some((f) => f.kind !== 'photo')) { fileMsg('aiOneClip'); continue; }
         if (kind === 'photo' && files.filter((f) => f.kind === 'photo').length >= AI_PHOTOS) { fileMsg('aiTooMany'); continue; }
-        preparing++; busy(true); status(t('aiPreparing'));
+        preparing++; status(t('aiPreparing'));
         try {
           const item = { kind, name: file.name.slice(0, 60), wav: null, seconds: 0, images: [] };
           if (kind === 'photo') item.images = [await photoToJpeg(file)];
@@ -1809,62 +2383,59 @@
           if (!item.wav && !item.images.length) throw new Error('empty');
           files.push(item); paint();
         } catch (e) { fileMsg('aiBadFile'); }
-        preparing--; if (!preparing) { busy(false); status(''); }
+        preparing--; if (!preparing) status('');
       }
     };
     $('#aiFiles').onchange = (e) => { add([...e.target.files]); e.target.value = ''; };
-
-    $('#aiDictate').onclick = async () => {
-      if (!Voice.supported) { $('#aiText').focus(); return; }
-      const b = $('#aiDictate');
-      if (b.classList.contains('listening')) { Voice.finish(); return; } // tap again: done speaking
-      Voice.stopSpeak(); b.classList.add('listening'); b.querySelector('span').textContent = t('aiListening');
-      const r = await Voice.listen(S.lang);
-      if (!$('#aiDictate')) return; // left the page meanwhile
-      b.classList.remove('listening'); b.querySelector('span').textContent = t('aiSpeakBig');
-      if (r && r.text) S.autoListen = true; // the mic works: after this, it reopens by itself after each question
-      if (r && r.error) {
-        alertMsg(r.error === 'not-allowed' || r.error === 'service-not-allowed' ? 'micDenied' : ['audio-capture', 'network', 'start-failed', 'language-not-supported'].includes(r.error) ? 'micProblem' : 'aiNoSpeech');
-        return;
-      }
-      if (r && r.text) {
-        const ta = $('#aiText'); const wasEmpty = !ta.value.trim();
-        ta.value = ((ta.value ? ta.value.trim() + ' ' : '') + r.text).slice(0, 500);
-        openType(); syncGo();
-        if (wasEmpty && Number(r.confidence) >= 0.8 && !preparing) $('#aiForm').requestSubmit(); // spoke clearly: check now, no extra tap
-        else alertMsg('aiConfirmSaid'); // unsure: let them see and confirm it
-      }
+    const takeFiles = () => {
+      const clip = files.find((f) => f.kind !== 'photo');
+      const images = [...(clip ? clip.images : []), ...files.filter((f) => f.kind === 'photo').flatMap((f) => f.images)].slice(0, 6);
+      files.length = 0; paint();
+      return { clip: clip ? { wav: clip.wav, kind: clip.kind } : null, images };
     };
-    // vehicle and symptom chips fill the form with a tap
-    document.querySelectorAll('[data-veh]').forEach((b) => { b.onclick = () => { const inp = $('#aiVehicle'); inp.value = b.querySelector('span:last-child').textContent; inp.dataset.canon = b.dataset.veh; document.querySelectorAll('[data-veh]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }; });
-    document.querySelectorAll('[data-start]').forEach((b) => { b.onclick = () => { $('#aiText').value = b.dataset.start; if (!preparing) $('#aiForm').requestSubmit(); }; }); // one tap checks it
-    $('#aiTypeToggle').onclick = () => { openType(); $('#aiText').focus(); };
-    $('#aiText').addEventListener('input', syncGo);
-    if (jobId || mech) openType(); // a mechanic's job is prefilled text
-    // a short spoken welcome, once per visit, for someone who cannot read the page
+
+    // vehicle chips set the vehicle (said exactly so); a symptom chip is sent like a message
+    // the vehicle: one chip, pre-filled with the person's own vehicle when they have one ("Tata Ace (आपकी) · बदलें"); it opens the list.
+    // Not needed to start: the agent asks after the first message when it matters.
+    const mine = mech ? [] : registeredVehicleChips();
+    const vehCur = (label, own) => { const x = $('#aiVehCurText'); if (x) x.textContent = label ? `${label}${own ? ' (' + t('agYours') + ')' : ''} · ${t('agChange')}` : t('agVehPick'); };
+    if (mine.length === 1 && !jobId) { pickedVehicle = mine[0].text; pickedReg = mine[0].reg || ''; vehCur(mine[0].text, true); const own = document.querySelector('[data-reg]:not([data-reg=""])'); if (own) own.setAttribute('aria-pressed', 'true'); } else vehCur('');
+    $('#aiVehCur').onclick = () => { const l = $('#aiVehList'); l.hidden = !l.hidden; $('#aiVehCur').setAttribute('aria-expanded', String(!l.hidden)); if (!l.hidden) { const f = l.querySelector('button'); if (f) f.focus(); } };
+    document.querySelectorAll('[data-veh]').forEach((b) => { b.onclick = () => { pickedVehicle = b.dataset.veh; pickedReg = b.dataset.reg || ''; document.querySelectorAll('[data-veh]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); vehCur(b.dataset.reg ? b.dataset.veh : b.dataset.label, !!b.dataset.reg); $('#aiVehList').hidden = true; $('#aiVehCur').setAttribute('aria-expanded', 'false'); showHead(); }; });
+    document.querySelectorAll('[data-start]').forEach((b) => { b.onclick = () => send(b.querySelector('span:last-child').textContent, { text: b.dataset.start }); });
     if (!mech && !jobId && !sessionStorage.getItem('gm-ai-intro')) { sessionStorage.setItem('gm-ai-intro', '1'); try { Voice.speak(t('aiIntro'), S.lang); } catch (e) { /* no voice */ } }
 
-    // ---- chat with the agent (server keeps the conversation; falls back to the one-shot check when it is off)
-    let sid = null; let lastProblem = ''; let lastVehicle = '';
-    const history = []; // what was said in this chat, replayed above the card when the voice flow takes over
-    const bubble = (who, text) => {
+    // ---- one chronological stream: bubbles and cards in the order they happened; the composer is always open
+    // a new chat's own id (the server keeps its first turn under it): a resent first turn finds the chat it already started
+    const chatId = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+    let sid = null; let lastProblem = ''; let lastVehicle = ''; let lastTurn = 0; let turnsLeft = 1; let rated = false; let lastArgs = null; let usedVoice = false; let unsafe = false;
+    const history = []; // { who: 'me' | 'ai' | 'card', text, steps, d, acts, el }
+    const saidSoFar = () => history.filter((h) => h.who === 'me').map((h) => h.text).join(' ').slice(-600);
+    const low = (x) => String(x || '').toLowerCase().trim();
+    /** The plate of the registered vehicle this chat is about: the chip picked (while the chat is still about it), else matched. */
+    const regNow = () => (pickedReg && (!lastVehicle || low(lastVehicle).includes(low(pickedVehicle)) || low(pickedVehicle).includes(low(lastVehicle))) ? pickedReg : vehicleRegFor(lastVehicle || pickedVehicle, saidSoFar()));
+    const checkedLine = (steps) => ((steps || []).length ? `${t('agChecked')} ${steps.map((s) => t('agSrc_' + s)).filter(Boolean).join(' · ')}` : '');
+    const hideIntro = () => { const i = $('#aiIntro'); if (i) i.hidden = true; const m = $('#aiChatMic'); if (m) m.hidden = false; };
+    const bubble = (who, text, steps) => {
+      hideIntro();
       const d = document.createElement('div'); d.className = 'ai-msg ai-msg-' + who;
       const body = document.createElement('span');
-      const who2 = document.createElement('span'); who2.className = 'sr-only'; who2.textContent = t(who === 'me' ? 'aiYou' : 'aiBot') + ': '; // screen readers hear who said it
+      const who2 = document.createElement('span'); who2.className = 'sr-only'; who2.textContent = t(who === 'me' ? 'aiYou' : 'aiBot') + ': ';
       body.append(who2, document.createTextNode(text)); d.appendChild(body);
-      if (who === 'ai') { // a question missed over traffic noise can be played again
+      const line = who === 'ai' ? checkedLine(steps) : '';
+      if (line) { const s = document.createElement('small'); s.className = 'ai-checked'; s.textContent = line; body.appendChild(s); }
+      if (who === 'ai') { // missed over traffic noise: play it again
         const r = document.createElement('button'); r.type = 'button'; r.className = 'ai-replay'; r.setAttribute('aria-label', t('aiReplay')); r.innerHTML = ic('speaker', 18);
         r.onclick = () => { try { Voice.stopSpeak(); Voice.speak(text, S.lang); } catch (e) { /* no voice */ } };
         d.appendChild(r);
       }
-      history.push({ who, text, el: d });
+      history.push({ who, text, steps: steps || [], el: d });
       $('#aiChat').appendChild(d); d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       return d;
     };
     let pending = null; // { el, typed }: the message being sent, taken back if it does not get through
     const sendMine = (text, typed) => { pending = { el: bubble('me', text), typed: typed ? text : '' }; };
     let typingEl = null; let typingTimer = null;
-    /** "…" in the chat while the agent works, with the seconds after 8 s so a long wait is visibly alive. */
     const showTyping = () => {
       hideTyping(); const started = Date.now();
       typingEl = document.createElement('div'); typingEl.className = 'ai-msg ai-msg-ai ai-typing'; typingEl.setAttribute('aria-hidden', 'true');
@@ -1874,56 +2445,146 @@
       typingTimer = setInterval(() => {
         const n = Math.round((Date.now() - started) / 1000);
         if (n >= 8 && typingEl) typingEl.querySelector('small').textContent = t('aiSeconds', n);
-        if (n >= 8 && !told) { told = true; try { Voice.speak(t('aiStill'), S.lang); } catch (e) { /* no voice */ } } // a long silent wait sounds broken
+        if (n >= 8 && !told) { told = true; try { Voice.speak(t('aiStill'), S.lang); } catch (e) { /* no voice */ } }
       }, 1000);
     };
     const hideTyping = () => { clearInterval(typingTimer); if (typingEl) typingEl.remove(); typingEl = null; };
-    let lastQuick = []; // the answer chips on screen, put back if a tap does not get through
+    /** "The AI is busy: this answer is from the app's own checks", with "Ask the AI again" (the same words) when the AI failed this turn. */
+    const degradedNote = (el, kind) => {
+      const body = el && el.querySelector('span'); if (!body) return;
+      const p = document.createElement('small'); p.className = 'ai-degraded'; p.textContent = t('agDegraded');
+      if (kind === 'unavailable' && lastArgs) {
+        const args = lastArgs; const b = document.createElement('button'); b.type = 'button'; b.className = 'link-btn ai-ask-again'; b.textContent = t('agAskAiAgain');
+        b.onclick = () => { if (inFlight) return; b.remove(); sendMine(args.shown || args.text || '…', false); agentSend(args); };
+        p.append(' ', b);
+      }
+      body.appendChild(p);
+    };
+    let lastQuick = []; // suggested answers: optional, free text and voice always work too
     const drawQuick = (list) => {
       $('#aiQuick').innerHTML = '';
-      (list || []).forEach((q) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; const icon = answerIcon(q); b.innerHTML = `${icon ? `<span class="chip-ic">${ic(icon, 18)}</span>` : ''}<span>${esc(q)}</span>`; b.onclick = () => { if (inFlight) return; sendMine(q, false); agentSend({ text: q, vehicle: '' }); }; $('#aiQuick').appendChild(b); });
+      (list || []).forEach((q) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; const icon = answerIcon(q); b.innerHTML = `${icon ? `<span class="chip-ic">${ic(icon, 18)}</span>` : ''}<span>${esc(q)}</span>`; b.onclick = () => send(q, { text: q }); $('#aiQuick').appendChild(b); });
     };
     let lastActions = [];
     const takeBack = () => {
       drawQuick(lastQuick); showActions(lastActions);
       if (!pending) return;
       pending.el.remove();
-      const k = history.map((h) => h.el).lastIndexOf(pending.el); if (k >= 0) history.splice(k, 1); // not replayed later either
-      if (pending.typed && sid) $('#aiChatText').value = pending.typed; // Hindi typing is slow: never lose it
+      const k = history.map((h) => h.el).lastIndexOf(pending.el); if (k >= 0) history.splice(k, 1);
+      if (pending.typed) $('#aiChatText').value = pending.typed; // Hindi typing is slow: never lose it
       pending = null;
+      if (!history.length && $('#aiIntro')) $('#aiIntro').hidden = false; // nothing said yet: the vehicle chips come back
     };
-    let inFlight = false; // one turn at a time: a double tap on a chip must not send twice
-    const chatBusy = (on) => { if (!$('#aiChatForm')) return; ['#aiChatText', '#aiChatMic', '#aiChatGo'].forEach((q) => { $(q).disabled = on; }); document.querySelectorAll('#aiQuick button, #aiActions button').forEach((b) => { b.disabled = on; }); };
-    const showActions = (list) => {
-      const box = $('#aiActions'); box.innerHTML = '';
-      (list || []).forEach((a) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = a.type === 'call_mechanic' ? 'btn ai-call' : 'btn ghost small';
-        b.textContent = a.label || t(a.type === 'open_job' ? 'aiActJob' : 'aiActCall');
-        b.onclick = () => {
-          if (a.type === 'open_job' && a.params && a.params.id) location.hash = '#/job/' + encodeURIComponent(a.params.id);
-          else if (a.type === 'call_mechanic') {
-            if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: lastProblem.slice(0, 200), symptomId: 'ai', light: 'amber', estimate: null, vehicle: lastVehicle });
-            location.hash = '#/help';
-          }
-        };
-        box.appendChild(b);
+    let inFlight = false;
+    const chatBusy = (on) => { if (!$('#aiChatForm')) return; ['#aiChatText', '#aiChatMic', '#aiChatGo', '#aiDictate'].forEach((q) => { if ($(q)) $(q).disabled = on; }); document.querySelectorAll('#aiQuick button, #aiActions button, #aiAfter button, .ai-intro .chip').forEach((b) => { b.disabled = on; }); };
+    const actBtn = (html, main, onclick) => { const b = document.createElement('button'); b.type = 'button'; b.className = main ? 'btn ai-act-main' : 'btn ghost ai-act'; b.innerHTML = html; b.onclick = onclick; return b; };
+    const actionRow = (list) => {
+      const box = document.createElement('div'); box.className = 'ai-actions';
+      (list || []).forEach((a, i) => {
+        box.appendChild(actBtn(`${ic(agentIcon(a), 20)}<span>${esc(agentLabel(a))}</span>`, i === 0, async (e) => {
+          const b = e.currentTarget; b.disabled = true;
+          try { await runAgentAction(a, { problem: lastProblem, vehicle: lastVehicle, vehicleReg: regNow(), said: saidSoFar() }); } finally { b.disabled = false; }
+        }));
+        if (a.type === 'open_job' && a.params && a.params.status === 'requested' && unsafe) { const p = document.createElement('p'); p.className = 'ai-note'; p.textContent = t('agNoAccept'); box.appendChild(p); }
       });
+      return box;
     };
-    /** One chat turn. Returns true when handled; false = agent not available on the first turn, use the one-shot check instead. */
+    /** The agent's buttons under a plain reply (a card carries its own). */
+    const showActions = (list) => { const box = $('#aiActions'); if (!box) return; box.innerHTML = ''; if ((list || []).length) box.append(...actionRow(list).childNodes); };
+    // the sticky "not safe to drive" banner: cards scroll in below it (scroll-margin-top uses its height), never under it
+    const setUnsafe = (on) => { unsafe = !!on; const b = $('#aiUnsafe'); if (b) b.hidden = !unsafe; document.documentElement.style.setProperty('--ai-banner-h', unsafe && b ? b.offsetHeight + 12 + 'px' : '0px'); };
+    setUnsafe(false);
+
+    // ---- cards, inside the stream
+    const sentencesOf = (x) => String(x || '').split(/(?<=[.!?।])\s+/).filter(Boolean);
+    const speakNow = (text) => { try { Voice.stopSpeak(); Voice.speak(text, S.lang); } catch (e) { /* no voice */ } };
+    const summaryOf = (d) => [pick(d.symptom), d.causes && d.causes.length ? `${t('causesSay')} ${d.causes.map((c) => pick(c)).join(', ')}.` : '', d.cost ? t('costSay', spoken(d.cost.min), spoken(d.cost.max)) : '', d.nextStep && pick(d.nextStep) ? pick(d.nextStep) : ''].filter(Boolean).join(' ');
+    /** A stop card in the chat: what to do first (moving or stopped), 112, and the one "call a mechanic" button. */
+    /** A stop card in the chat: the shared emergency plan (moving or stopped, the brake system), 112, and one "call a mechanic". */
+    const stopCardHtml = (d) => { const e = emergencyOf(d); return `<section class="card board board-red danger-screen ai-stop${e && e.moving ? ' ai-moving' : ''}">${emergencyBody(e, d, !mech)}</section>`; };
+    function renderCard(dg, acts, silent) {
+      hideIntro();
+      const item = document.createElement('div'); item.className = 'ai-item';
+      $('#aiChat').appendChild(item);
+      history.push({ who: 'card', d: dg, acts: acts || [], el: item });
+      const open = (acts || []).filter((a) => a.type !== 'call_mechanic'); // the card has its own "Call a mechanic"
+      if (dg.status === 'danger') {
+        item.innerHTML = stopCardHtml(dg);
+        const help = item.querySelector('[data-help]');
+        if (help) help.onclick = () => callMechanicFor(dg, regNow()); // a new request; with one already open the jobs API answers and the app opens it
+        if (!silent) { const e = emergencyOf(dg); speakNow(e ? pick(e.say) : `${t('dangerDo1')} ${t('dangerDo2')}`); } // spoken first: the same words as the card's first steps
+      } else if (dg.persona === 'mechanic') {
+        showMechAi(dg, jobId, { actions: acts || [], box: item, silent, orderAsked: !!dg.orderAsked });
+      } else {
+        const old = $('#log'); if (old) old.removeAttribute('id');
+        item.innerHTML = '<div class="log" id="log"></div>';
+        // the card's own button is the agent's: an open job, a mechanic (offered, or a red card), or none ("only advice")
+        const job = (acts || []).find((a) => a.type === 'open_job'); const call = (acts || []).find((a) => a.type === 'call_mechanic');
+        const help = job ? { icon: 'route', label: agentLabel(job), run: () => runAgentAction(job) }
+          : call ? { secondary: dg.light !== 'red' && dg.safeToDrive !== 'no', run: () => runAgentAction(call, { problem: lastProblem, vehicle: lastVehicle, vehicleReg: regNow(), said: saidSoFar() }) }
+            : !dg.adviceOnly && (dg.light === 'red' || dg.safeToDrive === 'no') ? { run: () => callMechanicFor(dg, regNow()) } : null;
+        runFlow(() => showDiagnosis(dg, { quiet: true, help })); // paints the card at once
+        S.epoch++; Voice.stopSpeak(); // its narration gives way to one short summary in the chat
+        const rest = open.filter((a) => a !== job);
+        if (rest.length) item.appendChild(actionRow(rest));
+        const all = actBtn(`${ic('speaker', 18)}<span>${esc(t('agHearAll'))}</span>`, false, () => speakNow(summaryOf(dg)));
+        all.classList.add('ai-hear'); item.appendChild(all);
+      }
+      if (!silent) item.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return item;
+    }
+    /** Under the latest final answer: "Was this answer helpful?", once per chat. */
+    /** "Was this answer helpful?" appears under the first answer card and stays (through follow-ups and a reload) until it is answered. */
+    function showAfter(final) {
+      const box = $('#aiAfter'); if (!box || !sid) return;
+      if (rated) { if (!box.querySelector('.ai-rate-q')) box.innerHTML = ''; return; }
+      // never under a stop card: "was this helpful?" is for an answer, not for an emergency
+      if ((final || history.some((h) => h.who === 'card' && h.d && h.d.status !== 'danger')) && !box.querySelector('.ai-rate')) box.appendChild(rateRow());
+    }
+    function rateRow() {
+      const row = document.createElement('div'); row.className = 'ai-rate'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', t('agRateQ'));
+      row.innerHTML = `<span class="ai-rate-q">${esc(t('agRateQ'))}</span><div class="ai-rate-btns"><button type="button" class="btn ghost ai-act" data-r="1">${ic('thumb', 20)}<span>${esc(t('agRateYes'))}</span></button><button type="button" class="btn ghost ai-act" data-r="0"><span class="down">${ic('thumb', 20)}</span><span>${esc(t('agRateNo'))}</span></button></div>`;
+      const sendRate = async (helpful, reason) => {
+        row.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+        const r = await api('/api/agent/feedback', { sessionId: sid, turn: lastTurn, helpful, reason });
+        rated = r.ok || (r.data && r.data.error === 'already_rated'); saveChat();
+        row.innerHTML = `<span class="ai-rate-q">${esc(t(rated ? 'agRateThanks' : 'agRateFail'))}</span>`;
+      };
+      row.querySelector('[data-r="1"]').onclick = () => sendRate(true);
+      row.querySelector('[data-r="0"]').onclick = () => {
+        row.innerHTML = `<span class="ai-rate-q">${esc(t('agRateWhy'))}</span><div class="ai-rate-btns">${['wrong_cause', 'wrong_price', 'wrong_part', 'not_clear', 'other'].map((k) => `<button type="button" class="chip" data-why="${k}">${esc(t('agWhy_' + k))}</button>`).join('')}</div>`;
+        row.querySelectorAll('[data-why]').forEach((b) => { b.onclick = () => sendRate(false, b.dataset.why); });
+        const first = row.querySelector('[data-why]'); if (first) first.focus();
+      };
+      return row;
+    }
+
+    // ---- sending
     const agentSend = async (args) => {
       if (inFlight) return true;
-      inFlight = true;
+      inFlight = true; lastArgs = args;
       try { return await agentTurn(args); } finally { inFlight = false; }
     };
-    let turnToken = 0; // bumped by Cancel or the time cap: an answer that arrives after that is ignored
+    let turnToken = 0;
     const WAIT_CAP = 45000;
-    const giveUp = (msg) => { turnToken++; busy(false); chatBusy(false); hideTyping(); $('#aiCancel').hidden = true; takeBack(); if (msg) { alertMsg(msg); offerMechanic(); } else status(''); return true; };
-    /** "Call a mechanic" next to any "try again" message, unless one is already there. */
-    const offerMechanic = () => {
-      if (document.querySelector('#aiActions .ai-call')) return;
-      const c = document.createElement('button'); c.type = 'button'; c.className = 'btn ai-call'; c.innerHTML = `${ic('wrench', 18)}${esc(t('getMechanic'))}`;
-      c.onclick = () => { if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: (lastProblem || '').slice(0, 200), symptomId: 'ai', light: 'amber', estimate: null, vehicle: lastVehicle }); location.hash = '#/help'; };
-      $('#aiActions').appendChild(c);
+    const giveUp = (msg) => { turnToken++; chatBusy(false); hideTyping(); $('#aiCancel').hidden = true; takeBack(); if (msg) failed(msg, true); else status(''); return true; };
+    /** A turn that did not get through: say why; "Try again" (the same words, clip and photos) first, "Call a mechanic" next to it. */
+    const failed = (msg, again) => {
+      alertMsg(msg);
+      const box = $('#aiActions'); if (!box) return;
+      box.innerHTML = '';
+      const call = actBtn(`${ic('wrench', 20)}<span>${esc(t('getMechanic'))}</span>`, unsafe || !again, () => { if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: (lastProblem || '').slice(0, 200), symptomId: 'ai', light: unsafe ? 'red' : 'amber', estimate: null, vehicle: lastVehicle, vehicleReg: regNow() || undefined }); location.hash = '#/help'; });
+      if (again && lastArgs) {
+        const args = lastArgs;
+        const retry = actBtn(`${ic('refresh', 20)}<span>${esc(t('agRetry'))}</span>`, !unsafe, () => {
+          if (inFlight) return;
+          status(''); box.innerHTML = '';
+          if ($('#aiChatText').value.trim() === String(args.text || '').trim()) $('#aiChatText').value = '';
+          sendMine(args.shown || args.text || '…', !!args.text && !args.voice);
+          agentSend(args);
+        });
+        if (mech) box.append(retry); else if (unsafe) box.append(call, retry); else box.append(retry, call); // after a stop card, help stays first; a mechanic is the help
+      } else if (!mech) box.append(call);
     };
     const agentTurn = async (args) => {
       const turnId = Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -1943,227 +2604,292 @@
           if (r2 === 'cancel') return giveUp('');
           if (r2 === 'cap') return giveUp('aiTooLong');
         }
-      } finally { clearTimeout(capTimer); btn.hidden = true; }
+      } finally { clearTimeout(capTimer); if (btn.isConnected) btn.hidden = true; }
     };
-    const agentTurnOnce = async ({ text, vehicle, clip, images, voice }, turnId, tok) => {
-      lastProblem = lastProblem || text; lastVehicle = lastVehicle || vehicle || '';
-      busy(true); chatBusy(true); status(t('aiThinking')); $('#aiQuick').innerHTML = ''; $('#aiActions').innerHTML = '';
-      showTyping(); if (!sid) { try { Voice.speak(t('aiWait'), S.lang); } catch (e) { /* no voice */ } } // a listening driver hears the wait
-      const r = await api('/api/agent/turn', { sessionId: sid || undefined, turnId, text, vehicle, lang: S.lang, state: S.state, jobId: jobId || undefined,
+    const agentTurnOnce = async ({ text, clip, images, voice }, turnId, tok) => {
+      lastProblem = lastProblem || text;
+      const vehicle = pickedVehicle && pickedVehicle !== vehicleSent ? pickedVehicle : '';
+      chatBusy(true); status(t('aiThinking')); $('#aiQuick').innerHTML = ''; $('#aiActions').innerHTML = '';
+      showTyping(); if (!sid) speakNow(t('aiWait'));
+      const r = await api('/api/agent/turn', { sessionId: sid || undefined, chatId: sid ? undefined : chatId, turnId, text, vehicle, lang: S.lang, state: S.state, jobId: jobId || undefined, actions: AGENT_ACTS,
         audio: clip && clip.wav ? clip.wav : undefined, images: images && images.length ? images : undefined, mediaKind: clip ? clip.kind : (images && images.length ? 'photo' : undefined), voice: voice ? true : undefined });
       hideTyping();
-      if (!$('#aiChat')) return 'stale'; // the person left this page while waiting
-      if (tok !== turnToken) return 'stale'; // cancelled or timed out meanwhile: the screen has moved on
-      busy(false); chatBusy(false); status('');
-      if (sid && (r.status === 0 || r.status >= 500 || (r.ok && r.data && r.data.status === 'in_progress'))) return 'again'; // mid-chat: resend the same turn
+      if (!$('#aiChat') || tok !== turnToken) return 'stale';
+      chatBusy(false); status('');
+      // a dropped answer, or the same turn still running (a double tap, another phone on the demo sign-in): ask again for THIS turn
+      if ((sid || chatId) && (r.status === 0 || r.status >= 500 || (r.ok && r.data && r.data.status === 'in_progress'))) return 'again';
       if (!r.ok) {
-        const err = r.status === 413 ? 'aiServerBig' : r.status === 429 ? 'aiSlow' : ['bad_audio', 'bad_image', 'too_many_images'].includes(r.data && r.data.error) ? 'aiBadFile' : r.status === 0 ? 'netErr' : r.status >= 500 ? 'aiDown' : 'aiOff';
-        takeBack(); alertMsg(err); offerMechanic(); return true;
+        const bad = ['bad_audio', 'bad_image', 'too_many_images'].includes(r.data && r.data.error);
+        takeBack(); failed(r.status === 413 ? 'aiServerBig' : r.status === 429 ? 'aiSlow' : bad ? 'aiBadFile' : r.status === 0 ? 'netErr' : r.status >= 500 ? 'aiDown' : 'aiOff', r.status === 0 || r.status >= 500); return true;
       }
       const d = r.data;
-      if (d.status === 'no_speech') { takeBack(); alertMsg('aiNoSpeech'); (sid ? $('#aiChatText') : $('#aiText')).focus(); return true; }
-      if (d.status === 'busy' && !sid) { takeBack(); return false; } // daily agent budget used up: the one-shot check answers instead
-      if (d.status === 'busy' || d.status === 'in_progress') { takeBack(); alertMsg('aiBusy'); offerMechanic(); return true; }
+      if (d.status === 'no_speech') { takeBack(); alertMsg('aiNoSpeech'); $('#aiChatText').focus(); return true; }
+      if (d.status === 'busy' || d.status === 'in_progress') { takeBack(); failed('aiBusy', true); return true; }
       if (d.status === 'session_full' || d.status === 'expired') { const draft = pending && pending.typed; takeBack(); chatOver(draft); return true; }
-      if (d.status === 'unavailable' || d.status === 'unsupported_role') { takeBack(); if (!sid) return false; alertMsg('aiDown'); offerMechanic(); return true; }
-      if (voice && pending && d.input && d.input.transcript) { // the spoken answer: show the words the server heard
+      if (d.status === 'unavailable' || d.status === 'unsupported_role') { if (d.sessionId) sid = d.sessionId; takeBack(); if (!sid && d.status === 'unsupported_role') return false; failed('aiDown', true); return true; } // never hand a failed turn to the one-shot check: it would use up the person's free checks
+      if (voice && pending && d.input && d.input.transcript) { // the spoken answer: the words the server heard
         const h = history.find((x) => x.el === pending.el);
         const node = pending.el.querySelector('span') && pending.el.querySelector('span').lastChild;
         if (node) node.textContent = d.input.transcript;
         if (h) h.text = d.input.transcript;
       }
       pending = null;
-      if (!sid) { sid = d.sessionId; $('#aiForm').hidden = true; $('#aiChatForm').hidden = false; showHead(); }
-      if (!lastProblem && d.input && d.input.transcript) lastProblem = d.input.transcript; // a voice clip: the mechanic still gets the problem
-      if (d.reply) {
-        bubble('ai', d.reply);
-        if (!d.diagnosis) {
-          try {
-            const spoken = Voice.speak(d.reply, S.lang);
-            // the mic opens by itself after a question once the person has used it (no hunting for the button each turn)
-            if (d.asking && S.autoListen && spoken && spoken.then) spoken.then(() => { if (!inFlight && sid && !$('#aiChatForm').hidden) $('#aiChatMic').click(); });
-          } catch (e) { /* no voice on this device */ }
+      if (!sid) sid = d.sessionId;
+      if (vehicle) vehicleSent = vehicle;
+      if (d.lang && d.lang !== S.lang) { S.lang = d.lang; store.set('lang', S.lang); syncLangUi(); } // "answer in Hindi" holds for the chat, the card and the voice
+      if (!lastProblem && d.input && d.input.transcript) lastProblem = d.input.transcript;
+      if (d.vehicle) lastVehicle = d.vehicle;
+      showHead(); setUnsafe(d.unsafe);
+      lastTurn = d.turn || lastTurn + 1; turnsLeft = d.turnsLeft != null ? d.turnsLeft : turnsLeft;
+      const dg = d.diagnosis;
+      const replyEl = d.reply && !(dg && dg.status === 'danger') ? bubble('ai', d.reply, d.steps) : null; // a stop card speaks for itself
+      if (d.degraded) degradedNote(replyEl, d.degraded); // answered by the app's own checks: said so, and the AI can be asked again
+      lastQuick = d.quickReplies || []; drawQuick(lastQuick);
+      if (dg) {
+        lastActions = [];
+        if (d.adviceOnly) dg.adviceOnly = true; // kept with the card (a reload draws it the same)
+        renderCard(dg, d.actions || [], false);
+        if (dg.status !== 'danger') {
+          // one short line out loud; a mechanic who spoke hears the first check too
+          const first = dg.persona === 'mechanic' && dg.checkOrder && dg.checkOrder[0] ? ' ' + t('agFirst', dg.checkOrder[0]) : '';
+          speakNow((d.speak || d.reply || '') + (first && (voice || usedVoice) ? first : '')); // speak: the Devanagari of a Roman Hinglish line
         }
+      } else {
+        lastActions = d.actions || []; showActions(lastActions);
+        try {
+          const said = Voice.speak(d.speak || d.reply, S.lang);
+          // the mic opens by itself after a question once the person has used it
+          if (d.asking && S.autoListen && said && said.then) said.then(() => { if (!inFlight && $('#aiChatMic')) $('#aiChatMic').click(); });
+        } catch (e) { /* no voice */ }
       }
-      lastQuick = d.quickReplies || [];
-      drawQuick(lastQuick);
       saveChat();
-      lastActions = d.actions || []; showActions(lastActions);
-      if (d.diagnosis) {
-        const dg = d.diagnosis;
-        $('#aiChatForm').hidden = true;
-        if (dg.persona === 'mechanic') { clearChat(); if (dg.status === 'danger') { try { Voice.speak(t('dangerDo1') + ' ' + t('dangerDo2'), S.lang); } catch (e) { /* no voice */ } } showMechAi(dg, jobId); }
-        else { clearChat(); dg.fromChat = true; showResultHere(dg); }
-      } else if (d.turnsLeft === 0) chatOver();
+      if (d.turnsLeft === 0) chatOver(); else showAfter(!!dg && dg.status !== 'danger' && !d.asking); // asked once, under an answer card
       return true;
     };
-    /** The driver's card on this page, under the chat: the conversation stays where it was (the dock brings the actions). */
-    function showResultHere(dg) {
-      $('#aiChatForm').hidden = true; $('#aiQuick').innerHTML = '';
-      $('#aiResult').innerHTML = '<div class="log" id="log" aria-live="polite"></div>';
-      ui.dock(true);
-      runFlow(async () => {
-        await showDiagnosis(dg);
-        if (dg.status !== 'danger') await say(t('aiNote'));
-        await driverActions(dg);
-      });
-    }
-    /** The chat cannot go on: no dead composer, a clear way to start again. */
+    /** The chat cannot go on: a clear way to start again (and help). */
     const chatOver = (draft) => {
-      $('#aiChatForm').hidden = true; alertMsg('aiChatFull'); clearChat();
-      if (!document.querySelector('#aiActions .ai-call')) { // the honest next step when the AI could not decide
-        const c = document.createElement('button'); c.type = 'button'; c.className = 'btn ai-call'; c.innerHTML = `${ic('wrench', 18)}${esc(t('getMechanic'))}`;
-        c.onclick = () => { if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: lastProblem.slice(0, 200), symptomId: 'ai', light: 'amber', estimate: null, vehicle: lastVehicle }); location.hash = '#/help'; };
-        $('#aiActions').appendChild(c);
-      }
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.innerHTML = `${ic('refresh', 18)}${esc(t('aiAgain'))}`;
-      // a new check starts with what they had just typed, so it is not lost
-      b.onclick = async () => { await aiPage(jobId); if (draft && $('#aiText')) $('#aiText').value = draft; };
-      $('#aiActions').appendChild(b); // next to any call-mechanic / open-job button, not instead of it
+      alertMsg('aiChatFull'); clearChat();
+      const box = $('#aiActions'); box.innerHTML = '';
+      if (!mech) box.appendChild(actBtn(`${ic('wrench', 20)}<span>${esc(t('getMechanic'))}</span>`, true, () => { if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: lastProblem.slice(0, 200), symptomId: 'ai', light: 'amber', estimate: null, vehicle: lastVehicle, vehicleReg: regNow() || undefined }); location.hash = '#/help'; }));
+      box.appendChild(actBtn(`${ic('refresh', 20)}<span>${esc(t('aiAgain'))}</span>`, false, async () => { await aiPage(jobId); if (draft && $('#aiChatText')) $('#aiChatText').value = draft; }));
     };
+    /**
+     * Sends one message, whatever its form (typed, spoken, a chip, a clip or photos). Before sign-in, a danger the rules know
+     * still gets its stop card at once; everything else needs the person signed in.
+     */
+    async function send(shown, args) {
+      if (inFlight || preparing) return;
+      const text = String(args.text || '').trim();
+      const media = args.clip || (args.images && args.images.length) ? args : takeFiles();
+      const full = { text, clip: media.clip || null, images: media.images || [], voice: !!args.voice, shown };
+      if (!text && !full.clip && !full.images.length) return;
+      if (!sid && !me && text) { // not signed in yet: the free rules check first
+        const pre = await api('/api/diagnose', { text, vehicleText: pickedVehicle, state: S.state });
+        if (pre.ok && pre.data && pre.data.status === 'danger') { bubble('me', shown || text); setUnsafe(true); renderCard({ ...pre.data, fromChat: true }, [], false); return; }
+      }
+      const u = window.GMPortal ? await window.GMPortal.ensureLogin(undefined, t('whyAi')) : null;
+      if (!u) { alertMsg('loginNeeded'); return; }
+      me = u;
+      sendMine(shown || text || (full.clip ? t(full.clip.kind === 'video' ? 'aiKindVideo' : 'aiKindAudio') : t('aiKindPhoto')), !!text && !args.voice && !args.chip);
+      if (S.cfg.agent && (u.role === 'customer' || u.role === 'mechanic')) {
+        if (await agentSend(full)) return;
+        if (pending) { pending.el.remove(); pending = null; }
+      }
+      if (!S.cfg.ai) { failed('aiOff', false); return; }
+      oneShot(full);
+    }
+    /** No agent: the one-shot AI check (free allowance, then a plan), shown in the same stream. */
+    async function oneShot({ text, clip, images }) {
+      chatBusy(true); status(t('aiSending'));
+      const r = await api('/api/diagnose-ai', { text, vehicle: pickedVehicle, lang: S.lang, state: S.state, audio: clip && clip.wav ? clip.wav : undefined, images: images.length ? images : undefined, mediaKind: clip ? clip.kind : (images.length ? 'photo' : undefined) });
+      chatBusy(false); status('');
+      if (!r.ok) { failed(r.status === 413 ? 'aiServerBig' : r.status === 429 ? 'aiSlow' : r.status === 0 ? 'netErr' : r.status >= 500 ? 'aiDown' : 'aiOff', false); return; }
+      const d = r.data;
+      if (d.status === 'quota') {
+        status(t('aiQuota')); const box = $('#aiActions'); box.innerHTML = '';
+        box.append(actBtn(`${ic('wrench', 20)}<span>${esc(t('getMechanic'))}</span>`, true, () => { if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: text.slice(0, 200), symptomId: 'ai', light: 'amber', estimate: null, vehicle: pickedVehicle }); location.hash = '#/help'; }),
+          actBtn(esc(t('seePlans')), false, () => { location.hash = '#/plans'; }));
+        return;
+      }
+      if (d.status === 'not_vehicle') { status(t('aiNotVehicle')); return; }
+      if (d.status === 'no_speech') { status(t('aiNoSpeech')); return; }
+      if (d.status === 'unavailable') { status(t('aiOff')); return; }
+      renderCard({ ...d, fromChat: true }, [], false);
+      if (d.status !== 'danger') speakNow(pick(d.advice || {}) || summaryOf(d));
+    }
     $('#aiChatForm').onsubmit = (e) => {
       e.preventDefault();
-      const v = $('#aiChatText').value.trim(); if (v.length < 2 || inFlight) return;
-      $('#aiChatText').value = ''; sendMine(v, true); agentSend({ text: v, vehicle: '' });
+      const v = $('#aiChatText').value.trim();
+      if ((!v && !files.length) || inFlight) return; // one word ("आग", "2") is enough
+      $('#aiChatText').value = '';
+      send(v, { text: v });
     };
-    $('#aiChatMic').onclick = async () => {
-      if (!Voice.supported) { $('#aiChatText').focus(); return; }
-      const b = $('#aiChatMic'); const label = b.querySelector('span');
-      if (b.classList.contains('listening')) { Voice.finish(); return; } // tap again: done speaking
-      Voice.stopSpeak(); // never record the app's own voice reading the question
-      b.classList.add('listening'); label.textContent = t('aiListening'); status(t('aiListening'));
-      ['#aiChatText', '#aiChatGo'].forEach((q) => { $(q).disabled = true; });
-      if (sid && Voice.useCloud()) { // one request: the agent's own route turns the speech into words (no separate /api/stt round trip)
+    /** Speak: the first message through the phone's recognition, later ones as a recording the server turns into words. */
+    const listen = async (btn) => {
+      if (!Voice.supported && !Voice.canRecord()) { $('#aiChatText').focus(); return; }
+      if (btn.classList.contains('listening')) { Voice.finish(); return; } // tap again: done speaking
+      Voice.stopSpeak(); // never record the app's own voice
+      btn.classList.add('listening'); status(t('aiListening'));
+      if (sid && Voice.useCloud()) {
         const rec = await Voice.record();
-        if (!$('#aiChatMic')) return;
-        b.classList.remove('listening'); ['#aiChatText', '#aiChatGo'].forEach((q) => { $(q).disabled = false; }); label.textContent = t('aiSpeakBig'); status('');
+        if (!btn.isConnected) return;
+        btn.classList.remove('listening'); status('');
         if (rec.error === 'aborted') return;
         if (rec.error) { S.autoListen = false; alertMsg(rec.error === 'not-allowed' ? 'micDenied' : 'micProblem'); return; }
         if (!rec.spoke) { alertMsg('aiNoSpeech'); return; }
-        S.autoListen = true;
-        if (inFlight) return;
-        sendMine('…', false);
-        agentSend({ text: '', vehicle: '', clip: { wav: wavBase64(rec.pcm, rec.rate), kind: 'audio' }, voice: true });
+        S.autoListen = true; usedVoice = true;
+        send('…', { text: '', clip: { wav: wavBase64(rec.pcm, rec.rate), kind: 'audio' }, images: [], voice: true });
         return;
       }
       const r = await Voice.listen(S.lang);
-      if (!$('#aiChatMic')) return;
-      b.classList.remove('listening'); ['#aiChatText', '#aiChatGo'].forEach((q) => { $(q).disabled = false; }); label.textContent = t('aiSpeakBig'); status('');
-      if (r && r.text) S.autoListen = true;
-      if (r && r.error) { // same wording as the main flow: permission, a broken mic or network, or simply nothing heard
-        alertMsg(r.error === 'not-allowed' || r.error === 'service-not-allowed' ? 'micDenied' : ['audio-capture', 'network', 'start-failed', 'language-not-supported'].includes(r.error) ? 'micProblem' : 'aiNoSpeech');
-        return;
-      }
-      if (r && r.text && !(Number(r.confidence) >= 0.8)) { $('#aiChatText').value = r.text.slice(0, 500); alertMsg('aiConfirmSaid'); $('#aiChatGo').focus(); return; } // unsure: let them check it
-      if (r && r.text) { $('#aiChatText').value = r.text.slice(0, 500); $('#aiChatForm').requestSubmit ? $('#aiChatForm').requestSubmit() : $('#aiChatForm').dispatchEvent(new Event('submit', { cancelable: true })); }
+      if (!btn.isConnected) return;
+      btn.classList.remove('listening'); status('');
+      if (r && r.error) { alertMsg(r.error === 'not-allowed' || r.error === 'service-not-allowed' ? 'micDenied' : ['audio-capture', 'network', 'start-failed', 'language-not-supported'].includes(r.error) ? 'micProblem' : 'aiNoSpeech'); return; }
+      if (!(r && r.text)) return;
+      S.autoListen = true; usedVoice = true;
+      if (!(Number(r.confidence) >= 0.8)) { $('#aiChatText').value = r.text.slice(0, 500); alertMsg('aiConfirmSaid'); $('#aiChatGo').focus(); return; } // unsure: let them check it
+      send(r.text, { text: r.text.slice(0, 500) });
     };
+    $('#aiChatMic').onclick = () => listen($('#aiChatMic'));
+    $('#aiDictate').onclick = () => listen($('#aiDictate'));
 
-    // ---- the chat survives a reload or the phone killing the tab (sessionStorage), and has a head with vehicle + New check
+    // ---- the chat (cards included) survives a reload or the phone killing the tab
     const STORE = 'gm-ai-chat';
-    function saveChat() { try { sessionStorage.setItem(STORE, JSON.stringify({ jobId: jobId || '', sid, lastQuick, lastActions, lastProblem, lastVehicle, msgs: history.map((h) => ({ who: h.who, text: h.text })) })); } catch (e) { /* storage full or off */ } }
+    function saveChat() {
+      try {
+        sessionStorage.setItem(STORE, JSON.stringify({ jobId: jobId || '', sid, lastQuick, lastActions, lastProblem, lastVehicle, lastTurn, turnsLeft, rated, unsafe, pickedVehicle, vehicleSent, pickedReg,
+          items: history.map((h) => (h.who === 'card' ? { who: 'card', d: h.d, acts: h.acts } : { who: h.who, text: h.text, steps: h.steps })) }));
+      } catch (e) { /* storage full or off */ }
+    }
     function clearChat() { try { sessionStorage.removeItem(STORE); } catch (e) { /* ignore */ } }
-    function showHead() { $('#aiChatHead').hidden = false; $('#aiVehTag').textContent = lastVehicle || ''; }
-    $('#aiNewCheck').onclick = () => { turnToken++; clearChat(); aiPage(jobId); }; // the old turn's answer is then ignored
+    function showHead() { const h = $('#aiChatHead'); if (!h) return; const v = lastVehicle || pickedVehicle; h.hidden = !sid && !v; $('#aiVehTag').textContent = v ? vName(v) : ''; }
+    $('#aiNewCheck').onclick = () => { turnToken++; clearChat(); Voice.stopSpeak(); aiPage(jobId); }; // "New check" is the only way the chat ends
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORE) || 'null');
       if (saved && saved.sid && saved.jobId === (jobId || '')) {
         sid = saved.sid; lastProblem = saved.lastProblem || ''; lastVehicle = saved.lastVehicle || ''; lastQuick = saved.lastQuick || [];
-        (saved.msgs || []).forEach((m) => bubble(m.who, m.text));
+        lastTurn = saved.lastTurn || 0; turnsLeft = saved.turnsLeft != null ? saved.turnsLeft : 1; rated = !!saved.rated;
+        pickedVehicle = saved.pickedVehicle || ''; vehicleSent = saved.vehicleSent || ''; pickedReg = saved.pickedReg || '';
+        setUnsafe(saved.unsafe);
+        (saved.items || saved.msgs || []).forEach((m) => { if (m.who === 'card') renderCard(m.d, m.acts, true); else bubble(m.who, m.text, m.steps); });
         lastActions = saved.lastActions || [];
-        $('#aiForm').hidden = true; $('#aiChatForm').hidden = false; showHead(); drawQuick(lastQuick); showActions(lastActions);
+        showHead(); drawQuick(lastQuick); showActions(lastActions); showAfter(false);
+        const lastCard = [...document.querySelectorAll('#aiChat .ai-item')].pop() || $('#aiChat').lastElementChild; // back where they were: the last card, its heading in view
+        if (lastCard) requestAnimationFrame(() => lastCard.scrollIntoView({ block: 'start' }));
       }
     } catch (e) { clearChat(); }
-
-    $('#aiForm').onsubmit = async (e) => {
-      e.preventDefault();
-      if (preparing) return;
-      const vi = $('#aiVehicle'); const text = $('#aiText').value.trim();
-      const picked = document.querySelector('[data-veh][aria-pressed="true"] span:last-child');
-      const vehicle = picked && vi.dataset.canon && picked.textContent === vi.value.trim() ? vi.dataset.canon : vi.value.trim(); // a Hindi chip label still sends the canonical name
-      const clip = files.find((f) => f.kind !== 'photo');
-      const images = [...(clip ? clip.images : []), ...files.filter((f) => f.kind === 'photo').flatMap((f) => f.images)].slice(0, 6);
-      if (text.length < 4 && !clip && !images.length) { status(t('aiNeedInput')); $('#aiText').focus(); return; }
-      // a danger the rules know needs no sign-in: the stop screen comes first, sign-in only for the AI follow-up
-      if (text.length >= 4) {
-        const pre = await api('/api/diagnose', { text, vehicleText: vehicle, state: S.state });
-        if (pre.ok && pre.data && pre.data.status === 'danger') {
-          const dg = { ...pre.data, fromChat: true };
-          $('#aiForm').hidden = true; return showResultHere(dg);
-        }
-      }
-      const u = window.GMPortal ? await window.GMPortal.ensureLogin() : null;
-      if (!u) { alertMsg('loginNeeded'); return; }
-      if (S.cfg.agent && (u.role === 'customer' || u.role === 'mechanic')) {
-        sendMine(text || (clip ? t(clip.kind === 'video' ? 'aiKindVideo' : 'aiKindAudio') : t('aiKindPhoto')), false);
-        if (await agentSend({ text, vehicle, clip, images })) return;
-        $('#aiChat').innerHTML = ''; // the agent is off: carry on with the one-shot check below
-      }
-      busy(true); status(t('aiSending'));
-      const r = await api('/api/diagnose-ai', { text, vehicle, lang: S.lang, state: S.state, audio: clip && clip.wav ? clip.wav : undefined, images: images.length ? images : undefined, mediaKind: clip ? clip.kind : (images.length ? 'photo' : undefined) });
-      busy(false); status('');
-      if (!r.ok) {
-        const err = r.status === 413 ? 'aiServerBig' : r.status === 429 ? 'aiSlow' : ['bad_audio', 'bad_image', 'too_many_images'].includes(r.data && r.data.error) ? 'aiBadFile' : r.status === 0 ? 'netErr' : r.status >= 500 ? 'aiDown' : 'aiOff';
-        status(t(err)); return;
-      }
-      const d = r.data;
-      if (d.status === 'quota') { // stay on the page with the problem kept: a paywall must not replace a breakdown
-        status(t('aiQuota')); $('#aiActions').innerHTML = '';
-        const call = document.createElement('button'); call.type = 'button'; call.className = 'btn'; call.innerHTML = `${ic('wrench', 18)}${esc(t('getMechanic'))}`;
-        call.onclick = () => { if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: text.slice(0, 200), symptomId: 'ai', light: 'amber', estimate: null, vehicle }); location.hash = '#/help'; };
-        const plans = document.createElement('button'); plans.type = 'button'; plans.className = 'btn ghost'; plans.textContent = t('seePlans'); plans.onclick = () => { location.hash = '#/plans'; };
-        $('#aiActions').append(call, plans); return;
-      }
-      if (d.status === 'not_vehicle') { status(t('aiNotVehicle')); return; }
-      if (d.status === 'no_speech') { status(t('aiNoSpeech')); $('#aiText').focus(); return; }
-      if (d.status === 'unavailable') { status(t('aiOff')); return; }
-      if (d.persona === 'mechanic') { if (d.status === 'danger') { try { Voice.speak(t('dangerDo1') + ' ' + t('dangerDo2'), S.lang); } catch (e) { /* no voice */ } } return showMechAi(d, jobId); }
-      runFlow(async () => {
-        startLog([t('stepProblem'), t('stepVehicle'), t('stepResult'), t('stepPart')]);
-            await showDiagnosis(d);
-        if (d.status !== 'danger') await say(t('aiNote') + (d.remaining != null ? ' ' + t('aiLeft', d.remaining) : ''));
-        await driverActions(d);
-      });
-    };
   }
 
-  /** The mechanic's answer: checks to confirm each cause, repair steps, parts with spec, time and pitfalls. */
-  function showMechAi(d, jobId) {
-    const verdict = { green: t('verdictGreen'), amber: t('verdictAmber'), red: t('verdictRed') }[d.light];
+  /**
+   * The mechanic's answer: ranked causes with why, the check order (each step can be heard), repair steps, parts with spec,
+   * time and pitfalls. opts.box = where (a chat item); opts.actions = the agent's buttons; with a job, "Use in bill" puts the
+   * most likely cause's parts into that job's bill draft.
+   */
+  function showMechAi(d, jobId, opts) {
+    const o = opts || {};
+    const verdict = t('mechVerdict_' + (d.light || 'amber')); // a mechanic's words, not the driver's "show it to a garage soon"
     const li = (xs) => xs.map((x) => `<li>${esc(x)}</li>`).join('');
     const causes = d.causes.map((c, i) => `<details class="ai-cause" ${i === 0 ? 'open' : ''}><summary><span class="n">${i + 1}</span><b>${esc(pick(c))}</b>
-        <span class="cause-price">${c.cost ? money(c.cost.min) + '–' + money(c.cost.max) : ''}</span></summary>
+        <span class="cause-price">${esc(priceText(c.cost))}</span></summary>
+        ${c.why ? `<p class="ai-why"><b>${esc(t('agWhy'))}:</b> ${esc(c.why)}</p>` : ''}
         ${c.checks && c.checks.length ? `<h4>${esc(t('aiChecks'))}</h4><ol>${li(c.checks)}</ol>` : ''}
         ${c.fixSteps && c.fixSteps.length ? `<h4>${esc(t('aiFix'))}</h4><ol>${li(c.fixSteps)}</ol>` : ''}
         ${c.parts && c.parts.length ? `<h4>${esc(t('aiParts'))}</h4><ul class="ai-parts">${c.parts.map((p) => `<li><span>${esc(titleCase(p.name))}${p.spec ? ` <small class="muted">${esc(p.spec)}</small>` : ''} × ${p.qty}</span><b>${money(p.price * p.qty)}</b></li>`).join('')}</ul>` : ''}
         ${c.timeHours ? `<p class="muted">${ic('clock', 14)} ${esc(t('aiTime', c.timeHours[0], c.timeHours[1]))}</p>` : ''}</details>`).join('');
-    const box = $('#aiResult'); if (!box) return;
+    const order = (d.checkOrder || []).slice(0, 8);
+    const box = o.box || $('#aiResult'); if (!box) return;
+    const acts = o.actions || [];
+    const billParts = jobId && d.status !== 'danger' && d.causes[0] && d.causes[0].parts && d.causes[0].parts.length ? d.causes[0].parts : null;
     box.innerHTML = `<section class="card board board-${esc(d.light)} ai-mech">
-      <div class="board-head">${signSvg(d.light)}<div><div class="board-sub">${esc(pick(d.symptom))}${d.vehicle ? ' · ' + esc(vName(d.vehicle)) : ''}</div><div class="board-verdict">${esc(verdict)}</div></div></div>
+      <div class="board-head">${signSvg(d.light)}<div><div class="board-sub">${esc(pick(d.symptom))}${d.vehicle && !pick(d.symptom).toLowerCase().includes(String(d.vehicle).toLowerCase()) ? ' · ' + esc(vName(d.vehicle)) : ''}</div><div class="board-verdict">${esc(verdict)}</div></div></div>
       <div class="board-body">
-        ${d.cost ? `<div class="estimate"><div class="estimate-label">${esc(t('aiEstimate'))}</div><div class="estimate-val">${money(d.cost.min)} – ${money(d.cost.max)}</div>${d.status === 'danger' ? '' : `<div class="estimate-note">${esc(t('aiNote'))}</div>`}</div>` : ''}
-        ${aiExtras(d)}
+        ${order.length ? `<div class="ai-order"><h3>${esc(t('agCheckOrder'))}</h3><ol>${order.map((x, i) => `<li><span>${esc(x)}</span><button type="button" class="ai-replay" data-step="${i}" aria-label="${esc(t('agHearStep', i + 1))}">${ic('speaker', 18)}</button></li>`).join('')}</ol></div>` : ''}
+        ${d.cost ? `<div class="estimate"><div class="estimate-label">${esc(t('aiEstimate'))}</div><div class="estimate-val">${esc(d.cost.priceSource === 'ai' ? t('aboutPrice', money(d.cost.min), money(d.cost.max)) : money(d.cost.min) + ' – ' + money(d.cost.max))}</div>${d.status === 'danger' ? '' : `<div class="estimate-note">${esc(t('aiNoteMech'))}</div>`}</div>` : ''}
+        ${aiExtras(d, true)}
         <div><h3>${esc(t('causes'))}</h3>${causes}</div>
         ${d.pitfalls && d.pitfalls.length ? `<div><h3>${esc(t('aiPitfalls'))}</h3><ul>${li(d.pitfalls)}</ul></div>` : ''}
         ${catBlock(d)}
         ${d.remaining != null ? `<p class="muted">${esc(t('aiLeft', d.remaining))}</p>` : ''}
-        <div class="ai-row">${jobId ? `<button class="btn" type="button" id="aiBack">${esc(t('aiBackJob'))}</button>` : ''}<button class="btn ghost" type="button" id="aiAgain">${ic('refresh', 18)}${esc(t('aiAgain'))}</button></div>
+        <div class="ai-actions">${acts.map((a, i) => `<button class="btn ${i === 0 ? 'ai-act-main' : 'ghost ai-act'}" type="button" data-act="${i}">${ic(agentIcon(a), 20)}<span>${esc(agentLabel(a))}</span></button>`).join('')}
+          ${billParts ? `<button class="btn ${acts.length ? 'ghost ai-act' : 'ai-act-main'}" type="button" data-bill>${ic('rupee', 20)}<span>${esc(t('agUseBill'))}</span></button>` : ''}
+          ${jobId && !o.box ? `<button class="btn ghost ai-act" type="button" data-backjob>${esc(t('aiBackJob'))}</button>` : ''}</div>
       </div></section>`;
-    if ($('#aiBack')) $('#aiBack').onclick = () => { location.hash = '#/job/' + jobId; };
-    $('#aiAgain').onclick = () => aiPage(jobId);
-    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const q = (sel) => box.querySelector(sel);
+    box.querySelectorAll('[data-act]').forEach((b) => { b.onclick = () => runAgentAction(acts[Number(b.dataset.act)], { problem: pick(d.symptom), vehicle: d.vehicle || '' }); });
+    // catalogue parts are references (part, code, price) on a first hypothesis: an "Order" link only when they asked to order, or for the
+    // part the agent offered (the order sheet shows price, delivery and total and asks first)
+    const offered = new Set(acts.filter((a) => a.type === 'order_part').map((a) => a.params && a.params.code));
+    if (d.status !== 'danger' && window.GMPortal && typeof window.GMPortal.orderPart === 'function') {
+      box.querySelectorAll('.catlist > li').forEach((li, i) => {
+        const c = (d.catalogue || [])[i]; if (!c || !c.code || !c.price || !(o.orderAsked || offered.has(c.code))) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'link-btn ai-cat-order';
+        b.innerHTML = `${ic('box', 18)}<span>${esc(t('agOrderThis'))}</span>`; b.setAttribute('aria-label', t('agOrderThis') + ': ' + titleCase(c.name));
+        b.onclick = () => window.GMPortal.orderPart({ code: c.code, qty: 1, vehicle: d.vehicle || '', source: 'agent' });
+        li.appendChild(b);
+      });
+    }
+    box.querySelectorAll('[data-step]').forEach((b) => { b.onclick = () => { try { Voice.stopSpeak(); Voice.speak(order[Number(b.dataset.step)], S.lang); } catch (e) { /* no voice */ } }; });
+    if (q('[data-backjob]')) q('[data-backjob]').onclick = () => { location.hash = '#/job/' + encodeURIComponent(jobId); };
+    if (q('[data-bill]')) {
+      q('[data-bill]').onclick = () => {
+        // prices only where the part is matched to the stock list or the catalogue; the mechanic fills the rest in the bill form
+        const items = billParts.map((p) => {
+          const name = String(p.name || '').toLowerCase();
+          const stock = (S.cfg.parts || []).find((x) => String(x.en || '').toLowerCase() === name);
+          const cat = !stock && (d.catalogue || []).find((c) => c.price && String(c.name || '').toLowerCase().includes(name));
+          return { label: titleCase(p.name) + (p.spec ? ' ' + p.spec : ''), qty: p.qty || 1, price: stock ? stock.price : cat ? cat.price.total : null, ...(cat ? { catalogueCode: cat.code } : {}) };
+        });
+        try { localStorage.setItem('gm-bill-draft:' + jobId, JSON.stringify({ items, labour: null, source: 'ai', at: new Date().toISOString(), expires: Date.now() + 86400000 })); } catch (e) { /* storage off */ }
+        toast(t('agBillDone'));
+        location.hash = '#/job/' + encodeURIComponent(jobId);
+      };
+    }
+    if (!o.silent) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // ---------------------------------------------------------------- boot ----
+  const ROLE_HOME = { customer: '#/me', mechanic: '#/work', shop: '#/shop', rider: '#/deliveries', admin: '#/admin', accountant: '#/ledger' };
+  const roleHome = (u) => ROLE_HOME[u.role] || '#/me';
+  const atRoot = () => !location.hash || location.hash === '#';
+  /** Who is signed in. The first visit asks the server once (the portal may still be loading); after that the portal's copy is current. */
+  let meAsked = null;
+  function whoAmI() {
+    const P = window.GMPortal;
+    if (!P) return Promise.resolve(null);
+    if (P.user()) return Promise.resolve(P.user());
+    if (!meAsked) { meAsked = (P.whoAmI ? P.whoAmI() : api('/api/me').then((r) => (r.ok && r.data ? r.data : null))).then((x) => (x && x.role ? x : null)); return meAsked; }
+    return Promise.resolve(null);
+  }
+
   async function route() {
     if (location.hash === '#admin') { location.hash = '#/admin'; return; }
     const ai = location.hash.match(/^#\/ai(?:\/([\w-]{1,40}))?$/);
     if (ai) { leaveFlow(); if (window.GMPortal) window.GMPortal.leave(); return S.cfg ? aiPage(ai[1] || '') : undefined; }
+    if (location.hash === '#voice') { // Vehicle check: a fresh start from a button, or "continue where you left off" after a reload / back
+      try { sessionStorage.removeItem('gm_voice_go'); } catch (e) { /* ignore */ }
+      if (window.GMPortal) window.GMPortal.leave();
+      if (!S.cfg) return;
+      const fresh = S.freshDrive; S.freshDrive = false;
+      if (S.flow === 'driver' && !fresh) return; // already running here
+      leaveFlow();
+      const saved = fresh ? null : loadDrive();
+      if (fresh) dropDrive();
+      return saved ? renderResume(saved) : runFlow(() => driverFlow(), 'driver');
+    }
     if (location.hash.startsWith('#/') && window.GMPortal) { leaveFlow(); return window.GMPortal.handle(location.hash); }
     if (window.GMPortal) window.GMPortal.leave();
     if (!S.cfg) return;
-    if (!store.get('lang')) return renderLang();
-    if (!store.get('state')) return renderState();
-    return renderHome();
+    leaveFlow(); // back from #voice (or any screen) to the root ends a conversation still running there
+    // the portal's "voice order" buttons empty the address and wait for the home page: send them straight to the voice flow
+    let voiceGo = 0; try { voiceGo = Number(sessionStorage.getItem('gm_voice_go') || 0); sessionStorage.removeItem('gm_voice_go'); } catch (e) { /* ignore */ }
+    if (voiceGo && Date.now() - voiceGo < 5000) { S.freshDrive = true; location.replace('#voice'); return; }
+    // signed-in people have their own home; this page is for people who are not signed in
+    const me = whoAmI();
+    const quick = await Promise.race([me, new Promise((res) => setTimeout(() => res(undefined), 600))]);
+    if (!atRoot() || S.flow) return; // moved on meanwhile
+    if (quick) { location.replace(roleHome(quick)); return; }
+    if (!store.get('lang')) renderLang(); else renderHome();
+    if (quick === undefined) me.then((u) => { if (u && atRoot() && !S.flow && document.querySelector('.home-head, [data-lang]')) location.replace(roleHome(u)); });
   }
 
   async function boot() {
@@ -2174,15 +2900,25 @@
     bindSettings();
 
     $('#accountBtn').onclick = () => { location.hash = window.GMPortal && window.GMPortal.user() ? '#/me' : '#/login'; };
-    $('#homeBtn').onclick = () => { if (location.hash) location.hash = ''; else if (S.cfg) renderHome(); };
-    document.querySelectorAll('[data-l]').forEach((b) => {
-      b.onclick = () => {
-        if (S.lang === b.dataset.l) return;
-        S.lang = b.dataset.l; store.set('lang', S.lang); syncLangUi(); fillSheet();
-        if (S.cfg && !S.pending && !document.querySelector('#lf2') && !(/^#\/ai/.test(location.hash) && sessionStorage.getItem('gm-ai-chat'))) route(); // redraw in the new language (not over a sign-in code being typed)
-      };
-    });
-    $('#stateSelect').onchange = (e) => { S.state = e.target.value; store.set('state', S.state); if (S.cfg && !location.hash) renderHome(); };
+    $('#homeBtn').onclick = () => {
+      const u = window.GMPortal && window.GMPortal.user();
+      if (u) { const h = roleHome(u); if (location.hash === h) window.GMPortal.handle(h); else location.hash = h; return; }
+      if (!atRoot()) location.hash = ''; else if (S.cfg) route();
+    };
+    $('#helpBtn').onclick = openHelp;
+    // portal.js starts a voice order by emptying the address and clicking #roleDriver; mark it so route() goes to #voice instead
+    document.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest && e.target.closest('[data-go="#voice"]');
+      if (b) { try { sessionStorage.setItem('gm_voice_go', String(Date.now())); } catch (err) { /* ignore */ } }
+    }, true);
+    const setLang = (l) => {
+      if (S.lang === l) return;
+      S.lang = l; store.set('lang', S.lang); syncLangUi(); fillSheet();
+      if (S.cfg && !S.pending && !S.flow && !document.querySelector('#lf2') && !(/^#\/ai/.test(location.hash) && sessionStorage.getItem('gm-ai-chat'))) route(); // redraw in the new language (not over a sign-in code being typed, nor mid-conversation)
+    };
+    document.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => setLang(b.dataset.l); });
+    $('#langBtn').onclick = () => setLang(S.lang === 'hi' ? 'en' : 'hi');
+    $('#stateSelect').onchange = (e) => { S.state = e.target.value; store.set('state', S.state); if (S.cfg && atRoot() && document.querySelector('.home-head')) renderHome(); };
     $('#mic').onclick = () => {
       if (!Voice.supported) { $('#typeInput').focus(); return; }
       if (!S.pending) { Voice.stopSpeak(); S.autoListen = true; return; } // tap while the app talks = skip ahead and listen
@@ -2221,12 +2957,14 @@
       if (saved) cfg = { ok: true, data: saved };
     }
     if (!cfg.ok) {
-      setStage(`<h1>${esc(t('netDownTitle'))}</h1><p class="lede">${esc(t('netDownBody'))}</p><div class="btn-row"><button class="btn" id="bootRetry" type="button">${esc(t('retry'))}</button></div>`);
+      setStage(`<h1>${esc(t('netDownTitle'))}</h1><p class="lede">${esc(t('netDownBody'))}</p><div class="btn-row"><button class="btn" id="bootRetry" type="button">${esc(t('retryBtn'))}</button></div>`);
       const again = () => { window.removeEventListener('online', again); if (booting) return; booting = true; startWithConfig().finally(() => { booting = false; }); };
       $('#bootRetry').onclick = (e) => { e.currentTarget.disabled = true; again(); }; window.addEventListener('online', again);
       return;
     }
     S.cfg = cfg.data;
+    // no state question up front: the first configured state until the person changes it on home or in settings
+    if (!S.state || !(S.cfg.states || []).includes(S.state)) S.state = (S.cfg.states || [])[0] || null;
     // the stop-now warning must play the moment it is needed, not after a voice download
     setTimeout(() => Voice.warmStudio(['hi', 'en'].map((l) => [speakable(T[l].danger), l])), 3000);
 
@@ -2238,7 +2976,8 @@
   }
 
   // shared with portal.js (accounts, live tracking, payments, ratings)
-  window.GMApp = { S, t, esc, api, ic, money, pick, vName, titleCase, stateName, ui, Voice, setStage, syncLangUi, renderHome, store, signSvg, AVATAR, STAR, mechanicFlow: () => runFlow(mechanicFlow), startPartOrder: () => runFlow(orderEntryFlow), aiCheck: (jobId) => { location.hash = '#/ai' + (jobId ? '/' + jobId : ''); } };
+  window.GMApp = { S, t, esc, api, ic, money, pick, vName, titleCase, stateName, ui, Voice, setStage, syncLangUi, renderHome, store, signSvg, AVATAR, STAR, mechanicFlow: () => runFlow(mechanicFlow, 'mechanic'), aiCheck: (jobId) => { location.hash = '#/ai' + (jobId ? '/' + jobId : ''); },
+    startDriverFlow, openHelp, startPartOrder: () => runFlow(orderEntryFlow) };
 
   boot();
 })();

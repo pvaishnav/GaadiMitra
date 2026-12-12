@@ -8,9 +8,10 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../public/portal.js'), 'utf8');
 
 async function render({ userAgent = 'Desktop', platform = '', maxTouchPoints = 0, native = false, denied = false, garages } = {}) {
-  const nodes = Object.fromEntries(['.portal', '#gNote', '#gList', '#toast'].map((key) => [key, {
+  const nodes = Object.fromEntries(['.portal', '#gNote', '#gList', '#toast', '#gRetry'].map((key) => [key, {
     innerHTML: '', textContent: '', insertAdjacentHTML() {}, querySelectorAll: () => [],
-    classList: { add() {}, remove() {} },
+    querySelector: () => ({ onclick: null, classList: { add() {}, remove() {} } }), // the page's own buttons (the sticky "Call a mechanic")
+    classList: { add() {}, remove() {}, toggle() {} },
   }]));
   const requests = [];
   let position = { lat: 21.2514, lng: 81.6296 };
@@ -25,7 +26,9 @@ async function render({ userAgent = 'Desktop', platform = '', maxTouchPoints = 0
   };
   const window = { GMApp: app, GMNative: { isNative: native, getLoc: async () => position, registerPush() {} }, addEventListener() {}, scrollTo() {} };
   vm.runInNewContext(source, {
-    window, document: { querySelector: (key) => nodes[key] || null, querySelectorAll: () => [], addEventListener() {} },
+    window, document: { querySelector: (key) => nodes[key] || null, querySelectorAll: () => [], addEventListener() {},
+      body: { classList: { add() {}, remove() {}, toggle() {} }, appendChild() {} }, createElement: () => ({ innerHTML: '', firstElementChild: null }) },
+    CSS: { escape: String }, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     navigator: { userAgent, platform, maxTouchPoints, geolocation: { getCurrentPosition: (ok, fail) => denied ? fail({ code: 1 }) : ok({ coords: { latitude: position.lat, longitude: position.lng, accuracy: 10 } }) } },
     location: { hash: '#/garages' }, setTimeout: () => 0, clearTimeout() {}, clearInterval() {},
   });
@@ -70,6 +73,6 @@ test('sub-100 m distances read "<0.1 km away" instead of a misleading 0', async 
 test('denied GPS does not search with a fabricated zero or saved location', async () => {
   const { requests, nodes } = await render({ denied: true });
   assert.ok(!requests.some((url) => url.startsWith('/api/garages/nearby')));
-  assert.equal(nodes['#gList'].innerHTML, '');
+  assert.doesNotMatch(nodes['#gList'].innerHTML, /data-g=/, 'no garages listed from a made-up place (a retry button is fine)');
   assert.ok(nodes['#gNote'].textContent);
 });

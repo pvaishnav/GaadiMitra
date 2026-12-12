@@ -107,6 +107,24 @@ test("a mechanic's voice service log is private to that mechanic", async () => {
   assert.strictEqual((await post('/api/reminders', { jobId: 'SV-0', months: 3 }, mk)).status, 404);
 });
 
+test("a voice-logged job keeps the work in both languages for the mechanic's history and the driver's service book", async () => {
+  const { devCode } = await (await post('/api/auth/otp', { phone: '9811100003' })).json();
+  const v = await post('/api/auth/verify', { phone: '9811100003', code: devCode, name: 'Bilingual Mechanic', role: 'mechanic' });
+  const mk = v.headers.get('set-cookie').split(';')[0];
+  const ck = await customerCookie(); // "Test Buyer"
+  assert.strictEqual((await post('/api/me', { vehicles: [{ model: 'Tata Ace', reg: 'CG04AB1234' }] }, ck)).status, 200);
+  const both = { hi: 'क्लच प्लेट बदली', en: 'replaced clutch plate' };
+  const saved = await (await post('/api/service-log', { owner: 'Test Buyer', vehicle: 'Tata Ace', work: both.hi, workI18n: both, amount: 2000 }, mk)).json();
+  assert.strictEqual(saved.work, both.hi, 'saved as the mechanic said it, not forced to English');
+  assert.deepStrictEqual(saved.workI18n, both);
+  const h = await (await fetch(base + '/api/history?vehicle=Tata%20Ace&owner=Test%20Buyer', { headers: { cookie: mk } })).json();
+  assert.deepStrictEqual(h.find((x) => x.id === saved.id).workI18n, both);
+  const g = await (await fetch(base + '/api/garage', { headers: { cookie: ck } })).json();
+  assert.deepStrictEqual(g.history.find((x) => x.serviceId === saved.id).titleI18n, both, "the driver's service book can show it in the reader's language");
+  const plain = await (await post('/api/service-log', { owner: 'Asha', vehicle: 'Bolero', work: 'tyre rotation', workI18n: { hi: '', en: 'x' }, amount: 300 }, mk)).json();
+  assert.strictEqual(plain.workI18n, undefined, 'only a complete pair is kept');
+});
+
 test('feedback is stored and summarised in admin', async () => {
   assert.strictEqual((await post('/api/feedback', { helpful: true, symptom: 'clutch' })).status, 201);
   assert.strictEqual((await post('/api/feedback', { helpful: 'yes', symptom: 'clutch' })).status, 400);
@@ -127,6 +145,21 @@ test('config exposes Hindi vehicle names, icons and no studio voice without a ke
   assert.strictEqual(cfg.vehicles[0].hi, 'टाटा एस');
   assert.ok(cfg.parts.every((p) => p.icon));
   assert.strictEqual(cfg.tts, null);
+});
+
+test('config shares the support phone and WhatsApp for the Help sheet only when they are set', async () => {
+  const keep = { phone: process.env.SUPPORT_PHONE, wa: process.env.SUPPORT_WHATSAPP };
+  try {
+    delete process.env.SUPPORT_PHONE; delete process.env.SUPPORT_WHATSAPP;
+    assert.strictEqual((await (await fetch(base + '/api/config')).json()).support, null, 'nothing invented when unset');
+    process.env.SUPPORT_PHONE = '+91 98765 43210'; process.env.SUPPORT_WHATSAPP = '98765 43210';
+    assert.deepStrictEqual((await (await fetch(base + '/api/config')).json()).support, { phone: '+919876543210', whatsapp: '919876543210' });
+    delete process.env.SUPPORT_PHONE; process.env.SUPPORT_WHATSAPP = 'not a number';
+    assert.strictEqual((await (await fetch(base + '/api/config')).json()).support, null, 'a malformed number is not shown');
+  } finally {
+    if (keep.phone === undefined) delete process.env.SUPPORT_PHONE; else process.env.SUPPORT_PHONE = keep.phone;
+    if (keep.wa === undefined) delete process.env.SUPPORT_WHATSAPP; else process.env.SUPPORT_WHATSAPP = keep.wa;
+  }
 });
 
 test('studio voice says "key not set" instead of failing', async () => {
@@ -185,4 +218,19 @@ test('a catalogue part without a list price (TBC / not listed) still collects st
   const o = await r.json();
   assert.strictEqual(o.mode, 'quotes');
   assert.strictEqual(o.total, null);
+});
+
+test('a brake failure while still moving gets "keep the engine on" steps; a stopped vehicle keeps the stop card', async () => {
+  const moving = await (await post('/api/diagnose', { text: 'brake fail ho gaya, gaadi chal rahi hai' })).json();
+  assert.strictEqual(moving.status, 'danger');
+  assert.strictEqual(moving.moving, 'brake');
+  assert.match(moving.advice.en, /Do not switch off the engine/);
+  const stopped = await (await post('/api/diagnose', { text: 'brake fail ho gaya, gaadi rok di hai' })).json();
+  assert.strictEqual(stopped.status, 'danger');
+  assert.strictEqual(stopped.moving, undefined);
+});
+
+test('fleet and rider sign-ups stay invitation-only unless OPEN_SIGNUPS opens them', async () => {
+  const cfg = await (await fetch(base + '/api/config')).json();
+  assert.deepStrictEqual(cfg.signups, []);
 });

@@ -106,7 +106,7 @@ test('delivered warehouse order: GST invoice with consecutive numbers', async ()
   assert.match(inv.data, /GM\/\d\d-\d\d\/00001/); assert.match(inv.data, /22AAAAA0000A1Z5/); assert.match(inv.data, /CGST 9%/);
   assert.match(inv.data, /₹1,854\.00/, 'taxable value: 2 x ₹927'); assert.match(inv.data, /₹167\.00/, 'GST ₹334 split into ₹167 CGST and ₹167 SGST');
   assert.strictEqual((await cust.api(`/api/orders/${o.id}/invoice`)).data.match(/GM\/\d\d-\d\d\/\d+/)[0], inv.data.match(/GM\/\d\d-\d\d\/\d+/)[0], 'the number is fixed once issued');
-  assert.doesNotMatch(inv.data, /<script|onerror=/);
+  assert.doesNotMatch(inv.data.replace('<script src="/invoice.js"></script>', ''), /<script|\son\w+=/i, 'no other script or inline handler (CSP): only the print helper from our own origin');
   const o2 = (await order(cust, 'CI-40-9751', 1)).data; await wh.api(`/api/orders/${o2.id}/offer`, { action: 'accept' });
   await wh.api(`/api/orders/${o2.id}/status`, { status: 'packed' }); await wh.api(`/api/orders/${o2.id}/status`, { status: 'out_for_delivery', riderId: rider.user.id }); await rider.api(`/api/orders/${o2.id}/status`, await dcode(o2.id));
   assert.match((await cust.api(`/api/orders/${o2.id}/invoice`)).data, /GM\/\d\d-\d\d\/00002/, 'consecutive');
@@ -190,4 +190,58 @@ test('a disputed cash payment stops counting until staff decide', async () => {
   assert.strictEqual((await cust.api(`/api/payments/${p.id}/resolve`, { valid: true })).status, 403, 'the customer cannot decide');
   assert.strictEqual((await acct.api(`/api/payments/${p.id}/resolve`, { valid: true })).data.status, 'confirmed');
   assert.strictEqual((await cust.api('/api/orders/' + o.id)).data.due, 0);
+});
+
+test('cancelling after packing or payment: the store or staff cancel with a reason, stock comes back, the rider is let go, paid money is owed back', async () => {
+  await wh.api('/api/shop/stock', { rows: [{ code: 'CI-40-9751', qty: 5 }] });
+  const o = (await order(cust, 'CI-40-9751', 1)).data;
+  assert.strictEqual(o.deliveryDate, new Date(Date.now() + 5.5 * 3600000 + 86400000).toISOString().slice(0, 10), 'the due day is stored as a date in India');
+  await wh.api(`/api/orders/${o.id}/offer`, { action: 'accept' });
+  await wh.api(`/api/orders/${o.id}/status`, { status: 'packed' });
+  await rider.api('/api/rider/status', { online: true, lat: 21.28, lng: 81.67 });
+  // the customer cannot cancel packed parts directly; they ask, the store decides
+  let v = (await cust.api('/api/orders/' + o.id)).data;
+  assert.deepStrictEqual([v.canCancel, v.canRequestCancel], [false, true]);
+  assert.strictEqual((await cust.api(`/api/orders/${o.id}/status`, { status: 'cancelled' })).data.error, 'bad_transition');
+  assert.strictEqual((await cust.api(`/api/orders/${o.id}/status`, { status: 'cancel_request' })).data.error, 'reason_required');
+  await cust.api(`/api/orders/${o.id}/status`, { status: 'cancel_request', reason: 'Fixed it myself' });
+  assert.strictEqual((await wh.api('/api/orders/' + o.id)).data.canDecideCancel, true);
+  assert.strictEqual((await wh.api(`/api/orders/${o.id}/status`, { status: 'cancel_declined', reason: 'Already on the way' })).data.cancelRequest.decided, 'declined');
+  // the store cannot fulfil: a reason is needed once accepted; stock goes back
+  const before = (await wh.api('/api/shop/stock')).data.find((x) => x.code === 'CI-40-9751').qty;
+  assert.strictEqual((await wh.api(`/api/orders/${o.id}/status`, { status: 'cancelled' })).data.error, 'reason_required');
+  const cx = (await wh.api(`/api/orders/${o.id}/status`, { status: 'cancelled', reason: 'Damaged in the godown' })).data;
+  assert.deepStrictEqual([cx.status, cx.cancelReason, cx.riderId || null], ['cancelled', 'Damaged in the godown', null]);
+  assert.strictEqual((await wh.api('/api/shop/stock')).data.find((x) => x.code === 'CI-40-9751').qty, before + 1, 'stock released');
+  // a paid order that the store cancels shows the money as owed back
+  const p = (await order(cust, 'CI-40-9751', 1)).data;
+  await wh.api(`/api/orders/${p.id}/offer`, { action: 'accept' });
+  const cash = (await wh.api('/api/payments/offline', { contextType: 'order', contextId: p.id, amount: 1094, method: 'cash' })).data;
+  await cust.api(`/api/payments/${cash.id}/confirm`, {});
+  assert.strictEqual((await cust.api('/api/orders/' + p.id)).data.canCancel, false, 'paid: the customer asks instead');
+  await admin.api(`/api/orders/${p.id}/status`, { status: 'cancelled', reason: 'Out of stock everywhere' });
+  const paidView = (await cust.api('/api/orders/' + p.id)).data;
+  assert.deepStrictEqual([paidView.status, paidView.refundOwed, paidView.due], ['cancelled', 1094, 0]);
+  assert.strictEqual((await cust.api('/api/payments/offline', { contextType: 'order', contextId: p.id, amount: 10, method: 'upi_direct', reference: '412345670000' })).data.error, 'order_closed');
+  // staff pay it back in parts; the same reference twice is one refund, even when sent together
+  await Promise.all([acct.api(`/api/admin/orders/${p.id}/refund`, { amount: 600, reference: 'UPI 5551' }), acct.api(`/api/admin/orders/${p.id}/refund`, { amount: 600, reference: 'UPI 5551' })]);
+  let after = (await cust.api('/api/orders/' + p.id)).data;
+  assert.deepStrictEqual([after.refunded, after.refundOwed, after.refunds.length], [600, 494, 1]);
+  await acct.api(`/api/admin/orders/${p.id}/refund`, { reference: 'UPI 5552' });
+  after = (await cust.api('/api/orders/' + p.id)).data;
+  assert.deepStrictEqual([after.refunded, after.refundOwed], [1094, 0]);
+});
+
+test('a return is received first, then the store says whether it can be sold again', async () => {
+  const o = (await order(cust, 'CI-40-9751', 1)).data; await wh.api(`/api/orders/${o.id}/offer`, { action: 'accept' });
+  await wh.api(`/api/orders/${o.id}/status`, { status: 'packed' }); await wh.api(`/api/orders/${o.id}/status`, { status: 'out_for_delivery', riderId: rider.user.id }); await rider.api(`/api/orders/${o.id}/status`, await dcode(o.id));
+  const r = (await cust.api(`/api/orders/${o.id}/return`, { reason: 'wrong_fit' })).data;
+  assert.strictEqual((await wh.api(`/api/returns/${r.id}/condition`, { resellable: true })).data.error, 'bad_transition', 'not before it is back');
+  await wh.api(`/api/returns/${r.id}/decide`, { action: 'approve' });
+  const got = (await wh.api(`/api/returns/${r.id}/received`, {})).data;
+  assert.deepStrictEqual([got.status, got.resellable], ['received', null], 'received, condition not decided yet');
+  const before = (await wh.api('/api/shop/stock')).data.find((x) => x.code === 'CI-40-9751').qty;
+  assert.strictEqual((await wh.api(`/api/returns/${r.id}/condition`, { resellable: true })).data.resellable, true);
+  assert.strictEqual((await wh.api('/api/shop/stock')).data.find((x) => x.code === 'CI-40-9751').qty, before + 1, 'back on the shelf');
+  assert.strictEqual((await wh.api(`/api/returns/${r.id}/condition`, { resellable: false })).data.error, 'bad_transition', 'decided once');
 });
