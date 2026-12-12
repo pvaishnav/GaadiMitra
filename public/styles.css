@@ -390,6 +390,11 @@ body:not(.no-dock) .foot { display: none; }
 .row-card .chip-status, .row-card .btn-row, .row-card .badge { flex: none; }
 .row-card .btn-row { flex-wrap: wrap; justify-content: flex-end; }
 .row-card small { display: block; color: var(--ink-2); font-size: .78rem; }
+.garage-card { flex-wrap: wrap; }
+.garage-card > div { flex: 1 1 180px; overflow-wrap: anywhere; }
+.garage-card > div b, .garage-card > div small { overflow: visible; white-space: normal; }
+.garage-map-link { max-width: 100%; margin-left: auto; padding: 10px 14px; white-space: normal; }
+.garage-map-link svg { flex: none; }
 .chip-status { font-size: .7rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; }
 .s-requested, .s-price_pending, .s-recorded, .s-created { background: #fff3d1; color: #7a5500; border-color: transparent; }
 .s-accepted, .s-en_route, .s-arrived, .s-working, .s-placed, .s-packed, .s-out_for_delivery { background: var(--blue-tint); color: var(--blue); border-color: transparent; }

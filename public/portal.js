@@ -41,7 +41,7 @@
       orderStatus: { awaiting_store: 'दुकान का जवाब बाकी', quoting: 'कीमतें आ रही हैं', no_store: 'दुकान नहीं मिली', price_pending: 'कीमत आनी बाकी', placed: 'ऑर्डर हुआ', packed: 'पैक हो गया', out_for_delivery: 'डिलीवरी पर', delivered: 'पहुँच गया', cancelled: 'रद्द' },
       payStatus: { created: 'शुरू', captured: 'मिल गया', failed: 'फ़ेल', recorded: 'दर्ज (पुष्टि बाकी)', confirmed: 'पुष्टि हुई', disputed: 'विवाद', void: 'नहीं माना गया' },
       methods: { cash: 'नकद', upi_direct: 'सीधा UPI', bank_transfer: 'बैंक ट्रांसफ़र', cheque: 'चेक', razorpay: 'ऑनलाइन (Razorpay)' },
-      away: (km, eta) => `${km} किमी दूर · लगभग ${eta} मिनट`, kmOnly: (km) => `${km} किमी दूर`, openMaps: 'Google Maps में खोलें', navigate: 'रास्ता देखें', call: 'कॉल करें',
+      away: (km, eta) => `${km < 0.1 ? '<0.1' : km} किमी दूर · लगभग ${eta} मिनट`, kmOnly: (km) => `${km < 0.1 ? '<0.1' : km} किमी दूर`, openMaps: 'Google Maps में खोलें', navigate: 'रास्ता देखें', call: 'कॉल करें',
       waiting: 'पास के मैकेनिक को अनुरोध भेजा गया है। कोई काम लेते ही यहाँ दिखेगा।', verified: 'जांचा हुआ', newUser: 'नया',
       accept: 'काम लें', startDrive: 'निकल पड़ा', arrivedBtn: 'पहुँच गया', startWork: 'काम शुरू', release: 'काम छोड़ें', cancelJob: 'अनुरोध रद्द करें',
       billTitle: 'बिल बनाइए', item: 'पार्ट / काम', qty: 'संख्या', price: 'कीमत', labour: 'मज़दूरी', addItem: 'लाइन जोड़ें', makeBill: 'बिल भेजें', total: 'कुल', paid: 'मिल चुका', due: 'बाकी',
@@ -132,7 +132,7 @@
       orderStatus: { awaiting_store: 'Waiting for store', quoting: 'Collecting quotes', no_store: 'No store', price_pending: 'Waiting for price', placed: 'Ordered', packed: 'Packed', out_for_delivery: 'Out for delivery', delivered: 'Delivered', cancelled: 'Cancelled' },
       payStatus: { created: 'Started', captured: 'Received', failed: 'Failed', recorded: 'Recorded (to confirm)', confirmed: 'Confirmed', disputed: 'Disputed', void: 'Not accepted' },
       methods: { cash: 'Cash', upi_direct: 'UPI (direct)', bank_transfer: 'Bank transfer', cheque: 'Cheque', razorpay: 'Online (Razorpay)' },
-      away: (km, eta) => `${km} km away · about ${eta} min`, kmOnly: (km) => `${km} km away`, openMaps: 'Open in Google Maps', navigate: 'Directions', call: 'Call',
+      away: (km, eta) => `${km < 0.1 ? '<0.1' : km} km away · about ${eta} min`, kmOnly: (km) => `${km < 0.1 ? '<0.1' : km} km away`, openMaps: 'Open in Google Maps', navigate: 'Directions', call: 'Call',
       waiting: 'Your request went to nearby mechanics. You will see them here as soon as one accepts.', verified: 'Verified', newUser: 'New',
       accept: 'Accept job', startDrive: 'On my way', arrivedBtn: 'I have arrived', startWork: 'Start work', release: 'Give up job', cancelJob: 'Cancel request',
       billTitle: 'Make the bill', item: 'Part / work', qty: 'Qty', price: 'Price', labour: 'Labour', addItem: 'Add line', makeBill: 'Send bill', total: 'Total', paid: 'Paid', due: 'Due',
@@ -406,6 +406,10 @@
     },
   };
   const gmLink = (l) => `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`;
+  // Mobile Maps URLs can hand off to the installed app; desktop links keep our page open.
+  const gmTarget = () => (window.GMNative && window.GMNative.isNative) ||
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? '_self' : '_blank';
 
   /** Draws you and the other person; falls back to a distance card with a Maps link. `pins` add extra directory markers. */
   async function drawMap(box, { me, other, otherLabel, km, eta, trail, meEmoji, otherEmoji, pins }) {
@@ -415,7 +419,7 @@
     if (!ok || !window.google) {
       vectorMap(box, { me, other, trail, otherLabel, otherEmoji });
       let cap = box.nextElementSibling;
-      if (cap && cap.classList.contains('map-cap')) cap.innerHTML = line ? `<span>${esc(line)}</span>${other ? `<a target="_blank" rel="noopener" href="${gmLink(other)}">${esc(tt('openMaps'))}</a>` : ''}` : '';
+      if (cap && cap.classList.contains('map-cap')) cap.innerHTML = line ? `<span>${esc(line)}</span>${other ? `<a target="${gmTarget()}" rel="noopener" href="${gmLink(other)}">${esc(tt('openMaps'))}</a>` : ''}` : '';
       return;
     }
     box.classList.remove('vector');
@@ -1120,7 +1124,7 @@
     drawMap($('#gMap'), { me: l, pins });
     $('#gNote').textContent = list.length ? tt('garagesFound', list.length) : tt('noneGarages');
     $('#gList').innerHTML = list.length
-      ? `<div class="stack">${list.map((g, i) => `<div class="row-card" data-g="${i}"><span class="ri">${ic(g.type === 'shop' ? 'box' : 'wrench', 18)}</span><div><b>${esc(g.name)}</b><small>${esc(tt(g.type === 'shop' ? 'gShop' : 'gGarage'))} · ${esc(tt('kmOnly', g.km))}${g.online ? ' · ' + esc(tt('onlineNow')) : ''}${g.rating ? ` · ${A.STAR}${g.rating}` : ''}</small></div><a class="btn-icon" target="_blank" rel="noopener" href="${gmLink(g.loc)}">${ic('pin', 18)}${esc(tt('openMaps'))}</a></div>`).join('')}</div>`
+      ? `<div class="stack">${list.map((g, i) => `<div class="row-card garage-card" data-g="${i}"><span class="ri">${ic(g.type === 'shop' ? 'box' : 'wrench', 18)}</span><div><b>${esc(g.name)}</b><small>${esc(tt(g.type === 'shop' ? 'gShop' : 'gGarage'))} · ${esc(tt('kmOnly', g.km))}${g.online ? ' · ' + esc(tt('onlineNow')) : ''}${g.rating ? ` · ${A.STAR}${g.rating}` : ''}</small></div><a class="btn-icon garage-map-link" target="${gmTarget()}" rel="noopener" href="${gmLink(g.loc)}">${ic('pin', 18)}${esc(tt('openMaps'))}</a></div>`).join('')}</div>`
       : '';
     // Tapping a row centres the map on that garage or shop.
     $$('[data-g]', root).forEach((row) => {
