@@ -619,22 +619,36 @@
     },
 
     /** Optional neural voice from /api/tts, cached so repeated lines cost nothing. */
+    /** Audio URL for one chunk: cached, and shared with a fetch already on the way (a warm-up or the next chunk). */
+    studioUrl(chunk, lang) {
+      const sv = this.studioVoice();
+      const key = lang + '|' + (sv ? sv.id : '') + '|' + chunk.trim();
+      if (this.cache.has(key)) return Promise.resolve(this.cache.get(key));
+      this.ttsInflight = this.ttsInflight || new Map();
+      if (this.ttsInflight.has(key)) return this.ttsInflight.get(key);
+      const p = fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: chunk.trim(), lang, voice: sv ? sv.id : undefined }), signal: tsig(8000) })
+        .then(async (r) => { if (!r.ok) throw new Error('tts ' + r.status); const url = URL.createObjectURL(await r.blob()); this.cache.set(key, url); return url; })
+        .finally(() => this.ttsInflight.delete(key));
+      this.ttsInflight.set(key, p);
+      return p;
+    },
+    /** Fetch lines that must play at once (the stop-now warning) before they are needed. */
+    warmStudio(lines) {
+      if (!(S.studio && S.cfg && S.cfg.tts)) return;
+      lines.forEach(([text, lang]) => this.studioUrl(text, lang).catch(() => {}));
+    },
+
     async speakStudio(text, lang) {
       const token = ++this.token;
       const pieces = text.match(/[^।.?!]+[।.?!]?\s*/g) || [text];
+      // the first sentence alone, so it comes back (and starts playing) fast; the rest merged, fetched while it plays
       const chunks = [];
-      pieces.forEach((p) => { if (chunks.length && (chunks[chunks.length - 1] + p).length < 300) chunks[chunks.length - 1] += p; else chunks.push(p); });
-      for (const chunk of chunks) {
+      pieces.forEach((p, i) => { if (i > 1 && (chunks[chunks.length - 1] + p).length < 300) chunks[chunks.length - 1] += p; else chunks.push(p); });
+      let next = this.studioUrl(chunks[0], lang);
+      for (let i = 0; i < chunks.length; i++) {
         if (token !== this.token) throw STOPPED;
-        const sv = this.studioVoice();
-        const key = lang + '|' + (sv ? sv.id : '') + '|' + chunk;
-        let url = this.cache.get(key);
-        if (!url) {
-          const r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: chunk.trim(), lang, voice: sv ? sv.id : undefined }), signal: tsig(8000) });
-          if (!r.ok) throw new Error('tts ' + r.status);
-          url = URL.createObjectURL(await r.blob());
-          this.cache.set(key, url);
-        }
+        const url = await next;
+        if (i + 1 < chunks.length) { next = this.studioUrl(chunks[i + 1], lang); next.catch(() => {}); } // no unhandled rejection if we stop first
         if (token !== this.token) throw STOPPED;
         await new Promise((resolve, reject) => {
           const a = new Audio(url);
@@ -1796,12 +1810,12 @@
         }
       } finally { clearTimeout(capTimer); btn.hidden = true; }
     };
-    const agentTurnOnce = async ({ text, vehicle, clip, images }, turnId, tok) => {
+    const agentTurnOnce = async ({ text, vehicle, clip, images, voice }, turnId, tok) => {
       lastProblem = lastProblem || text; lastVehicle = lastVehicle || vehicle || '';
       busy(true); chatBusy(true); status(t('aiThinking')); $('#aiQuick').innerHTML = ''; $('#aiActions').innerHTML = '';
       showTyping(); if (!sid) { try { Voice.speak(t('aiWait'), S.lang); } catch (e) { /* no voice */ } } // a listening driver hears the wait
       const r = await api('/api/agent/turn', { sessionId: sid || undefined, turnId, text, vehicle, lang: S.lang, state: S.state, jobId: jobId || undefined,
-        audio: clip && clip.wav ? clip.wav : undefined, images: images && images.length ? images : undefined, mediaKind: clip ? clip.kind : (images && images.length ? 'photo' : undefined) });
+        audio: clip && clip.wav ? clip.wav : undefined, images: images && images.length ? images : undefined, mediaKind: clip ? clip.kind : (images && images.length ? 'photo' : undefined), voice: voice ? true : undefined });
       hideTyping();
       if (!$('#aiChat')) return 'stale'; // the person left this page while waiting
       if (tok !== turnToken) return 'stale'; // cancelled or timed out meanwhile: the screen has moved on
@@ -1817,6 +1831,12 @@
       if (d.status === 'busy' || d.status === 'in_progress') { takeBack(); alertMsg('aiBusy'); offerMechanic(); return true; }
       if (d.status === 'session_full' || d.status === 'expired') { const draft = pending && pending.typed; takeBack(); chatOver(draft); return true; }
       if (d.status === 'unavailable' || d.status === 'unsupported_role') { takeBack(); if (!sid) return false; alertMsg('aiDown'); offerMechanic(); return true; }
+      if (voice && pending && d.input && d.input.transcript) { // the spoken answer: show the words the server heard
+        const h = history.find((x) => x.el === pending.el);
+        const node = pending.el.querySelector('span') && pending.el.querySelector('span').lastChild;
+        if (node) node.textContent = d.input.transcript;
+        if (h) h.text = d.input.transcript;
+      }
       pending = null;
       if (!sid) { sid = d.sessionId; $('#aiForm').hidden = true; $('#aiChatForm').hidden = false; showHead(); }
       if (!lastProblem && d.input && d.input.transcript) lastProblem = d.input.transcript; // a voice clip: the mechanic still gets the problem
@@ -1878,6 +1898,19 @@
       Voice.stopSpeak(); // never record the app's own voice reading the question
       b.classList.add('listening'); label.textContent = t('aiListening'); status(t('aiListening'));
       ['#aiChatText', '#aiChatGo'].forEach((q) => { $(q).disabled = true; });
+      if (sid && Voice.useCloud()) { // one request: the agent's own route turns the speech into words (no separate /api/stt round trip)
+        const rec = await Voice.record();
+        if (!$('#aiChatMic')) return;
+        b.classList.remove('listening'); ['#aiChatText', '#aiChatGo'].forEach((q) => { $(q).disabled = false; }); label.textContent = t('aiSpeakBig'); status('');
+        if (rec.error === 'aborted') return;
+        if (rec.error) { S.autoListen = false; alertMsg(rec.error === 'not-allowed' ? 'micDenied' : 'micProblem'); return; }
+        if (!rec.spoke) { alertMsg('aiNoSpeech'); return; }
+        S.autoListen = true;
+        if (inFlight) return;
+        sendMine('…', false);
+        agentSend({ text: '', vehicle: '', clip: { wav: wavBase64(rec.pcm, rec.rate), kind: 'audio' }, voice: true });
+        return;
+      }
       const r = await Voice.listen(S.lang);
       if (!$('#aiChatMic')) return;
       b.classList.remove('listening'); ['#aiChatText', '#aiChatGo'].forEach((q) => { $(q).disabled = false; }); label.textContent = t('aiSpeakBig'); status('');
@@ -2059,6 +2092,8 @@
       return;
     }
     S.cfg = cfg.data;
+    // the stop-now warning must play the moment it is needed, not after a voice download
+    setTimeout(() => Voice.warmStudio(['hi', 'en'].map((l) => [speakable(T[l].danger), l])), 3000);
 
     if (!window.isSecureContext) S.bannerKey = 'insecure';
     else if (!Voice.supported) S.bannerKey = 'noVoice';

@@ -73,6 +73,44 @@ test('tool loop: rules_diagnose result goes back to the model, then ask_user end
   assert.strictEqual(await left(drv), before, 'free for now: no check-up used');
 });
 
+test('prefetch: rules, parts and own jobs ride in the first message, so a diagnosis takes one model call', async () => {
+  const drv = await signIn('9833300013', 'customer'); const other = await signIn('9833300014', 'customer');
+  const me = (await drv('/api/me')).data; const them = (await other('/api/me')).data;
+  await store.add('jobs', { id: 'J-PRE-OWN', customerId: me.id, problem: 'old clutch job', vehicle: 'Ace', status: 'done', createdAt: new Date().toISOString() });
+  await store.add('jobs', { id: 'J-PRE-FOREIGN', customerId: them.id, problem: 'secret', vehicle: 'Ace', status: 'requested', createdAt: new Date().toISOString() });
+  const n = seen.length;
+  script = [use(['submit_diagnosis', DIAG({ vehicle: 'Tata Ace' })])];
+  const r = await drv('/api/agent/turn', { text: 'clutch slip ho raha hai', vehicle: 'Tata Ace', lang: 'hi' });
+  assert.strictEqual(r.data.status, 'ok', JSON.stringify(r.data)); assert.ok(r.data.diagnosis);
+  assert.strictEqual(seen.length - n, 1, 'one model call');
+  const msg = seen[n].messages[0].content;
+  assert.match(msg, /<rules_result>/); assert.match(msg, /<parts_hint>\[\{"code":/); assert.match(msg, /"price_inr":\d+/);
+  assert.match(msg, /<my_jobs>.*J-PRE-OWN/); assert.ok(!msg.includes('J-PRE-FOREIGN') && !msg.includes('secret'), 'only the caller\'s own jobs');
+  assert.match(seen[n].system[0].text, /<parts_hint>/, 'the hints are named as DATA in the system prompt');
+  // later turns: the jobs are not sent again
+  const n2 = seen.length; script = [say('Theek hai.')];
+  await drv('/api/agent/turn', { sessionId: r.data.sessionId, text: 'aur kuch?', lang: 'hi' });
+  assert.ok(!seen[n2].messages.at(-1).content.includes('<my_jobs>'));
+});
+
+test('rules_diagnose on the same words reuses the rules run already done for the message', async () => {
+  const drv = await signIn('9833300015', 'customer');
+  const engine = require('../lib/engine'); const real = engine.diagnose; let runs = 0;
+  engine.diagnose = (...a) => { runs++; return real(...a); };
+  try {
+    script = [use(['rules_diagnose', { problem: 'Clutch slip ho raha hai' }]), use(['ask_user', { question: 'Kab se?' }])];
+    const r = await drv('/api/agent/turn', { text: 'clutch slip ho raha hai', vehicle: 'Tata Ace', lang: 'hi' });
+    assert.strictEqual(r.data.reply, 'Kab se?');
+    const before = runs;
+    assert.match(seen.at(-1).messages.at(-1).content[0].content, /"status":"ok"/);
+    // different words: the engine runs again
+    script = [use(['rules_diagnose', { problem: 'brake se awaaz' }]), say('Dekhiye.')];
+    await drv('/api/agent/turn', { sessionId: r.data.sessionId, text: 'chadhai par', lang: 'hi' });
+    assert.ok(runs > before + 1, 'a new problem text runs the engine');
+    assert.strictEqual(before, 2, 'first turn: the danger check and the rules run, nothing for the repeated tool call');
+  } finally { engine.diagnose = real; }
+});
+
 test('second turn continues the same chat; stop_now is forced red and unsafe whatever the model says; rules danger answers at once', async () => {
   const drv = await signIn('9833300022', 'customer');
   script = [use(['ask_user', { question: 'Kab hota hai?' }])];
