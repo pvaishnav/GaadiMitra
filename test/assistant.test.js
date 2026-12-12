@@ -289,6 +289,83 @@ test('voice: the spoken words become the message (shown back as heard), and toke
   } finally { stt.transcribe = real; }
 });
 
+test('next steps: a diagnosis ends with offers; the app checks and prices them; a tapped offer reaches the model', async () => {
+  const drv = await signIn('customer');
+  // no offers from the model: the app offers the top cause's part (its own price) and a mechanic
+  script(use(['present_diagnosis', DIAG({ sources: [] })]));
+  const r = await turn(drv, { text: 'clutch slip ho raha hai', vehicle: 'Tata Ace' });
+  const items = r.of('offers')[0].items;
+  assert.deepStrictEqual(items.map((o) => o.kind), ['order_part', 'call_mechanic']);
+  assert.strictEqual(items[0].code, 'clutch_plate'); assert.strictEqual(items[0].price, 1850);
+  assert.strictEqual(items[0].label, 'Order Clutch plate for ₹1,850?');
+  // the model's own offers: a part that does not fit is dropped; its words are kept
+  script(use(['present_diagnosis', DIAG({ safe_to_drive: 'no', light: 'red', offers: [{ kind: 'order_part', code: 'CI-NOPE-1' }, { kind: 'record_sound', label: 'Awaaz record karoge?' }, { kind: 'call_mechanic', label: 'Mechanic bulaun?', say: 'Haan, mechanic bulao' }] })]));
+  const r2 = await turn(drv, { text: 'aur tez awaaz bhi aa rahi hai', vehicle: 'Tata Ace' });
+  assert.deepStrictEqual(r2.of('offers')[0].items.map((o) => [o.kind, o.label]), [['call_mechanic', 'Mechanic bulaun?'], ['record_sound', 'Awaaz record karoge?']], 'not safe to drive: the mechanic first');
+  // after a plain answer the model offers with one call, and the turn ends
+  const threadId = r2.of('thread')[0].threadId;
+  const f = script(new AIMessage({ content: 'Clutch plate ₹1,850 ki hai. Mangwa doon?', tool_calls: [{ name: 'offer_next_steps', args: { offers: [{ kind: 'order_part', code: 'clutch_plate', label: 'Mangwa doon?' }] }, id: 'call_' + (++seq), type: 'tool_call' }] }));
+  const r3 = await turn(drv, { threadId, text: 'clutch plate kitne ki hai?' });
+  assert.deepStrictEqual(r3.of('offers')[0].items.map((o) => o.label), ['Mangwa doon?']);
+  assert.strictEqual(f.callCount, 1);
+  // tapping it: the offer goes with the words, so the model acts on exactly that
+  const f2 = script(say('Theek hai.'));
+  await turn(drv, { threadId, text: 'Haan, mangwa do', offer: { kind: 'order_part', code: 'clutch_plate', qty: 1 } });
+  assert.match(textOfMsg(f2.calls[0].messages.findLast((m) => HumanMessage.isInstance(m))), /<offer_accepted kind="order_part" code="clutch_plate" qty="1">/);
+  // the rules: no delivery here means a shop nearby instead; a mechanic is never offered a mechanic
+  const offers = require('../lib/assistant/offers');
+  assert.deepStrictEqual(offers.settle([{ kind: 'order_part', code: 'clutch_plate' }], { persona: 'customer', lang: 'en', state: 'Bihar', vehicle: 'Tata Ace' }, null).map((o) => o.kind), ['find_garage']);
+  assert.deepStrictEqual(offers.settle([{ kind: 'call_mechanic' }, { kind: 'order_part', code: 'clutch_plate' }], { persona: 'mechanic', lang: 'hi', state: ST, vehicle: 'Tata Ace' }, null).map((o) => [o.kind, o.label]), [['order_part', 'क्लच प्लेट मँगवा दूँ? ₹1,850']]);
+  assert.deepStrictEqual(offers.settle([], { persona: 'customer', lang: 'en', state: ST }, { safe_to_drive: 'yes', causes: [] }), [], 'an empty list from the model means none');
+});
+
+test('next steps: a plain answer after looking up a part still ends with offers; not after a question or "advice only"', async () => {
+  const drv = await signIn('customer');
+  const f = script(use(['search_parts', { query: 'clutch plate', vehicle: 'Tata Ace' }]), say('Clutch plate ₹1,850 ki aati hai.'));
+  const r = await turn(drv, { text: 'Tata Ace ki clutch plate kitne ki hai' });
+  assert.deepStrictEqual(r.of('offers')[0].items.map((o) => [o.kind, o.code || null]), [['order_part', 'clutch_plate'], ['call_mechanic', null]]);
+  assert.strictEqual(r.of('done')[0].reply, 'Clutch plate ₹1,850 ki aati hai.', 'the answer itself is unchanged');
+  assert.strictEqual(f.callCount, 2, 'no extra model call for the offers');
+  script(use(['search_parts', { query: 'clutch plate', vehicle: 'Tata Ace' }]), say('Kaunsa variant hai, Gold ya Zip?'));
+  assert.strictEqual((await turn(drv, { text: 'Tata Ace clutch plate' })).of('offers').length, 0, 'the model asked a question: no buttons under it');
+  script(use(['search_parts', { query: 'clutch plate', vehicle: 'Tata Ace' }]), say('Lagbhag ₹1,850.'));
+  assert.strictEqual((await turn(drv, { text: 'sirf rate bata do, Tata Ace clutch plate' })).of('offers').length, 0, 'advice only');
+});
+
+test('next steps: none after an approved order, none in an emergency but the mechanic, and a button never shows a price that is not the app\'s', async () => {
+  const drv = await signIn('customer');
+  script(use(['search_parts', { query: 'clutch plate', vehicle: 'Tata Ace' }]), use(['place_parts_order', { items: [{ code: 'clutch_plate', qty: 1 }], vehicle: 'Tata Ace' }]));
+  const r = await turn(drv, { text: 'Tata Ace ka clutch plate mangwa do' });
+  const c = r.of('confirm')[0];
+  script(say('Order ho gaya, kal tak aa jayega.'));
+  const a = await drv.stream('/api/assistant/resume', { threadId: r.of('thread')[0].threadId, decisions: { [c.id]: 'approve' }, state: ST, loc: RAIPUR, lang: 'en' });
+  assert.strictEqual(a.of('action').length, 1);
+  assert.strictEqual(a.of('offers').length, 0, 'the part was just ordered: it is not offered again');
+  // an emergency: only the mechanic, never a part next to the stop card
+  script(use(['search_fault_knowledge', { symptoms: 'brake fail ho gaye', vehicle: 'Tata Ace' }], ['search_parts', { query: 'brake shoe', vehicle: 'Tata Ace' }]), say('Gaadi rokiye, main madad bhejta hoon.'));
+  const e = await turn(drv, { text: 'brake fail ho gaye, gaadi ruk nahi rahi', vehicle: 'Tata Ace' });
+  assert.deepStrictEqual(e.of('offers')[0].items.map((o) => o.kind), ['call_mechanic']);
+  // the model's label with its own price: the app's label instead
+  const offers = require('../lib/assistant/offers');
+  const [o] = offers.settle([{ kind: 'order_part', code: 'clutch_plate', label: 'Clutch plate ₹999 mangwa doon?' }], { persona: 'customer', lang: 'en', state: ST, vehicle: 'Tata Ace' }, null);
+  assert.strictEqual(o.label, 'Order Clutch plate for ₹1,850?');
+  const [o2] = offers.settle([{ kind: 'order_part', code: 'clutch_plate', label: 'Clutch plate ₹1,850 mangwa doon?' }], { persona: 'customer', lang: 'en', state: ST, vehicle: 'Tata Ace' }, null);
+  assert.strictEqual(o2.label, 'Clutch plate ₹1,850 mangwa doon?', 'the right price: the model\'s words stay');
+});
+
+test('a turn cut off half-way (a tool call with no result) is repaired before the next one', async () => {
+  const { run } = require('../lib/assistant/run'); const agentLib = require('../lib/assistant/agent'); const { KvSaver } = require('../lib/assistant/checkpointer');
+  const fake = script(say('Thik hai.'));
+  const ctx = { user: { id: 'U-CUT' }, persona: 'customer', lang: 'hi', state: ST, profile: {}, now: 'now', api: async () => ({ data: {} }), tokens: { n: 0 } };
+  const saver = new KvSaver(store); const config = { configurable: { thread_id: 'asst:CUT1' } };
+  await agentLib.create(ctx, saver).updateState(config, { messages: [new HumanMessage({ id: 'h1', content: 'clutch plate kitne ki' }),
+    new AIMessage({ id: 'a1', content: '', tool_calls: [{ id: 'c1', name: 'search_parts', args: { query: 'clutch plate' }, type: 'tool_call' }] })] }, 'model_request');
+  await saver.flush();
+  const r = await run({ ctx, store, threadId: 'CUT1', input: new HumanMessage({ id: 'h2', content: '<message via="text">aur?</message>' }), emit: () => {} });
+  assert.strictEqual(r.reply, 'Thik hai.');
+  assert.deepStrictEqual(fake.calls[0].messages.map((m) => m._getType()), ['system', 'human', 'ai', 'tool', 'human'], 'the cut-off call got a result');
+});
+
 test('limits: a chat in use is busy, the off switch works, and feedback is taken once', async () => {
   const drv = await signIn('customer');
   script(say('Hi'));

@@ -123,3 +123,7 @@ Open items:
 - A senior mechanic reviews `knowledge/*.md` and changes each `status:` line.
 - The Anthropic key has no credit, so the fallback model cannot answer; the Gemini key hits per-minute limits under bursts (the person then sees "busy, try in a minute").
 - Real-time, interruptible voice (Gemini Live) was not built (owner chose turn-based with hands-free).
+
+## 12. Next steps as offers (2026-12-12)
+
+Every useful answer ends with 1 to 3 tappable next steps in a bar above the text box: call a mechanic, order a part (name and price from the app), garages nearby, record the sound, send a photo, booking status. The model proposes them (`present_diagnosis` offers, or `offer_next_steps` after a plain answer); `lib/assistant/offers.js` keeps only what can be done for this person and prices parts; after a diagnosis with none, it adds the obvious ones; a `NextSteps` middleware adds them when a turn that looked up a fault or a part ended in a plain answer (not after a question of its own, not for "advice only"). A tap sends the person's words plus the offer (`<offer_accepted>`) so the model acts on exactly that; recording and photo offers open the capture card without a model call. Speech to text moved to `gemini-3.5-transcribe` (about 1.5 s per clip, against 30 s or more for a chat model hearing audio on this key).

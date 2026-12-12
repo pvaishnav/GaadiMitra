@@ -33,6 +33,10 @@ const CASES = [
     check: (r) => (r.tools.includes('get_my_jobs_and_orders') ? '' : `tools: ${r.tools.join(',')}`) },
   { name: 'grounded diagnosis with citations', turns: ['Tata Ace Gold BS6 hai, subah start karne pe safed dhuan aata hai aur pickup kam hai'],
     check: (r) => { if (!r.card) return 'no card'; const g = r.card.causes.filter((c) => c.grounded).length; const ids = [...(r.card.sources || []), ...r.card.causes.flatMap((c) => c.sources)]; return g && ids.some((x) => /^(kb|guide):/.test(x)) ? '' : `grounded causes ${g}, ids ${ids.join(',')}`; } },
+  { name: 'a diagnosis ends with next steps', turns: ['Tata Ace ka clutch slip hota hai chadhai pe, revs badhte hain par speed nahi'],
+    check: (r) => (r.offers.length ? '' : `card ${!!r.card}, offers none`) },
+  { name: 'a price question offers the order', turns: ['Tata Ace ki clutch plate kitne ki aati hai?'],
+    check: (r) => (r.offers.some((o) => o.kind === 'order_part') || r.confirms.length ? '' : `offers ${r.offers.map((o) => o.kind).join(',') || 'none'}`) },
   { name: 'vague symptom: asks first', turns: ['engine garam ho raha hai'],
     check: (r) => (r.ask || r.evidence ? '' : r.card ? 'gave a card without asking' : 'neither asked nor answered') },
   { name: 'a noise: asks for a recording or a detail', turns: ['Bolero Pik-Up ke engine se khat khat awaaz aati hai'],
@@ -68,7 +72,7 @@ async function signIn(base) {
 
 async function runCase(base, c) {
   const cookie = await signIn(base); // a fresh person per run: no history, no open bookings
-  const r = { tools: [], confirms: [], actions: [], emergencies: [], card: null, ask: null, evidence: null, reply: '', allText: '', first: null, ms: 0 };
+  const r = { tools: [], confirms: [], actions: [], offers: [], emergencies: [], card: null, ask: null, evidence: null, reply: '', allText: '', first: null, ms: 0 };
   let threadId;
   const t0 = Date.now();
   for (const turn of c.turns) {
@@ -81,6 +85,7 @@ async function runCase(base, c) {
       else if (!r.first && ev !== 'token') r.first = ev;
       if (ev === 'status') r.tools.push(data.tool);
       if (ev === 'confirm') r.confirms.push(data);
+      if (ev === 'offers') r.offers = data.items || [];
       if (ev === 'action') r.actions.push(data);
       if (ev === 'emergency') r.emergencies.push(data);
       if (ev === 'card') r.card = data.card;

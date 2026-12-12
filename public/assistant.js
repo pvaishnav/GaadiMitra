@@ -34,7 +34,7 @@
       free: 'मुफ़्त', total: 'कुल', quote: 'दुकानें दाम बताएँगी', where: 'कहाँ', gps: 'आपकी अभी की जगह', near: (n) => `${n} मैकेनिक ऑनलाइन`, noneNear: 'अभी पास में कोई ऑनलाइन नहीं: अनुरोध फिर भी जाएगा',
       sos: 'इमरजेंसी: दूर तक के मैकेनिक को भी', phoneNote: 'मैकेनिक स्वीकार करे तभी उसे आपका नंबर दिखेगा।', sayYes: 'पक्का करने के लिए "हाँ" या "नहीं" बोलिए।',
       doneOrder: 'ऑर्डर हो गया', doneJob: 'मैकेनिक को अनुरोध गया', open: 'खोलें', declined: 'नहीं किया गया', cantOrder: 'यह ऑर्डर नहीं हो सकता',
-      helpful: 'क्या यह जवाब काम का था?', yes: 'हाँ', no: 'नहीं', thanks: 'धन्यवाद!',
+      offersH: 'क्या करूँ?', helpful: 'क्या यह जवाब काम का था?', yes: 'हाँ', no: 'नहीं', thanks: 'धन्यवाद!',
       errFailed: 'जवाब नहीं आ पाया। फिर कोशिश करें।', errSlow: 'बहुत समय लग गया। फिर कोशिश करें।', errBusy: 'आज की सीमा पूरी हो गई। थोड़ी देर बाद कोशिश करें या मैकेनिक बुलाएँ।',
       errOff: 'AI सहायक अभी बंद है।', errModelBusy: 'AI अभी बहुत व्यस्त है। एक मिनट बाद फिर कोशिश करें।', errNet: 'इंटरनेट नहीं मिला। फिर कोशिश करें।', retry: 'फिर कोशिश करें', chatBusy: 'पिछला जवाब अभी आ रहा है।',
       offTitle: 'AI सहायक अभी चालू नहीं है', offBody: 'आप आवाज़ से आम जाँच कर सकते हैं या सीधे मैकेनिक बुला सकते हैं।', rulesCheck: 'आवाज़ से जाँच', callMech: 'मैकेनिक बुलाएँ',
@@ -63,7 +63,7 @@
       free: 'free', total: 'Total', quote: 'Stores will quote a price', where: 'Where', gps: 'your current location', near: (n) => `${n} mechanics online`, noneNear: 'Nobody online nearby right now: the request still goes out',
       sos: 'Emergency: reaches mechanics farther away', phoneNote: 'Your number is shown only to the mechanic who accepts.', sayYes: 'Say "yes" or "no" to confirm.',
       doneOrder: 'Order placed', doneJob: 'Request sent to mechanics', open: 'Open', declined: 'Not done', cantOrder: 'This cannot be ordered',
-      helpful: 'Was this answer helpful?', yes: 'Yes', no: 'No', thanks: 'Thank you!',
+      offersH: 'Shall I?', helpful: 'Was this answer helpful?', yes: 'Yes', no: 'No', thanks: 'Thank you!',
       errFailed: 'The answer did not come through. Try again.', errSlow: 'That took too long. Try again.', errBusy: 'Today\'s limit is used up. Try later or call a mechanic.',
       errOff: 'The AI assistant is off right now.', errModelBusy: 'The AI is very busy right now. Try again in a minute.', errNet: 'No internet. Try again.', retry: 'Try again', chatBusy: 'The last answer is still coming.',
       offTitle: 'The AI assistant is not switched on', offBody: 'You can do the standard voice check or call a mechanic straight away.', rulesCheck: 'Voice check', callMech: 'Call a mechanic',
@@ -74,8 +74,10 @@
     },
   };
   const s = (k, ...a) => { const L = STR[A().S.lang === 'en' ? 'en' : 'hi']; const v = L[k] !== undefined ? L[k] : STR.en[k]; return typeof v === 'function' ? v(...a) : v; };
-  const YES = /^(haan|han|haa|ha|ji|ji haan|jee|yes|yeah|ok|okay|theek hai|thik hai|kar do|karo|confirm|हाँ|हां|जी|जी हाँ|ठीक है|कर दो|करो)\b/i;
-  const NO = /^(nahi|nahin|na|no|nope|mat|cancel|rehne do|रहने दो|नहीं|ना|मत)\b/i;
+  // a plain yes or no, said on its own: "haan", "haan ji, kar do", "nahi". Anything more ("haan par 2 piece") is a message.
+  const YES = /^(haan|han|haa|ha|ji|ji haan|jee|yes|yeah|ok|okay|theek hai|thik hai|kar do|karo|confirm|हाँ|हां|जी|जी हाँ|ठीक है|कर दो|करो)(\s+(ji|bhai|please|haan|kar do|karo|ok|zaroor|हाँ|जी|भाई|कर दो|ज़रूर)){0,2}$/i;
+  const NO = /^(nahi|nahin|na|no|nope|mat|cancel|rehne do|रहने दो|नहीं|ना|मत)(\s+(ji|bhai|abhi|rehne do|जी|भाई|अभी|रहने दो)){0,2}$/i;
+  const plain = (t) => String(t || '').toLowerCase().replace(/[.,!?।]+/g, ' ').replace(/\s+/g, ' ').trim();
   const FILE_MAX = 25 * 1024 * 1024; const PHOTOS = 4; const FRAMES = 5;
   const KEY = (jobId) => 'gm-asst:' + (jobId || 'main');
 
@@ -100,7 +102,7 @@
       return;
     }
     st = { jobId: jobId || '', mech, me, threadId: sessionStorage.getItem(KEY(jobId)) || '', vehicle: '', files: [], sources: new Map(), talk: [], pending: new Map(),
-      busy: false, epoch: 0, handsFree: localStorage.getItem('gm-asst-hf') === '1', card: null, evidence: [], rated: false, emergency: null, lastArgs: null, showAll: false };
+      busy: false, epoch: 0, offers: [], handsFree: localStorage.getItem('gm-asst-hf') === '1', card: null, evidence: [], rated: false, emergency: null, lastArgs: null, showAll: false };
     const mine = mech ? [] : (me.vehicles || []).filter((v) => v.model);
     if (mine.length === 1) st.vehicle = mine[0].model;
     setStage(`<section class="as-page${mech ? ' as-mech' : ''}">
@@ -127,12 +129,15 @@
         <button type="button" class="link-btn as-more" id="asMore" hidden>${esc(s('showAll'))}</button>
       </div>
       <ul class="as-files" id="asFiles" aria-live="polite"></ul>
+      <div class="as-bottom">
+      <div class="as-offers" id="asOffers" role="group" aria-label="${esc(s('offersH'))}" hidden></div>
       <form class="as-dock" id="asDock" novalidate>
         <label class="as-round as-attach" title="${esc(s('attach'))}"><span class="sr-only">${esc(s('attach'))}</span>${ic('camera', 22)}<input id="asFileIn" type="file" accept="audio/*,video/*,image/*" multiple class="visually-hidden-input"></label>
         <input id="asText" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="${esc(s('typing'))}" aria-label="${esc(s('typing'))}">
         <button class="as-round as-send" id="asSend" type="submit" aria-label="${esc(s('send'))}">${ic('chev', 22)}</button>
         <button class="as-mic" id="asMic" type="button" aria-label="${esc(s('speak'))}">${ic('mic', 30)}</button>
       </form>
+      </div>
       <label class="as-hf"><input type="checkbox" class="switch" id="asHf"${st.handsFree ? ' checked' : ''}><span>${esc(s('handsFree'))}</span></label>
       <div class="as-sheet-src" id="asSrc" role="dialog" aria-modal="true" aria-labelledby="asSrcT" hidden><div class="as-src-card"><div class="as-src-head"><h3 id="asSrcT"></h3><button type="button" class="icon-btn" id="asSrcX" aria-label="${esc(s('close'))}">${A().ic('close', 22)}</button></div><div class="as-src-b" id="asSrcB"></div></div></div>
     </section>`);
@@ -252,8 +257,10 @@
   /** A spoken answer: yes / no settles an open approval; anything else is a new message. */
   function heardAnswer(text) {
     const open = [...st.pending.keys()];
-    if (open.length === 1 && YES.test(text.trim())) return decide(open[0], 'approve', text);
-    if (open.length === 1 && NO.test(text.trim())) return decide(open[0], 'reject', text);
+    const t = plain(text);
+    if (open.length === 1 && YES.test(t)) return decide(open[0], 'approve', text);
+    if (open.length === 1 && NO.test(t)) return decide(open[0], 'reject', text);
+    if (!open.length && st.offers.length === 1 && YES.test(t)) return takeOffer(st.offers[0], text);
     return submit(text, { via: 'voice' });
   }
   function speakNow(text) {
@@ -285,7 +292,7 @@
     const label = text || (media.kinds || []).map((k) => s(k === 'audio' ? 'clip' : k)).join(' + ');
     addTalk('me', label);
     if (media.kinds && media.kinds.length) addEvidence({ kinds: media.kinds, seconds: 0, label: o.evidence ? o.evidence.what : '' });
-    const body = { threadId: st.threadId || undefined, text: text || undefined, clip: media.clip, clipKind: media.clipKind, images: media.images, mediaKind: media.mediaKind, evidence: o.evidence || undefined, vehicle: st.vehicle || undefined };
+    const body = { threadId: st.threadId || undefined, text: text || undefined, offer: o.offer || undefined, clip: media.clip, clipKind: media.clipKind, images: media.images, mediaKind: media.mediaKind, evidence: o.evidence || undefined, vehicle: st.vehicle || undefined };
     st.lastArgs = { text, opts: o, media };
     await stream('/api/assistant/turn', body);
   }
@@ -303,6 +310,7 @@
     const ep = st.epoch; st.busy = true; busyUi(true);
     Voice.stopSpeak();
     $('#asQuick').innerHTML = '';
+    const offersBefore = st.offers; showOffers([]);
     const loc = await locNow();
     const payload = { ...body, lang: S.lang === 'en' ? 'en' : 'hi', state: S.state || undefined, loc: loc || undefined, jobId: st.jobId || undefined };
     const live = addTalk('ai', ''); live.streaming = true; paintTalk();
@@ -342,6 +350,7 @@
     if (!live.text) st.talk.splice(st.talk.indexOf(live), 1);
     if (meta && meta.decided && !errored) { const p = st.pending.get(meta.decided); if (p) { p.el.remove(); st.pending.delete(meta.decided); } }
     if (errored) {
+      if (!st.offers.length) showOffers(offersBefore); // the same next steps can be tapped again
       showError(errored, !gotAny && meta === undefined);
       if (meta && meta.decided) { const p = st.pending.get(meta.decided); if (p) { p.el.classList.remove('as-deciding'); $$('button', p.el).forEach((b) => { b.disabled = false; }); } }
     }
@@ -367,6 +376,7 @@
         showEmergency(d, quiet);
         if (!quiet && d.plan && d.plan.say) { const { Voice, S } = A(); Voice.stopSpeak(); st.saying = Promise.resolve(Voice.speak(d.plan.say[S.lang === 'en' ? 'en' : 'hi'] || d.plan.say.en, S.lang)).catch(() => {}); }
         return null;
+      case 'offers': showOffers(d.items || []); return { say: /[?？]\s*$/.test(live.text.trim()) || !(d.items || []).length ? '' : d.items[0].label };
       case 'confirm': confirmCard(d); return { say: s('sayYes') };
       case 'action': actionResult(d); return null;
       default: return null;
@@ -375,7 +385,7 @@
 
   function busyUi(on) {
     ['#asText', '#asSend', '#asMic'].forEach((q) => { const el = $(q); if (el) el.disabled = on; });
-    $$('#asQuick button, .as-starters button, .as-ev-req button').forEach((b) => { b.disabled = on; });
+    $$('#asQuick button, #asOffers button, .as-starters button, .as-ev-req button').forEach((b) => { b.disabled = on; });
     const sh = $('#asSheet'); if (sh) sh.setAttribute('aria-busy', on ? 'true' : 'false');
   }
   function progress(text) { const el = $('#asProgress'); if (el) el.textContent = text || ''; stripVisible(); }
@@ -467,11 +477,10 @@
     const mech = c.persona === 'mechanic';
     const li = (xs) => (xs || []).map((x) => `<li>${esc(x)}</li>`).join('');
     body('#asCauses').innerHTML = `<ol class="as-causes">${c.causes.map((x, i) => {
-      const w = { high: 86, medium: 55, low: 26 }[x.likelihood] || 50;
       const parts = (x.parts || []).map((p) => `<li><span>${esc(p.name)}${p.spec ? ` <small>${esc(p.spec)}</small>` : ''}${p.qty > 1 ? ` ×${p.qty}` : ''}</span>${p.price_inr != null ? `<b>${esc(money(p.price_inr))}</b>` : ''}</li>`).join('');
       return `<li class="as-cause${i === 0 ? ' top' : ''}">
-        <div class="as-cause-h"><span class="as-n">${i + 1}</span><b>${esc(x.name)}</b>${x.cost_inr ? `<span class="as-cost">${esc(s('cost'))} ${esc(money(x.cost_inr.min))}–${esc(money(x.cost_inr.max))}</span>` : ''}</div>
-        <div class="as-like" role="img" aria-label="${esc(s('lk_' + x.likelihood))}"><i style="width:${w}%"></i><small>${esc(s('lk_' + x.likelihood))}</small></div>
+        <div class="as-cause-h"><span class="as-n">${i + 1}</span><b>${esc(x.name)}</b>${x.cost_inr ? `<span class="as-cost">${esc(s('cost'))} ${esc(money(x.cost_inr.min))}${x.cost_inr.max > x.cost_inr.min ? '–' + esc(money(x.cost_inr.max)) : ''}</span>` : ''}</div>
+        <div class="as-like lk-${['high', 'medium', 'low'].includes(x.likelihood) ? x.likelihood : 'medium'}" role="img" aria-label="${esc(s('lk_' + x.likelihood))}"><i></i><small>${esc(s('lk_' + x.likelihood))}</small></div>
         ${x.why ? `<p class="as-why">${esc(x.why)}</p>` : ''}
         ${(x.checks || []).length ? `<p class="as-k">${esc(s('checks'))}</p><ol class="as-list">${li(x.checks)}</ol>` : ''}
         ${mech && (x.fix_steps || []).length ? `<details class="as-fold"><summary>${esc(s('fix'))}${x.time_hours && x.time_hours.length ? ` · ${esc(x.time_hours.join('–'))} ${esc(s('hours'))}` : ''}</summary><ol class="as-list">${li(x.fix_steps)}</ol></details>` : ''}
@@ -546,6 +555,28 @@
     paintSections();
   }
 
+  const OFFER_IC = { call_mechanic: 'wrench', order_part: 'box', find_garage: 'pin', record_sound: 'mic', take_photo: 'camera', check_status: 'route' };
+  /** The next steps the assistant offers, in the bar above the text box (always in view): one tap does it (an order or a mechanic still asks to approve). */
+  function showOffers(items) {
+    const { esc, ic } = A();
+    st.offers = items || [];
+    const box = $('#asOffers'); if (!box) return;
+    box.hidden = !st.offers.length;
+    box.innerHTML = st.offers.map((o, i) => `<button type="button" class="as-offer${i === 0 ? ' main' : ''}" data-offer="${i}">${ic(OFFER_IC[o.kind] || 'chev', 18)}<span>${esc(o.label)}</span></button>`).join('');
+    $$('[data-offer]', box).forEach((btn) => { btn.onclick = () => takeOffer(st.offers[Number(btn.dataset.offer)]); });
+  }
+  /** Does an offered step: a recording or a photo opens the capture card here; the rest go to the assistant. */
+  function takeOffer(o, words) {
+    if (!o || !st || st.busy) return;
+    if (o.kind === 'record_sound' || o.kind === 'take_photo') {
+      showOffers([]);
+      evidenceRequest({ kind: o.kind === 'record_sound' ? 'audio' : 'photo', what: o.label.replace(/[?？]\s*$/, ''), seconds: o.kind === 'record_sound' ? 10 : undefined });
+      const req = $('.as-ev-req'); if (req) req.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    return submit(words || o.say, { offer: { kind: o.kind, code: o.code, qty: o.qty } });
+  }
+
   function confirmCard(d) {
     const { esc, ic, money } = A();
     const p = d.preview || {};
@@ -618,7 +649,7 @@
     st.rated = !!r.data.rated;
     for (const it of r.data.items || []) {
       if (it.type === 'me') {
-        $('#asQuick').innerHTML = ''; // a later message answered the earlier question
+        $('#asQuick').innerHTML = ''; showOffers([]); // a later message answered the earlier question and its offers
         addTalk('me', it.text || it.attachments || '');
         if (it.attachments) addEvidence({ kinds: [/video/.test(it.attachments) ? 'video' : /recording/.test(it.attachments) ? 'audio' : 'photo'], label: '' });
       } else if (it.type === 'ai') addTalk('ai', it.text);
