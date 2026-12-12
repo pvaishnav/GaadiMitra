@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaadi Mitra · Bengaluru demo users</title>
+<link rel="stylesheet" href="/demo-users.css">
+</head>
+<body>
+<header>
+  <h1>Bengaluru demo users · गाड़ी मित्र</h1>
+  <p>Sample accounts across all roles, registered across Bengaluru. Created 11 Dec 2026.</p>
+</header>
+<main>
+  <div class="note">
+    <b>How to sign in as any of these:</b> open the <a href="/">app</a>, enter the phone number, tap
+    <b>Send code</b> — in demo mode the 6-digit code is shown on screen (no SMS needed).
+    Mechanics &amp; riders: after signing in, tap <b>Go Online</b> so their live location is fresh
+    (location older than 30 minutes is ignored for job matching).
+  </div>
+
+  <h2>Customers</h2>
+  <table>
+    <tr><th>Name</th><th>Phone</th><th>Area</th><th>Coordinates</th><th>Radius</th><th>User ID</th><th>Notes</th></tr>
+    <tr><td>Arjun Rao</td><td class="phone">9886100001<button class="copy">copy</button></td><td>Indiranagar</td><td class="muted">12.9784, 77.6408</td><td>10 km</td><td>U-1023</td><td class="muted">Default radius</td></tr>
+    <tr><td>Priya Shetty</td><td class="phone">9886100002<button class="copy">copy</button></td><td>Koramangala</td><td class="muted">12.9352, 77.6245</td><td>10 km</td><td>U-1024</td><td></td></tr>
+    <tr><td>Kavita Nair</td><td class="phone">9886100003<button class="copy">copy</button></td><td>Whitefield</td><td class="muted">12.9698, 77.7500</td><td>10 km</td><td>U-1025</td><td></td></tr>
+    <tr><td>Rahul Verma</td><td class="phone">9886100004<button class="copy">copy</button></td><td>HSR Layout</td><td class="muted">12.9116, 77.6389</td><td><span class="pill">25 km</span></td><td>U-1026</td><td class="muted">Per-user radius demo</td></tr>
+  </table>
+
+  <h2>Mechanics</h2>
+  <table>
+    <tr><th>Name</th><th>Phone</th><th>Area</th><th>Coordinates</th><th>Skills</th><th>User ID</th></tr>
+    <tr><td>Suresh Kumar</td><td class="phone">9886200001<button class="copy">copy</button></td><td>Indiranagar</td><td class="muted">12.9784, 77.6408</td><td><span class="pill">petrol</span> <span class="pill">electrical</span></td><td>U-1027</td></tr>
+    <tr><td>Manjunath Gowda</td><td class="phone">9886200002<button class="copy">copy</button></td><td>Jayanagar</td><td class="muted">12.9250, 77.5938</td><td><span class="pill">diesel</span> <span class="pill">bike</span></td><td>U-1028</td></tr>
+    <tr><td>Imran Khan</td><td class="phone">9886200003<button class="copy">copy</button></td><td>Electronic City</td><td class="muted">12.8452, 77.6602</td><td><span class="pill">battery</span> <span class="pill">tyres</span></td><td>U-1029</td></tr>
+  </table>
+
+  <h2>Shops</h2>
+  <table>
+    <tr><th>Name</th><th>Phone</th><th>Area</th><th>Coordinates</th><th>Store</th><th>Radius</th><th>User ID</th></tr>
+    <tr><td>Kumar Auto Parts</td><td class="phone">9886300001<button class="copy">copy</button></td><td>Koramangala</td><td class="muted">12.9352, 77.6245</td><td>ST-1031</td><td>15 km</td><td>U-1030</td></tr>
+    <tr><td>Sharma Motor Spares</td><td class="phone">9886300002<button class="copy">copy</button></td><td>Yelahanka</td><td class="muted">13.1007, 77.5963</td><td>ST-1033</td><td>15 km</td><td>U-1032</td></tr>
+  </table>
+
+  <h2>Riders</h2>
+  <table>
+    <tr><th>Name</th><th>Phone</th><th>Area</th><th>Coordinates</th><th>User ID</th></tr>
+    <tr><td>Vinod Singh</td><td class="phone">9886400001<button class="copy">copy</button></td><td>Whitefield</td><td class="muted">12.9698, 77.7500</td><td>U-1034</td></tr>
+    <tr><td>Deepak Prasad</td><td class="phone">9886400002<button class="copy">copy</button></td><td>MG Road</td><td class="muted">12.9756, 77.6068</td><td>U-1035</td></tr>
+  </table>
+
+  <h2>Admin &amp; Accountant</h2>
+  <table>
+    <tr><th>Name</th><th>Phone</th><th>Role</th><th>User ID</th><th>Notes</th></tr>
+    <tr><td>GaadiMitra Admin</td><td class="phone">9000000001<button class="copy">copy</button></td><td><span class="pill">admin</span></td><td>U-1010</td><td class="muted">Forced via ADMIN_PHONES env</td></tr>
+    <tr><td>Ramesh Iyer</td><td class="phone">9000000002<button class="copy">copy</button></td><td><span class="pill">accountant</span></td><td>U-1036</td><td class="muted">Forced via ACCOUNTANT_PHONES env</td></tr>
+  </table>
+
+  <p class="muted" style="margin-top:18px">
+    Suggested test: sign in as <b>Arjun Rao</b> (Indiranagar) and create a breakdown request — Suresh Kumar
+    (0 km) and Manjunath Gowda (7.8 km) appear in the feed; Imran Khan (17 km away) correctly does not.
+  </p>
+</main>
+<footer>Gaadi Mitra · demo data page · numbers are sample accounts, not real subscribers</footer>
+<script src="/demo-users.js"></script>
+</body>
+</html>

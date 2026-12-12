@@ -1,0 +1,21 @@
+:root { --green:#0d6b43; --dark:#0a3d2b; --gold:#ffc21a; --bg:#f4f6f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:#1c2420; }
+  header { background:linear-gradient(135deg,var(--dark),var(--green)); color:#fff; padding:22px 20px; }
+  header h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:0; opacity:.85; font-size:14px; }
+  main { max-width:1000px; margin:0 auto; padding:18px 14px 40px; }
+  .note { background:#fff8e1; border:1px solid #f0d565; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:18px; }
+  .note b { color:var(--dark); }
+  h2 { font-size:16px; color:var(--dark); margin:22px 0 8px; text-transform:uppercase; letter-spacing:.04em; }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08); font-size:14px; }
+  th { background:var(--green); color:#fff; text-align:left; padding:9px 10px; font-weight:600; }
+  td { padding:9px 10px; border-top:1px solid #eef1ef; vertical-align:top; }
+  tr:nth-child(even) td { background:#fafcfb; }
+  .phone { font-family:ui-monospace,Menlo,monospace; white-space:nowrap; }
+  .copy { border:1px solid var(--green); background:#fff; color:var(--green); border-radius:6px; padding:2px 8px; font-size:12px; cursor:pointer; margin-left:6px; }
+  .copy.done { background:var(--green); color:#fff; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; background:#e5efe9; color:var(--dark); white-space:nowrap; }
+  .muted { color:#68756e; font-size:13px; }
+  footer { text-align:center; color:#68756e; font-size:12px; padding:10px; }
+  a { color:var(--green); }

@@ -4,6 +4,7 @@
  *   #/help   #/job/<id>                call a mechanic, live tracking, bill, pay, rate (customer and mechanic)
  *   #/work                             mechanic: go online, nearby requests, active jobs, earnings
  *   #/orders                           customer: parts orders, rider tracking, pay, rate
+ *   #/garages                          customer: nearby garages and parts shops on a map
  *   #/shop   #/deliveries              parts shop queue, rider deliveries
  *   #/admin  #/ledger                  owner console, accountant ledger
  * Google Maps is used when a key is configured; otherwise a distance and arrival card with a
@@ -27,12 +28,14 @@
       pMech: 'मैकेनिक', pMechS: 'पास के काम लें, कमाएं', pGarage: 'गैराज मालिक', pGarageS: 'टीम और ग्राहक संभालें',
       pShop: 'पार्ट दुकान / गोदाम', pShopS: 'ऑर्डर की कीमत, पैकिंग', pRider: 'डिलीवरी राइडर', pRiderS: 'डिलीवरी और कैश',
       roles: { customer: 'ग्राहक', mechanic: 'मैकेनिक', shop: 'पार्ट दुकान', rider: 'राइडर', admin: 'एडमिन', accountant: 'अकाउंटेंट' },
-      appNav: 'मुख्य मेन्यू', tabs: { me: 'होम', orders: 'ऑर्डर', help: 'मैकेनिक', rewards: 'इनाम', work: 'काम', shop: 'दुकान', stock: 'स्टॉक', deliveries: 'डिलीवरी', admin: 'एडमिन', ledger: 'खाते', garage: 'सर्विस बुक' },
+      appNav: 'मुख्य मेन्यू', tabs: { me: 'होम', orders: 'ऑर्डर', help: 'मैकेनिक बुलाएँ', rewards: 'इनाम', work: 'काम', shop: 'दुकान', stock: 'स्टॉक', deliveries: 'डिलीवरी', admin: 'एडमिन', ledger: 'खाते', garage: 'सर्विस बुक' },
       logout: 'लॉग आउट', deleteAccount: 'मेरा खाता हटाएं', deleteConfirm: 'आपका नाम, नंबर और गाड़ियाँ हटा दी जाएंगी। बिल और पेमेंट का रिकॉर्ड बिना नाम के रखा जाएगा। हटाएं?', deleted: 'खाता हट गया।', save: 'सेव करें', saved: 'सेव हो गया', back: 'वापस', cancel: 'रद्द करें', close: 'बंद करें',
-      helpTitle: 'मैकेनिक बुलाइए', problem: 'दिक्कत', vehicle: 'गाड़ी', request: 'मैकेनिक भेजिए', findingLoc: 'आपकी लोकेशन ढूंढ रहे हैं…',
+      helpTitle: 'मैकेनिक बुलाइए', problem: 'दिक्कत', vehicle: 'गाड़ी', request: 'मैकेनिक बुलाएं', findingLoc: 'आपकी लोकेशन ढूंढ रहे हैं…',
       locFound: (m) => `लोकेशन मिल गई (लगभग ${m} मीटर)`, nearby: (n) => `${n} मैकेनिक पास में ऑनलाइन`, noneNearby: 'अभी पास में कोई मैकेनिक ऑनलाइन नहीं है। फिर भी अनुरोध भेजिए, जैसे ही कोई ऑनलाइन होगा उसे दिखेगा।',
+      nearGarages: 'पास के गैराज', nearGaragesS: 'गैराज और पार्ट दुकानें, लोकेशन के साथ', garagesTitle: 'पास के गैराज और दुकानें',
+      gGarage: 'गैराज', gShop: 'पार्ट दुकान', garagesFound: (n) => `${n} गैराज/दुकानें मिलीं`, noneGarages: 'इतनी दूरी में कोई गैराज या दुकान नहीं मिली।', onlineNow: 'अभी ऑनलाइन',
       shareConsent: 'मैकेनिक तक पहुँचने के लिए आपकी लाइव लोकेशन इस काम के दौरान ही शेयर होगी।',
-      live: 'लाइव लोकेशन शेयर हो रही है', stop: 'बंद करें', geoDenied: 'लोकेशन की अनुमति नहीं मिली। फ़ोन की सेटिंग में अनुमति दीजिए।', geoFail: 'लोकेशन नहीं मिली। खुले में आकर फिर कोशिश कीजिए।', noGeo: 'इस फ़ोन में लोकेशन नहीं है।',
+      live: 'लाइव लोकेशन शेयर हो रही है', stop: 'बंद करें', geoDenied: 'लोकेशन की अनुमति नहीं मिली। फ़ोन की सेटिंग में अनुमति दीजिए।', geoFail: 'लोकेशन नहीं मिली। खुले में आकर फिर कोशिश कीजिए।', retry: 'फिर कोशिश करें', noGeo: 'इस फ़ोन में लोकेशन नहीं है।',
       jobStatus: { requested: 'मैकेनिक खोज रहे हैं', accepted: 'मैकेनिक ने काम लिया', en_route: 'मैकेनिक रास्ते में है', arrived: 'मैकेनिक पहुँच गया', working: 'काम चल रहा है', billed: 'बिल तैयार है', completed: 'काम पूरा', cancelled: 'रद्द' },
       orderStatus: { awaiting_store: 'दुकान का जवाब बाकी', quoting: 'कीमतें आ रही हैं', no_store: 'दुकान नहीं मिली', price_pending: 'कीमत आनी बाकी', placed: 'ऑर्डर हुआ', packed: 'पैक हो गया', out_for_delivery: 'डिलीवरी पर', delivered: 'पहुँच गया', cancelled: 'रद्द' },
       payStatus: { created: 'शुरू', captured: 'मिल गया', failed: 'फ़ेल', recorded: 'दर्ज (पुष्टि बाकी)', confirmed: 'पुष्टि हुई', disputed: 'विवाद', void: 'नहीं माना गया' },
@@ -53,10 +56,12 @@
       shopTitle: 'दुकान के ऑर्डर', adminTitle: 'एडमिन', ledgerTitle: 'पेमेंट खाता', users: 'लोग', jobs: 'काम', payments: 'पेमेंट', ratings: 'रेटिंग', overview: 'सारांश',
       approve: 'मंज़ूर करें', approved: 'मंज़ूर', block: 'ब्लॉक', unblock: 'अनब्लॉक', hide: 'छिपाएं', hidden: 'छिपा', resolvePaid: 'पैसा मिला था', resolveVoid: 'पैसा नहीं मिला', reconcile: 'मिलान करें', reconciled: 'मिलान हुआ', csv: 'CSV डाउनलोड',
       vehicles: 'मेरी गाड़ियाँ', addVehicle: 'गाड़ी जोड़ें', model: 'मॉडल', reg: 'नंबर', needRole: (r) => `यह हिस्सा ${r} के लिए है।`, loginFirst: 'पहले लॉग इन कीजिए।',
-      garage: 'सर्विस बुक', garageS: 'सेवा इतिहास, खर्च और रिमाइंडर', sosBtn: 'SOS — तुरंत मैकेनिक', sosConfirm: 'SOS भेजें? पास के सभी मैकेनिकों को आपातकालीन अलर्ट जाएगा।', sosSent: 'SOS भेजा गया! पास के मैकेनिकों को अलर्ट मिल गया।',
+      photoAdd: 'फोटो से जोड़ें', photoHint: 'गाड़ी की फोटो भेजिए — AI मॉडल और साल खुद भर देगा। सेव करने से पहले सुधार सकते हैं।', identifying: 'गाड़ी पहचानी जा रही है…', cantIdentify: 'फोटो से पहचान नहीं हो पाई। विवरण खुद भर दीजिए।',
+      year: 'साल', fuel: 'ईंधन', pickVehicle: 'कौन सी गाड़ी?', otherVehicle: 'दूसरी गाड़ी…',
+      garage: 'सर्विस बुक', garageS: 'सेवा इतिहास, खर्च और रिमाइंडर',
       payUpiTitle: 'सीधा UPI से भुगतान करें', payUpiNote: 'यूपीआई ऐप में भुगतान करने के बाद UTR नंबर भरें।', utr: 'UTR / ट्रांज़ैक्शन नंबर', upiPaid: 'भुगतान दर्ज हुआ — पुष्टि बाकी', upiId: 'UPI ID (जैसे name@upi)',
       onDuty: 'काम पर (ऑन-ड्यूटी)', onDutySub: 'लाइव लोकेशन भेजते हैं; पास के काम पहले दिखेंगे', openNear: (n) => `${n} काम पास में`,
-      spendAll: 'कुल खर्च', thisMonth: 'इस महीने', lastService: 'पिछली सर्विस', upNext: 'अगली सर्विस', noService: 'अभी कोई सर्विस रिकॉर्ड नहीं।', repairs: 'मरम्मत', partsCount: 'पार्ट्स',
+      spendAll: 'कुल खर्च', thisMonth: 'इस महीने', lastService: 'पिछली सर्विस', upNext: 'अगली सर्विस', noService: 'अभी कोई सर्विस रिकॉर्ड नहीं।', noVehRec: 'अभी कोई वाहन नहीं — सर्विस रिकॉर्ड नहीं बनते।', repairs: 'मरम्मत', partsCount: 'पार्ट्स',
       hello: (n) => `नमस्ते, ${n}`, liveNow: 'अभी चल रहे', voiceDiag: 'बोलकर जांच', voiceDiagS: 'दिक्कत बोलिए, कारण और खर्च जानिए', callMechS: 'पास का मैकेनिक, लाइव ट्रैकिंग', ordersS: 'वेयरहाउस और पास की दुकानों से',
       recent: 'हाल की गतिविधि', profile: 'प्रोफ़ाइल और सेटिंग', min: 'मिनट', arriving: 'पहुँचने में', timeline: 'काम का ब्योरा', billTitle2: 'बिल',
       step: { requested: 'अनुरोध', accepted: 'तय', en_route: 'रास्ते में', arrived: 'पहुँचा', working: 'काम', billed: 'बिल', completed: 'पूरा', cancelled: 'रद्द', released: 'छोड़ा', paid: 'पेमेंट' },
@@ -113,12 +118,14 @@
       pMech: 'Mechanic', pMechS: 'Take nearby jobs, earn', pGarage: 'Garage owner', pGarageS: 'Your team and customers',
       pShop: 'Parts shop / godown', pShopS: 'Price, pack and dispatch orders', pRider: 'Delivery rider', pRiderS: 'Deliveries and cash',
       roles: { customer: 'Customer', mechanic: 'Mechanic', shop: 'Parts shop', rider: 'Rider', admin: 'Admin', accountant: 'Accountant' },
-      appNav: 'Main menu', tabs: { me: 'Home', orders: 'Orders', help: 'Mechanic', rewards: 'Rewards', work: 'Work', shop: 'Shop', stock: 'Stock', deliveries: 'Deliveries', admin: 'Admin', ledger: 'Ledger', garage: 'Service book' },
+      appNav: 'Main menu', tabs: { me: 'Home', orders: 'Orders', help: 'Call mechanic', rewards: 'Rewards', work: 'Work', shop: 'Shop', stock: 'Stock', deliveries: 'Deliveries', admin: 'Admin', ledger: 'Ledger', garage: 'Service book' },
       logout: 'Sign out', deleteAccount: 'Delete my account', deleteConfirm: 'Your name, number and vehicles will be removed. Bills and payment records are kept without your name. Delete?', deleted: 'Account deleted.', save: 'Save', saved: 'Saved', back: 'Back', cancel: 'Cancel', close: 'Close',
-      helpTitle: 'Call a mechanic', problem: 'Problem', vehicle: 'Vehicle', request: 'Send a mechanic', findingLoc: 'Finding your location…',
+      helpTitle: 'Call a mechanic', problem: 'Problem', vehicle: 'Vehicle', request: 'Call a mechanic', findingLoc: 'Finding your location…',
       locFound: (m) => `Location found (about ${m} m)`, nearby: (n) => `${n} mechanics online nearby`, noneNearby: 'No mechanic is online nearby right now. Send the request anyway: the next one to come online will see it.',
+      nearGarages: 'Nearby garages', nearGaragesS: 'Garages and parts shops with locations', garagesTitle: 'Nearby garages & shops',
+      gGarage: 'Garage', gShop: 'Parts shop', garagesFound: (n) => `${n} garages/shops found`, noneGarages: 'No garage or parts shop found within this distance.', onlineNow: 'Online now',
       shareConsent: 'Your live location is shared with the mechanic only while this job is open.',
-      live: 'Sharing live location', stop: 'Stop', geoDenied: 'Location permission was denied. Allow it in your phone settings.', geoFail: 'Could not get your location. Try again in the open.', noGeo: 'This device has no location.',
+      live: 'Sharing live location', stop: 'Stop', geoDenied: 'Location permission was denied. Allow it in your phone settings.', geoFail: 'Could not get your location. Try again in the open.', retry: 'Try again', noGeo: 'This device has no location.',
       jobStatus: { requested: 'Finding a mechanic', accepted: 'Mechanic assigned', en_route: 'Mechanic on the way', arrived: 'Mechanic has arrived', working: 'Work in progress', billed: 'Bill ready', completed: 'Job done', cancelled: 'Cancelled' },
       orderStatus: { awaiting_store: 'Waiting for store', quoting: 'Collecting quotes', no_store: 'No store', price_pending: 'Waiting for price', placed: 'Ordered', packed: 'Packed', out_for_delivery: 'Out for delivery', delivered: 'Delivered', cancelled: 'Cancelled' },
       payStatus: { created: 'Started', captured: 'Received', failed: 'Failed', recorded: 'Recorded (to confirm)', confirmed: 'Confirmed', disputed: 'Disputed', void: 'Not accepted' },
@@ -139,10 +146,12 @@
       shopTitle: 'Shop orders', adminTitle: 'Admin', ledgerTitle: 'Payments ledger', users: 'People', jobs: 'Jobs', payments: 'Payments', ratings: 'Ratings', overview: 'Overview',
       approve: 'Approve', approved: 'Approved', block: 'Block', unblock: 'Unblock', hide: 'Hide', hidden: 'Hidden', resolvePaid: 'Was paid', resolveVoid: 'Not paid', reconcile: 'Reconcile', reconciled: 'Reconciled', csv: 'Download CSV',
       vehicles: 'My vehicles', addVehicle: 'Add vehicle', model: 'Model', reg: 'Number', needRole: (r) => `This section is for: ${r}.`, loginFirst: 'Please sign in first.',
-      garage: 'Service book', garageS: 'Service history, spend and reminders', sosBtn: 'SOS — mechanic now', sosConfirm: 'Send SOS? All nearby mechanics get an emergency alert.', sosSent: 'SOS sent! Nearby mechanics alerted.',
+      photoAdd: 'Add from photo', photoHint: 'Send a photo of your vehicle — AI fills model and year. You can correct it before saving.', identifying: 'Identifying your vehicle…', cantIdentify: 'Could not identify from the photo. Please fill in the details.',
+      year: 'Year', fuel: 'Fuel', pickVehicle: 'Which vehicle?', otherVehicle: 'Other vehicle…',
+      garage: 'Service book', garageS: 'Service history, spend and reminders',
       payUpiTitle: 'Pay by direct UPI', payUpiNote: 'After paying in your UPI app, enter the UTR number.', utr: 'UTR / transaction number', upiPaid: 'Payment recorded — awaiting confirmation', upiId: 'UPI ID (e.g. name@upi)',
       onDuty: 'On duty', onDutySub: 'Sends live location; nearby jobs come to you first', openNear: (n) => `${n} open jobs nearby`,
-      spendAll: 'Total spend', thisMonth: 'This month', lastService: 'Last service', upNext: 'Up next', noService: 'No service records yet.', repairs: 'Repairs', partsCount: 'Parts',
+      spendAll: 'Total spend', thisMonth: 'This month', lastService: 'Last service', upNext: 'Up next', noService: 'No service records yet.', noVehRec: 'No vehicles yet — nothing to service.', repairs: 'Repairs', partsCount: 'Parts',
       hello: (n) => `Hello, ${n}`, liveNow: 'live now', voiceDiag: 'Voice check-up', voiceDiagS: 'Say the problem, get the cause and cost', callMechS: 'Nearby mechanic, live tracking', ordersS: 'From the warehouse and nearby stores',
       recent: 'Recent activity', profile: 'Profile and settings', min: 'min', arriving: 'Arriving in', timeline: 'Job timeline', billTitle2: 'Bill',
       step: { requested: 'Requested', accepted: 'Assigned', en_route: 'On the way', arrived: 'Arrived', working: 'Working', billed: 'Bill', completed: 'Done', cancelled: 'Cancelled', released: 'Released', paid: 'Paid' },
@@ -194,6 +203,11 @@
     },
   };
   const tt = (k, ...a) => { const L = A.S.lang; const v = (TT[L] && TT[L][k] != null) ? TT[L][k] : TT.en[k]; return typeof v === 'function' ? v(...a) : v; };
+  // fuel whitelist shared with the server (lib/platform.js): value + en/hi label
+  const FUELS = [['petrol', 'Petrol', 'पेट्रोल'], ['diesel', 'Diesel', 'डीज़ल'], ['cng', 'CNG', 'सीएनजी'], ['electric', 'Electric', 'इलेक्ट्रिक'], ['hybrid', 'Hybrid', 'हाइब्रिड'], ['lpg', 'LPG', 'एलपीजी']];
+  // One display string for a registered vehicle, e.g. "Honda City 2019 · MP04AB1234".
+  // Sent to mechanics/shops on jobs and orders; keeps model and reg findable by the server's history match.
+  const vehLabel = (v) => [v.model, v.year].filter(Boolean).join(' ') + (v.reg ? ` · ${v.reg}` : '');
   const ERR = {
     hi: { active_order: 'पहले चल रहा ऑर्डर पूरा या रद्द करें।', change_role_first: 'पहले इनकी भूमिका बदलें।', reason_required: 'वजह लिखना ज़रूरी है।', hand_over_cash: 'पहले राइड का नकद दुकानों को सौंपिए।', amount_changed: 'रकम बदल गई है, दोबारा देखिए।', trip_taken: 'यह डिलीवरी किसी और राइडर ने ले ली।', too_far: 'आप इस दुकान से बहुत दूर हैं।', search_open: 'राइडर खोजे जा रहे हैं, थोड़ा रुकिए।', rider_busy: 'यह राइडर अभी दूसरी डिलीवरी पर है।', collect_at_door: 'पैसा पार्ट देते समय दरवाज़े पर लें।', payout_below_min: 'यह रकम न्यूनतम निकासी से कम है।', bad_transition: 'यह अभी नहीं हो सकता। स्क्रीन ताज़ा कीजिए।', tracking_stopped: 'यह ट्रिप खत्म हो चुकी है।', go_online: 'पहले ऑनलाइन हों।', finish_current_trip: 'पहले चल रही ट्रिप पूरी करें।', rider_assigned: 'राइडर आ रहा है, वही पार्ट ले जाएगा।', kyc_required: 'पहले KYC पूरा कीजिए।', bad_upi: 'UPI ID सही नहीं (जैसे name@okaxis)।', payout_pending: 'एक अनुरोध पहले से बाकी है।', reference_required: 'UTR / रेफरेंस डालिए।', refund_failed: 'Razorpay ने रिफ़ंड नहीं किया। थोड़ी देर में दोबारा कोशिश कीजिए।', refund_in_progress: 'रिफ़ंड चल रहा है, एक मिनट रुकिए।', wrong_store: 'यह ऑर्डर दूसरी दुकान से डिलीवर होगा। पहले वह दुकान चुनिए।', dispute_closed: 'शिकायत का समय (3 दिन) निकल गया। सहायता से संपर्क कीजिए।', resolve_dispute_first: 'पहले विवाद सुलझाइए।', bad_delivery_code: 'कोड गलत है। ग्राहक से दोबारा पूछिए।', collect_payment: 'पहले पेमेंट दर्ज कीजिए, फिर डिलीवर कीजिए।', login_required: 'पहले लॉग इन कीजिए।', forbidden: 'यह आपके खाते के लिए नहीं है।', not_approved: 'खाता मंज़ूरी का इंतज़ार कर रहा है।', location_required: 'लोकेशन चाहिए।', already_taken: 'यह काम किसी और ने ले लिया।', online_payments_off: 'ऑनलाइन पेमेंट चालू नहीं है।', rate_limited: 'बहुत जल्दी-जल्दी। थोड़ा रुकिए।', bad_code: 'कोड गलत है।', sms_not_configured: 'SMS चालू नहीं है। एडमिन से बात कीजिए।', nothing_due: 'कुछ बाकी नहीं।', network: 'नेटवर्क में दिक्कत।', bad_phone: 'सही 10 अंकों का नंबर डालिए।', name_required: 'नाम लिखिए।', role_required: 'चुनिए कि आप कौन हैं।', bad_amount: 'रकम सही नहीं।', below_minimum: 'इतने छोटे ऑर्डर नहीं लेते। कम से कम रकम बढ़ाइए।', out_of_stock: 'स्टॉक में नहीं है।', return_closed: 'वापसी का समय निकल गया।', return_exists: 'इस ऑर्डर की वापसी पहले से दर्ज है।', bad_reason: 'वजह चुनिए।', bad_gstin: 'GSTIN सही नहीं।', issued_by_store: 'इनवॉइस दुकान खुद देगी।', not_delivered: 'पहले डिलीवरी होनी चाहिए।', note_required: 'वजह लिखिए।', refund_failed: 'रिफ़ंड नहीं हो पाया। फिर कोशिश कीजिए।', reference_required_for_manual_refund: 'नकद रिफ़ंड का रेफरेंस लिखिए।', credit_off: 'EMI अभी उपलब्ध नहीं।', consent_required: 'पहले सहमति दीजिए।', amount_out_of_range: 'इस रकम पर EMI नहीं मिलेगी।', credit_in_progress: 'इस बिल का आवेदन पहले से चल रहा है।', not_ready: 'दुकान के ऑर्डर लेने के बाद EMI मिलेगी।', bad_offer: 'ऑफ़र सही नहीं।', bad_id: 'पहचान पत्र का विवरण सही नहीं।', address_required: 'पता लिखिए।', already_verified: 'KYC पहले से पूरा है।', own_number: 'अपना नंबर नहीं जोड़ सकते।', bad_plan: 'प्लान सही नहीं।', exceeds_balance: 'रकम बाकी से ज़्यादा है।', offer_gone: 'यह ऑर्डर अब आपके पास नहीं है।', quote_closed: 'कीमत का समय खत्म।', bad_price: 'कीमत सही नहीं।', active_job: 'पहले चल रहा काम पूरा या रद्द कीजिए।', already_rated: 'रेटिंग पहले दे दी।', document_required: 'पहचान पत्र की फ़ोटो लगाइए।', bad_file_type: 'सिर्फ़ JPG, PNG, WebP या PDF।', file_too_large: 'फ़ाइल 2 MB से बड़ी है।', bad_file: 'फ़ाइल पढ़ी नहीं जा सकी।', digilocker_not_configured: 'DigiLocker अभी चालू नहीं।', digilocker_failed: 'DigiLocker से जवाब नहीं मिला। फिर कोशिश कीजिए।', digilocker_denied: 'DigiLocker में अनुमति नहीं दी गई।', digilocker_in_use: 'यह DigiLocker खाता दूसरे खाते से जुड़ा है।', bad_state: 'लिंक पुराना हो गया। फिर कोशिश कीजिए।', not_enough_credits: 'क्रेडिट कम हैं।', bad_reward_form: 'विकल्प सही नहीं।', active_job_exists: 'आपका एक काम पहले से चल रहा है।', already_paid: 'यह पहले ही चुकाया जा चुका है।', bad_location: 'लोकेशन सही नहीं मिली। फिर कोशिश कीजिए।', city_required: 'शहर लिखिए।', problem_required: 'दिक्कत लिखिए या बोलिए।', vehicle_required: 'गाड़ी चुनिए।', not_found: 'यह अब नहीं मिल रहा।', not_serviceable: 'इस जगह अभी सेवा नहीं है।', too_many_stores: 'बहुत सारी दुकानें चुनी हैं। कम कीजिए।', transfers_pending: 'कुछ ट्रांसफर बाकी हैं। थोड़ा रुकिए।', order_separately: 'ये पार्ट अलग-अलग ऑर्डर करने होंगे।', cart_not_coverable: 'ये सारे पार्ट एक दुकान में नहीं हैं।', empty_bill: 'बिल में कुछ जोड़िए।', not_billed: 'अभी बिल नहीं बना।', not_finished: 'काम अभी पूरा नहीं हुआ।', not_your_store: 'यह आपकी दुकान का नहीं है।', bad_quantity: 'मात्रा सही नहीं।', unknown_part: 'यह पार्ट नहीं मिला।', too_many_images: 'फ़ोटो कम कीजिए।', bad_image: 'फ़ोटो पढ़ी नहीं जा सकी।', bad_audio: 'आवाज़ साफ़ नहीं आई। फिर बोलिए।', not_a_customer: 'यह सिर्फ़ ड्राइवर खाते के लिए है।', pin_required: 'एडमिन PIN चाहिए।', admin_disabled: 'एडमिन अभी बंद है।', sms_failed: 'कोड भेज नहीं पाए। थोड़ी देर बाद फिर कोशिश कीजिए।', code_expired: 'कोड की समय सीमा खत्म हो गई या बहुत गलत कोशिशें हुईं। नया कोड मँगवाइए।', blocked: 'यह खाता बंद है। सहायता से बात कीजिए।', server_error: 'सर्वर में दिक्कत है। थोड़ी देर बाद फिर कोशिश कीजिए।', storage_unavailable: 'सर्वर में दिक्कत है। थोड़ी देर बाद फिर कोशिश कीजिए।', bad_json: 'कुछ गड़बड़ हुई। फिर कोशिश कीजिए।', too_large: 'फ़ाइल बहुत बड़ी है।' },
     en: { active_order: 'Finish or cancel the open order first.', change_role_first: 'Change this person\'s role first.', reason_required: 'A reason is required.', hand_over_cash: 'Hand over the cash you collected to the stores first.', amount_changed: 'The amount changed. Check it again.', trip_taken: 'Another rider took this delivery.', too_far: 'You are too far from this store.', search_open: 'Riders are being asked. Please wait.', rider_busy: 'This rider is on another delivery.', collect_at_door: 'Take the money at the door, when you hand over the parts.', payout_below_min: 'This is below the minimum withdrawal.', bad_transition: 'That can\'t be done right now. Refresh the screen.', tracking_stopped: 'This trip has ended.', go_online: 'Go online first.', finish_current_trip: 'Finish your current trip first.', rider_assigned: 'A rider is on the way and will pick it up.', kyc_required: 'Finish KYC first.', bad_upi: 'That UPI ID is not valid (like name@okaxis).', payout_pending: 'You already have a request waiting.', reference_required: 'Enter the UTR / reference.', refund_failed: 'Razorpay did not complete the refund. Try again in a moment.', refund_in_progress: 'A refund is already running. Wait a minute.', wrong_store: 'Another of your stores delivers this order. Switch to it first.', dispute_closed: 'The 3-day window to dispute has passed. Please contact support.', resolve_dispute_first: 'Settle the dispute first.', bad_delivery_code: 'Wrong code. Ask the customer again.', collect_payment: 'Record the payment first, then mark delivered.', login_required: 'Please sign in first.', forbidden: 'This is not for your account.', not_approved: 'Your account is waiting for approval.', location_required: 'Location is needed.', already_taken: 'Another mechanic took this job.', online_payments_off: 'Online payment is not switched on.', rate_limited: 'Too fast. Please wait a moment.', bad_code: 'Wrong code.', sms_not_configured: 'SMS is not set up. Contact the admin.', nothing_due: 'Nothing is due.', network: 'Network problem.', bad_phone: 'Enter a valid 10-digit number.', name_required: 'Enter your name.', role_required: 'Choose who you are.', bad_amount: 'Amount is not valid.', below_minimum: 'This order is below the minimum order value.', out_of_stock: 'Out of stock.', return_closed: 'The return window has closed.', return_exists: 'A return is already open for this order.', bad_reason: 'Please choose a reason.', bad_gstin: 'That GSTIN is not valid.', issued_by_store: 'The store issues its own invoice.', not_delivered: 'The order must be delivered first.', note_required: 'Please write a reason.', refund_failed: 'The refund did not go through. Try again.', reference_required_for_manual_refund: 'Enter a reference for the cash refund.', credit_off: 'EMI is not available right now.', consent_required: 'Please give your consent first.', amount_out_of_range: 'EMI is not available for this amount.', credit_in_progress: 'An application for this bill is already in progress.', not_ready: 'EMI is available once a store has taken the order.', bad_offer: 'That offer is not valid.', bad_id: 'ID details are not valid.', address_required: 'Please enter the address.', already_verified: 'KYC is already verified.', own_number: 'You cannot add your own number.', bad_plan: 'That plan is not valid.', exceeds_balance: 'Amount is more than the balance.', offer_gone: 'This order is no longer with you.', quote_closed: 'The quote window has closed.', bad_price: 'Price is not valid.', active_job: 'Finish or cancel your active job first.', already_rated: 'Already rated.', document_required: 'Please add a photo of your ID.', bad_file_type: 'Only JPG, PNG, WebP or PDF files.', file_too_large: 'The file is larger than 2 MB.', bad_file: 'Could not read that file.', digilocker_not_configured: 'DigiLocker is not switched on yet.', digilocker_failed: 'DigiLocker did not respond. Please try again.', digilocker_denied: 'Permission was not given in DigiLocker.', digilocker_in_use: 'This DigiLocker account is linked to another account.', bad_state: 'That link has expired. Please try again.', not_enough_credits: 'Not enough credits.', bad_reward_form: 'That option is not valid.', active_job_exists: 'You already have a job open.', already_paid: 'This is already paid.', bad_location: 'Could not get a good location. Try again.', city_required: 'Enter the city.', problem_required: 'Describe or say the problem.', vehicle_required: 'Choose the vehicle.', not_found: 'This is no longer available.', not_serviceable: 'We do not serve this place yet.', too_many_stores: 'Too many stores chosen. Pick fewer.', transfers_pending: 'Some transfers are still pending. Wait a moment.', order_separately: 'These parts must be ordered separately.', cart_not_coverable: 'One store does not have all these parts.', empty_bill: 'Add something to the bill.', not_billed: 'The bill is not made yet.', not_finished: 'The work is not finished yet.', not_your_store: "This is not your store's.", bad_quantity: 'Quantity is not valid.', unknown_part: 'That part was not found.', too_many_images: 'Use fewer photos.', bad_image: 'Could not read the photo.', bad_audio: 'The voice was not clear. Please say it again.', not_a_customer: 'This is only for driver accounts.', pin_required: 'The admin PIN is needed.', admin_disabled: 'Admin is switched off.', sms_failed: 'We could not send the code. Try again in a little while.', code_expired: 'The code expired or had too many wrong tries. Ask for a new one.', blocked: 'This account is switched off. Please contact support.', server_error: 'Server problem. Try again in a little while.', storage_unavailable: 'Server problem. Try again in a little while.', bad_json: 'Something went wrong. Please try again.', too_large: 'The file is too large.' },
@@ -391,13 +405,13 @@
   };
   const gmLink = (l) => `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`;
 
-  /** Draws you and the other person; falls back to a distance card with a Maps link. */
-  async function drawMap(box, { me, other, otherLabel, km, eta, trail }) {
+  /** Draws you and the other person; falls back to a distance card with a Maps link. `pins` add extra directory markers. */
+  async function drawMap(box, { me, other, otherLabel, km, eta, trail, meEmoji, otherEmoji, pins }) {
     if (!box) return;
     const line = km != null ? (eta ? tt('away', km, eta) : tt('kmOnly', km)) : '';
     const ok = await Maps.load();
     if (!ok || !window.google) {
-      vectorMap(box, { me, other, trail, otherLabel });
+      vectorMap(box, { me, other, trail, otherLabel, otherEmoji });
       let cap = box.nextElementSibling;
       if (cap && cap.classList.contains('map-cap')) cap.innerHTML = line ? `<span>${esc(line)}</span>${other ? `<a target="_blank" rel="noopener" href="${gmLink(other)}">${esc(tt('openMaps'))}</a>` : ''}` : '';
       return;
@@ -409,20 +423,40 @@
       box._m = new g.Map(box, { center: other || me || { lat: 21.25, lng: 81.63 }, zoom: 14, disableDefaultUI: true, zoomControl: true, gestureHandling: 'greedy', clickableIcons: false });
       box._mk = {};
     }
-    const put = (k, pos, label, color) => {
+    // Glide a marker from its current position to the new one so live GPS updates look like smooth movement.
+    const glide = (mk, to) => {
+      const prev = mk.getPosition();
+      if (!prev) { mk.setPosition(to); return; }
+      const from = { lat: prev.lat(), lng: prev.lng() };
+      if (Math.abs(from.lat - to.lat) < 1e-7 && Math.abs(from.lng - to.lng) < 1e-7) return;
+      const t0 = performance.now(), dur = 2200;
+      cancelAnimationFrame(mk._anim);
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        mk.setPosition({ lat: from.lat + (to.lat - from.lat) * k, lng: from.lng + (to.lng - from.lng) * k });
+        if (k < 1) mk._anim = requestAnimationFrame(step);
+      };
+      mk._anim = requestAnimationFrame(step);
+    };
+    const put = (k, pos, label, color, emoji) => {
       if (!pos) return;
       const ll = { lat: pos.lat, lng: pos.lng };
-      if (!box._mk[k]) box._mk[k] = new g.Marker({ map: box._m, position: ll, label: { text: label, color: '#fff', fontWeight: '700' }, icon: { path: g.SymbolPath.CIRCLE, scale: 12, fillColor: color, fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3 } });
-      else box._mk[k].setPosition(ll);
+      if (!box._mk[k]) {
+        box._mk[k] = emoji
+          ? new g.Marker({ map: box._m, position: ll, label: { text: emoji, fontSize: '16px' }, icon: { path: g.SymbolPath.CIRCLE, scale: 14, fillColor: color, fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2 } })
+          : new g.Marker({ map: box._m, position: ll, label: { text: label, color: '#fff', fontWeight: '700' }, icon: { path: g.SymbolPath.CIRCLE, scale: 12, fillColor: color, fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3 } });
+      } else glide(box._mk[k], ll);
     };
-    put('me', me, A.S.lang === 'hi' ? 'आप' : 'You', '#1b5aa6');
-    put('other', other, otherLabel ? otherLabel.slice(0, 1) : 'M', '#0f5a3e');
+    put('me', me, A.S.lang === 'hi' ? 'आप' : 'You', '#1b5aa6', meEmoji);
+    put('other', other, otherLabel ? otherLabel.slice(0, 1) : 'M', '#0f5a3e', otherEmoji);
+    for (const p of pins || []) put(p.k, p.pos, (p.label || '?').slice(0, 1), p.color, p.emoji);
     if (trail && trail.length > 1) {
       const path = trail.map((t) => ({ lat: t.lat, lng: t.lng }));
       if (!box._line) box._line = new g.Polyline({ map: box._m, path, strokeColor: '#0f5a3e', strokeOpacity: 0.6, strokeWeight: 4 });
       else box._line.setPath(path);
     }
-    if (me && other && !box._fitted) { const b = new g.LatLngBounds(); b.extend(me); b.extend(other); box._m.fitBounds(b, 60); box._fitted = true; }
+    const fitPts = [me, other, ...(pins || []).map((p) => p.pos)].filter(Boolean);
+    if (fitPts.length > 1 && !box._fitted) { const b = new g.LatLngBounds(); for (const p of fitPts) b.extend(p); box._m.fitBounds(b, 60); box._fitted = true; }
     let cap = box.nextElementSibling;
     if (cap && cap.classList.contains('map-cap')) cap.textContent = line;
   }
@@ -695,14 +729,15 @@
   const go = (h) => { if (location.hash === h) handle(h); else location.hash = h; };
   const homeOf = (u) => ({ customer: '#/me', mechanic: '#/work', shop: '#/shop', rider: '#/deliveries', admin: '#/admin', accountant: '#/ledger' }[u.role] || '#/me');
 
-  /** Kick off a voice order from anywhere: home is painted by the legacy UI, so poll until the driver entry exists. */
+  /** Kick off a voice order from anywhere: home is painted by the legacy UI, so poll until the driver entry exists.
+   *  The legacy UI may first show its language/state onboarding, so keep polling (up to ~30 s) and stop if the user navigates away. */
   function startVoiceOrder() {
     if (location.hash) location.hash = '';
     let tries = 0;
     const click = () => {
       const d = $('#roleDriver');
       if (d) d.click();
-      else if (tries++ < 30) setTimeout(click, 100);
+      else if (tries++ < 120 && !location.hash) setTimeout(click, 250);
     };
     click();
   }
@@ -785,7 +820,7 @@
    * A drawn city map used when no Google Maps key is set: streets, a river, the route and live markers
    * that glide as positions update. Positions are real; the streets are decorative.
    */
-  function vectorMap(box, { me, other, trail, otherLabel }) {
+  function vectorMap(box, { me, other, trail, otherLabel, otherEmoji }) {
     const pts = [me, other, ...(trail || [])].filter(Boolean);
     box.classList.add('vector');
     if (!pts.length) { box.innerHTML = `<div class="map-empty">${ic('pin', 28)}</div>`; return; }
@@ -812,7 +847,7 @@
         <rect width="${W}" height="${H}" class="vm-land"/>${blocks.join('')}${river}${minor.join('')}${roads.join('')}
         <path class="vm-route" d=""/><polyline class="vm-trail" points=""/>
         <g class="vm-me"><circle r="18" class="vm-halo"/><circle r="8" class="vm-dot"/></g>
-        <g class="vm-other"><circle r="22" class="vm-pulse"/><circle r="15" class="vm-badge"/><text class="vm-letter" text-anchor="middle" dy="5">${esc(initials(otherLabel) || 'M')}</text></g>
+        <g class="vm-other"><circle r="22" class="vm-pulse"/><circle r="15" class="vm-badge"/><text class="vm-letter" text-anchor="middle" dy="5">${esc(otherEmoji || initials(otherLabel) || 'M')}</text></g>
       </svg>`;
     }
     const xy = (p) => [((p.lng - b.minLng) / b.sLng) * W, ((b.maxLat - p.lat) / b.sLat) * H];
@@ -858,20 +893,27 @@
       <div id="live"></div>
       <div class="actions-grid">
         <button class="action red" data-go="#/help" type="button"><span>${ic('wrench', 26)}</span><b>${esc(tt('callMech'))}</b><small>${esc(tt('callMechS'))}</small></button>
+        <button class="action" data-go="#/garages" type="button"><span>${ic('pin', 26)}</span><b>${esc(tt('nearGarages'))}</b><small>${esc(tt('nearGaragesS'))}</small></button>
         <button class="action" data-go="#voice" type="button"><span>${ic('speaker', 26)}</span><b>${esc(tt('voiceDiag'))}</b><small>${esc(tt('voiceDiagS'))}</small></button>
         <button class="action" data-go="#/orders" type="button"><span>${ic('box', 26)}</span><b>${esc(tt('partsOrders'))}</b><small>${esc(tt('ordersS'))}</small></button>
         <button class="action" data-go="#/garage" type="button"><span>${ic('truck', 26)}</span><b>${esc(tt('garage'))}</b><small>${esc(tt('garageS'))}</small></button>
         <button class="action" data-go="#/plans" type="button"><span>${ic('bolt', 26)}</span><b>${esc(tt('plansTitle'))}</b><small>${esc(tt('planNote').split('.')[0])}</small></button>
         <button class="action" data-go="#/rewards" type="button"><span>${ic('share', 26)}</span><b>${esc(tt('refTitle'))}</b><small>${esc(tt('rewards'))}</small></button>
       </div>
-      ${u.vehicles.length ? `<section><h2>${esc(tt('vehicles'))}</h2><div class="veh-row">${u.vehicles.map((v) => `<span class="veh">${ic('truck', 18)}<b>${esc(v.model)}</b><small>${esc(v.reg || '')}</small></span>`).join('')}</div></section>` : ''}
+      ${u.vehicles.length ? `<section><h2>${esc(tt('vehicles'))}</h2><div class="veh-row">${u.vehicles.map((v) => `<span class="veh">${ic('truck', 18)}<b>${esc(v.model)}</b><small>${esc([v.year, v.fuel, v.reg].filter(Boolean).join(' · '))}</small></span>`).join('')}</div></section>` : ''}
       <section><h2>${esc(tt('recent'))}</h2><div id="hist">${skeleton(3)}</div></section>
       <details class="card more"><summary>${esc(tt('profile'))}</summary>
         <form class="form" id="pf"><label class="field"><span>${esc(tt('yourName'))}</span><input name="name" value="${esc(u.name)}" maxlength="60"></label>
         <label class="field"><span>${esc(tt('gstin'))}</span><input name="gstin" value="${esc(u.gstin || '')}" maxlength="15" autocapitalize="characters"></label>
         <label class="field"><span>${esc(tt('upiId'))}</span><input name="upi" value="${esc(u.upi || '')}" maxlength="60" placeholder="name@upi" autocapitalize="none"></label><button class="btn" type="submit">${esc(tt('save'))}</button></form>
-        <h3>${esc(tt('vehicles'))}</h3><ul class="plain" id="vlist">${u.vehicles.map((v, i) => `<li>${esc(v.model)} ${v.reg ? `· ${esc(v.reg)}` : ''} <button class="link-btn" data-del="${i}" type="button" aria-label="remove">×</button></li>`).join('')}</ul>
-        <form class="row2 form" id="vf"><input name="model" placeholder="${esc(tt('model'))}" maxlength="40" required><input name="reg" placeholder="${esc(tt('reg'))}" maxlength="15"><button class="btn small" type="submit">${esc(tt('addVehicle'))}</button></form>
+        <h3>${esc(tt('vehicles'))}</h3><ul class="plain" id="vlist">${u.vehicles.map((v, i) => `<li>${esc(v.model)}${v.year ? ` · ${esc(v.year)}` : ''} ${v.reg ? `· ${esc(v.reg)}` : ''}${v.fuel ? ` · ${esc(v.fuel)}` : ''} <button class="link-btn" data-del="${i}" type="button" aria-label="remove">×</button></li>`).join('')}</ul>
+        <p class="muted small" id="vHint">${esc(tt('photoHint'))}</p>
+        <div class="btn-row"><button class="btn ghost small" id="vPhoto" type="button">${ic('truck', 16)}${esc(tt('photoAdd'))}</button></div>
+        <input type="file" id="vFile" accept="image/jpeg,image/png,image/webp" capture="environment" multiple hidden>
+        <p class="ok-line" id="vMsg" hidden></p>
+        <form class="form" id="vf"><div class="row2"><input name="model" placeholder="${esc(tt('model'))}" maxlength="40" required><input name="reg" placeholder="${esc(tt('reg'))}" maxlength="15" autocapitalize="characters"></div>
+          <div class="row2"><input name="year" type="number" min="1980" max="2100" placeholder="${esc(tt('year'))}"><select name="fuel"><option value="">${esc(tt('fuel'))}</option>${FUELS.map((f) => `<option value="${f[0]}">${esc(A.S.lang === 'hi' ? f[2] : f[1])}</option>`).join('')}</select></div>
+          <button class="btn small" type="submit">${esc(tt('addVehicle'))}</button></form>
         <div class="btn-row"><button class="btn ghost small" id="logout" type="button">${esc(tt('logout'))}</button><button class="link-btn danger" id="delAcct" type="button">${esc(tt('deleteAccount'))}</button></div>
       </details>`);
     $$('[data-go]', root).forEach((b) => { b.onclick = () => { if (b.dataset.go === '#voice') { startVoiceOrder(); } else location.hash = b.dataset.go; }; });
@@ -903,7 +945,33 @@
     };
     const vf = $('#vf');
     if (vf) {
-      vf.onsubmit = async (e) => { e.preventDefault(); const r = await api('/api/me', { vehicles: [...u.vehicles, { model: e.target.model.value, reg: e.target.reg.value }] }); if (r.ok) { P.user = r.data; renderMe(); } else toast(errText(r)); };
+      const saveVeh = async (veh) => {
+        const r = await api('/api/me', { vehicles: [...u.vehicles, veh] });
+        if (r.ok) { P.user = r.data; renderMe(); toast(tt('saved')); } else toast(errText(r));
+      };
+      vf.onsubmit = async (e) => {
+        e.preventDefault(); const f = e.target;
+        const year = parseInt(f.year.value, 10);
+        await saveVeh({ model: f.model.value, reg: f.reg.value, year: year || null, fuel: f.fuel.value || null });
+      };
+      // Photo-based registration: send 1-3 photos to AI, prefill the editable form with what it finds.
+      const vFile = $('#vFile');
+      $('#vPhoto').onclick = () => vFile.click();
+      vFile.onchange = async () => {
+        const files = [...vFile.files].slice(0, 3); vFile.value = '';
+        if (!files.length) return;
+        const msg = $('#vMsg'); msg.hidden = false; msg.className = 'muted small'; msg.textContent = tt('identifying');
+        const images = await Promise.all(files.map((f) => new Promise((res) => { const rd = new FileReader(); rd.onload = () => res(rd.result); rd.readAsDataURL(f); })));
+        const r = await api('/api/vehicles/identify', { images });
+        const s = r.ok && r.data.identified && r.data.suggestion;
+        if (s) {
+          // Prefill the confirm form; the person always reviews before saving.
+          vf.model.value = s.model || ''; if (s.year) vf.year.value = s.year; if (s.fuel) vf.fuel.value = s.fuel;
+          msg.className = 'ok-line'; msg.textContent = `${s.model}${s.year ? ' ' + s.year : ''}${s.color ? ' · ' + s.color : ''}${r.data.reason === 'unconfigured' ? '' : ` (${Math.round((s.confidence || 0) * 100)}%)`}`;
+        } else {
+          msg.className = 'warn-line'; msg.textContent = tt('cantIdentify');
+        }
+      };
       $$('[data-del]').forEach((b) => { b.onclick = async () => { const r = await api('/api/me', { vehicles: u.vehicles.filter((v, i) => i !== Number(b.dataset.del)) }); if (r.ok) { P.user = r.data; renderMe(); } }; });
     }
     const del = $('#delAcct');
@@ -928,7 +996,13 @@
     const active = mine.ok && mine.data.find((j) => j.you === 'customer' && !['completed', 'cancelled'].includes(j.status));
     if (active) { location.hash = '#/job/' + active.id; return; }
     const h = P.pendingHelp || {};
-    const vehicles = (u.vehicles || []).map((v) => v.model);
+    const myVeh = u.vehicles || [];
+    const vehOpts = myVeh.map(vehLabel);
+    // With registered vehicles, offer a picker (they flow to the mechanic enriched with year/reg);
+    // otherwise fall back to free text over the fleet list.
+    const vehField = myVeh.length
+      ? `<label class="field"><span>${esc(tt('vehicle'))}</span><select name="vehPick" id="vehPick">${vehOpts.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join('')}<option value="">${esc(tt('otherVehicle'))}</option></select><input name="vehicle" maxlength="60" placeholder="${esc(tt('model'))}" hidden></label>`
+      : `<label class="field"><span>${esc(tt('vehicle'))}</span><input name="vehicle" maxlength="60" list="vlist2" value="${esc(h.vehicle || '')}"><datalist id="vlist2">${A.S.cfg.vehicles.map((v) => `<option value="${esc(v.name)}">`).join('')}</datalist></label>`;
     const root = page(`<div class="track"><div class="map-box tall" id="hMap"></div>
       <div class="sheet-card">
         <h1>${esc(tt('helpTitle'))}</h1>
@@ -936,45 +1010,97 @@
         <div id="nearList">${skeleton(2)}</div>
         <form class="form" id="hf">
           <label class="field"><span>${esc(tt('problem'))}</span><textarea name="problem" maxlength="300" rows="2" required>${esc(h.problem || '')}</textarea></label>
-          <label class="field"><span>${esc(tt('vehicle'))}</span><input name="vehicle" maxlength="60" list="vlist2" value="${esc(h.vehicle || vehicles[0] || '')}"><datalist id="vlist2">${[...vehicles, ...A.S.cfg.vehicles.map((v) => v.name)].map((v) => `<option value="${esc(v)}">`).join('')}</datalist></label>
+          ${vehField}
           ${h.estimate ? `<p class="est-line">${esc(tt('estimate'))}: <b>${money(h.estimate.min)} – ${money(h.estimate.max)}</b></p>` : ''}
           <button class="btn big red" type="submit" id="reqBtn" disabled>${ic('wrench', 20)}${esc(tt('request'))}</button>
-          <button class="btn big sos-btn" type="button" id="sosBtn" disabled>${ic('shake', 20)}${esc(tt('sosBtn'))}</button>
           <p class="muted small">${esc(tt('shareConsent'))}</p>
         </form>
       </div></div>`);
-    const l = await getLoc();
-    if (P.page !== '#/help') return;
-    if (l) {
+    // Location gates the submit (the server requires it), so a failure must offer a retry
+    // instead of leaving a permanently disabled button with no way out.
+    async function initLoc() {
+      const l = await getLoc();
+      if (P.page !== '#/help') return;
+      if (!l) {
+        $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('geoFail'))}</span>`;
+        const retry = el(`<button class="btn small" type="button">${ic('pin', 16)}${esc(tt('retry'))}</button>`);
+        retry.onclick = () => initLoc();
+        $('#locLine').appendChild(retry);
+        $('#nearList').innerHTML = '';
+        drawMap($('#hMap'), {});
+        return;
+      }
       $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('locFound', Math.round(l.acc || 0)))}</span>`;
       $('#reqBtn').disabled = false;
-      $('#sosBtn').disabled = false;
       const n = await api(`/api/mechanics/nearby?lat=${l.lat}&lng=${l.lng}`);
       const nearest = n.ok && n.data.mechanics[0];
-      drawMap($('#hMap'), { me: l, other: nearest ? nearest.approx : null, otherLabel: nearest ? nearest.name : '', km: nearest && nearest.km, eta: nearest && nearest.eta });
+      drawMap($('#hMap'), { me: l, other: nearest ? nearest.approx : null, otherLabel: nearest ? nearest.name : '', km: nearest && nearest.km, eta: nearest && nearest.eta, otherEmoji: nearest ? '🔧' : null });
       if (n.ok) {
         $('#nearList').innerHTML = n.data.count
           ? `<p class="ok-line">${esc(tt('nearby', n.data.count))}</p><div class="mech-strip">${n.data.mechanics.slice(0, 4).map((m) => `<div class="mech-chip">${avatar(m)}<div><b>${esc(m.name.split(' ')[0])}</b><small>${esc(m.km)} km · ${esc(m.eta)} ${esc(tt('min'))}</small>${m.rating ? `<small class="r">★ ${m.rating}</small>` : ''}</div></div>`).join('')}</div>`
           : `<p class="warn-line">${esc(tt('noneNearby'))}</p>`;
       }
-    } else { $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('geoFail'))}</span>`; $('#nearList').innerHTML = ''; drawMap($('#hMap'), {}); }
-    const send = async (sos) => {
+    }
+    // Wire the picker: "Other vehicle…" reveals a free-text field; a pending-help vehicle that is not
+    // one of the registered ones lands there pre-filled (e.g. from the voice flow).
+    const pick = $('#vehPick');
+    if (pick) {
+      const other = $('input[name="vehicle"]');
+      const sync = () => { other.hidden = pick.value !== ''; };
+      if (h.vehicle && !vehOpts.some((v) => v.toLowerCase() === h.vehicle.toLowerCase())) {
+        pick.value = ''; other.value = h.vehicle; other.hidden = false;
+      }
+      pick.onchange = sync;
+    }
+    await initLoc();
+    const send = async () => {
       const f = $('#hf'); const loc = P.lastLoc || (await getLoc());
       if (!loc) return;
-      const btn = $(sos ? '#sosBtn' : '#reqBtn'); btn.disabled = true;
-      const r = await api('/api/jobs', { problem: f.problem.value, vehicle: f.vehicle.value, symptomId: h.symptomId, light: h.light, estimate: h.estimate, loc, sos });
+      const btn = $('#reqBtn'); btn.disabled = true;
+      const pk = $('#vehPick');
+      const veh = pk ? (pk.value || f.vehicle.value) : f.vehicle.value;
+      const r = await api('/api/jobs', { problem: f.problem.value, vehicle: veh, symptomId: h.symptomId, light: h.light, estimate: h.estimate, loc });
       if (r.status === 409 && r.data.jobId) { location.hash = '#/job/' + r.data.jobId; return; }
       btn.disabled = false;
       if (!r.ok) return toast(errText(r));
-      if (sos) toast(tt('sosSent'));
       P.pendingHelp = null;
       location.hash = '#/job/' + r.data.id;
     };
-    $('#hf').onsubmit = (e) => { e.preventDefault(); send(false); };
-    $('#sosBtn').onclick = () => {
-      if (!$('#hf').problem.value.trim()) return toast(tt('problem'));
-      if (window.confirm(tt('sosConfirm'))) send(true);
-    };
+    $('#hf').onsubmit = (e) => { e.preventDefault(); send(); };
+  }
+
+  // ------------------------------------------------- nearby garages & shops ----
+  // Directory browse for customers: approved garages (mechanics) and parts shops with a
+  // location near you, on a map and as a list. Mechanic positions stay coarse by design.
+  async function renderGarages() {
+    const u = await guard(null, '#/garages');
+    if (!u) return;
+    const root = page(`<div class="page-head">${backBtn()}<h1>${esc(tt('garagesTitle'))}</h1></div>
+      <div class="map-box tall" id="gMap"></div>
+      <p class="muted small" id="gNote">${esc(tt('findingLoc'))}</p>
+      <div id="gList">${skeleton(2)}</div>`);
+    const l = await getLoc();
+    if (P.page !== '#/garages') return;
+    if (!l) {
+      $('#gNote').textContent = tt('geoFail');
+      $('#gList').innerHTML = '';
+      drawMap($('#gMap'), {});
+      return;
+    }
+    const r = await api(`/api/garages/nearby?lat=${l.lat}&lng=${l.lng}`);
+    if (P.page !== '#/garages') return;
+    if (!r.ok) { $('#gNote').textContent = errText(r); $('#gList').innerHTML = ''; drawMap($('#gMap'), { me: l }); return; }
+    const list = r.data.garages;
+    const pins = list.map((g, i) => ({ k: 'pin' + i, pos: g.loc, label: g.name, color: g.type === 'shop' ? '#6d28d9' : '#a04b00', emoji: g.type === 'shop' ? '🏪' : '🔧' }));
+    drawMap($('#gMap'), { me: l, pins });
+    $('#gNote').textContent = list.length ? tt('garagesFound', list.length) : tt('noneGarages');
+    $('#gList').innerHTML = list.length
+      ? `<div class="stack">${list.map((g, i) => `<div class="row-card" data-g="${i}"><span class="ri">${ic(g.type === 'shop' ? 'box' : 'wrench', 18)}</span><div><b>${esc(g.name)}</b><small>${esc(tt(g.type === 'shop' ? 'gShop' : 'gGarage'))} · ${esc(tt('kmOnly', g.km))}${g.online ? ' · ' + esc(tt('onlineNow')) : ''}${g.rating ? ` · ${A.STAR}${g.rating}` : ''}</small></div><a class="btn-icon" target="_blank" rel="noopener" href="${gmLink(g.loc)}">${ic('pin', 18)}${esc(tt('openMaps'))}</a></div>`).join('')}</div>`
+      : '';
+    // Tapping a row centres the map on that garage or shop.
+    $$('[data-g]', root).forEach((row) => {
+      row.onclick = () => { const box = $('#gMap'); const g = list[Number(row.dataset.g)]; if (box && box._m && g) box._m.panTo(g.loc); };
+    });
   }
 
   // ---------------------------------------------------------------- job page ----
@@ -1008,7 +1134,7 @@
       const meIsMech = j.you === 'mechanic' || j.you === 'candidate';
       const meLoc = meIsMech ? (j.mechanicLoc || P.lastLoc) : j.customerLoc;
       const other = meIsMech ? j.customerLoc : j.mechanicLoc;
-      drawMap($('#jMap'), { me: meLoc, other, otherLabel: meIsMech ? (j.customer && j.customer.name) : (j.mechanic && j.mechanic.name), km: j.km, eta: j.eta, trail: j.trail });
+      drawMap($('#jMap'), { me: meLoc, other, otherLabel: meIsMech ? (j.customer && j.customer.name) : (j.mechanic && j.mechanic.name), km: j.km, eta: j.eta, trail: j.trail, meEmoji: meIsMech ? '🔧' : '🏠', otherEmoji: meIsMech ? '🏠' : '🛵' });
       const peer = meIsMech ? j.customer : j.mechanic;
       $('#jPeople').innerHTML = peer ? `<div class="person-row">${avatar(peer, 'lg')}<div class="pr-main"><b>${esc(peer.name)}</b> ${tierBadge(peer)} ${peer.verified && peer.role !== 'customer' ? `<span class="badge ok">${ic('check', 12)}${esc(tt('verified'))}</span>` : ''}<div>${stars(peer.rating, peer.ratingCount)}</div></div>
           ${peer.phone ? `<a class="round-btn" href="tel:+91${esc(peer.phone)}" aria-label="${esc(tt('call'))}">${ic('phone', 20)}</a>` : ''}${j.directions ? `<a class="round-btn blue" target="_blank" rel="noopener" href="${esc(j.directions)}" aria-label="${esc(tt('navigate'))}">${ic('pin', 20)}</a>` : ''}</div>`
@@ -1234,7 +1360,7 @@
     $('#gVeh').innerHTML = veh.length
       ? veh.map((v) => `<div class="card"><div class="person-row"><span class="ri">${ic('truck', 20)}</span><div class="pr-main"><b>${esc(v.model || '—')}</b><small>${esc(v.reg || '')}${v.reg ? ' · ' : ''}${esc(tt('spendAll'))} ${money(v.spend || 0)} · ${v.services} ${esc(tt('repairs'))}${v.lastAt ? ' · ' + esc(tt('lastService')) + ' ' + esc(ago(v.lastAt)) : ''}</small></div></div>
         ${(v.history || []).length ? `<ul class="plain cart-lines">${v.history.slice(0, 5).map((x) => `<li><span>${esc(x.kind === 'part' ? A.titleCase(x.title) : x.title)}</span><b>${money(x.amount || 0)}</b><small class="muted">${esc(ago(x.at))}</small></li>`).join('')}</ul>` : ''}</div>`).join('')
-      : `<p class="empty">${ic('truck', 26)}<span>${esc(tt('noService'))}</span></p>`;
+      : `<p class="empty">${ic('truck', 26)}<span>${esc(tt('noVehRec'))}</span></p>`;
     const hist = g.data.history || [];
     $('#gHist').innerHTML = hist.length
       ? `<div class="list">${hist.slice(0, 12).map((x) => `<div class="row-card static"><span class="ri">${ic(x.kind === 'part' ? 'box' : 'wrench', 18)}</span><div><b>${esc(x.kind === 'part' ? A.titleCase(x.title) : x.title)}</b><small>${x.vehicle ? esc(x.vehicle) + ' · ' : ''}${money(x.amount || 0)} · ${esc(ago(x.at))}</small></div><span class="chip-status ${x.kind === 'part' ? 's-delivered' : 's-completed'}">${x.kind === 'part' ? esc(tt('delivered')) : esc(tt('done'))}</span></div>`).join('')}</div>`
@@ -1301,7 +1427,7 @@
     if (o.status === 'out_for_delivery') {
       const m = el('<div class="map-wrap"><div class="map-box small"></div><div class="map-cap"></div></div>');
       c.appendChild(m);
-      drawMap($('.map-box', m), { me: o.deliveryLoc, other: o.riderLoc, otherLabel: o.rider ? o.rider.name : o.shop && o.shop.name, km: o.km, eta: o.eta });
+      drawMap($('.map-box', m), { me: o.deliveryLoc, other: o.riderLoc, otherLabel: o.rider ? o.rider.name : o.shop && o.shop.name, km: o.km, eta: o.eta, meEmoji: '🏠', otherEmoji: '🛵' });
       if (o.rider) c.appendChild(el(`<div class="person-row small">${avatar(o.rider)}<div class="pr-main"><b>${esc(o.rider.name)}</b><div>${stars(o.rider.rating, o.rider.ratingCount)}</div></div>${o.rider.phone ? `<a class="round-btn" href="tel:+91${esc(o.rider.phone)}">${ic('phone', 18)}</a>` : ''}</div>`));
     }
     if (o.deliveryCode) c.appendChild(el(`<div class="dcode"><span>${esc(tt('dCode'))}</span><b>${esc(o.deliveryCode)}</b><small>${esc(tt('dCodeTell'))}</small></div>`));
@@ -1687,7 +1813,7 @@
   // whoever carries the parts (a rider, or the store itself): map, call, directions, cash at the door, the customer's code
   function deliverControls(o, c, load) {
     const m = el('<div class="map-wrap"><div class="map-box small"></div></div>'); c.appendChild(m);
-    drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: o.deliveryLoc, otherLabel: o.customer && o.customer.name, km: o.km, eta: o.eta });
+    drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: o.deliveryLoc, otherLabel: o.customer && o.customer.name, km: o.km, eta: o.eta, meEmoji: '🛵', otherEmoji: '🏠' });
     const row = el('<div class="btn-row"></div>');
     if (o.customer && o.customer.phone) row.appendChild(el(`<a class="btn ghost small" href="tel:+91${esc(o.customer.phone)}">${ic('phone', 16)}${esc(tt('call'))}</a>`));
     if (o.directions) row.appendChild(el(`<a class="btn ghost small" target="_blank" rel="noopener" href="${esc(o.directions)}">${ic('pin', 16)}${esc(tt('navigate'))}</a>`));
@@ -1757,7 +1883,7 @@
 
     const tripMap = (c, o, to, label, km) => {
       const m = el('<div class="map-wrap"><div class="map-box small"></div><div class="map-cap"></div></div>'); c.appendChild(m);
-      drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: to, otherLabel: label, km });
+      drawMap($('.map-box', m), { me: o.riderLoc || P.lastLoc, other: to, otherLabel: label, km, meEmoji: '🛵' });
     };
     const paintTrip = (o) => {
       const box = $('#trip');
@@ -2182,6 +2308,7 @@
     if (path === 'work') return renderWork();
     if (path === 'orders') return renderOrders();
     if (path === 'garage') return renderGarage();
+    if (path === 'garages') return renderGarages();
     if (path === 'shop') return renderShop();
     if (path === 'stock') return renderStock();
     if (path === 'deliveries') return renderDeliveries();
@@ -2200,6 +2327,7 @@
     ensureLogin,
     user: () => P.user,
     lastLoc: () => P.lastLoc,
+    getLoc,
     setPendingHelp: (h) => { P.pendingHelp = h; },
   };
   loadMe();

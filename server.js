@@ -455,7 +455,7 @@ const server = http.createServer(async (req, res) => {
         setCookie: (v) => res.setHeader('Set-Cookie', v),
       };
       if (isWebhook) ctx.raw = await readRaw(req);
-      ctx.body = req.method === 'POST' && !isWebhook ? await readBody(req, url.pathname === '/api/stt' ? 2.5 * 1024 * 1024 : (url.pathname === '/api/diagnose-ai' || url.pathname === '/api/agent/turn') ? Number(process.env.AI_MEDIA_MAX_MB || 10) * 1024 * 1024 : url.pathname === '/api/kyc' ? 6 * 1024 * 1024 : 50 * 1024) : {};
+      ctx.body = req.method === 'POST' && !isWebhook ? await readBody(req, url.pathname === '/api/stt' ? 2.5 * 1024 * 1024 : (url.pathname === '/api/diagnose-ai' || url.pathname === '/api/agent/turn') ? Number(process.env.AI_MEDIA_MAX_MB || 10) * 1024 * 1024 : url.pathname === '/api/kyc' ? 6 * 1024 * 1024 : url.pathname === '/api/vehicles/identify' ? 7 * 1024 * 1024 : 50 * 1024) : {};
       const out = await hit.handler(ctx);
       if (out && out.__raw !== undefined) return send(req, res, 200, out.__raw, out.__type);
       const [code, payload] = Array.isArray(out) && typeof out[0] === 'number' ? out : [200, out];

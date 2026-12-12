@@ -331,8 +331,6 @@ body:not(.no-dock) .foot { display: none; }
 .sos .sos-ic { flex: none; width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,.18); display: grid; place-items: center; }
 
 /* SOS breakdown button on the mechanic-call sheet: solid red, same size as the main CTA */
-.sos-btn { margin-top: 10px; background: var(--red); color: #fff; box-shadow: var(--e2); }
-.sos-btn:disabled { opacity: .45; box-shadow: none; }
 .sos .chev { margin-left: auto; }
 .more-roles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: .82rem; color: var(--ink-2); }
 
