@@ -2124,7 +2124,7 @@
         if (['accepted', 'en_route', 'arrived'].includes(j.status)) {
           add(tt('release'), async () => { if (await A.ui.ask({ title: tt('releaseQ'), body: tt('releaseBody', firstName(j.customer)), yes: tt('jcReleaseYes'), no: tt('releaseNo'), danger: true })) step('released'); }, 'ghost small');
         }
-        if (['accepted', 'en_route', 'arrived', 'working', 'billed'].includes(j.status)) add(A.t('aiAsk'), () => { location.hash = '#/ai/' + j.id; }, 'ghost', 'stetho');
+        if (['accepted', 'en_route', 'arrived', 'working', 'billed'].includes(j.status)) add(A.t('aiAsk'), () => { location.hash = '#/assistant/' + j.id; }, 'ghost', 'stetho');
       }
       if (j.you === 'customer') {
         if (['requested', 'accepted', 'en_route'].includes(j.status)) {
@@ -2527,7 +2527,7 @@
     };
 
     $('#voiceLog').onclick = () => { history.replaceState(null, '', location.pathname); A.mechanicFlow(); };
-    $('#aiAskWork').onclick = () => { location.hash = '#/ai'; };
+    $('#aiAskWork').onclick = () => { location.hash = '#/assistant'; };
     const URG_IC = { red: 'stop', amber: 'clock', green: 'calendar' };
     const urgOf = (j) => (j.sos || j.light === 'red' ? 'red' : j.light === 'green' ? 'green' : 'amber');
     // a request sent without GPS has a landmark instead of a distance: say where, never "null km"

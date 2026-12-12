@@ -65,5 +65,11 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/[...path].js": {
+      "includeFiles": "knowledge/**",
+      "maxDuration": 120
+    }
+  }
 }

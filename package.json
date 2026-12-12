@@ -10,7 +10,16 @@
     "seed:sql": "node tools/seed.js --sql"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/anthropic": "^1.6.9",
+    "@langchain/core": "^1.5.4",
+    "@langchain/google-genai": "^2.3.9",
+    "@langchain/langgraph": "^1.8.0",
+    "@langchain/langgraph-checkpoint": "^1.2.3",
+    "langchain": "^1.6.11",
+    "zod": "^4.6.7"
+  }
 }

@@ -1,5 +1,7 @@
 # AI agent workflows: analysis and improvement plan
 
+> **Superseded (2026-12-12)** by [ASSISTANT_PLAN.md](ASSISTANT_PLAN.md): the chat agent described here (`lib/agent.js`, `#/ai`) was replaced by the LangChain assistant (`lib/assistant/`, `#/assistant`). Kept for the history of the safety and UX decisions.
+
 Status: **rev 3 (conversational), built on approved rev 2** · 2026-12-12 · scope: every AI-powered workflow in Gaadi Mitra.
 Review verdict on rev 2: *approve with changes*; all 16 required changes are folded in below (marked **[R1]…[R16]**). Rev 3 (§8) answers the first AI council round (median 4.7/10) and the owner's brief: "more fluid, don't reject any information given, don't be tied to a step, don't push items". Every safety rule in §5 still holds.
 

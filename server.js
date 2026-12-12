@@ -233,7 +233,7 @@ const routes = {
     credit: require('./lib/credit').enabled() ? { ...require('./lib/credit').limits(), checkoutNote: process.env.CREDIT_CHECKOUT_NOTE === '1' } : (process.env.CREDIT_CHECKOUT_NOTE === '1' ? { checkoutNote: true } : null),
     push: require('./lib/push').enabled(),
     ai: require('./lib/llm').enabled() ? { freeLimit: Number(process.env.AI_FREE_PER_MONTH === undefined || process.env.AI_FREE_PER_MONTH === '' ? 3 : process.env.AI_FREE_PER_MONTH) } : null,
-    agent: require('./lib/agent').enabled(),
+    assistant: require('./lib/assistant/routes').enabled(),
     signIn: { sms: auth.smsConfigured(), whatsapp: auth.waConfigured(), demoCodes: process.env.OTP_DEMO === '1' },
     // fleet and rider sign-ups stay invitation-only until the owner opens them: OPEN_SIGNUPS=fleet,rider
     signups: String(process.env.OPEN_SIGNUPS || '').split(',').map((x) => x.trim()).filter((x) => ['fleet', 'rider'].includes(x)),
@@ -260,7 +260,7 @@ const routes = {
     const text = str(b.text, 400);
     need(text, 'text_required');
     const r = engine.diagnose({ text, vehicleText: str(b.vehicleText, 80), whenText: str(b.whenText, 80), state: str(b.state, 40) });
-    const mv = r && r.status === 'danger' ? require('./lib/agent').movingAdvice([text, str(b.whenText, 80)].join(' '), r.symptom && r.symptom.id, str(b.vehicleText, 80) || (r.vehicle && r.vehicle.name) || '') : null; // air or hydraulic steps by vehicle
+    const mv = r && r.status === 'danger' ? require('./lib/assistant/safety').movingAdvice([text, str(b.whenText, 80)].join(' '), r.symptom && r.symptom.id, str(b.vehicleText, 80) || (r.vehicle && r.vehicle.name) || '') : null; // air or hydraulic steps by vehicle
     return mv ? { ...r, ...mv } : r; // brakes gone while still moving: keep the engine on, pump the brake, gears down
   },
 
@@ -405,6 +405,33 @@ Object.entries(routes).forEach(([k, h]) => { const [m, p] = k.split(' '); route(
 const platformDeps = { store, HttpError, need, str, limiter, KB, route };
 require('./lib/demo').attach(platformDeps); // pitch demo data and autopilot, only when DEMO_MODE=1
 registerPlatform(route, platformDeps);
+/**
+ * Calls an API handler from inside the server as `user` (the assistant's tools use it), so ownership, prices and limits
+ * are checked exactly as for the app's own buttons. Returns { status, data }; throws the handler's HttpError.
+ */
+async function internal(user, method, target, body) {
+  const url = new URL(target, 'http://internal');
+  const hit = match(method, url.pathname);
+  if (!hit.handler) throw new HttpError(404, 'not_found');
+  const ctx = { req: { headers: {}, socket: {} }, res: null, ip: 'internal:' + (user && user.id), url, params: hit.params, user, secure: true, setCookie: () => {}, body: body || {}, internal: true };
+  const out = await hit.handler(ctx);
+  const [status, data] = Array.isArray(out) && typeof out[0] === 'number' ? out : [200, out];
+  return { status, data };
+}
+/** A server-sent event stream on this request: send(event, data), end(). Keeps proxies from closing a quiet stream. */
+function openStream(c) {
+  const { req, res } = c;
+  res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no', Connection: 'keep-alive', ...securityHeaders(req) });
+  let open = true;
+  res.on('close', () => { open = false; });
+  const ping = setInterval(() => { if (open) res.write(': ping\n\n'); }, 15000);
+  return {
+    send(event, data) { if (open) res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`); },
+    end() { clearInterval(ping); if (open) res.end(); open = false; },
+  };
+}
+const assistantRoutes = require('./lib/assistant/routes');
+assistantRoutes(route, { ...platformDeps, internal, openStream });
 function match(method, pathname) {
   let known = false;
   for (const r of table) {
@@ -503,8 +530,9 @@ const server = http.createServer(async (req, res) => {
         setCookie: (v) => res.setHeader('Set-Cookie', v),
       };
       if (isWebhook) ctx.raw = await readRaw(req);
-      ctx.body = req.method === 'POST' && !isWebhook ? await readBody(req, url.pathname === '/api/stt' ? 2.5 * 1024 * 1024 : (url.pathname === '/api/diagnose-ai' || url.pathname === '/api/agent/turn') ? Number(process.env.AI_MEDIA_MAX_MB || 10) * 1024 * 1024 : url.pathname === '/api/kyc' ? 6 * 1024 * 1024 : url.pathname === '/api/vehicles/identify' ? 7 * 1024 * 1024 : 50 * 1024) : {};
+      ctx.body = req.method === 'POST' && !isWebhook ? await readBody(req, url.pathname === '/api/stt' ? 2.5 * 1024 * 1024 : (url.pathname === '/api/diagnose-ai' || url.pathname === '/api/assistant/turn') ? Number(process.env.AI_MEDIA_MAX_MB || 10) * 1024 * 1024 : url.pathname === '/api/kyc' ? 6 * 1024 * 1024 : url.pathname === '/api/vehicles/identify' ? 7 * 1024 * 1024 : 50 * 1024) : {};
       const out = await hit.handler(ctx);
+      if (out && out.__streamed) return; // the handler wrote its own event stream
       if (out && out.__raw !== undefined) return send(req, res, 200, out.__raw, out.__type);
       const [code, payload] = Array.isArray(out) && typeof out[0] === 'number' ? out : [200, out];
       return send(req, res, code, payload);

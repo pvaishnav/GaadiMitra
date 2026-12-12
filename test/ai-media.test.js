@@ -113,23 +113,3 @@ test('a danger sign is never "safe to drive", whatever the model says', () => {
   const v = llm.parseAndValidate(JSON.stringify({ ...ANSWER, stop_now: true, safe_to_drive: 'yes', urgency: 'when_convenient' }));
   assert.strictEqual(v.light, 'red'); assert.strictEqual(v.safeToDrive, 'no'); assert.strictEqual(v.urgency, 'now');
 });
-
-test('chat mic: a spoken answer is one request, its words become the message, and it does not use the media allowance', async () => {
-  const drv = await signIn('9822200099', 'customer');
-  const first = await drv('/api/agent/turn', { text: 'gaadi mein dikkat hai', vehicle: 'Tata Ace', lang: 'hi' });
-  assert.strictEqual(first.status, 200); const sid = first.data.sessionId; assert.ok(sid);
-  const h0 = heard.length;
-  for (let i = 0; i < 11; i++) { // more than AI_MEDIA_PER_HOUR (10): spoken answers count like dictation, not like a media check
-    const n = seen.length;
-    const r = await drv('/api/agent/turn', { sessionId: sid, text: '', lang: 'hi', mediaKind: 'audio', audio: wav(1.5), voice: true });
-    assert.strictEqual(r.status, 200, JSON.stringify(r.data));
-    assert.strictEqual(r.data.input.transcript, 'engine se khat khat awaaz', 'the client shows the words that were heard');
-    const msg = seen[n].messages.at(-1).content;
-    assert.strictEqual(typeof msg, 'string', 'no audio or image blocks: the words are the message');
-    assert.match(msg, /<driver_message>engine se khat khat awaaz<\/driver_message>/); assert.doesNotMatch(msg, /audio_transcript/);
-  }
-  assert.strictEqual(heard.length - h0, 11, 'transcribed once per answer');
-  // without the flag, or as the first message, it is a media check as before
-  const r = await drv('/api/agent/turn', { text: '', lang: 'hi', mediaKind: 'audio', audio: wav(1.5), voice: true });
-  assert.strictEqual(r.status, 200); assert.match(seen.at(-1).messages.at(-1).content, /<audio_transcript/);
-});

@@ -69,19 +69,6 @@ test('jobs: a person\'s own jobs are found through the index even when 1000+ new
   assert.deepStrictEqual(rows.map((j) => j.id), ['JB-MINE']);
 });
 
-test('agent: the vehicle from the first turn is kept for later turns; tokens are counted per model call', async () => {
-  const drv = await signIn('9844400044', 'customer');
-  const day = new Date().toISOString().slice(0, 10);
-  const before = Number(await store.kvGet('agenttok:' + day)) || 0;
-  script = [use('ask_user', { question: 'Kab se?' })];
-  const a = await drv('/api/agent/turn', { text: 'clutch slip hota hai', vehicle: 'Tata Ace', lang: 'hi' });
-  script = [use('submit_diagnosis', { understood: { hi: 'क्लच', en: 'Clutch' }, light: 'amber', confidence: 0.7, advice: { hi: 'जांच', en: 'Check' }, next_step: { hi: 'मिस्त्री', en: 'Mechanic' },
-    causes: [{ hi: 'क्लच प्लेट', en: 'Clutch plate', parts: [{ name: 'clutch plate', qty: 1, price_inr: 1800 }], labour_inr: [500, 600] }] })];
-  const b = await drv('/api/agent/turn', { sessionId: a.data.sessionId, text: 'do din se', lang: 'hi' }); // no vehicle sent, like the real clients
-  assert.strictEqual(b.data.diagnosis.vehicle, 'Tata Ace');
-  assert.strictEqual((Number(await store.kvGet('agenttok:' + day)) || 0) - before, 240, 'two calls x 120 tokens');
-});
-
 test('store.kvIncr does not lose counts under concurrency', async () => {
   await Promise.all(Array.from({ length: 50 }, () => store.kvIncr('cnt:test', 3, 60)));
   assert.strictEqual(await store.kvGet('cnt:test'), 150);
