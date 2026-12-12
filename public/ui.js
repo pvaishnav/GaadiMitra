@@ -991,7 +991,12 @@
     if ($('#aiBtn')) $('#aiBtn').onclick = () => { location.hash = '#/ai'; };
     document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
     $('#changeSetup').onclick = renderState;
-    if (window.GMPortal) window.GMPortal.homeExtras(); // live job / order card for signed-in people
+    // homeExtras() resolves once /api/me is known: signed-in customers get no Mechanic card (they have no use for it); mechanics and others keep it.
+    if (window.GMPortal) window.GMPortal.homeExtras().then(() => {
+      const u = window.GMPortal.user && window.GMPortal.user();
+      const mb = $('#roleMechanic');
+      if (mb && u && u.role === 'customer') mb.hidden = true;
+    });
   }
 
   function startLog(labels) {
