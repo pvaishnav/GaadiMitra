@@ -28,14 +28,14 @@
       pMech: 'मैकेनिक', pMechS: 'पास के काम लें, कमाएं', pGarage: 'गैराज मालिक', pGarageS: 'टीम और ग्राहक संभालें',
       pShop: 'पार्ट दुकान / गोदाम', pShopS: 'ऑर्डर की कीमत, पैकिंग', pRider: 'डिलीवरी राइडर', pRiderS: 'डिलीवरी और कैश',
       roles: { customer: 'ग्राहक', mechanic: 'मैकेनिक', shop: 'पार्ट दुकान', rider: 'राइडर', admin: 'एडमिन', accountant: 'अकाउंटेंट' },
-      appNav: 'मुख्य मेन्यू', tabs: { me: 'होम', orders: 'ऑर्डर', help: 'मैकेनिक', rewards: 'इनाम', work: 'काम', shop: 'दुकान', stock: 'स्टॉक', deliveries: 'डिलीवरी', admin: 'एडमिन', ledger: 'खाते', garage: 'सर्विस बुक' },
+      appNav: 'मुख्य मेन्यू', tabs: { me: 'होम', orders: 'ऑर्डर', help: 'मैकेनिक बुलाएँ', rewards: 'इनाम', work: 'काम', shop: 'दुकान', stock: 'स्टॉक', deliveries: 'डिलीवरी', admin: 'एडमिन', ledger: 'खाते', garage: 'सर्विस बुक' },
       logout: 'लॉग आउट', deleteAccount: 'मेरा खाता हटाएं', deleteConfirm: 'आपका नाम, नंबर और गाड़ियाँ हटा दी जाएंगी। बिल और पेमेंट का रिकॉर्ड बिना नाम के रखा जाएगा। हटाएं?', deleted: 'खाता हट गया।', save: 'सेव करें', saved: 'सेव हो गया', back: 'वापस', cancel: 'रद्द करें', close: 'बंद करें',
       helpTitle: 'मैकेनिक बुलाइए', problem: 'दिक्कत', vehicle: 'गाड़ी', request: 'मैकेनिक बुलाएं', findingLoc: 'आपकी लोकेशन ढूंढ रहे हैं…',
       locFound: (m) => `लोकेशन मिल गई (लगभग ${m} मीटर)`, nearby: (n) => `${n} मैकेनिक पास में ऑनलाइन`, noneNearby: 'अभी पास में कोई मैकेनिक ऑनलाइन नहीं है। फिर भी अनुरोध भेजिए, जैसे ही कोई ऑनलाइन होगा उसे दिखेगा।',
       nearGarages: 'पास के गैराज', nearGaragesS: 'गैराज और पार्ट दुकानें, लोकेशन के साथ', garagesTitle: 'पास के गैराज और दुकानें',
       gGarage: 'गैराज', gShop: 'पार्ट दुकान', garagesFound: (n) => `${n} गैराज/दुकानें मिलीं`, noneGarages: 'इतनी दूरी में कोई गैराज या दुकान नहीं मिली।', onlineNow: 'अभी ऑनलाइन',
       shareConsent: 'मैकेनिक तक पहुँचने के लिए आपकी लाइव लोकेशन इस काम के दौरान ही शेयर होगी।',
-      live: 'लाइव लोकेशन शेयर हो रही है', stop: 'बंद करें', geoDenied: 'लोकेशन की अनुमति नहीं मिली। फ़ोन की सेटिंग में अनुमति दीजिए।', geoFail: 'लोकेशन नहीं मिली। खुले में आकर फिर कोशिश कीजिए।', noGeo: 'इस फ़ोन में लोकेशन नहीं है।',
+      live: 'लाइव लोकेशन शेयर हो रही है', stop: 'बंद करें', geoDenied: 'लोकेशन की अनुमति नहीं मिली। फ़ोन की सेटिंग में अनुमति दीजिए।', geoFail: 'लोकेशन नहीं मिली। खुले में आकर फिर कोशिश कीजिए।', retry: 'फिर कोशिश करें', noGeo: 'इस फ़ोन में लोकेशन नहीं है।',
       jobStatus: { requested: 'मैकेनिक खोज रहे हैं', accepted: 'मैकेनिक ने काम लिया', en_route: 'मैकेनिक रास्ते में है', arrived: 'मैकेनिक पहुँच गया', working: 'काम चल रहा है', billed: 'बिल तैयार है', completed: 'काम पूरा', cancelled: 'रद्द' },
       orderStatus: { awaiting_store: 'दुकान का जवाब बाकी', quoting: 'कीमतें आ रही हैं', no_store: 'दुकान नहीं मिली', price_pending: 'कीमत आनी बाकी', placed: 'ऑर्डर हुआ', packed: 'पैक हो गया', out_for_delivery: 'डिलीवरी पर', delivered: 'पहुँच गया', cancelled: 'रद्द' },
       payStatus: { created: 'शुरू', captured: 'मिल गया', failed: 'फ़ेल', recorded: 'दर्ज (पुष्टि बाकी)', confirmed: 'पुष्टि हुई', disputed: 'विवाद', void: 'नहीं माना गया' },
@@ -59,7 +59,7 @@
       garage: 'सर्विस बुक', garageS: 'सेवा इतिहास, खर्च और रिमाइंडर',
       payUpiTitle: 'सीधा UPI से भुगतान करें', payUpiNote: 'यूपीआई ऐप में भुगतान करने के बाद UTR नंबर भरें।', utr: 'UTR / ट्रांज़ैक्शन नंबर', upiPaid: 'भुगतान दर्ज हुआ — पुष्टि बाकी', upiId: 'UPI ID (जैसे name@upi)',
       onDuty: 'काम पर (ऑन-ड्यूटी)', onDutySub: 'लाइव लोकेशन भेजते हैं; पास के काम पहले दिखेंगे', openNear: (n) => `${n} काम पास में`,
-      spendAll: 'कुल खर्च', thisMonth: 'इस महीने', lastService: 'पिछली सर्विस', upNext: 'अगली सर्विस', noService: 'अभी कोई सर्विस रिकॉर्ड नहीं।', repairs: 'मरम्मत', partsCount: 'पार्ट्स',
+      spendAll: 'कुल खर्च', thisMonth: 'इस महीने', lastService: 'पिछली सर्विस', upNext: 'अगली सर्विस', noService: 'अभी कोई सर्विस रिकॉर्ड नहीं।', noVehRec: 'अभी कोई वाहन नहीं — सर्विस रिकॉर्ड नहीं बनते।', repairs: 'मरम्मत', partsCount: 'पार्ट्स',
       hello: (n) => `नमस्ते, ${n}`, liveNow: 'अभी चल रहे', voiceDiag: 'बोलकर जांच', voiceDiagS: 'दिक्कत बोलिए, कारण और खर्च जानिए', callMechS: 'पास का मैकेनिक, लाइव ट्रैकिंग', ordersS: 'वेयरहाउस और पास की दुकानों से',
       recent: 'हाल की गतिविधि', profile: 'प्रोफ़ाइल और सेटिंग', min: 'मिनट', arriving: 'पहुँचने में', timeline: 'काम का ब्योरा', billTitle2: 'बिल',
       step: { requested: 'अनुरोध', accepted: 'तय', en_route: 'रास्ते में', arrived: 'पहुँचा', working: 'काम', billed: 'बिल', completed: 'पूरा', cancelled: 'रद्द', released: 'छोड़ा', paid: 'पेमेंट' },
@@ -116,14 +116,14 @@
       pMech: 'Mechanic', pMechS: 'Take nearby jobs, earn', pGarage: 'Garage owner', pGarageS: 'Your team and customers',
       pShop: 'Parts shop / godown', pShopS: 'Price, pack and dispatch orders', pRider: 'Delivery rider', pRiderS: 'Deliveries and cash',
       roles: { customer: 'Customer', mechanic: 'Mechanic', shop: 'Parts shop', rider: 'Rider', admin: 'Admin', accountant: 'Accountant' },
-      appNav: 'Main menu', tabs: { me: 'Home', orders: 'Orders', help: 'Mechanic', rewards: 'Rewards', work: 'Work', shop: 'Shop', stock: 'Stock', deliveries: 'Deliveries', admin: 'Admin', ledger: 'Ledger', garage: 'Service book' },
+      appNav: 'Main menu', tabs: { me: 'Home', orders: 'Orders', help: 'Call mechanic', rewards: 'Rewards', work: 'Work', shop: 'Shop', stock: 'Stock', deliveries: 'Deliveries', admin: 'Admin', ledger: 'Ledger', garage: 'Service book' },
       logout: 'Sign out', deleteAccount: 'Delete my account', deleteConfirm: 'Your name, number and vehicles will be removed. Bills and payment records are kept without your name. Delete?', deleted: 'Account deleted.', save: 'Save', saved: 'Saved', back: 'Back', cancel: 'Cancel', close: 'Close',
       helpTitle: 'Call a mechanic', problem: 'Problem', vehicle: 'Vehicle', request: 'Call a mechanic', findingLoc: 'Finding your location…',
       locFound: (m) => `Location found (about ${m} m)`, nearby: (n) => `${n} mechanics online nearby`, noneNearby: 'No mechanic is online nearby right now. Send the request anyway: the next one to come online will see it.',
       nearGarages: 'Nearby garages', nearGaragesS: 'Garages and parts shops with locations', garagesTitle: 'Nearby garages & shops',
       gGarage: 'Garage', gShop: 'Parts shop', garagesFound: (n) => `${n} garages/shops found`, noneGarages: 'No garage or parts shop found within this distance.', onlineNow: 'Online now',
       shareConsent: 'Your live location is shared with the mechanic only while this job is open.',
-      live: 'Sharing live location', stop: 'Stop', geoDenied: 'Location permission was denied. Allow it in your phone settings.', geoFail: 'Could not get your location. Try again in the open.', noGeo: 'This device has no location.',
+      live: 'Sharing live location', stop: 'Stop', geoDenied: 'Location permission was denied. Allow it in your phone settings.', geoFail: 'Could not get your location. Try again in the open.', retry: 'Try again', noGeo: 'This device has no location.',
       jobStatus: { requested: 'Finding a mechanic', accepted: 'Mechanic assigned', en_route: 'Mechanic on the way', arrived: 'Mechanic has arrived', working: 'Work in progress', billed: 'Bill ready', completed: 'Job done', cancelled: 'Cancelled' },
       orderStatus: { awaiting_store: 'Waiting for store', quoting: 'Collecting quotes', no_store: 'No store', price_pending: 'Waiting for price', placed: 'Ordered', packed: 'Packed', out_for_delivery: 'Out for delivery', delivered: 'Delivered', cancelled: 'Cancelled' },
       payStatus: { created: 'Started', captured: 'Received', failed: 'Failed', recorded: 'Recorded (to confirm)', confirmed: 'Confirmed', disputed: 'Disputed', void: 'Not accepted' },
@@ -147,7 +147,7 @@
       garage: 'Service book', garageS: 'Service history, spend and reminders',
       payUpiTitle: 'Pay by direct UPI', payUpiNote: 'After paying in your UPI app, enter the UTR number.', utr: 'UTR / transaction number', upiPaid: 'Payment recorded — awaiting confirmation', upiId: 'UPI ID (e.g. name@upi)',
       onDuty: 'On duty', onDutySub: 'Sends live location; nearby jobs come to you first', openNear: (n) => `${n} open jobs nearby`,
-      spendAll: 'Total spend', thisMonth: 'This month', lastService: 'Last service', upNext: 'Up next', noService: 'No service records yet.', repairs: 'Repairs', partsCount: 'Parts',
+      spendAll: 'Total spend', thisMonth: 'This month', lastService: 'Last service', upNext: 'Up next', noService: 'No service records yet.', noVehRec: 'No vehicles yet — nothing to service.', repairs: 'Repairs', partsCount: 'Parts',
       hello: (n) => `Hello, ${n}`, liveNow: 'live now', voiceDiag: 'Voice check-up', voiceDiagS: 'Say the problem, get the cause and cost', callMechS: 'Nearby mechanic, live tracking', ordersS: 'From the warehouse and nearby stores',
       recent: 'Recent activity', profile: 'Profile and settings', min: 'min', arriving: 'Arriving in', timeline: 'Job timeline', billTitle2: 'Bill',
       step: { requested: 'Requested', accepted: 'Assigned', en_route: 'On the way', arrived: 'Arrived', working: 'Working', billed: 'Bill', completed: 'Done', cancelled: 'Cancelled', released: 'Released', paid: 'Paid' },
@@ -666,14 +666,15 @@
   const go = (h) => { if (location.hash === h) handle(h); else location.hash = h; };
   const homeOf = (u) => ({ customer: '#/me', mechanic: '#/work', shop: '#/shop', rider: '#/deliveries', admin: '#/admin', accountant: '#/ledger' }[u.role] || '#/me');
 
-  /** Kick off a voice order from anywhere: home is painted by the legacy UI, so poll until the driver entry exists. */
+  /** Kick off a voice order from anywhere: home is painted by the legacy UI, so poll until the driver entry exists.
+   *  The legacy UI may first show its language/state onboarding, so keep polling (up to ~30 s) and stop if the user navigates away. */
   function startVoiceOrder() {
     if (location.hash) location.hash = '';
     let tries = 0;
     const click = () => {
       const d = $('#roleDriver');
       if (d) d.click();
-      else if (tries++ < 30) setTimeout(click, 100);
+      else if (tries++ < 120 && !location.hash) setTimeout(click, 250);
     };
     click();
   }
@@ -909,9 +910,20 @@
           <p class="muted small">${esc(tt('shareConsent'))}</p>
         </form>
       </div></div>`);
-    const l = await getLoc();
-    if (P.page !== '#/help') return;
-    if (l) {
+    // Location gates the submit (the server requires it), so a failure must offer a retry
+    // instead of leaving a permanently disabled button with no way out.
+    async function initLoc() {
+      const l = await getLoc();
+      if (P.page !== '#/help') return;
+      if (!l) {
+        $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('geoFail'))}</span>`;
+        const retry = el(`<button class="btn small" type="button">${ic('pin', 16)}${esc(tt('retry'))}</button>`);
+        retry.onclick = () => initLoc();
+        $('#locLine').appendChild(retry);
+        $('#nearList').innerHTML = '';
+        drawMap($('#hMap'), {});
+        return;
+      }
       $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('locFound', Math.round(l.acc || 0)))}</span>`;
       $('#reqBtn').disabled = false;
       const n = await api(`/api/mechanics/nearby?lat=${l.lat}&lng=${l.lng}`);
@@ -922,7 +934,8 @@
           ? `<p class="ok-line">${esc(tt('nearby', n.data.count))}</p><div class="mech-strip">${n.data.mechanics.slice(0, 4).map((m) => `<div class="mech-chip">${avatar(m)}<div><b>${esc(m.name.split(' ')[0])}</b><small>${esc(m.km)} km · ${esc(m.eta)} ${esc(tt('min'))}</small>${m.rating ? `<small class="r">★ ${m.rating}</small>` : ''}</div></div>`).join('')}</div>`
           : `<p class="warn-line">${esc(tt('noneNearby'))}</p>`;
       }
-    } else { $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('geoFail'))}</span>`; $('#nearList').innerHTML = ''; drawMap($('#hMap'), {}); }
+    }
+    await initLoc();
     const send = async () => {
       const f = $('#hf'); const loc = P.lastLoc || (await getLoc());
       if (!loc) return;
@@ -1228,7 +1241,7 @@
     $('#gVeh').innerHTML = veh.length
       ? veh.map((v) => `<div class="card"><div class="person-row"><span class="ri">${ic('truck', 20)}</span><div class="pr-main"><b>${esc(v.model || '—')}</b><small>${esc(v.reg || '')}${v.reg ? ' · ' : ''}${esc(tt('spendAll'))} ${money(v.spend || 0)} · ${v.services} ${esc(tt('repairs'))}${v.lastAt ? ' · ' + esc(tt('lastService')) + ' ' + esc(ago(v.lastAt)) : ''}</small></div></div>
         ${(v.history || []).length ? `<ul class="plain cart-lines">${v.history.slice(0, 5).map((x) => `<li><span>${esc(x.kind === 'part' ? A.titleCase(x.title) : x.title)}</span><b>${money(x.amount || 0)}</b><small class="muted">${esc(ago(x.at))}</small></li>`).join('')}</ul>` : ''}</div>`).join('')
-      : `<p class="empty">${ic('truck', 26)}<span>${esc(tt('noService'))}</span></p>`;
+      : `<p class="empty">${ic('truck', 26)}<span>${esc(tt('noVehRec'))}</span></p>`;
     const hist = g.data.history || [];
     $('#gHist').innerHTML = hist.length
       ? `<div class="list">${hist.slice(0, 12).map((x) => `<div class="row-card static"><span class="ri">${ic(x.kind === 'part' ? 'box' : 'wrench', 18)}</span><div><b>${esc(x.kind === 'part' ? A.titleCase(x.title) : x.title)}</b><small>${x.vehicle ? esc(x.vehicle) + ' · ' : ''}${money(x.amount || 0)} · ${esc(ago(x.at))}</small></div><span class="chip-status ${x.kind === 'part' ? 's-delivered' : 's-completed'}">${x.kind === 'part' ? esc(tt('delivered')) : esc(tt('done'))}</span></div>`).join('')}</div>`
