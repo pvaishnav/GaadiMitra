@@ -286,6 +286,11 @@ h3, .h3 { font-size: .95rem; } /* .h3: an h2 that looks like a sub-heading, so h
 .sheet-grab { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto; }
 .field { display: grid; gap: 6px; font-weight: 500; font-size: .9rem; }
 .field.row { display: flex; gap: 12px; align-items: center; }
+.field .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mic-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.mic-btn svg { flex: none; }
+.mic-btn:disabled { opacity: .55; cursor: default; }
+.mic-btn:active { background: var(--red); color: #fff; border-color: transparent; }
 .field select { min-height: 48px; border-radius: 14px; border: 1px solid var(--control-off); background: var(--surface-2); padding: 0 12px; }
 .field input[type="range"] { accent-color: var(--brand-3); width: 100%; }
 .field input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--brand-3); }
@@ -413,6 +418,11 @@ body:not(.no-dock) .foot { display: none; }
 .badge { display: inline-block; font-size: .8125rem; font-weight: 700; line-height: 1.5; padding: 0 8px; border-radius: 999px; vertical-align: middle; background: var(--surface-2); color: var(--ink-2); }
 .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
 .stars-line { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: .85rem; color: var(--star); }
+.garage-card { flex-wrap: wrap; }
+.garage-card > div { flex: 1 1 180px; overflow-wrap: anywhere; }
+.garage-card > div b, .garage-card > div small { overflow: visible; white-space: normal; }
+.garage-map-link { max-width: 100%; margin-left: auto; padding: 10px 14px; white-space: normal; }
+.garage-map-link svg { flex: none; }
 .stars-line small { color: var(--ink-3); font-weight: 400; }
 .person { display: flex; align-items: center; gap: 12px; }
 .person-ic { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--brand-tint); color: var(--brand-ink); display: grid; place-items: center; }

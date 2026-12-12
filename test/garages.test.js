@@ -92,6 +92,16 @@ test('a smaller radius trims the list', async () => {
   assert.deepStrictEqual(r.data.garages.map((g) => g.name), ['Imran Khan'], 'only the 1.7 km garage is within 5 km');
 });
 
+test('distance follows the driver query location, including a colocated garage', async () => {
+  const first = await cust.api(`/api/garages/nearby?lat=${RAIPUR.lat}&lng=${RAIPUR.lng}`);
+  const moved = await cust.api(`/api/garages/nearby?lat=${KM17.lat}&lng=${KM17.lng}`);
+  const before = first.data.garages.find((g) => g.id === mechNear.user.id);
+  const after = moved.data.garages.find((g) => g.id === mechNear.user.id);
+  assert.strictEqual(before.km, 1.8);
+  assert.strictEqual(after.km, 0, 'zero is valid when the driver and garage are colocated');
+  assert.strictEqual(after.online, before.online, 'distance does not change online status');
+});
+
 test('a blocked garage disappears from the search', async () => {
   assert.strictEqual((await admin.api('/api/admin/users/' + mechMid.user.id, { blocked: true })).status, 200);
   const r = await cust.api(`/api/garages/nearby?lat=${RAIPUR.lat}&lng=${RAIPUR.lng}`);

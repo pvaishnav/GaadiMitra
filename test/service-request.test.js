@@ -1,6 +1,7 @@
 'use strict';
 // Service requests: a customer with a breakdown or a missing part, routed to nearby
-// mechanics (live location) or shops (static location) within the 10 km default radius,
+// mechanics (live location) or shops (static location) within their acceptance radius
+// (mechanics default to 100 km; the far-mechanic case below sets an explicit 10 km),
 // accept by availability, live GPS tracking for the customer, push alerts only in radius.
 const test = require('node:test');
 const assert = require('node:assert');
@@ -63,34 +64,39 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const T = (n) => 'fcm-token-' + n + '-'.padEnd(30, 'x');
 const alerts = (tok, kind) => sent.filter((m) => m.token === tok && m.data && m.data.kind === kind);
 
-// Raipur and offsets: 1.7 km, 9.9 km (inside 10), 14 km (outside 10), ~105 km (Bilaspur)
+// Raipur and offsets: 1.7 km, 9.9 km (inside), 14 km (outside the far mechanic's explicit 10 km radius), ~105 km (Bilaspur)
 const RAIPUR = { lat: 21.2514, lng: 81.6296 };
 const KM17 = { lat: 21.2361, lng: 81.6337 };
 const KM99 = { lat: 21.3404, lng: 81.6296 };
 const KM14 = { lat: 21.3764, lng: 81.6296 };
+const KM40 = { lat: 21.6094, lng: 81.6296 }; // ~40 km: inside the 100 km mechanic default, outside the old 10 km
 const FAR = { lat: 22.0797, lng: 82.1409 };
 
-let cust, mechNear, mechEdge, mechFar, shopIn, shopFar, shopNoLoc, rider, jobWinner, order;
+let cust, mechNear, mechEdge, mechFar, mechMid, shopIn, shopFar, shopNoLoc, rider, jobWinner, order;
 
 test('sign-up: customer, mechanics, shops (static location) and a rider', async () => {
   cust = await signIn('9810000001', 'customer', 'Mohan Yadav', T('cust'), 'en');
   mechNear = await signIn('9820000001', 'mechanic', 'Imran Khan', T('mNear'), 'hi');
   mechEdge = await signIn('9820000002', 'mechanic', 'Border Line', T('mEdge'), 'en');
   mechFar = await signIn('9820000003', 'mechanic', 'Far Away', T('mFar'), 'en');
+  mechMid = await signIn('9820000004', 'mechanic', 'Mid Distance', T('mMid'), 'en');
   shopIn = await signIn('9840000001', 'shop', 'Sunil Parts', T('sIn'), 'en');
   shopFar = await signIn('9840000002', 'shop', 'North Parts', T('sFar'), 'en');
   shopNoLoc = await signIn('9840000003', 'shop', 'NoPin Parts', T('sNoloc'), 'en');
   rider = await signIn('9850000001', 'rider', 'Sandeep Rider', T('rider'), 'en');
+  // the far mechanic opts into a small radius so the alert boundary stays testable
+  assert.strictEqual((await mechFar.api('/api/me', { radiusKm: 10 })).status, 200);
   // one-time static location setup for the shops
   assert.strictEqual((await shopIn.api('/api/me', { loc: KM17, radiusKm: 10 })).status, 200);
   assert.strictEqual((await shopFar.api('/api/me', { loc: KM14, radiusKm: 10 })).status, 200);
   assert.strictEqual(shopNoLoc.user.loc, null, 'shop that never set a location');
 });
 
-test('breakdown request: only online mechanics within 10 km get the alert', async () => {
+test('breakdown request: only online mechanics within their radius get the alert', async () => {
   assert.strictEqual((await mechNear.api('/api/mechanic/status', { online: true, ...KM17 })).status, 200);
   assert.strictEqual((await mechEdge.api('/api/mechanic/status', { online: true, ...KM99 })).status, 200);
   assert.strictEqual((await mechFar.api('/api/mechanic/status', { online: true, ...KM14 })).status, 200);
+  assert.strictEqual((await mechMid.api('/api/mechanic/status', { online: true, ...KM40 })).status, 200);
   const r = await cust.api('/api/jobs', { problem: 'Engine will not start', vehicle: 'Tata 407', light: 'red', loc: RAIPUR });
   assert.strictEqual(r.status, 201);
   assert.strictEqual(r.data.status, 'requested');
@@ -98,7 +104,8 @@ test('breakdown request: only online mechanics within 10 km get the alert', asyn
   await wait(400);
   assert.ok(alerts(T('mNear'), 'newJob').length >= 1, 'mechanic 1.7 km away is alerted');
   assert.ok(alerts(T('mEdge'), 'newJob').length >= 1, 'mechanic 9.9 km away (inside 10) is alerted');
-  assert.strictEqual(alerts(T('mFar'), 'newJob').length, 0, 'mechanic 14 km away is NOT alerted');
+  assert.strictEqual(alerts(T('mFar'), 'newJob').length, 0, 'mechanic 14 km away (radius 10) is NOT alerted');
+  assert.ok(alerts(T('mMid'), 'newJob').length >= 1, 'mechanic 40 km away is alerted under the 100 km default');
   // the nearby feed agrees with the alert rule
   const near = (await mechNear.api('/api/jobs/nearby')).data;
   assert.ok(near.some((j) => j.id === r.data.id), 'job visible to the nearby mechanic');
@@ -107,6 +114,14 @@ test('breakdown request: only online mechanics within 10 km get the alert', asyn
   assert.ok(!far.some((j) => j.id === r.data.id), 'job hidden from the far mechanic');
   // an unauthenticated stranger cannot browse nearby mechanics
   assert.strictEqual((await call()('/api/mechanics/nearby?lat=21.2514&lng=81.6296')).status, 401);
+});
+
+test('availability: the online toggle rules, a stale beacon no longer hides a mechanic', async () => {
+  const store = require('../lib/store');
+  await store.update('users', mechNear.user.id, { locAt: new Date(Date.now() - 60 * 60000).toISOString() });
+  const near = await cust.api(`/api/mechanics/nearby?lat=${RAIPUR.lat}&lng=${RAIPUR.lng}`);
+  assert.ok(near.data.mechanics.some((m) => m.id === mechNear.user.id), 'online with a stale beacon is still listed');
+  await store.update('users', mechNear.user.id, { locAt: new Date().toISOString() });
 });
 
 test('accept: two mechanics race, exactly one wins', async () => {

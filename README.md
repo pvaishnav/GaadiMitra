@@ -9,6 +9,8 @@ SESSION_SECRET=$(openssl rand -hex 32) ADMIN_PHONES=98xxxxxxxx docker compose up
 
 No keys are needed to try it locally. No npm dependencies. `npm test` runs the test suite. In production (`NODE_ENV=production`, Docker or Vercel) the server refuses to start with unsafe settings and says why: see `lib/launch.js`.
 
+The nearby garages directory (`#/garages`) uses the driver's current GPS location on each visit. Distances are straight-line kilometres rounded to one decimal, not road distances; very short distances can round to `0 km`. Google Maps links open a new tab on desktop and use the current context on mobile so the OS can hand off to the installed Maps app (otherwise Google Maps opens on the web).
+
 ## Revenue, rewards and AI check-ups
 
 - **AI diagnosis:** when the rules do not recognise a problem, the driver can ask an AI. Claude Opus 5.5 answers first and any OpenAI-compatible open-source model is the fallback (`ANTHROPIC_API_KEY`, `LLM_COMPAT_*`). Output is validated and capped, and cached. Each person gets 3 free check-ups a month, then buys a monthly, quarterly or yearly plan (Razorpay).

@@ -37,6 +37,8 @@ test('the customer sees how far the request went, can send it further once, and 
   const cust = await signIn('9711111111', 'customer', 'Mohan');
   const near = await signIn('9722222222', 'mechanic', 'Imran');
   const mid = await signIn('9733333333', 'mechanic', 'Rakesh');
+  // new mechanics default to a 100 km reach; these two have set 10 km, so "send it further" has something to widen
+  for (const m of [near, mid]) await store.update('users', m.user.id, { radiusKm: 10 });
   assert.strictEqual((await near.api('/api/mechanic/status', { online: true, ...NEAR })).data.online, true);
   assert.strictEqual((await mid.api('/api/mechanic/status', { online: true, ...MID })).data.online, true);
 
