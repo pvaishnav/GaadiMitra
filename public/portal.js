@@ -56,7 +56,7 @@
       shopTitle: 'दुकान के ऑर्डर', adminTitle: 'एडमिन', ledgerTitle: 'पेमेंट खाता', users: 'लोग', jobs: 'काम', payments: 'पेमेंट', ratings: 'रेटिंग', overview: 'सारांश',
       approve: 'मंज़ूर करें', approved: 'मंज़ूर', block: 'ब्लॉक', unblock: 'अनब्लॉक', hide: 'छिपाएं', hidden: 'छिपा', resolvePaid: 'पैसा मिला था', resolveVoid: 'पैसा नहीं मिला', reconcile: 'मिलान करें', reconciled: 'मिलान हुआ', csv: 'CSV डाउनलोड',
       vehicles: 'मेरी गाड़ियाँ', addVehicle: 'गाड़ी जोड़ें', model: 'मॉडल', reg: 'नंबर', needRole: (r) => `यह हिस्सा ${r} के लिए है।`, loginFirst: 'पहले लॉग इन कीजिए।',
-      garage: 'सर्विस बुक', garageS: 'सेवा इतिहास, खर्च और रिमाइंडर', sosBtn: 'SOS — तुरंत मैकेनिक', sosConfirm: 'SOS भेजें? पास के सभी मैकेनिकों को आपातकालीन अलर्ट जाएगा।', sosSent: 'SOS भेजा गया! पास के मैकेनिकों को अलर्ट मिल गया।',
+      garage: 'सर्विस बुक', garageS: 'सेवा इतिहास, खर्च और रिमाइंडर',
       payUpiTitle: 'सीधा UPI से भुगतान करें', payUpiNote: 'यूपीआई ऐप में भुगतान करने के बाद UTR नंबर भरें।', utr: 'UTR / ट्रांज़ैक्शन नंबर', upiPaid: 'भुगतान दर्ज हुआ — पुष्टि बाकी', upiId: 'UPI ID (जैसे name@upi)',
       onDuty: 'काम पर (ऑन-ड्यूटी)', onDutySub: 'लाइव लोकेशन भेजते हैं; पास के काम पहले दिखेंगे', openNear: (n) => `${n} काम पास में`,
       spendAll: 'कुल खर्च', thisMonth: 'इस महीने', lastService: 'पिछली सर्विस', upNext: 'अगली सर्विस', noService: 'अभी कोई सर्विस रिकॉर्ड नहीं।', repairs: 'मरम्मत', partsCount: 'पार्ट्स',
@@ -144,7 +144,7 @@
       shopTitle: 'Shop orders', adminTitle: 'Admin', ledgerTitle: 'Payments ledger', users: 'People', jobs: 'Jobs', payments: 'Payments', ratings: 'Ratings', overview: 'Overview',
       approve: 'Approve', approved: 'Approved', block: 'Block', unblock: 'Unblock', hide: 'Hide', hidden: 'Hidden', resolvePaid: 'Was paid', resolveVoid: 'Not paid', reconcile: 'Reconcile', reconciled: 'Reconciled', csv: 'Download CSV',
       vehicles: 'My vehicles', addVehicle: 'Add vehicle', model: 'Model', reg: 'Number', needRole: (r) => `This section is for: ${r}.`, loginFirst: 'Please sign in first.',
-      garage: 'Service book', garageS: 'Service history, spend and reminders', sosBtn: 'SOS — mechanic now', sosConfirm: 'Send SOS? All nearby mechanics get an emergency alert.', sosSent: 'SOS sent! Nearby mechanics alerted.',
+      garage: 'Service book', garageS: 'Service history, spend and reminders',
       payUpiTitle: 'Pay by direct UPI', payUpiNote: 'After paying in your UPI app, enter the UTR number.', utr: 'UTR / transaction number', upiPaid: 'Payment recorded — awaiting confirmation', upiId: 'UPI ID (e.g. name@upi)',
       onDuty: 'On duty', onDutySub: 'Sends live location; nearby jobs come to you first', openNear: (n) => `${n} open jobs nearby`,
       spendAll: 'Total spend', thisMonth: 'This month', lastService: 'Last service', upNext: 'Up next', noService: 'No service records yet.', repairs: 'Repairs', partsCount: 'Parts',
@@ -906,7 +906,6 @@
           <label class="field"><span>${esc(tt('vehicle'))}</span><input name="vehicle" maxlength="60" list="vlist2" value="${esc(h.vehicle || vehicles[0] || '')}"><datalist id="vlist2">${[...vehicles, ...A.S.cfg.vehicles.map((v) => v.name)].map((v) => `<option value="${esc(v)}">`).join('')}</datalist></label>
           ${h.estimate ? `<p class="est-line">${esc(tt('estimate'))}: <b>${money(h.estimate.min)} – ${money(h.estimate.max)}</b></p>` : ''}
           <button class="btn big red" type="submit" id="reqBtn" disabled>${ic('wrench', 20)}${esc(tt('request'))}</button>
-          <button class="btn big sos-btn" type="button" id="sosBtn" disabled>${ic('shake', 20)}${esc(tt('sosBtn'))}</button>
           <p class="muted small">${esc(tt('shareConsent'))}</p>
         </form>
       </div></div>`);
@@ -915,7 +914,6 @@
     if (l) {
       $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('locFound', Math.round(l.acc || 0)))}</span>`;
       $('#reqBtn').disabled = false;
-      $('#sosBtn').disabled = false;
       const n = await api(`/api/mechanics/nearby?lat=${l.lat}&lng=${l.lng}`);
       const nearest = n.ok && n.data.mechanics[0];
       drawMap($('#hMap'), { me: l, other: nearest ? nearest.approx : null, otherLabel: nearest ? nearest.name : '', km: nearest && nearest.km, eta: nearest && nearest.eta, otherEmoji: nearest ? '🔧' : null });
@@ -925,23 +923,18 @@
           : `<p class="warn-line">${esc(tt('noneNearby'))}</p>`;
       }
     } else { $('#locLine').innerHTML = `${ic('pin', 18)}<span>${esc(tt('geoFail'))}</span>`; $('#nearList').innerHTML = ''; drawMap($('#hMap'), {}); }
-    const send = async (sos) => {
+    const send = async () => {
       const f = $('#hf'); const loc = P.lastLoc || (await getLoc());
       if (!loc) return;
-      const btn = $(sos ? '#sosBtn' : '#reqBtn'); btn.disabled = true;
-      const r = await api('/api/jobs', { problem: f.problem.value, vehicle: f.vehicle.value, symptomId: h.symptomId, light: h.light, estimate: h.estimate, loc, sos });
+      const btn = $('#reqBtn'); btn.disabled = true;
+      const r = await api('/api/jobs', { problem: f.problem.value, vehicle: f.vehicle.value, symptomId: h.symptomId, light: h.light, estimate: h.estimate, loc });
       if (r.status === 409 && r.data.jobId) { location.hash = '#/job/' + r.data.jobId; return; }
       btn.disabled = false;
       if (!r.ok) return toast(errText(r));
-      if (sos) toast(tt('sosSent'));
       P.pendingHelp = null;
       location.hash = '#/job/' + r.data.id;
     };
-    $('#hf').onsubmit = (e) => { e.preventDefault(); send(false); };
-    $('#sosBtn').onclick = () => {
-      if (!$('#hf').problem.value.trim()) return toast(tt('problem'));
-      if (window.confirm(tt('sosConfirm'))) send(true);
-    };
+    $('#hf').onsubmit = (e) => { e.preventDefault(); send(); };
   }
 
   // ------------------------------------------------- nearby garages & shops ----
