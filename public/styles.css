@@ -438,8 +438,10 @@ body:not(.no-dock) .foot { display: none; }
 
 /* bills and payments */
 .bill-lines { display: grid; gap: 8px; }
-.bill-line { display: grid; grid-template-columns: 1fr 64px 96px; gap: 8px; }
+.bill-line { display: grid; grid-template-columns: 1fr 64px 96px 40px; gap: 8px; align-items: center; }
 .bill-line input { min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 0 10px; min-width: 0; }
+.bill-line .line-del { width: 40px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-3); font-size: 1.2rem; line-height: 1; display: grid; place-items: center; }
+.bill-line .line-del:active { background: var(--surface-3, var(--surface-2)); }
 .bill-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: .9rem; }
 .bill-total b { font-size: 1.15rem; }
 .star-pick { display: flex; gap: 6px; }

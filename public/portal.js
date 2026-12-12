@@ -43,7 +43,7 @@
       methods: { cash: 'नकद', upi_direct: 'सीधा UPI', bank_transfer: 'बैंक ट्रांसफ़र', cheque: 'चेक', razorpay: 'ऑनलाइन (Razorpay)' },
       away: (km, eta) => `${km < 0.1 ? '<0.1' : km} किमी दूर · लगभग ${eta} मिनट`, kmOnly: (km) => `${km < 0.1 ? '<0.1' : km} किमी दूर`, openMaps: 'Google Maps में खोलें', navigate: 'रास्ता देखें', call: 'कॉल करें',
       waiting: 'पास के मैकेनिक को अनुरोध भेजा गया है। कोई काम लेते ही यहाँ दिखेगा।', verified: 'जांचा हुआ', newUser: 'नया',
-      accept: 'काम लें', startDrive: 'निकल पड़ा', arrivedBtn: 'पहुँच गया', startWork: 'काम शुरू', release: 'काम छोड़ें', cancelJob: 'अनुरोध रद्द करें',
+      accept: 'काम लें', startDrive: 'निकल पड़ा', arrivedBtn: 'पहुँच गया', startWork: 'काम शुरू', release: 'काम छोड़ें', cancelJob: 'अनुरोध रद्द करें', cancelJobAsk: 'क्या आप वाकई यह अनुरोध रद्द करना चाहते हैं? मिले हुए मैकेनिक को भी सूचित कर दिया जाएगा।', removeLine: 'यह लाइन हटाएं',
       billTitle: 'बिल बनाइए', item: 'पार्ट / काम', qty: 'संख्या', price: 'कीमत', labour: 'मज़दूरी', addItem: 'लाइन जोड़ें', makeBill: 'बिल भेजें', total: 'कुल', paid: 'मिल चुका', due: 'बाकी',
       payOnline: 'ऑनलाइन पे करें (UPI / कार्ड)', payCashNote: 'नकद या सीधे UPI दिया? मैकेनिक उसे दर्ज करेगा, फिर आप पुष्टि कीजिए।', onlineOff: 'नकद या सीधे UPI से पेमेंट कीजिए।',
       recordPay: 'पेमेंट दर्ज करें', method: 'तरीका', amount: 'रकम', reference: 'रेफ़रेंस (वैकल्पिक)', record: 'दर्ज करें', confirm: 'हाँ, मैंने दिया', dispute: 'गलत है',
@@ -134,7 +134,7 @@
       methods: { cash: 'Cash', upi_direct: 'UPI (direct)', bank_transfer: 'Bank transfer', cheque: 'Cheque', razorpay: 'Online (Razorpay)' },
       away: (km, eta) => `${km < 0.1 ? '<0.1' : km} km away · about ${eta} min`, kmOnly: (km) => `${km < 0.1 ? '<0.1' : km} km away`, openMaps: 'Open in Google Maps', navigate: 'Directions', call: 'Call',
       waiting: 'Your request went to nearby mechanics. You will see them here as soon as one accepts.', verified: 'Verified', newUser: 'New',
-      accept: 'Accept job', startDrive: 'On my way', arrivedBtn: 'I have arrived', startWork: 'Start work', release: 'Give up job', cancelJob: 'Cancel request',
+      accept: 'Accept job', startDrive: 'On my way', arrivedBtn: 'I have arrived', startWork: 'Start work', release: 'Give up job', cancelJob: 'Cancel request', cancelJobAsk: 'Cancel this request for real? Any mechanic already assigned will be informed.', removeLine: 'Remove this line',
       billTitle: 'Make the bill', item: 'Part / work', qty: 'Qty', price: 'Price', labour: 'Labour', addItem: 'Add line', makeBill: 'Send bill', total: 'Total', paid: 'Paid', due: 'Due',
       payOnline: 'Pay online (UPI / card)', payCashNote: 'Paid in cash or direct UPI? The mechanic records it, then you confirm.', onlineOff: 'Pay in cash or by UPI directly.',
       recordPay: 'Record a payment', method: 'Method', amount: 'Amount', reference: 'Reference (optional)', record: 'Record', confirm: 'Yes, I paid this', dispute: 'This is wrong',
@@ -1188,7 +1188,7 @@
         if (['accepted', 'en_route', 'arrived'].includes(j.status)) add(tt('release'), () => step('released'), 'ghost small');
         if (['accepted', 'en_route', 'arrived', 'working', 'billed'].includes(j.status)) add(A.t('aiAsk'), () => { location.hash = '#/ai/' + j.id; }, 'ghost', 'bolt');
       }
-      if (j.you === 'customer' && ['requested', 'accepted', 'en_route'].includes(j.status)) add(tt('cancelJob'), () => step('cancelled'), 'ghost small');
+      if (j.you === 'customer' && ['requested', 'accepted', 'en_route'].includes(j.status)) add(tt('cancelJob'), () => { if (!window.confirm(tt('cancelJobAsk'))) return; step('cancelled'); }, 'ghost small');
     };
     const billForm = () => {
       const f = el(`<form class="card form bill-form"><h3>${esc(tt('billTitle'))}</h3><div class="bill-lines"></div>
@@ -1197,7 +1197,13 @@
         <div class="bill-total"><span>${esc(tt('total'))}</span><b data-total>₹0</b></div>
         <button class="btn" type="submit">${esc(tt('makeBill'))}</button></form>`);
       const lines = $('.bill-lines', f);
-      const addLine = () => lines.appendChild(el(`<div class="bill-line"><input name="label" placeholder="${esc(tt('item'))}" maxlength="80"><input name="qty" type="number" min="1" value="1" aria-label="${esc(tt('qty'))}"><input name="price" type="number" min="0" placeholder="${esc(tt('price'))}" aria-label="${esc(tt('price'))}"></div>`));
+      const syncDels = () => { const n = $$('.bill-line', f).length; $$('[data-del]', f).forEach((b) => { b.style.visibility = n > 1 ? '' : 'hidden'; }); };
+      const addLine = () => {
+        const line = el(`<div class="bill-line"><input name="label" placeholder="${esc(tt('item'))}" maxlength="80"><input name="qty" type="number" min="1" value="1" aria-label="${esc(tt('qty'))}"><input name="price" type="number" min="0" placeholder="${esc(tt('price'))}" aria-label="${esc(tt('price'))}"><button type="button" class="line-del" data-del aria-label="${esc(tt('removeLine'))}" title="${esc(tt('removeLine'))}">×</button></div>`);
+        $('[data-del]', line).onclick = () => { line.remove(); syncDels(); sum(); };
+        lines.appendChild(line);
+        syncDels();
+      };
       const sum = () => {
         let tot = parseInt(f.labour.value, 10) || 0;
         $$('.bill-line', f).forEach((l) => { tot += (parseInt($('[name=qty]', l).value, 10) || 0) * (parseInt($('[name=price]', l).value, 10) || 0); });
