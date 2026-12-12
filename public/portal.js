@@ -750,6 +750,12 @@
     };
     click();
   }
+  /** Start a part order from the Orders page: speak the part, AI finds it, the car is asked only when unknown.
+   *  Runs over this page (no hash change). Falls back to the legacy voice entry when the UI bundle is old. */
+  function startPartOrder() {
+    if (window.GMApp && window.GMApp.startPartOrder) return window.GMApp.startPartOrder();
+    startVoiceOrder();
+  }
   const backBtn = () => `<button class="back-btn" data-back type="button" aria-label="${esc(tt('back'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
   document.addEventListener('click', (e) => {
     const b = e.target && e.target.closest && e.target.closest('[data-back]');
@@ -1179,7 +1185,15 @@
     const actions = () => {
       const box = $('#jActions'); box.innerHTML = '';
       const add = (label, fn, cls, icon) => { const b = el(`<button class="btn ${cls || ''}" type="button">${icon ? ic(icon, 20) : ''}${esc(label)}</button>`); b.onclick = fn; box.appendChild(b); };
-      if (j.you === 'candidate' && j.status === 'requested') add(tt('accept'), async () => { const r = await api(`/api/jobs/${j.id}/accept`, {}); if (r.ok) paint(r.data); else toast(errText(r)); }, 'big', 'check');
+      if (j.you === 'candidate' && j.status === 'requested') add(tt('accept'), async (e) => {
+        const b = e.currentTarget;
+        if (b.disabled) return;
+        b.disabled = true;
+        try {
+          const r = await api(`/api/jobs/${j.id}/accept`, {});
+          if (r.ok) await paint(r.data); else toast(errText(r));
+        } finally { b.disabled = false; }
+      }, 'big', 'check');
       if (j.you === 'mechanic') {
         if (j.status === 'accepted') add(tt('startDrive'), () => step('en_route'), 'big', 'truck');
         if (j.status === 'en_route') add(tt('arrivedBtn'), () => step('arrived'), 'big', 'pin');
@@ -1340,6 +1354,7 @@
 
     $('#voiceLog').onclick = () => { history.replaceState(null, '', location.pathname); A.mechanicFlow(); };
     $('#aiAskWork').onclick = () => { location.hash = '#/ai'; };
+    const accepting = new Set();
     const loadLists = async () => {
       const mine = await api('/api/jobs/mine');
       if (!$('#near')) return;
@@ -1364,7 +1379,22 @@
           : `<p class="empty">${ic('pin', 26)}<span>${esc(tt('noRequests'))}</span></p>`;
       } else $('#near').innerHTML = `<p class="empty">${ic('bolt', 26)}<span>${esc(me.approved ? tt('goOnline') : tt('notApproved'))}</span></p>`;
       $$('[data-job]', root).forEach((b) => { b.onclick = () => { location.hash = '#/job/' + b.dataset.job; }; });
-      $$('[data-accept]', root).forEach((b) => { b.onclick = async () => { const r = await api(`/api/jobs/${b.dataset.accept}/accept`, {}); if (r.ok) location.hash = '#/job/' + b.dataset.accept; else { toast(errText(r)); loadLists(); } }; });
+      $$('[data-accept]', root).forEach((b) => {
+        b.disabled = accepting.has(b.dataset.accept);
+        b.onclick = async () => {
+          const id = b.dataset.accept;
+          if (accepting.has(id)) return;
+          accepting.add(id); b.disabled = true;
+          try {
+            const r = await api(`/api/jobs/${id}/accept`, {});
+            if (r.ok) location.hash = '#/job/' + id;
+            else toast(errText(r));
+          } finally {
+            accepting.delete(id); b.disabled = false;
+            if (location.hash === '#/work') await loadLists();
+          }
+        };
+      });
     };
     await loadLists();
     every(6000, loadLists);
@@ -1408,7 +1438,7 @@
     const u = await guard(['customer', 'mechanic', 'shop'], '#/orders');
     if (!u) return;
     page(`<div class="page-head"><h1>${esc(tt('myOrders'))}</h1><button class="btn small" id="newOrder" type="button">${ic('plus', 16)}${esc(tt('orderNew'))}</button></div><div id="olist" class="stack">${skeleton(2)}</div>`);
-    $('#newOrder').onclick = () => startVoiceOrder();
+    $('#newOrder').onclick = () => startPartOrder();
     const load = async () => {
       const r = await api('/api/orders/mine');
       const box = $('#olist'); if (!box) return;

@@ -997,3 +997,8 @@ details.fold > :not(summary) { margin-top: 6px; }
 /* F7 while only a tap counts (result choices), the dock's mic and text box are hidden */
 .choose-only #mic, .choose-only #typeForm { display: none; }
 @media (prefers-color-scheme: dark) { .stars-line, .mech-chip .r { color: #f3c94d; } }
+
+/* Voice-flow cancel pill (order + breakdown flows) */
+.flow-cancel-row { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.flow-cancel { min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-3); font-weight: 600; font-size: .85rem; cursor: pointer; }
+.flow-cancel:active { opacity: .7; }
