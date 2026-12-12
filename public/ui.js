@@ -249,7 +249,7 @@
       hintStudio: 'The studio voice is streamed from the server.',
     },
   };
-  const STATE_HI = { Chhattisgarh: 'छत्तीसगढ़', 'Madhya Pradesh': 'मध्य प्रदेश', Odisha: 'ओडिशा', Jharkhand: 'झारखंड', 'Uttar Pradesh': 'उत्तर प्रदेश', Bihar: 'बिहार', Other: 'अन्य' };
+  const STATE_HI = { Karnataka: 'कर्नाटक', Chhattisgarh: 'छत्तीसगढ़', 'Madhya Pradesh': 'मध्य प्रदेश', Odisha: 'ओडिशा', Jharkhand: 'झारखंड', 'Uttar Pradesh': 'उत्तर प्रदेश', Bihar: 'बिहार', Other: 'अन्य' };
 
   // --------------------------------------------------------------- state ----
   const store = {
