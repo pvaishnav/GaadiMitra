@@ -21,7 +21,7 @@
   // ------------------------------------------------------------- strings ----
   const TT = {
     hi: {
-      loginTitle: 'लॉग इन', loginSub: 'अपना मोबाइल नंबर डालिए। हम एक कोड भेजेंगे।', phone: 'मोबाइल नंबर', sendCode: 'कोड भेजें',
+      loginTitle: 'लॉग इन', loginSub: 'अपना मोबाइल नंबर डालिए। हम एक कोड भेजेंगे।', phone: 'मोबाइल नंबर', sendCode: 'कोड भेजें', sending: 'भेज रहे हैं…', checking: 'जाँच रहे हैं…', resend: 'कोड दोबारा भेजें', resendIn: (n) => `दोबारा भेजें (${n} सेकंड)`, changeNumber: 'नंबर बदलें', codeGone: 'कोड की समय सीमा खत्म हो गई या बहुत गलत कोशिशें हुईं। नया कोड मँगवाइए।', somethingWrong: 'कुछ गड़बड़ हुई। फिर कोशिश कीजिए।', acctIsDriver: 'यह नंबर ड्राइवर खाते का है, इसलिए ड्राइवर पेज खुला है।', acctIsPartner: 'यह नंबर पार्टनर खाते का है, इसलिए पार्टनर पेज खुला है।', oneRole: 'एक नंबर पर एक ही खाता बनता है। दूसरे काम के लिए दूसरा नंबर इस्तेमाल कीजिए।', netTitle: 'नेटवर्क में दिक्कत', netBody: 'आपका खाता सुरक्षित है। इंटरनेट देखकर फिर कोशिश कीजिए।', retry: 'फिर कोशिश करें', pickOne: 'ऊपर से एक चुनिए।',
       code: '6 अंकों का कोड', verify: 'आगे बढ़ें', yourName: 'आपका नाम', whoAreYou: 'आप कौन हैं?', whatBusiness: 'आपका काम क्या है?', partnerTitle: 'पार्टनर लॉग इन', partnerSub: 'मैकेनिक, गैराज और पार्ट्स दुकानों के लिए। मोबाइल नंबर डालिए, हम कोड भेजेंगे।', partnerLink: 'मैकेनिक, गैराज या पार्ट्स दुकान चलाते हैं? पार्टनर लॉग इन →', driverLink: 'गाड़ी चलाते हैं? यहाँ लॉग इन करें →', sentWa: 'कोड आपके WhatsApp पर भेजा है।', sentSms: 'कोड SMS से भेजा है।', smsInstead: 'WhatsApp नहीं है? SMS से भेजें',
       pDriver: 'ड्राइवर / गाड़ी मालिक', pDriverS: 'मैकेनिक बुलाएं, पार्ट मंगाएं', pFleet: 'फ़्लीट मैनेजर', pFleetS: 'कई गाड़ियाँ, एक जगह',
       pMech: 'मैकेनिक', pMechS: 'पास के काम लें, कमाएं', pGarage: 'गैराज मालिक', pGarageS: 'टीम और ग्राहक संभालें',
@@ -107,7 +107,7 @@
       cashGot: (a) => `₹${a} मिल गए`, cashGotAsk: (a, n) => `${n} से ₹${a} नकद मिल गए?`, cashHeldBy: 'राइडर के पास नकद', cashClear: (a) => `₹${a} नकद लौटा`, eraseBtn: 'निजी जानकारी मिटाएँ', eraseAsk: (n) => `${n} की निजी जानकारी मिटाएँ? यह वापस नहीं होगा। वजह लिखिए (जैसे: ईमेल पर अनुरोध, तारीख):`, erased: 'निजी जानकारी मिटा दी गई', cashClearAsk: 'दुकान से पूछकर लिखिए: नकद कैसे और कब लौटा?', riderCost: 'राइडर ट्रिप',
     },
     en: {
-      loginTitle: 'Sign in', loginSub: 'Enter your mobile number. We will send you a code.', phone: 'Mobile number', sendCode: 'Send code',
+      loginTitle: 'Sign in', loginSub: 'Enter your mobile number. We will send you a code.', phone: 'Mobile number', sendCode: 'Send code', sending: 'Sending…', checking: 'Checking…', resend: 'Send the code again', resendIn: (n) => `Send again (${n}s)`, changeNumber: 'Change number', codeGone: 'The code expired or had too many wrong tries. Ask for a new one.', somethingWrong: 'Something went wrong. Please try again.', acctIsDriver: 'This number belongs to a driver account, so the driver page opened.', acctIsPartner: 'This number belongs to a partner account, so the partner page opened.', oneRole: 'One number can have one account. Use another number for the other work.', netTitle: 'Network problem', netBody: 'Your account is safe. Check the internet and try again.', retry: 'Try again', pickOne: 'Choose one above.',
       code: '6-digit code', verify: 'Continue', yourName: 'Your name', whoAreYou: 'Who are you?', whatBusiness: 'What is your business?', partnerTitle: 'Partner sign in', partnerSub: 'For mechanics, garages and parts shops. Enter your mobile number and we will send a code.', partnerLink: 'Run a garage or parts shop? Partner sign in →', driverLink: 'Drive a vehicle? Sign in here →', sentWa: 'We sent the code to your WhatsApp.', sentSms: 'We sent the code by SMS.', smsInstead: 'No WhatsApp? Send by SMS',
       pDriver: 'Driver / vehicle owner', pDriverS: 'Call a mechanic, order parts', pFleet: 'Fleet manager', pFleetS: 'Many vehicles, one place',
       pMech: 'Mechanic', pMechS: 'Take nearby jobs, earn', pGarage: 'Garage owner', pGarageS: 'Your team and customers',
@@ -195,10 +195,10 @@
   };
   const tt = (k, ...a) => { const L = A.S.lang; const v = (TT[L] && TT[L][k] != null) ? TT[L][k] : TT.en[k]; return typeof v === 'function' ? v(...a) : v; };
   const ERR = {
-    hi: { active_order: 'पहले चल रहा ऑर्डर पूरा या रद्द करें।', change_role_first: 'पहले इनकी भूमिका बदलें।', reason_required: 'वजह लिखना ज़रूरी है।', hand_over_cash: 'पहले राइड का नकद दुकानों को सौंपिए।', amount_changed: 'रकम बदल गई है, दोबारा देखिए।', trip_taken: 'यह डिलीवरी किसी और राइडर ने ले ली।', too_far: 'आप इस दुकान से बहुत दूर हैं।', search_open: 'राइडर खोजे जा रहे हैं, थोड़ा रुकिए।', rider_busy: 'यह राइडर अभी दूसरी डिलीवरी पर है।', collect_at_door: 'पैसा पार्ट देते समय दरवाज़े पर लें।', payout_below_min: 'यह रकम न्यूनतम निकासी से कम है।', bad_transition: 'यह अभी नहीं हो सकता। स्क्रीन ताज़ा कीजिए।', tracking_stopped: 'यह ट्रिप खत्म हो चुकी है।', go_online: 'पहले ऑनलाइन हों।', finish_current_trip: 'पहले चल रही ट्रिप पूरी करें।', rider_assigned: 'राइडर आ रहा है, वही पार्ट ले जाएगा।', kyc_required: 'पहले KYC पूरा कीजिए।', bad_upi: 'UPI ID सही नहीं (जैसे name@okaxis)।', payout_pending: 'एक अनुरोध पहले से बाकी है।', reference_required: 'UTR / रेफरेंस डालिए।', refund_failed: 'Razorpay ने रिफ़ंड नहीं किया। थोड़ी देर में दोबारा कोशिश कीजिए।', refund_in_progress: 'रिफ़ंड चल रहा है, एक मिनट रुकिए।', wrong_store: 'यह ऑर्डर दूसरी दुकान से डिलीवर होगा। पहले वह दुकान चुनिए।', dispute_closed: 'शिकायत का समय (3 दिन) निकल गया। सहायता से संपर्क कीजिए।', resolve_dispute_first: 'पहले विवाद सुलझाइए।', bad_delivery_code: 'कोड गलत है। ग्राहक से दोबारा पूछिए।', collect_payment: 'पहले पेमेंट दर्ज कीजिए, फिर डिलीवर कीजिए।', login_required: 'पहले लॉग इन कीजिए।', forbidden: 'यह आपके खाते के लिए नहीं है।', not_approved: 'खाता मंज़ूरी का इंतज़ार कर रहा है।', location_required: 'लोकेशन चाहिए।', already_taken: 'यह काम किसी और ने ले लिया।', online_payments_off: 'ऑनलाइन पेमेंट चालू नहीं है।', rate_limited: 'बहुत जल्दी-जल्दी। थोड़ा रुकिए।', bad_code: 'कोड गलत है।', sms_not_configured: 'SMS चालू नहीं है। एडमिन से बात कीजिए।', nothing_due: 'कुछ बाकी नहीं।', network: 'नेटवर्क में दिक्कत।', bad_phone: 'सही 10 अंकों का नंबर डालिए।', name_required: 'नाम लिखिए।', role_required: 'चुनिए कि आप कौन हैं।', bad_amount: 'रकम सही नहीं।', below_minimum: 'इतने छोटे ऑर्डर नहीं लेते। कम से कम रकम बढ़ाइए।', out_of_stock: 'स्टॉक में नहीं है।', return_closed: 'वापसी का समय निकल गया।', return_exists: 'इस ऑर्डर की वापसी पहले से दर्ज है।', bad_reason: 'वजह चुनिए।', bad_gstin: 'GSTIN सही नहीं।', issued_by_store: 'इनवॉइस दुकान खुद देगी।', not_delivered: 'पहले डिलीवरी होनी चाहिए।', note_required: 'वजह लिखिए।', refund_failed: 'रिफ़ंड नहीं हो पाया। फिर कोशिश कीजिए।', reference_required_for_manual_refund: 'नकद रिफ़ंड का रेफरेंस लिखिए।', credit_off: 'EMI अभी उपलब्ध नहीं।', consent_required: 'पहले सहमति दीजिए।', amount_out_of_range: 'इस रकम पर EMI नहीं मिलेगी।', credit_in_progress: 'इस बिल का आवेदन पहले से चल रहा है।', not_ready: 'दुकान के ऑर्डर लेने के बाद EMI मिलेगी।', bad_offer: 'ऑफ़र सही नहीं।', bad_id: 'पहचान पत्र का विवरण सही नहीं।', address_required: 'पता लिखिए।', already_verified: 'KYC पहले से पूरा है।', own_number: 'अपना नंबर नहीं जोड़ सकते।', bad_plan: 'प्लान सही नहीं।', exceeds_balance: 'रकम बाकी से ज़्यादा है।', offer_gone: 'यह ऑर्डर अब आपके पास नहीं है।', quote_closed: 'कीमत का समय खत्म।', bad_price: 'कीमत सही नहीं।', active_job: 'पहले चल रहा काम पूरा या रद्द कीजिए।', already_rated: 'रेटिंग पहले दे दी।', document_required: 'पहचान पत्र की फ़ोटो लगाइए।', bad_file_type: 'सिर्फ़ JPG, PNG, WebP या PDF।', file_too_large: 'फ़ाइल 2 MB से बड़ी है।', bad_file: 'फ़ाइल पढ़ी नहीं जा सकी।', digilocker_not_configured: 'DigiLocker अभी चालू नहीं।', digilocker_failed: 'DigiLocker से जवाब नहीं मिला। फिर कोशिश कीजिए।', digilocker_denied: 'DigiLocker में अनुमति नहीं दी गई।', digilocker_in_use: 'यह DigiLocker खाता दूसरे खाते से जुड़ा है।', bad_state: 'लिंक पुराना हो गया। फिर कोशिश कीजिए।', not_enough_credits: 'क्रेडिट कम हैं।', bad_reward_form: 'विकल्प सही नहीं।' },
-    en: { active_order: 'Finish or cancel the open order first.', change_role_first: 'Change this person\'s role first.', reason_required: 'A reason is required.', hand_over_cash: 'Hand over the cash you collected to the stores first.', amount_changed: 'The amount changed. Check it again.', trip_taken: 'Another rider took this delivery.', too_far: 'You are too far from this store.', search_open: 'Riders are being asked. Please wait.', rider_busy: 'This rider is on another delivery.', collect_at_door: 'Take the money at the door, when you hand over the parts.', payout_below_min: 'This is below the minimum withdrawal.', bad_transition: 'That can\'t be done right now. Refresh the screen.', tracking_stopped: 'This trip has ended.', go_online: 'Go online first.', finish_current_trip: 'Finish your current trip first.', rider_assigned: 'A rider is on the way and will pick it up.', kyc_required: 'Finish KYC first.', bad_upi: 'That UPI ID is not valid (like name@okaxis).', payout_pending: 'You already have a request waiting.', reference_required: 'Enter the UTR / reference.', refund_failed: 'Razorpay did not complete the refund. Try again in a moment.', refund_in_progress: 'A refund is already running. Wait a minute.', wrong_store: 'Another of your stores delivers this order. Switch to it first.', dispute_closed: 'The 3-day window to dispute has passed. Please contact support.', resolve_dispute_first: 'Settle the dispute first.', bad_delivery_code: 'Wrong code. Ask the customer again.', collect_payment: 'Record the payment first, then mark delivered.', login_required: 'Please sign in first.', forbidden: 'This is not for your account.', not_approved: 'Your account is waiting for approval.', location_required: 'Location is needed.', already_taken: 'Another mechanic took this job.', online_payments_off: 'Online payment is not switched on.', rate_limited: 'Too fast. Please wait a moment.', bad_code: 'Wrong code.', sms_not_configured: 'SMS is not set up. Contact the admin.', nothing_due: 'Nothing is due.', network: 'Network problem.', bad_phone: 'Enter a valid 10-digit number.', name_required: 'Enter your name.', role_required: 'Choose who you are.', bad_amount: 'Amount is not valid.', below_minimum: 'This order is below the minimum order value.', out_of_stock: 'Out of stock.', return_closed: 'The return window has closed.', return_exists: 'A return is already open for this order.', bad_reason: 'Please choose a reason.', bad_gstin: 'That GSTIN is not valid.', issued_by_store: 'The store issues its own invoice.', not_delivered: 'The order must be delivered first.', note_required: 'Please write a reason.', refund_failed: 'The refund did not go through. Try again.', reference_required_for_manual_refund: 'Enter a reference for the cash refund.', credit_off: 'EMI is not available right now.', consent_required: 'Please give your consent first.', amount_out_of_range: 'EMI is not available for this amount.', credit_in_progress: 'An application for this bill is already in progress.', not_ready: 'EMI is available once a store has taken the order.', bad_offer: 'That offer is not valid.', bad_id: 'ID details are not valid.', address_required: 'Please enter the address.', already_verified: 'KYC is already verified.', own_number: 'You cannot add your own number.', bad_plan: 'That plan is not valid.', exceeds_balance: 'Amount is more than the balance.', offer_gone: 'This order is no longer with you.', quote_closed: 'The quote window has closed.', bad_price: 'Price is not valid.', active_job: 'Finish or cancel your active job first.', already_rated: 'Already rated.', document_required: 'Please add a photo of your ID.', bad_file_type: 'Only JPG, PNG, WebP or PDF files.', file_too_large: 'The file is larger than 2 MB.', bad_file: 'Could not read that file.', digilocker_not_configured: 'DigiLocker is not switched on yet.', digilocker_failed: 'DigiLocker did not respond. Please try again.', digilocker_denied: 'Permission was not given in DigiLocker.', digilocker_in_use: 'This DigiLocker account is linked to another account.', bad_state: 'That link has expired. Please try again.', not_enough_credits: 'Not enough credits.', bad_reward_form: 'That option is not valid.' },
+    hi: { active_order: 'पहले चल रहा ऑर्डर पूरा या रद्द करें।', change_role_first: 'पहले इनकी भूमिका बदलें।', reason_required: 'वजह लिखना ज़रूरी है।', hand_over_cash: 'पहले राइड का नकद दुकानों को सौंपिए।', amount_changed: 'रकम बदल गई है, दोबारा देखिए।', trip_taken: 'यह डिलीवरी किसी और राइडर ने ले ली।', too_far: 'आप इस दुकान से बहुत दूर हैं।', search_open: 'राइडर खोजे जा रहे हैं, थोड़ा रुकिए।', rider_busy: 'यह राइडर अभी दूसरी डिलीवरी पर है।', collect_at_door: 'पैसा पार्ट देते समय दरवाज़े पर लें।', payout_below_min: 'यह रकम न्यूनतम निकासी से कम है।', bad_transition: 'यह अभी नहीं हो सकता। स्क्रीन ताज़ा कीजिए।', tracking_stopped: 'यह ट्रिप खत्म हो चुकी है।', go_online: 'पहले ऑनलाइन हों।', finish_current_trip: 'पहले चल रही ट्रिप पूरी करें।', rider_assigned: 'राइडर आ रहा है, वही पार्ट ले जाएगा।', kyc_required: 'पहले KYC पूरा कीजिए।', bad_upi: 'UPI ID सही नहीं (जैसे name@okaxis)।', payout_pending: 'एक अनुरोध पहले से बाकी है।', reference_required: 'UTR / रेफरेंस डालिए।', refund_failed: 'Razorpay ने रिफ़ंड नहीं किया। थोड़ी देर में दोबारा कोशिश कीजिए।', refund_in_progress: 'रिफ़ंड चल रहा है, एक मिनट रुकिए।', wrong_store: 'यह ऑर्डर दूसरी दुकान से डिलीवर होगा। पहले वह दुकान चुनिए।', dispute_closed: 'शिकायत का समय (3 दिन) निकल गया। सहायता से संपर्क कीजिए।', resolve_dispute_first: 'पहले विवाद सुलझाइए।', bad_delivery_code: 'कोड गलत है। ग्राहक से दोबारा पूछिए।', collect_payment: 'पहले पेमेंट दर्ज कीजिए, फिर डिलीवर कीजिए।', login_required: 'पहले लॉग इन कीजिए।', forbidden: 'यह आपके खाते के लिए नहीं है।', not_approved: 'खाता मंज़ूरी का इंतज़ार कर रहा है।', location_required: 'लोकेशन चाहिए।', already_taken: 'यह काम किसी और ने ले लिया।', online_payments_off: 'ऑनलाइन पेमेंट चालू नहीं है।', rate_limited: 'बहुत जल्दी-जल्दी। थोड़ा रुकिए।', bad_code: 'कोड गलत है।', sms_not_configured: 'SMS चालू नहीं है। एडमिन से बात कीजिए।', nothing_due: 'कुछ बाकी नहीं।', network: 'नेटवर्क में दिक्कत।', bad_phone: 'सही 10 अंकों का नंबर डालिए।', name_required: 'नाम लिखिए।', role_required: 'चुनिए कि आप कौन हैं।', bad_amount: 'रकम सही नहीं।', below_minimum: 'इतने छोटे ऑर्डर नहीं लेते। कम से कम रकम बढ़ाइए।', out_of_stock: 'स्टॉक में नहीं है।', return_closed: 'वापसी का समय निकल गया।', return_exists: 'इस ऑर्डर की वापसी पहले से दर्ज है।', bad_reason: 'वजह चुनिए।', bad_gstin: 'GSTIN सही नहीं।', issued_by_store: 'इनवॉइस दुकान खुद देगी।', not_delivered: 'पहले डिलीवरी होनी चाहिए।', note_required: 'वजह लिखिए।', refund_failed: 'रिफ़ंड नहीं हो पाया। फिर कोशिश कीजिए।', reference_required_for_manual_refund: 'नकद रिफ़ंड का रेफरेंस लिखिए।', credit_off: 'EMI अभी उपलब्ध नहीं।', consent_required: 'पहले सहमति दीजिए।', amount_out_of_range: 'इस रकम पर EMI नहीं मिलेगी।', credit_in_progress: 'इस बिल का आवेदन पहले से चल रहा है।', not_ready: 'दुकान के ऑर्डर लेने के बाद EMI मिलेगी।', bad_offer: 'ऑफ़र सही नहीं।', bad_id: 'पहचान पत्र का विवरण सही नहीं।', address_required: 'पता लिखिए।', already_verified: 'KYC पहले से पूरा है।', own_number: 'अपना नंबर नहीं जोड़ सकते।', bad_plan: 'प्लान सही नहीं।', exceeds_balance: 'रकम बाकी से ज़्यादा है।', offer_gone: 'यह ऑर्डर अब आपके पास नहीं है।', quote_closed: 'कीमत का समय खत्म।', bad_price: 'कीमत सही नहीं।', active_job: 'पहले चल रहा काम पूरा या रद्द कीजिए।', already_rated: 'रेटिंग पहले दे दी।', document_required: 'पहचान पत्र की फ़ोटो लगाइए।', bad_file_type: 'सिर्फ़ JPG, PNG, WebP या PDF।', file_too_large: 'फ़ाइल 2 MB से बड़ी है।', bad_file: 'फ़ाइल पढ़ी नहीं जा सकी।', digilocker_not_configured: 'DigiLocker अभी चालू नहीं।', digilocker_failed: 'DigiLocker से जवाब नहीं मिला। फिर कोशिश कीजिए।', digilocker_denied: 'DigiLocker में अनुमति नहीं दी गई।', digilocker_in_use: 'यह DigiLocker खाता दूसरे खाते से जुड़ा है।', bad_state: 'लिंक पुराना हो गया। फिर कोशिश कीजिए।', not_enough_credits: 'क्रेडिट कम हैं।', bad_reward_form: 'विकल्प सही नहीं।', active_job_exists: 'आपका एक काम पहले से चल रहा है।', already_paid: 'यह पहले ही चुकाया जा चुका है।', bad_location: 'लोकेशन सही नहीं मिली। फिर कोशिश कीजिए।', city_required: 'शहर लिखिए।', problem_required: 'दिक्कत लिखिए या बोलिए।', vehicle_required: 'गाड़ी चुनिए।', not_found: 'यह अब नहीं मिल रहा।', not_serviceable: 'इस जगह अभी सेवा नहीं है।', too_many_stores: 'बहुत सारी दुकानें चुनी हैं। कम कीजिए।', transfers_pending: 'कुछ ट्रांसफर बाकी हैं। थोड़ा रुकिए।', order_separately: 'ये पार्ट अलग-अलग ऑर्डर करने होंगे।', cart_not_coverable: 'ये सारे पार्ट एक दुकान में नहीं हैं।', empty_bill: 'बिल में कुछ जोड़िए।', not_billed: 'अभी बिल नहीं बना।', not_finished: 'काम अभी पूरा नहीं हुआ।', not_your_store: 'यह आपकी दुकान का नहीं है।', bad_quantity: 'मात्रा सही नहीं।', unknown_part: 'यह पार्ट नहीं मिला।', too_many_images: 'फ़ोटो कम कीजिए।', bad_image: 'फ़ोटो पढ़ी नहीं जा सकी।', bad_audio: 'आवाज़ साफ़ नहीं आई। फिर बोलिए।', not_a_customer: 'यह सिर्फ़ ड्राइवर खाते के लिए है।', pin_required: 'एडमिन PIN चाहिए।', admin_disabled: 'एडमिन अभी बंद है।', sms_failed: 'कोड भेज नहीं पाए। थोड़ी देर बाद फिर कोशिश कीजिए।', code_expired: 'कोड की समय सीमा खत्म हो गई या बहुत गलत कोशिशें हुईं। नया कोड मँगवाइए।', blocked: 'यह खाता बंद है। सहायता से बात कीजिए।', server_error: 'सर्वर में दिक्कत है। थोड़ी देर बाद फिर कोशिश कीजिए।', storage_unavailable: 'सर्वर में दिक्कत है। थोड़ी देर बाद फिर कोशिश कीजिए।', bad_json: 'कुछ गड़बड़ हुई। फिर कोशिश कीजिए।', too_large: 'फ़ाइल बहुत बड़ी है।' },
+    en: { active_order: 'Finish or cancel the open order first.', change_role_first: 'Change this person\'s role first.', reason_required: 'A reason is required.', hand_over_cash: 'Hand over the cash you collected to the stores first.', amount_changed: 'The amount changed. Check it again.', trip_taken: 'Another rider took this delivery.', too_far: 'You are too far from this store.', search_open: 'Riders are being asked. Please wait.', rider_busy: 'This rider is on another delivery.', collect_at_door: 'Take the money at the door, when you hand over the parts.', payout_below_min: 'This is below the minimum withdrawal.', bad_transition: 'That can\'t be done right now. Refresh the screen.', tracking_stopped: 'This trip has ended.', go_online: 'Go online first.', finish_current_trip: 'Finish your current trip first.', rider_assigned: 'A rider is on the way and will pick it up.', kyc_required: 'Finish KYC first.', bad_upi: 'That UPI ID is not valid (like name@okaxis).', payout_pending: 'You already have a request waiting.', reference_required: 'Enter the UTR / reference.', refund_failed: 'Razorpay did not complete the refund. Try again in a moment.', refund_in_progress: 'A refund is already running. Wait a minute.', wrong_store: 'Another of your stores delivers this order. Switch to it first.', dispute_closed: 'The 3-day window to dispute has passed. Please contact support.', resolve_dispute_first: 'Settle the dispute first.', bad_delivery_code: 'Wrong code. Ask the customer again.', collect_payment: 'Record the payment first, then mark delivered.', login_required: 'Please sign in first.', forbidden: 'This is not for your account.', not_approved: 'Your account is waiting for approval.', location_required: 'Location is needed.', already_taken: 'Another mechanic took this job.', online_payments_off: 'Online payment is not switched on.', rate_limited: 'Too fast. Please wait a moment.', bad_code: 'Wrong code.', sms_not_configured: 'SMS is not set up. Contact the admin.', nothing_due: 'Nothing is due.', network: 'Network problem.', bad_phone: 'Enter a valid 10-digit number.', name_required: 'Enter your name.', role_required: 'Choose who you are.', bad_amount: 'Amount is not valid.', below_minimum: 'This order is below the minimum order value.', out_of_stock: 'Out of stock.', return_closed: 'The return window has closed.', return_exists: 'A return is already open for this order.', bad_reason: 'Please choose a reason.', bad_gstin: 'That GSTIN is not valid.', issued_by_store: 'The store issues its own invoice.', not_delivered: 'The order must be delivered first.', note_required: 'Please write a reason.', refund_failed: 'The refund did not go through. Try again.', reference_required_for_manual_refund: 'Enter a reference for the cash refund.', credit_off: 'EMI is not available right now.', consent_required: 'Please give your consent first.', amount_out_of_range: 'EMI is not available for this amount.', credit_in_progress: 'An application for this bill is already in progress.', not_ready: 'EMI is available once a store has taken the order.', bad_offer: 'That offer is not valid.', bad_id: 'ID details are not valid.', address_required: 'Please enter the address.', already_verified: 'KYC is already verified.', own_number: 'You cannot add your own number.', bad_plan: 'That plan is not valid.', exceeds_balance: 'Amount is more than the balance.', offer_gone: 'This order is no longer with you.', quote_closed: 'The quote window has closed.', bad_price: 'Price is not valid.', active_job: 'Finish or cancel your active job first.', already_rated: 'Already rated.', document_required: 'Please add a photo of your ID.', bad_file_type: 'Only JPG, PNG, WebP or PDF files.', file_too_large: 'The file is larger than 2 MB.', bad_file: 'Could not read that file.', digilocker_not_configured: 'DigiLocker is not switched on yet.', digilocker_failed: 'DigiLocker did not respond. Please try again.', digilocker_denied: 'Permission was not given in DigiLocker.', digilocker_in_use: 'This DigiLocker account is linked to another account.', bad_state: 'That link has expired. Please try again.', not_enough_credits: 'Not enough credits.', bad_reward_form: 'That option is not valid.', active_job_exists: 'You already have a job open.', already_paid: 'This is already paid.', bad_location: 'Could not get a good location. Try again.', city_required: 'Enter the city.', problem_required: 'Describe or say the problem.', vehicle_required: 'Choose the vehicle.', not_found: 'This is no longer available.', not_serviceable: 'We do not serve this place yet.', too_many_stores: 'Too many stores chosen. Pick fewer.', transfers_pending: 'Some transfers are still pending. Wait a moment.', order_separately: 'These parts must be ordered separately.', cart_not_coverable: 'One store does not have all these parts.', empty_bill: 'Add something to the bill.', not_billed: 'The bill is not made yet.', not_finished: 'The work is not finished yet.', not_your_store: "This is not your store's.", bad_quantity: 'Quantity is not valid.', unknown_part: 'That part was not found.', too_many_images: 'Use fewer photos.', bad_image: 'Could not read the photo.', bad_audio: 'The voice was not clear. Please say it again.', not_a_customer: 'This is only for driver accounts.', pin_required: 'The admin PIN is needed.', admin_disabled: 'Admin is switched off.', sms_failed: 'We could not send the code. Try again in a little while.', code_expired: 'The code expired or had too many wrong tries. Ask for a new one.', blocked: 'This account is switched off. Please contact support.', server_error: 'Server problem. Try again in a little while.', storage_unavailable: 'Server problem. Try again in a little while.', bad_json: 'Something went wrong. Please try again.', too_large: 'The file is too large.' },
   };
-  const errText = (r) => { const code = r && r.data && r.data.error; return (ERR[A.S.lang] && ERR[A.S.lang][code]) || ERR.en[code] || (code ? code.replace(/_/g, ' ') : tt('payFailed')); };
+  const errText = (r) => { const code = r && r.data && r.data.error; return (ERR[A.S.lang] && ERR[A.S.lang][code]) || ERR.en[code] || (code === 'network' ? tt('netBody') : tt('somethingWrong')); };
 
   // --------------------------------------------------------------- state ----
   const P = { user: null, loaded: false, pendingHelp: null, lastLoc: null, timers: [], page: '' };
@@ -301,6 +301,8 @@
 
   async function loadMe() {
     const r = await api('/api/me');
+    if (!r.ok && (r.status === 0 || r.status >= 500)) { P.netFail = true; return P.user; } // network or server trouble is not "signed out"
+    P.netFail = false;
     P.user = r.ok ? r.data : null; P.loaded = true;
     if (P.user) P.gone = false;
     afterSignIn(P.user);
@@ -575,47 +577,87 @@
   ];
   const isPartnerRole = (r) => !!r && r !== 'customer';
 
-  function loginForm(box, { wantRole, onDone, partner }) {
+  function loginForm(box, { wantRole, onDone, partner, say }) {
     const side = partner || isPartnerRole(wantRole) ? 'partner' : 'driver';
     const choices = PERSONAS.filter((p) => p.side === side && !p.off);
-    let phone = ''; let existing = false;
-    const step1 = () => {
-      box.innerHTML = `<form class="form" id="lf1"><label class="field"><span>${esc(tt('phone'))}</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" required placeholder="98XXXXXXXX"></label>
+    let phone = ''; let existing = false; let timer = null;
+    const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
+    /** Locks a button while its request is running, so a second tap on a slow network cannot send a second code. */
+    const busyBtn = (btn, text) => { const was = btn.textContent; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = text; return () => { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = was; }; };
+    const showErr = (f, msg) => { const e = $('.field-err', f); if (e) { e.textContent = msg; e.hidden = !msg; } if (msg) toast(msg); };
+    const step1 = (notice) => {
+      stopTimer();
+      box.innerHTML = `<form class="form" id="lf1" novalidate><label class="field"><span>${esc(tt('phone'))}</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" required placeholder="98XXXXXXXX" value="${esc(phone)}"></label>
+        <p class="field-err" role="alert" ${notice ? '' : 'hidden'}>${esc(notice || '')}</p>
         <button class="btn" type="submit">${esc(tt('sendCode'))}</button></form>`;
       const f = $('#lf1', box); f.phone.focus();
       f.onsubmit = async (e) => {
         e.preventDefault();
+        if (f.phone.value.replace(/\D/g, '').length < 10) return showErr(f, errText({ data: { error: 'bad_phone' } }));
+        const done = busyBtn($('.btn', f), tt('sending'));
         const r = await api('/api/auth/otp', { phone: f.phone.value, lang: A.S.lang });
-        if (!r.ok) return toast(errText(r));
+        done();
+        if (!r.ok) return showErr(f, errText(r));
         phone = f.phone.value; existing = r.data.existing;
         step2(r.data.devCode, r.data);
       };
     };
     const step2 = (devCode, sent = {}) => {
-      const pick = choices.find((p) => p.role === wantRole) || choices[0];
-      box.innerHTML = `<form class="form" id="lf2">
-        ${sent.via ? `<p class="muted small">${esc(tt(sent.via === 'whatsapp' ? 'sentWa' : 'sentSms'))}</p>` : ''}
+      stopTimer();
+      // Only preselect what the person asked for. If that is not on offer (rider sign-up is off), make them choose, never guess.
+      const pick = choices.find((p) => p.role === wantRole) || (choices.length === 1 ? choices[0] : null);
+      box.innerHTML = `<form class="form" id="lf2" novalidate>
+        <p class="muted small">${esc(phone)} · ${sent.via ? esc(tt(sent.via === 'whatsapp' ? 'sentWa' : 'sentSms')) : ''} <button class="link-btn" id="chNum" type="button">${esc(tt('changeNumber'))}</button></p>
         <label class="field"><span>${esc(tt('code'))}</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
-        ${existing ? '' : `<label class="field"><span>${esc(tt('yourName'))}</span><input name="name" maxlength="60" required autocomplete="name"></label>
+        ${existing ? '' : `<label class="field"><span>${esc(tt('yourName'))}</span><input name="name" maxlength="60" minlength="2" required autocomplete="name"></label>
         ${choices.length > 1 ? `<fieldset class="persona-pick"><legend>${esc(tt(side === 'partner' ? 'whatBusiness' : 'whoAreYou'))}</legend>
-          ${choices.map((p, i) => `<label class="persona-opt"><input type="radio" name="persona" value="${i}" ${p === pick ? 'checked' : ''}><span class="po-ic">${ic(p.i, 22)}</span><span><b>${esc(tt(p.t))}</b><small>${esc(tt(p.s))}</small></span></label>`).join('')}
+          ${choices.map((p, i) => `<label class="persona-opt"><input type="radio" name="persona" value="${i}" required ${p === pick ? 'checked' : ''}><span class="po-ic">${ic(p.i, 22)}</span><span><b>${esc(tt(p.t))}</b><small>${esc(tt(p.s))}</small></span><span class="po-tick" aria-hidden="true">✓</span></label>`).join('')}
         </fieldset>` : ''}`}
-        <button class="btn" type="submit">${esc(tt('verify'))}</button></form>`;
+        <p class="field-err" role="alert" hidden></p>
+        <button class="btn" type="submit">${esc(tt('verify'))}</button>
+        <div class="btn-row"><button class="link-btn" id="resend" type="button" disabled></button></div></form>`;
       const f = $('#lf2', box);
-      if (devCode) f.code.value = devCode;
+      if (devCode) f.code.value = devCode; else f.code.focus();
+      $('#chNum', f).onclick = () => step1();
+      // resend after 30 s; the server also ignores a repeat that comes within 20 s
+      const rs = $('#resend', f); let left = 30;
+      const tick = () => {
+        if (!f.isConnected) return stopTimer();
+        if (left > 0) { rs.disabled = true; rs.textContent = tt('resendIn', left--); } else { rs.disabled = false; rs.textContent = tt('resend'); stopTimer(); }
+      };
+      tick(); timer = setInterval(tick, 1000);
+      rs.onclick = async () => {
+        const done = busyBtn(rs, tt('sending'));
+        const r = await api('/api/auth/otp', { phone, lang: A.S.lang, via: sent.via === 'sms' ? 'sms' : undefined });
+        done();
+        if (!r.ok) return showErr(f, errText(r));
+        step2(r.data.devCode, r.data);
+      };
       if (sent.via === 'whatsapp' && sent.smsBackup) {
         const b = el(`<button class="link-btn" type="button">${esc(tt('smsInstead'))}</button>`);
-        b.onclick = async () => { b.disabled = true; const r = await api('/api/auth/otp', { phone, via: 'sms', lang: A.S.lang }); if (!r.ok) { b.disabled = false; return toast(errText(r)); } step2(r.data.devCode, r.data); };
-        f.appendChild(b);
+        b.onclick = async () => { const done = busyBtn(b, tt('sending')); const r = await api('/api/auth/otp', { phone, via: 'sms', lang: A.S.lang }); done(); if (!r.ok) return showErr(f, errText(r)); step2(r.data.devCode, r.data); };
+        $('.btn-row', f).appendChild(b);
       }
       f.onsubmit = async (e) => {
         e.preventDefault();
+        if (f.code.value.trim().length !== 6) return showErr(f, errText({ data: { error: 'bad_code' } }));
+        if (!existing && f.name && f.name.value.trim().length < 2) return showErr(f, errText({ data: { error: 'name_required' } }));
+        if (!existing && f.persona && !f.persona.value) return showErr(f, tt('pickOne'));
         const persona = existing ? null : choices[Number((f.persona && f.persona.value) || 0)];
-        const r = await api('/api/auth/verify', { phone, code: f.code.value, name: f.name ? f.name.value : undefined, role: persona && persona.role, kind: persona && persona.kind, ref: myRef() });
-        if (!r.ok) return toast(errText(r));
-        P.user = r.data.user;
+        const done = busyBtn($('.btn', f), tt('checking'));
+        const r = await api('/api/auth/verify', { phone, code: f.code.value.trim(), name: f.name ? f.name.value.trim() : undefined, role: persona && persona.role, kind: persona && persona.kind, ref: myRef() });
+        done();
+        if (!r.ok) {
+          if (r.data && r.data.error === 'code_expired') return step1(tt('codeGone'));
+          if (r.data && r.data.error === 'bad_code') { f.code.value = ''; f.code.focus(); }
+          return showErr(f, errText(r));
+        }
+        stopTimer();
+        P.user = r.data.user; P.loaded = true;
         afterSignIn(P.user);
         const dot = $('#acctDot'); if (dot) dot.hidden = false;
+        // one number is one account: say so when the account is on the other side of the driver / partner split
+        if (say && existing && isPartnerRole(P.user.role) !== (side === 'partner')) toast(tt(isPartnerRole(P.user.role) ? 'acctIsPartner' : 'acctIsDriver'));
         onDone(P.user);
       };
     };
@@ -623,10 +665,22 @@
   }
 
   /** Used by the voice flows: sign in without leaving the conversation. Resolves to the user or null. With no role, any signed-in user passes. */
+  /** Ends the session. On a dead network the cookie would survive, so the screen must not pretend the person is signed out. */
+  async function signOut() {
+    const r = await api('/api/auth/logout', { deviceToken: window.GMNative && window.GMNative.pushToken });
+    if (!r.ok) { toast(errText(r)); return false; }
+    Presence.end();
+    if (window.GMNative && window.GMNative.resetPush) window.GMNative.resetPush();
+    P.user = null; Track.stop();
+    const dot = $('#acctDot'); if (dot) dot.hidden = true;
+    return true;
+  }
+
   function ensureLogin(role) {
     return new Promise(async (resolve) => {
       const ok = (u) => u && (!role || u.role === role || u.role === 'admin' || (role === 'customer' && ['customer', 'mechanic', 'shop'].includes(u.role)));
       if (!P.loaded) await loadMe();
+      if (!P.loaded) { toast(tt('netBody')); return resolve(null); } // a dropped network is not "signed out": do not offer a code that costs an SMS
       if (P.user) { if (ok(P.user)) return resolve(P.user); toast(tt('needRole', roleName(role))); return resolve(null); }
       const sheet = el(`<div class="sheet login-sheet"><div class="sheet-back"></div><div class="sheet-panel"><div class="sheet-grab"></div><h2>${esc(tt('loginTitle'))}</h2><p class="muted">${esc(tt('loginSub'))}</p><div class="lbox"></div><button class="btn ghost" type="button">${esc(tt('close'))}</button></div></div>`);
       document.body.appendChild(sheet);
@@ -666,17 +720,22 @@
     let root; try { root = page(`<h1>${esc(tt(side ? 'partnerTitle' : 'loginTitle'))}</h1><p class="lede">${esc(tt(side ? 'partnerSub' : 'loginSub'))}</p>
       <div class="card" id="lbox"></div>
       <a class="side-link" href="${side ? '#/login' : '#/partner'}">${esc(tt(side ? 'driverLink' : 'partnerLink'))}</a>`); } finally { P.painting = false; }
-    loginForm($('#lbox', root), { wantRole, partner: side, onDone: (u) => { go(next || homeOf(u)); resumeSpot(); } });
+    loginForm($('#lbox', root), { wantRole, partner: side, say: true, onDone: (u) => { go(next || homeOf(u)); resumeSpot(); } });
   }
 
   /** Page guard: signed in with one of these roles (admin passes everything). */
   async function guard(roles, here) {
     if (!P.loaded) await loadMe();
+    if (!P.loaded) {
+      page(`<h1>${esc(tt('netTitle'))}</h1><p class="card">${esc(tt('netBody'))}</p><div class="btn-row"><button class="btn" id="netRetry" type="button">${esc(tt('retry'))}</button></div>`);
+      $('#netRetry').onclick = (e) => { e.currentTarget.disabled = true; window.dispatchEvent(new Event('hashchange')); };
+      return null;
+    }
     if (!P.user) { renderLogin(here, roles && roles[0]); return null; }
     if (roles && !roles.includes(P.user.role) && P.user.role !== 'admin') {
-      page(`<h1>${esc(roleName(roles[0]))}</h1><p class="card">${esc(tt('needRole', roles.map(roleName).join(', ')))}</p><div class="btn-row"><button class="btn ghost" id="toHome" type="button">${esc(tt('back'))}</button><button class="btn" id="toSwitch" type="button">${esc(tt('logout'))}</button></div>`);
+      page(`<h1>${esc(roleName(roles[0]))}</h1><p class="card">${esc(tt('needRole', roles.map(roleName).join(', ')))}</p><div class="btn-row"><button class="btn ghost" id="toHome" type="button">${esc(tt('back'))}</button><button class="btn" id="toSwitch" type="button">${esc(tt('logout'))}</button></div><p class="muted small">${esc(tt('oneRole'))}</p>`);
       $('#toHome').onclick = () => { location.hash = homeOf(P.user); };
-      $('#toSwitch').onclick = async () => { await api('/api/auth/logout', {}); P.user = null; Track.stop(); const dot = $('#acctDot'); if (dot) dot.hidden = true; location.hash = ''; renderLogin(here, roles && roles[0]); };
+      $('#toSwitch').onclick = async () => { if (!(await signOut())) return; location.hash = ''; renderLogin(here, roles && roles[0]); };
       return null;
     }
     return P.user;
@@ -856,7 +915,7 @@
       toast(tt('deleted')); location.hash = '';
     };
     const lo = $('#logout');
-    if (lo) lo.onclick = async () => { Presence.end(); await api('/api/auth/logout', { deviceToken: window.GMNative && window.GMNative.pushToken }); P.user = null; Track.stop(); const dot = $('#acctDot'); if (dot) dot.hidden = true; location.hash = ''; };
+    if (lo) lo.onclick = async () => { if (!(await signOut())) return; location.hash = ''; };
   }
   const statusChip = (kind, s) => `<span class="chip-status s-${esc(s)}">${esc((tt(kind)[s]) || s)}</span>`;
   const jobRow = (j) => `<button class="row-card" data-job="${esc(j.id)}" type="button"><span class="ri">${ic('wrench', 18)}</span><div><b>${esc(j.problem)}</b><small>${esc(j.id)} · ${esc(ago(j.createdAt))}</small></div>${statusChip('jobStatus', j.status)}</button>`;
@@ -2116,7 +2175,7 @@
     P.page = '#/' + path + (arg ? '/' + arg : '');
     window.scrollTo(0, 0);
     if (path === 'login') return renderLogin(null, arg);
-    if (path === 'partner') { if (!P.loaded) await loadMe(); if (P.user) { location.hash = homeOf(P.user); return; } return renderLogin(null, null, true); }
+    if (path === 'partner') { if (!P.loaded) await loadMe(); if (!P.loaded) { await guard(null, '#/partner'); return; } if (P.user) { location.hash = homeOf(P.user); return; } return renderLogin(null, null, true); }
     if (path === 'me') return renderMe();
     if (path === 'help') return renderHelp();
     if (path === 'job' && arg) return renderJob(arg);

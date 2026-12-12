@@ -1,7 +1,7 @@
 /* Service worker: lets the app install to the home screen and open its shell without a network.
    Answers (/api/*) are never cached, so prices and diagnoses are always fresh. */
-const VERSION = 'gm-v49';
-const SHELL = ['./', 'index.html', 'styles.css?v=33', 'ui.js?v=23', 'portal.js?v=43', 'pcm-worklet.js', 'native.js?v=15', 'shared/lang.js?v=15', 'manifest.webmanifest',
+const VERSION = 'gm-v65';
+const SHELL = ['./', 'index.html', 'styles.css?v=41', 'ui.js?v=39', 'portal.js?v=45', 'pcm-worklet.js', 'native.js?v=17', 'shared/lang.js?v=15', 'manifest.webmanifest',
   'fonts/poppins-400.woff', 'fonts/poppins-500.woff', 'fonts/poppins-700.woff', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -21,8 +21,14 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
   if (req.mode === 'navigate') {
     // pages: network first so updates arrive, cached shell when offline
-    e.respondWith(fetch(req).then((r) => { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return r; })
-      .catch(() => caches.match(req).then((r) => r || caches.match('index.html'))));
+    // a weak signal must not leave a blank screen: after 4 s the cached shell is shown, and only good (200) pages are kept
+    const cached = () => caches.match(req).then((r) => r || caches.match('index.html'));
+    const net = fetch(req);
+    // registered now (synchronously), so it still runs, and keeps the worker alive, when the 4 s timeout answers first
+    e.waitUntil(net.then((r) => { const copy = r.ok && r.clone(); return copy && caches.open(VERSION).then((c) => c.put(req, copy)); }).catch(() => {}));
+    // a 5xx from a struggling host is treated like no answer: the cached shell is better than an error page
+    const good = net.then((r) => { if (r.status >= 500) throw new Error('bad gateway'); return r; });
+    e.respondWith(Promise.race([good, new Promise((_, no) => setTimeout(no, 4000))]).catch(() => cached().then((r) => r || net)));
     return;
   }
   // static files: cached copy now, refreshed in the background

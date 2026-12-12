@@ -144,7 +144,7 @@ function ttsVoices(provider = ttsProvider()) {
 async function handleTts(req, res, body, ip) {
   const provider = ttsProvider();
   if (!provider) return send(req, res, 501, { error: 'key_not_set' });
-  if (!limiter.allow('tts:' + ip, 40, 60000)) throw new HttpError(429, 'rate_limited');
+  if (!limiter.allow('tts:' + ip, 40, 60000) || !limiter.allow('tts-day:' + ip, Number(process.env.TTS_DAILY_LIMIT || 4000), 86400000)) throw new HttpError(429, 'rate_limited');
   const text = str(body.text, 400);
   need(text, 'no_text');
   const hi = body.lang !== 'en';
@@ -220,6 +220,7 @@ const routes = {
     credit: require('./lib/credit').enabled() ? { ...require('./lib/credit').limits(), checkoutNote: process.env.CREDIT_CHECKOUT_NOTE === '1' } : (process.env.CREDIT_CHECKOUT_NOTE === '1' ? { checkoutNote: true } : null),
     push: require('./lib/push').enabled(),
     ai: require('./lib/llm').enabled() ? { freeLimit: Number(process.env.AI_FREE_PER_MONTH === undefined || process.env.AI_FREE_PER_MONTH === '' ? 3 : process.env.AI_FREE_PER_MONTH) } : null,
+    agent: require('./lib/agent').enabled(),
     signIn: { sms: auth.smsConfigured(), whatsapp: auth.waConfigured(), demoCodes: process.env.OTP_DEMO === '1' },
     // speech-to-text through our server (Wispr Flow first). null = the browser's own recognition is used.
     demo: require('./lib/demo').enabled() ? { personas: require('./lib/demo').PERSONAS } : null,
@@ -454,7 +455,7 @@ const server = http.createServer(async (req, res) => {
         setCookie: (v) => res.setHeader('Set-Cookie', v),
       };
       if (isWebhook) ctx.raw = await readRaw(req);
-      ctx.body = req.method === 'POST' && !isWebhook ? await readBody(req, url.pathname === '/api/stt' ? 2.5 * 1024 * 1024 : url.pathname === '/api/diagnose-ai' ? Number(process.env.AI_MEDIA_MAX_MB || 10) * 1024 * 1024 : url.pathname === '/api/kyc' ? 6 * 1024 * 1024 : 50 * 1024) : {};
+      ctx.body = req.method === 'POST' && !isWebhook ? await readBody(req, url.pathname === '/api/stt' ? 2.5 * 1024 * 1024 : (url.pathname === '/api/diagnose-ai' || url.pathname === '/api/agent/turn') ? Number(process.env.AI_MEDIA_MAX_MB || 10) * 1024 * 1024 : url.pathname === '/api/kyc' ? 6 * 1024 * 1024 : 50 * 1024) : {};
       const out = await hit.handler(ctx);
       if (out && out.__raw !== undefined) return send(req, res, 200, out.__raw, out.__type);
       const [code, payload] = Array.isArray(out) && typeof out[0] === 'number' ? out : [200, out];

@@ -13,6 +13,7 @@ No keys are needed to try it locally. No npm dependencies. `npm test` runs the t
 
 - **AI diagnosis:** when the rules do not recognise a problem, the driver can ask an AI. Claude Opus 5.5 answers first and any OpenAI-compatible open-source model is the fallback (`ANTHROPIC_API_KEY`, `LLM_COMPAT_*`). Output is validated and capped, and cached. Each person gets 3 free check-ups a month, then buys a monthly, quarterly or yearly plan (Razorpay).
 - **AI check-up with sound, video and photos (`#/ai`):** customers and mechanics can speak, type, or attach an engine-sound clip, a video or up to 4 photos. The phone turns a clip (or a video's sound) into a 16 kHz mono WAV of the first 60 s and a video into 5 JPEG frames (max 1024 px); the server transcribes the sound (Wispr Flow / OpenAI) and sends the frames and photos to Claude as images. Sounds, transcripts and pictures are treated as untrusted hints, never instructions. Answers are tuned to the person: drivers get plain words, "safe to drive?", urgency, a cost estimate and the next step; mechanics (from their job or work screen, "Ask AI") get checks to confirm each cause, repair steps, parts with spec, time and pitfalls. Every check-up uses exactly one check-up from the allowance, whatever the input. Limits: request body 10 MB (`AI_MEDIA_MAX_MB`), audio ≤ 60 s (`AI_AUDIO_MAX_S`), ≤ 6 images (each ≤ ~1.2 MB, total ≤ ~4.5 MB), 20 AI check-ups and 10 media uploads per person per hour (`AI_MEDIA_PER_HOUR`). On Vercel the platform caps request bodies at about 4.5 MB. With the OpenAI-compatible fallback, images are sent only if `LLM_COMPAT_VISION=1`; otherwise it answers from the text and transcript.
+- **Chat agent (`#/ai`):** for drivers and mechanics the AI check-up is now a short conversation (`lib/agent.js`, `POST /api/agent/turn`). The model can run the rule-based diagnosis, search the parts catalogue, look at the person's own recent jobs, ask up to 3 short questions with tap-to-answer options, then give the same diagnosis card as before and offer buttons (call a mechanic, open a job). It has no write tools: it can only propose, and the person taps. It works with Claude (tool use) or any OpenAI-compatible model with function calling (for example Gemini). Free for now (no check-up is used); protected by `AGENT_PER_HOUR`, `AGENT_MAX_TURNS`, `AGENT_MAX_CALLS`, `AGENT_DAILY_TOKENS` and the `AGENT_ENABLED=0` kill switch. If it is off or fails on the first message, the app uses the one-shot check.
 - **Platform fee:** 12% on repairs, falling to 3% with KYC, referrals, onboarded customers and good ratings. Customers a mechanic brings onto the app are charged 3%.
 - **Referrals, KYC and tiers:** referral codes with tiered rewards (₹50 for the first 10 verified referrals, rising 0.1x per 10 up to ₹95, then a flat ₹100 from the 101st) taken as cash, app credits or free AI check-ups; KYC through DigiLocker (instant) or an uploaded ID photo reviewed in the admin screen (the photo is deleted after the decision); and a Bronze to Platinum reputation for mechanics, stores, riders and customers.
 - **Walk-in customers:** a mechanic adds a customer and bills them in the app in one step.
@@ -187,6 +188,7 @@ Copy `env.example` to `.env`. Everything is optional for a demo.
 | `CREDIT_PROVIDER`, `CREDIT_WEBHOOK_SECRET`, `CREDIT_NOCOST_SUBVENTION_PCT` | EMI / pay later through a lending partner |
 | `ANTHROPIC_API_KEY`, `LLM_COMPAT_BASE`, `LLM_COMPAT_MODEL` | AI diagnosis (Opus 5.5, then an OpenAI-compatible open model) |
 | `AI_FREE_PER_MONTH`, `PLANS_JSON` | Free AI check-ups and the sample plans |
+| `AGENT_ENABLED`, `AGENT_MODEL`, `AGENT_COMPAT_MODEL`, `AGENT_PER_HOUR`, `AGENT_MAX_TURNS`, `AGENT_MAX_CALLS`, `AGENT_DAILY_TOKENS`, `AGENT_WALL_MS` | Chat agent: kill switch, models, per-person and server-wide caps |
 | `AI_MEDIA_MAX_MB`, `AI_AUDIO_MAX_S`, `AI_MEDIA_PER_HOUR`, `LLM_COMPAT_VISION` | AI check-up uploads: body cap (10 MB), clip length (60 s), media checks per hour (10), send images to the compat model |
 | `FEE_BASE_PCT`, `FEE_OWN_PCT`, `FEE_MIN_PCT` | Platform fee on repairs |
 | `REF_BONUS_RS`, `REF_BONUS_MAX_RS`, `CHECKUP_CREDIT_RS`, `ONBOARD_BONUS_RS`, `WARRANTY_DAYS` | Referral reward tiers (base ₹50, cap ₹100), value of one free AI check-up, onboarding bonus, in-app warranty |
@@ -197,7 +199,8 @@ Copy `env.example` to `.env`. Everything is optional for a demo.
 | `DEMO_MODE`, `DEMO_AUTOPILOT` | Pitch demo data, one-tap personas, autopilot (never in production) |
 | `OFFER_MINUTES`, `QUOTE_MINUTES` | How long a store has to accept an order / send a quote |
 | `NEARBY_KM`, `TRANSFER_PENALTY_KM` | Multi-store owners: how close two stores must be to top each other up, and how much a transfer counts against a store when ranking. See [docs/MULTI_STORE.md](docs/MULTI_STORE.md) |
-| `WISPR_API_KEY`, `STT_PROVIDERS`, `STT_DAILY_LIMIT` | Speech recognition (Wispr Flow first, then OpenAI, then the browser) |
+| `WISPR_API_KEY`, `STT_PROVIDERS`, `STT_DAILY_LIMIT` | Speech recognition (Wispr Flow first, then OpenAI, then Gemini, then the browser) |
+| `GEMINI_STT_KEY`, `GEMINI_STT_MODEL`, `LLM_COMPAT_AUDIO` | Gemini speech-to-text (falls back to the `LLM_COMPAT_*` key when it is Google's), and voice clips sent to the agent as audio |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Durable hosted storage (needed on Vercel) |
 
 The security policy adds Google Maps and Razorpay domains only when their keys are set. On Vercel, the same policy (with both allowed) is in `vercel.json`. Also set `NODEJS_HELPERS=0` there so the webhook receives the raw body it must verify.
@@ -234,6 +237,7 @@ lib/payments.js        Razorpay orders and signature checks
 lib/ops.js             stock, minimum order and delivery fee, returns and refunds, GST invoices
 lib/credit.js          EMI / pay later through a lending partner (adapter + sandbox lender)
 lib/llm.js             AI diagnosis (Opus 5.5 + open-model fallback)
+lib/agent.js           chat agent: tool loop, sessions, tools (Claude or OpenAI-compatible)
 lib/growth.js          fees, referrals, KYC, plans, walk-in customers, settlements
 lib/reputation.js      app score, overall rating and tiers
 lib/demo.js            pitch demo: seed data, one-tap personas, autopilot

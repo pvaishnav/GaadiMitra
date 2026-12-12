@@ -15,6 +15,7 @@ const SAID = {
   fire: ['gaadi mein aag lag gayi', 'wire jal raha hai jalne ki gandh aa rahi', 'गाड़ी में आग लग गई', 'there is a fire under the bonnet'],
   gas_smell: ['gas ki smell aa rahi hai', 'cng leak ho raha', 'गैस की बदबू आ रही है'],
   smoke: ['इंजन से धुआं', 'bonnet se dhuan nikal raha', 'smoke coming from engine'],
+  fuel_leak: ['diesel leak ho raha hai', 'tanki se diesel gir raha hai', 'petrol ki gandh aa rahi hai'],
   tyre_burst: ['tyre phat gaya chalte chalte', 'टायर फट गया', 'tyre burst on highway'],
   stuck_throttle: ['race atak gaya', 'accelerator phas gaya hai', 'एक्सीलेटर अटक गया'],
   brake: ['brake pe awaaz aati hai', 'ब्रेक कम लग रहा है', 'brake pedal naram hai'],

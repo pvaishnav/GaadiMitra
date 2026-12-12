@@ -35,6 +35,8 @@ function fakeRedis() {
       case 'GET': return kv.has(a[0]) ? kv.get(a[0]) : null;
       case 'MGET': return a.map((k) => (kv.has(k) ? kv.get(k) : null));
       case 'DEL': return kv.delete(a[0]) ? 1 : 0;
+      case 'INCRBY': { const n = Number(kv.get(a[0]) || 0) + Number(a[1]); kv.set(a[0], String(n)); return n; }
+      case 'EXPIRE': return kv.has(a[0]) ? 1 : 0;
       case 'LPUSH': { const l = lists.get(a[0]) || []; l.unshift(a[1]); lists.set(a[0], l); return l.length; }
       case 'LTRIM': { const l = lists.get(a[0]) || []; lists.set(a[0], l.slice(Number(a[1]), Number(a[2]) + 1)); return 'OK'; }
       case 'LRANGE': { const l = lists.get(a[0]) || []; return l.slice(Number(a[1]), Number(a[2]) + 1); }
@@ -71,6 +73,11 @@ test('hosted store (Upstash REST) adapter round-trips rows', async () => {
     assert.strictEqual((await store.counts()).orders, 2);
     assert.strictEqual(await store.remove('orders', id1), true);
     assert.strictEqual((await store.counts()).orders, 1);
+    // counter used by the agent's daily token budget, and the per-user job index
+    assert.strictEqual(await store.kvIncr('tok:day', 120, 60), 120); assert.strictEqual(await store.kvIncr('tok:day', 30, 60), 150);
+    assert.strictEqual(await store.kvGet('tok:day'), 150);
+    await store.kvPush('jobs-of:U1', 'J1'); await store.kvPush('jobs-of:U1', 'J2'); await store.kvPush('jobs-of:U1', 'J1');
+    assert.deepStrictEqual(await store.kvGet('jobs-of:U1'), ['J1', 'J2']);
     const bad = createUpstashStore('http://127.0.0.1:' + srv.address().port, 'wrong');
     await assert.rejects(() => bad.ping(), /storage 401/);
   } finally { srv.close(); }

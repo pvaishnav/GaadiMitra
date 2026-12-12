@@ -81,10 +81,13 @@
 
   // ---------------------------------------------------------------- push ----
   let pushDone = false;
+  /** After sign-out: the next person to sign in on this phone must register it again. */
+  N.resetPush = () => { pushDone = false; N.pushToken = null; };
+  let pushListening = false; let pushLang = 'hi'; // listeners are added once per app run, even if several people sign in on this phone
   N.registerPush = async (lang) => {
     const FM = plug('FirebaseMessaging');
     if (!FM || pushDone) return;
-    pushDone = true;
+    pushDone = true; pushLang = lang || pushLang;
     try {
       if (N.platform === 'android') {
         await FM.createChannel({ id: 'jobs', name: 'New jobs and deliveries', importance: 5, sound: 'default', vibration: true }).catch(() => {});
@@ -94,10 +97,12 @@
       if (perm.receive !== 'granted') return;
       const { token } = await FM.getToken();
       N.pushToken = token;
-      await fetch('/api/devices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, platform: N.platform, lang }) });
+      await fetch('/api/devices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, platform: N.platform, lang: pushLang }) });
+      if (pushListening) return;
+      pushListening = true;
       FM.addListener('tokenReceived', (e) => {
         N.pushToken = e.token;
-        fetch('/api/devices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: e.token, platform: N.platform, lang }) });
+        if (pushDone) fetch('/api/devices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: e.token, platform: N.platform, lang: pushLang }) });
       });
       FM.addListener('notificationActionPerformed', (e) => {
         const url = e && e.notification && e.notification.data && e.notification.data.url;
