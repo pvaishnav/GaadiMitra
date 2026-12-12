@@ -71,6 +71,13 @@
       costSay: (a, b) => `सबसे संभावित कारण पर अंदाज़न खर्च ${a} से ${b} रुपये।`,
       garages: 'पास के भरोसेमंद गैराज', garagesSoon: 'इस शहर के गैराज जल्द जुड़ेंगे।',
       getMechanic: 'मैकेनिक बुलाएं', loginNeeded: 'आगे बढ़ने के लिए पहले लॉग इन कीजिए।',
+      dispatching: 'मैकेनिक बुला रहा हूँ…', dispatchAsk: 'क्या मैं मैकेनिक बुलाऊँ? आपकी लाइव लोकेशन भेजी जाएगी।',
+      dispatchSent: 'मैकेनिक बुला लिया गया है। लाइव ट्रैकिंग खोल रहा हूँ।', dispatchFailed: 'मैकेनिक बुलाया नहीं जा सका। फॉर्म खोल रहा हूँ।',
+      dispatchNoLoc: 'लोकेशन नहीं मिली। फॉर्म में खुद लोकेशन साझा कीजिए।', activeJob: 'आपका मैकेनिक पहले से बुला हुआ है। उसी की ट्रैकिंग खोल रहा हूँ।',
+      needLoc: 'कृपया लोकेशन की अनुमति दीजिए।', nearGarages: 'पास के गैराज', garagesFinding: 'आस-पास के गैराज ढूँढ रहा हूँ…',
+      garagesSay: (n) => `${n} गैराज या पार्ट्स की दुकानें मिलीं।`, garagesNone: 'इतनी दूरी में कोई गैराज नहीं मिला।',
+      garagesTop: (list) => `सबसे पास में: ${list}।`, garagesOpenAsk: 'पूरी सूची और नक्शा खोलूँ?',
+      typeShop: 'पार्ट्स दुकान', typeGarage: 'गैराज',
       catTitle: (v) => (v ? `कैटलॉग में ${v} के लिए पार्ट` : 'कैटलॉग के यूनिवर्सल पार्ट'),
       catNote: 'CI कैटलॉग 2025, सूची कीमत 1 अक्टूबर 2026 की। GST अलग से।', inclGst: 'GST सहित', off: (p) => `${p}% छूट`, plusGst: '+ GST', payable: 'कुल देय',
       fitExact: 'इस गाड़ी के लिए', fitRelated: 'मिलते मॉडल का, जांच लें', fitUniversal: 'यूनिवर्सल',
@@ -175,6 +182,13 @@
       costSay: (a, b) => `For the most likely cause, the estimated cost is ${a} to ${b} rupees.`,
       garages: 'Trusted garages nearby', garagesSoon: 'Garages in this city are coming soon.',
       getMechanic: 'Call a mechanic', loginNeeded: 'Please sign in to continue.',
+      dispatching: 'Calling a mechanic…', dispatchAsk: 'Shall I call a mechanic? Your live location will be shared.',
+      dispatchSent: 'Mechanic requested. Opening live tracking.', dispatchFailed: 'Could not call a mechanic. Opening the form instead.',
+      dispatchNoLoc: 'Could not find your location. Please share it in the form.', activeJob: 'You already have a mechanic on the way. Opening its tracking.',
+      needLoc: 'Please allow location access.', nearGarages: 'Nearby garages', garagesFinding: 'Finding garages nearby…',
+      garagesSay: (n) => `Found ${n} garages or part shops nearby.`, garagesNone: 'No garages found within this distance.',
+      garagesTop: (list) => `Nearest: ${list}.`, garagesOpenAsk: 'Open the full list and map?',
+      typeShop: 'Part shop', typeGarage: 'Garage',
       catTitle: (v) => (v ? `Catalogue parts for ${v}` : 'Universal catalogue parts'),
       catNote: 'From the CI catalogue 2025. List prices of 1 Oct 2026. GST is extra.', inclGst: 'incl. GST', off: (p) => `${p}% off`, plusGst: '+ GST', payable: 'Payable',
       fitExact: 'Made for this vehicle', fitRelated: 'Listed for a related model, check', fitUniversal: 'Universal',
@@ -1113,15 +1127,72 @@
   async function driverActions(d) {
     for (;;) {
       ui.status('');
-      const c = await chooseOne([{ icon: 'wrench', label: t('getMechanic'), value: 'help' }, { icon: 'box', label: t('orderBtn'), value: 'order' }, { icon: 'refresh', label: t('newIssue'), value: 'new' }]);
+      const c = await chooseOne([{ icon: 'wrench', label: t('getMechanic'), value: 'help' }, { icon: 'box', label: t('orderBtn'), value: 'order' }, { icon: 'pin', label: t('nearGarages'), value: 'garages' }, { icon: 'refresh', label: t('newIssue'), value: 'new' }]);
       if (c.value === 'new') return driverFlow();
+      if (c.value === 'garages') { await garageSearch(); continue; }
       if (c.value === 'help') {
-        if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: pick(d.symptom) + (d.vehicle ? ' · ' + d.vehicle : ''), symptomId: d.symptom.id, light: d.light, estimate: d.cost ? { min: d.cost.min, max: d.cost.max } : null, vehicle: d.vehicle || '' });
-        location.hash = '#/help';
+        if (await dispatchMechanic(d)) return;
+        fallbackHelp(d);
         return;
       }
       await orderFlow(d);
     }
+  }
+
+  /** Current position: prefer the portal's cached fix, else ask the device. Returns {lat,lng,acc} or null. */
+  async function getLoc() {
+    const cached = window.GMPortal && window.GMPortal.lastLoc && window.GMPortal.lastLoc();
+    if (cached) return cached;
+    if (window.GMPortal && window.GMPortal.getLoc) return window.GMPortal.getLoc();
+    if (!('geolocation' in navigator)) return null;
+    return new Promise((resolve) => {
+      navigator.geolocation.getCurrentPosition(
+        (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }),
+        () => resolve(null), { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+    });
+  }
+
+  /** Voice-native dispatch: sign in, confirm, share the live location, create the job and open tracking.
+   *  Returns false when it could not dispatch, so the caller can fall back to the help form. */
+  async function dispatchMechanic(d) {
+    if (!(await signedIn())) return false;
+    if (!(await confirmSay(t('dispatchAsk')))) return false;
+    const loc = await getLoc();
+    if (!loc) { await say(t('dispatchNoLoc')); return false; }
+    ui.status(t('dispatching'));
+    const r = await api('/api/jobs', {
+      problem: pick(d.symptom) + (d.vehicle ? ' · ' + d.vehicle : ''), vehicle: d.vehicle || '',
+      symptomId: d.symptom.id, light: d.light,
+      estimate: d.cost ? { min: d.cost.min, max: d.cost.max } : null,
+      loc, sos: false,
+    });
+    ui.status('');
+    if (r.status === 409 && r.data && r.data.jobId) { await say(t('activeJob')); location.hash = '#/job/' + r.data.jobId; return true; }
+    if (!r.ok) { await say(t('dispatchFailed')); return false; }
+    await say(t('dispatchSent'));
+    location.hash = '#/job/' + r.data.id;
+    return true;
+  }
+
+  /** Fallback: hand the diagnosis to the portal's call-a-mechanic form, as before. */
+  function fallbackHelp(d) {
+    if (window.GMPortal) window.GMPortal.setPendingHelp({ problem: pick(d.symptom) + (d.vehicle ? ' · ' + d.vehicle : ''), symptomId: d.symptom.id, light: d.light, estimate: d.cost ? { min: d.cost.min, max: d.cost.max } : null, vehicle: d.vehicle || '' });
+    location.hash = '#/help';
+  }
+
+  /** Voice garage search: locate the customer, list nearby garages and part shops, speak the nearest. */
+  async function garageSearch() {
+    if (!(await signedIn())) return;
+    const loc = await getLoc();
+    if (!loc) { await say(t('needLoc')); return; }
+    ui.status(t('garagesFinding'));
+    const r = await api(`/api/garages/nearby?lat=${loc.lat}&lng=${loc.lng}`);
+    ui.status('');
+    if (!r.ok || !r.data.count) { await say(t('garagesNone')); return; }
+    const gs = r.data.garages;
+    ui.card(`<div><h3>${esc(t('garages'))}</h3>${gs.slice(0, 5).map((g) => `<div class="garage"><span class="pin">${ic('pin', 20)}</span><span><div class="garage-name">${esc(g.name)}</div><div class="garage-area">${esc(g.km)} km · ${esc(g.type === 'shop' ? t('typeShop') : t('typeGarage'))}</div></span></div>`).join('')}</div>`);
+    await say(`${t('garagesSay', gs.length)} ${t('garagesTop', gs.slice(0, 3).map((g) => `${g.name}, ${g.km} km`).join(', '))}`);
+    if (await confirmSay(t('garagesOpenAsk'))) location.hash = '#/garages';
   }
 
   // ---------------------------------------------------------- order flow ----

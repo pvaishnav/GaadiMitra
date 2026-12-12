@@ -2202,6 +2202,7 @@
     ensureLogin,
     user: () => P.user,
     lastLoc: () => P.lastLoc,
+    getLoc,
     setPendingHelp: (h) => { P.pendingHelp = h; },
   };
   loadMe();
