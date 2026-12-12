@@ -1820,3 +1820,8 @@ body.lang-pick #langBtn { display: none; }
 /* text floor: 14px for chips, badges and tile labels; Devanagari one step up for the small meta lines (its letters sit smaller) */
 .chip-status, .badge, .tag, .kpi small { font-size: .875rem; }
 html[lang="hi"] .kpi small, html[lang="hi"] .row-card small, html[lang="hi"] .small, html[lang="hi"] small.muted { font-size: .9375rem; }
+
+/* Voice-flow cancel pill (order + breakdown flows) */
+.flow-cancel-row { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.flow-cancel { min-height: var(--tap, 48px); padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-3); font-weight: 600; font-size: .85rem; cursor: pointer; }
+.flow-cancel:active { opacity: .7; }

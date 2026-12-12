@@ -1305,6 +1305,12 @@
     };
     click();
   }
+  /** Start a part order from the Orders page: speak the part, AI finds it, the car is asked only when unknown.
+   *  Runs over this page (no hash change). Falls back to the legacy voice entry when the UI bundle is old. */
+  function startPartOrder() {
+    if (window.GMApp && window.GMApp.startPartOrder) return window.GMApp.startPartOrder();
+    startVoiceOrder();
+  }
   const backBtn = () => `<button class="back-btn" data-back type="button" aria-label="${esc(tt('back'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
   document.addEventListener('click', (e) => {
     const b = e.target && e.target.closest && e.target.closest('[data-back]');
@@ -2103,7 +2109,11 @@
       if (box._key === key) return;
       box._key = key; box.innerHTML = '';
       const add = (label, fn, cls, icon) => { const b = el(`<button class="btn ${cls || ''}" type="button">${icon ? ic(icon, 20) : ''}<span>${esc(label)}</span></button>`); b.onclick = fn; box.appendChild(b); return b; };
-      if (j.you === 'candidate' && j.status === 'requested') add(tt('accept'), async () => { const r = await api(`/api/jobs/${j.id}/accept`, {}); if (r.ok) paint(r.data); else toast(errText(r)); }, 'big', 'check');
+      // one accept at a time: a second tap while the first is on its way does nothing (Praful)
+      if (j.you === 'candidate' && j.status === 'requested') add(tt('accept'), async (e) => {
+        const b = e.currentTarget; if (b.disabled) return; b.disabled = true;
+        try { const r = await api(`/api/jobs/${j.id}/accept`, {}); if (r.ok) await paint(r.data); else toast(errText(r)); } finally { b.disabled = false; }
+      }, 'big', 'check');
       if (j.you === 'mechanic') {
         if (j.status === 'accepted') add(tt('startDrive'), () => step('en_route'), 'big', 'truck');
         if (j.status === 'en_route') add(tt('arrivedBtn'), () => step('arrived'), 'big', 'pin');
@@ -2545,6 +2555,7 @@
     const paintBox = (box, html, bind) => { if (box.dataset.html === html) return; box.dataset.html = html; box.innerHTML = html; bind(box); };
     let wFails = 0;
     const failed = (r) => { if (r.status === 401) return; wFails += 1; loadFail($('#wFail'), () => loadLists(), false, failWhy(r, 'jobs_unloaded', wFails)); };
+    const accepting = new Set(); // job ids whose accept is on its way: a repaint while polling keeps their button disabled
     const loadLists = async () => {
       const mine = await api('/api/jobs/mine');
       if (!$('#near')) return;
@@ -2594,10 +2605,21 @@
         html = me.approved ? `<p class="empty">${ic('bolt', 26)}<span>${esc(tt('reqOffTitle'))}</span><span class="empty-help">${esc(tt('reqOffHelp'))}</span></p>`
           : `<p class="empty">${ic('clock', 26)}<span>${esc(tt('notApproved'))}</span></p>`;
       }
-      paintBox($('#near'), html, (box) => $$('[data-accept]', box).forEach((b) => { b.onclick = async () => {
-        b.disabled = true; const r = await api(`/api/jobs/${b.dataset.accept}/accept`, {});
-        if (r.ok) location.hash = '#/job/' + b.dataset.accept; else { b.disabled = false; toast(errText(r)); loadLists(); }
-      }; }));
+      paintBox($('#near'), html, (box) => $$('[data-accept]', box).forEach((b) => {
+        b.disabled = accepting.has(b.dataset.accept);
+        b.onclick = async () => {
+          const id = b.dataset.accept;
+          if (accepting.has(id)) return;
+          accepting.add(id); b.disabled = true;
+          try {
+            const r = await api(`/api/jobs/${id}/accept`, {});
+            if (r.ok) location.hash = '#/job/' + id; else toast(errText(r));
+          } finally {
+            accepting.delete(id); b.disabled = false;
+            if (location.hash === '#/work') await loadLists(); // a stale offer that someone else took disappears
+          }
+        };
+      }));
     };
     // what the mechanic logged by voice (work and amount) and the reminders set with it; each in the reader's language
     let logShown = 5;

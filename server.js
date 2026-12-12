@@ -268,7 +268,31 @@ const routes = {
     const text = str(b.text, 400);
     need(text, 'text_required');
     const r = engine.parseOrder(text);
-    return { ...r, matches: r.matches.map(({ aliases, ...p }) => p) };
+    const out = { ...r, matches: r.matches.map(({ aliases, ...p }) => p) };
+    // Rules found nothing: ask the AI model to pick the right part from the priced list + the CI catalogue.
+    if (!out.matches.length && !out.catalogue.length) {
+      const llm = require('./lib/llm');
+      if (llm.inventoryReady()) {
+        try {
+          const v = L.detectVehicle(text);
+          const cands = KB.PARTS.map((p) => `id:${p.id} — ${p.en} / ${p.hi}`)
+            .concat(catalogue.search(text, v ? v.id : null, { limit: 10 }).map((c) => `code:${c.code} — ${c.name}${c.spec ? ' (' + c.spec + ')' : ''}`));
+          const pick = await llm.parsePart(text, cands);
+          const part = KB.PARTS.find((p) => p.id === pick.pick);
+          if (part) {
+            out.matches = [part].map(({ aliases, ...p }) => p);
+            out.clear = true;
+            out.qty = pick.qty;
+            if (!out.vehicle && pick.vehicle) out.vehicle = pick.vehicle;
+            out.ai = true;
+          } else {
+            const cat = catalogue.search(text, v ? v.id : null, { limit: 10 }).find((c) => c.code === pick.pick);
+            if (cat) { out.catalogue = [cat]; out.qty = pick.qty; out.ai = true; }
+          }
+        } catch (e) { /* the model is unavailable or unsure: hand back the (empty) rule result and let the voice flow retry */ }
+      }
+    }
+    return out;
   },
 
   'POST /api/parse-job': async (b) => {
