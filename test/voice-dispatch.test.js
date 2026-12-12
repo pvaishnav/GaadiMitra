@@ -47,6 +47,8 @@ test('sign-up: customer, one mechanic inside the radius and one outside, a parts
   mechNear = await signIn('9820000001', 'mechanic', 'Imran Khan');
   mechFar = await signIn('9820000002', 'mechanic', 'Border Line');
   shop = await signIn('9840000001', 'shop', 'Sunil Parts');
+  // the far mechanic opts into a small radius so the alert boundary stays testable
+  assert.strictEqual((await mechFar.api('/api/me', { radiusKm: 10 })).status, 200);
   assert.strictEqual((await mechNear.api('/api/mechanic/status', { online: true, ...KM17 })).status, 200);
   assert.strictEqual((await mechFar.api('/api/mechanic/status', { online: true, ...KM14 })).status, 200);
   assert.strictEqual((await shop.api('/api/me', { loc: KM17, radiusKm: 10 })).status, 200);
@@ -82,7 +84,7 @@ test('voice dispatch: creating the job with the diagnosis and live location open
   assert.strictEqual(view.data.timeline[0].s, 'requested');
 });
 
-test('mechanic alert: the job reaches mechanics inside the 10 km radius, not outside it', async () => {
+test('mechanic alert: the job reaches mechanics inside their radius, not outside it', async () => {
   const near = await mechNear.api('/api/jobs/nearby');
   assert.strictEqual(near.status, 200);
   const mine = near.data.find((j) => j.problem.includes('overheating'));

@@ -52,6 +52,8 @@ test('sign in; admin approves both mechanics', async () => {
   mech = await signIn('9822222222', 'mechanic', 'Imran Khan');
   mechFar = await signIn('9833333333', 'mechanic', 'Bilal Khan');
   for (const m of [mech, mechFar]) assert.strictEqual((await admin.api('/api/admin/users/' + m.user.id, { approved: true })).data.approved, true);
+  // mechFar keeps the tight 10 km radius so SOS-vs-normal dispatch stays testable (the platform default is now 100 km)
+  assert.strictEqual((await mechFar.api('/api/me', { radiusKm: 10 })).data.radiusKm, 10);
   assert.strictEqual((await mech.api('/api/mechanic/status', { online: true, ...NEAR })).data.online, true);
   assert.strictEqual((await mechFar.api('/api/mechanic/status', { online: true, ...MID })).data.online, true);
 });
