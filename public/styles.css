@@ -261,6 +261,11 @@ h3 { font-size: .95rem; }
 .sheet-grab { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto; }
 .field { display: grid; gap: 6px; font-weight: 500; font-size: .9rem; }
 .field.row { display: flex; gap: 12px; align-items: center; }
+.field .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mic-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.mic-btn svg { flex: none; }
+.mic-btn:disabled { opacity: .55; cursor: default; }
+.mic-btn:active { background: var(--red); color: #fff; border-color: transparent; }
 .field select { min-height: 48px; border-radius: 14px; border: 1px solid #8a9a91; background: var(--surface-2); padding: 0 12px; }
 .field input[type="range"] { accent-color: var(--brand-3); width: 100%; }
 .field input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--brand-3); }
@@ -385,6 +390,11 @@ body:not(.no-dock) .foot { display: none; }
 .row-card .chip-status, .row-card .btn-row, .row-card .badge { flex: none; }
 .row-card .btn-row { flex-wrap: wrap; justify-content: flex-end; }
 .row-card small { display: block; color: var(--ink-2); font-size: .78rem; }
+.garage-card { flex-wrap: wrap; }
+.garage-card > div { flex: 1 1 180px; overflow-wrap: anywhere; }
+.garage-card > div b, .garage-card > div small { overflow: visible; white-space: normal; }
+.garage-map-link { max-width: 100%; margin-left: auto; padding: 10px 14px; white-space: normal; }
+.garage-map-link svg { flex: none; }
 .chip-status { font-size: .7rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; }
 .s-requested, .s-price_pending, .s-recorded, .s-created { background: #fff3d1; color: #7a5500; border-color: transparent; }
 .s-accepted, .s-en_route, .s-arrived, .s-working, .s-placed, .s-packed, .s-out_for_delivery { background: var(--blue-tint); color: var(--blue); border-color: transparent; }
@@ -428,8 +438,10 @@ body:not(.no-dock) .foot { display: none; }
 
 /* bills and payments */
 .bill-lines { display: grid; gap: 8px; }
-.bill-line { display: grid; grid-template-columns: 1fr 64px 96px; gap: 8px; }
+.bill-line { display: grid; grid-template-columns: 1fr 64px 96px 40px; gap: 8px; align-items: center; }
 .bill-line input { min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 0 10px; min-width: 0; }
+.bill-line .line-del { width: 40px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-3); font-size: 1.2rem; line-height: 1; display: grid; place-items: center; }
+.bill-line .line-del:active { background: var(--surface-3, var(--surface-2)); }
 .bill-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: .9rem; }
 .bill-total b { font-size: 1.15rem; }
 .star-pick { display: flex; gap: 6px; }
@@ -985,3 +997,8 @@ details.fold > :not(summary) { margin-top: 6px; }
 /* F7 while only a tap counts (result choices), the dock's mic and text box are hidden */
 .choose-only #mic, .choose-only #typeForm { display: none; }
 @media (prefers-color-scheme: dark) { .stars-line, .mech-chip .r { color: #f3c94d; } }
+
+/* Voice-flow cancel pill (order + breakdown flows) */
+.flow-cancel-row { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.flow-cancel { min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-3); font-weight: 600; font-size: .85rem; cursor: pointer; }
+.flow-cancel:active { opacity: .7; }

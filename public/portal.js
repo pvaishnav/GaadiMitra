@@ -31,6 +31,7 @@
       appNav: 'मुख्य मेन्यू', tabs: { me: 'होम', orders: 'ऑर्डर', help: 'मैकेनिक बुलाएँ', rewards: 'इनाम', work: 'काम', shop: 'दुकान', stock: 'स्टॉक', deliveries: 'डिलीवरी', admin: 'एडमिन', ledger: 'खाते', garage: 'सर्विस बुक' },
       logout: 'लॉग आउट', deleteAccount: 'मेरा खाता हटाएं', deleteConfirm: 'आपका नाम, नंबर और गाड़ियाँ हटा दी जाएंगी। बिल और पेमेंट का रिकॉर्ड बिना नाम के रखा जाएगा। हटाएं?', deleted: 'खाता हट गया।', save: 'सेव करें', saved: 'सेव हो गया', back: 'वापस', cancel: 'रद्द करें', close: 'बंद करें',
       helpTitle: 'मैकेनिक बुलाइए', problem: 'दिक्कत', vehicle: 'गाड़ी', request: 'मैकेनिक बुलाएं', findingLoc: 'आपकी लोकेशन ढूंढ रहे हैं…',
+      speakProblem: 'बोलकर बताइए', polishing: 'साफ़ कर रहे हैं…', micFail: 'आवाज़ सुनाई नहीं दी। दोबारा दबाइए या लिखकर बताइए।',
       locFound: (m) => `लोकेशन मिल गई (लगभग ${m} मीटर)`, nearby: (n) => `${n} मैकेनिक पास में ऑनलाइन`, noneNearby: 'अभी पास में कोई मैकेनिक ऑनलाइन नहीं है। फिर भी अनुरोध भेजिए, जैसे ही कोई ऑनलाइन होगा उसे दिखेगा।',
       nearGarages: 'पास के गैराज', nearGaragesS: 'गैराज और पार्ट दुकानें, लोकेशन के साथ', garagesTitle: 'पास के गैराज और दुकानें',
       gGarage: 'गैराज', gShop: 'पार्ट दुकान', garagesFound: (n) => `${n} गैराज/दुकानें मिलीं`, noneGarages: 'इतनी दूरी में कोई गैराज या दुकान नहीं मिली।', onlineNow: 'अभी ऑनलाइन',
@@ -40,9 +41,9 @@
       orderStatus: { awaiting_store: 'दुकान का जवाब बाकी', quoting: 'कीमतें आ रही हैं', no_store: 'दुकान नहीं मिली', price_pending: 'कीमत आनी बाकी', placed: 'ऑर्डर हुआ', packed: 'पैक हो गया', out_for_delivery: 'डिलीवरी पर', delivered: 'पहुँच गया', cancelled: 'रद्द' },
       payStatus: { created: 'शुरू', captured: 'मिल गया', failed: 'फ़ेल', recorded: 'दर्ज (पुष्टि बाकी)', confirmed: 'पुष्टि हुई', disputed: 'विवाद', void: 'नहीं माना गया' },
       methods: { cash: 'नकद', upi_direct: 'सीधा UPI', bank_transfer: 'बैंक ट्रांसफ़र', cheque: 'चेक', razorpay: 'ऑनलाइन (Razorpay)' },
-      away: (km, eta) => `${km} किमी दूर · लगभग ${eta} मिनट`, kmOnly: (km) => `${km} किमी दूर`, openMaps: 'Google Maps में खोलें', navigate: 'रास्ता देखें', call: 'कॉल करें',
+      away: (km, eta) => `${km < 0.1 ? '<0.1' : km} किमी दूर · लगभग ${eta} मिनट`, kmOnly: (km) => `${km < 0.1 ? '<0.1' : km} किमी दूर`, openMaps: 'Google Maps में खोलें', navigate: 'रास्ता देखें', call: 'कॉल करें',
       waiting: 'पास के मैकेनिक को अनुरोध भेजा गया है। कोई काम लेते ही यहाँ दिखेगा।', verified: 'जांचा हुआ', newUser: 'नया',
-      accept: 'काम लें', startDrive: 'निकल पड़ा', arrivedBtn: 'पहुँच गया', startWork: 'काम शुरू', release: 'काम छोड़ें', cancelJob: 'अनुरोध रद्द करें',
+      accept: 'काम लें', startDrive: 'निकल पड़ा', arrivedBtn: 'पहुँच गया', startWork: 'काम शुरू', release: 'काम छोड़ें', cancelJob: 'अनुरोध रद्द करें', cancelJobAsk: 'क्या आप वाकई यह अनुरोध रद्द करना चाहते हैं? मिले हुए मैकेनिक को भी सूचित कर दिया जाएगा।', removeLine: 'यह लाइन हटाएं',
       billTitle: 'बिल बनाइए', item: 'पार्ट / काम', qty: 'संख्या', price: 'कीमत', labour: 'मज़दूरी', addItem: 'लाइन जोड़ें', makeBill: 'बिल भेजें', total: 'कुल', paid: 'मिल चुका', due: 'बाकी',
       payOnline: 'ऑनलाइन पे करें (UPI / कार्ड)', payCashNote: 'नकद या सीधे UPI दिया? मैकेनिक उसे दर्ज करेगा, फिर आप पुष्टि कीजिए।', onlineOff: 'नकद या सीधे UPI से पेमेंट कीजिए।',
       recordPay: 'पेमेंट दर्ज करें', method: 'तरीका', amount: 'रकम', reference: 'रेफ़रेंस (वैकल्पिक)', record: 'दर्ज करें', confirm: 'हाँ, मैंने दिया', dispute: 'गलत है',
@@ -121,6 +122,7 @@
       appNav: 'Main menu', tabs: { me: 'Home', orders: 'Orders', help: 'Call mechanic', rewards: 'Rewards', work: 'Work', shop: 'Shop', stock: 'Stock', deliveries: 'Deliveries', admin: 'Admin', ledger: 'Ledger', garage: 'Service book' },
       logout: 'Sign out', deleteAccount: 'Delete my account', deleteConfirm: 'Your name, number and vehicles will be removed. Bills and payment records are kept without your name. Delete?', deleted: 'Account deleted.', save: 'Save', saved: 'Saved', back: 'Back', cancel: 'Cancel', close: 'Close',
       helpTitle: 'Call a mechanic', problem: 'Problem', vehicle: 'Vehicle', request: 'Call a mechanic', findingLoc: 'Finding your location…',
+      speakProblem: 'Speak it', polishing: 'Cleaning up…', micFail: "Couldn't hear that. Tap again or type.",
       locFound: (m) => `Location found (about ${m} m)`, nearby: (n) => `${n} mechanics online nearby`, noneNearby: 'No mechanic is online nearby right now. Send the request anyway: the next one to come online will see it.',
       nearGarages: 'Nearby garages', nearGaragesS: 'Garages and parts shops with locations', garagesTitle: 'Nearby garages & shops',
       gGarage: 'Garage', gShop: 'Parts shop', garagesFound: (n) => `${n} garages/shops found`, noneGarages: 'No garage or parts shop found within this distance.', onlineNow: 'Online now',
@@ -130,9 +132,9 @@
       orderStatus: { awaiting_store: 'Waiting for store', quoting: 'Collecting quotes', no_store: 'No store', price_pending: 'Waiting for price', placed: 'Ordered', packed: 'Packed', out_for_delivery: 'Out for delivery', delivered: 'Delivered', cancelled: 'Cancelled' },
       payStatus: { created: 'Started', captured: 'Received', failed: 'Failed', recorded: 'Recorded (to confirm)', confirmed: 'Confirmed', disputed: 'Disputed', void: 'Not accepted' },
       methods: { cash: 'Cash', upi_direct: 'UPI (direct)', bank_transfer: 'Bank transfer', cheque: 'Cheque', razorpay: 'Online (Razorpay)' },
-      away: (km, eta) => `${km} km away · about ${eta} min`, kmOnly: (km) => `${km} km away`, openMaps: 'Open in Google Maps', navigate: 'Directions', call: 'Call',
+      away: (km, eta) => `${km < 0.1 ? '<0.1' : km} km away · about ${eta} min`, kmOnly: (km) => `${km < 0.1 ? '<0.1' : km} km away`, openMaps: 'Open in Google Maps', navigate: 'Directions', call: 'Call',
       waiting: 'Your request went to nearby mechanics. You will see them here as soon as one accepts.', verified: 'Verified', newUser: 'New',
-      accept: 'Accept job', startDrive: 'On my way', arrivedBtn: 'I have arrived', startWork: 'Start work', release: 'Give up job', cancelJob: 'Cancel request',
+      accept: 'Accept job', startDrive: 'On my way', arrivedBtn: 'I have arrived', startWork: 'Start work', release: 'Give up job', cancelJob: 'Cancel request', cancelJobAsk: 'Cancel this request for real? Any mechanic already assigned will be informed.', removeLine: 'Remove this line',
       billTitle: 'Make the bill', item: 'Part / work', qty: 'Qty', price: 'Price', labour: 'Labour', addItem: 'Add line', makeBill: 'Send bill', total: 'Total', paid: 'Paid', due: 'Due',
       payOnline: 'Pay online (UPI / card)', payCashNote: 'Paid in cash or direct UPI? The mechanic records it, then you confirm.', onlineOff: 'Pay in cash or by UPI directly.',
       recordPay: 'Record a payment', method: 'Method', amount: 'Amount', reference: 'Reference (optional)', record: 'Record', confirm: 'Yes, I paid this', dispute: 'This is wrong',
@@ -215,7 +217,7 @@
   const errText = (r) => { const code = r && r.data && r.data.error; return (ERR[A.S.lang] && ERR[A.S.lang][code]) || ERR.en[code] || (code === 'network' ? tt('netBody') : tt('somethingWrong')); };
 
   // --------------------------------------------------------------- state ----
-  const P = { user: null, loaded: false, pendingHelp: null, lastLoc: null, timers: [], page: '' };
+  const P = { user: null, loaded: false, pendingHelp: null, lastLoc: null, timers: [], page: '', voiceOrder: false };
   // If the session ends mid-page (logged out elsewhere, expired), go to sign-in and come back to the same card.
   const api = async (path, body) => {
     const r = await A.api(path, body);
@@ -404,6 +406,10 @@
     },
   };
   const gmLink = (l) => `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`;
+  // Mobile Maps URLs can hand off to the installed app; desktop links keep our page open.
+  const gmTarget = () => (window.GMNative && window.GMNative.isNative) ||
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? '_self' : '_blank';
 
   /** Draws you and the other person; falls back to a distance card with a Maps link. `pins` add extra directory markers. */
   async function drawMap(box, { me, other, otherLabel, km, eta, trail, meEmoji, otherEmoji, pins }) {
@@ -413,7 +419,7 @@
     if (!ok || !window.google) {
       vectorMap(box, { me, other, trail, otherLabel, otherEmoji });
       let cap = box.nextElementSibling;
-      if (cap && cap.classList.contains('map-cap')) cap.innerHTML = line ? `<span>${esc(line)}</span>${other ? `<a target="_blank" rel="noopener" href="${gmLink(other)}">${esc(tt('openMaps'))}</a>` : ''}` : '';
+      if (cap && cap.classList.contains('map-cap')) cap.innerHTML = line ? `<span>${esc(line)}</span>${other ? `<a target="${gmTarget()}" rel="noopener" href="${gmLink(other)}">${esc(tt('openMaps'))}</a>` : ''}` : '';
       return;
     }
     box.classList.remove('vector');
@@ -732,6 +738,9 @@
   /** Kick off a voice order from anywhere: home is painted by the legacy UI, so poll until the driver entry exists.
    *  The legacy UI may first show its language/state onboarding, so keep polling (up to ~30 s) and stop if the user navigates away. */
   function startVoiceOrder() {
+    // The home page redirects signed-in people away from the landing; this flag lets the
+    // landing stay painted once so the driver entry can start the voice flow.
+    P.voiceOrder = true;
     if (location.hash) location.hash = '';
     let tries = 0;
     const click = () => {
@@ -740,6 +749,12 @@
       else if (tries++ < 120 && !location.hash) setTimeout(click, 250);
     };
     click();
+  }
+  /** Start a part order from the Orders page: speak the part, AI finds it, the car is asked only when unknown.
+   *  Runs over this page (no hash change). Falls back to the legacy voice entry when the UI bundle is old. */
+  function startPartOrder() {
+    if (window.GMApp && window.GMApp.startPartOrder) return window.GMApp.startPartOrder();
+    startVoiceOrder();
   }
   const backBtn = () => `<button class="back-btn" data-back type="button" aria-label="${esc(tt('back'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
   document.addEventListener('click', (e) => {
@@ -1009,7 +1024,7 @@
         <div class="loc-line" id="locLine"><span class="pulse"></span><span>${esc(tt('findingLoc'))}</span></div>
         <div id="nearList">${skeleton(2)}</div>
         <form class="form" id="hf">
-          <label class="field"><span>${esc(tt('problem'))}</span><textarea name="problem" maxlength="300" rows="2" required>${esc(h.problem || '')}</textarea></label>
+          <label class="field"><span class="lbl-row">${esc(tt('problem'))}<button type="button" class="mic-btn" id="probMic">${ic('mic', 15)}<span>${esc(tt('speakProblem'))}</span></button></span><textarea name="problem" maxlength="300" rows="2" required>${esc(h.problem || '')}</textarea></label>
           ${vehField}
           ${h.estimate ? `<p class="est-line">${esc(tt('estimate'))}: <b>${money(h.estimate.min)} – ${money(h.estimate.max)}</b></p>` : ''}
           <button class="btn big red" type="submit" id="reqBtn" disabled>${ic('wrench', 20)}${esc(tt('request'))}</button>
@@ -1052,6 +1067,26 @@
       }
       pick.onchange = sync;
     }
+    // Speak the problem: record an utterance, drop the transcript in the box, then let the LLM
+    // clean it into one clear line. Any failure (mic, network, model) keeps the text as-is.
+    const micBtn = $('#probMic');
+    const probBox = $('textarea[name="problem"]');
+    const polishProblem = async () => {
+      const txt = probBox.value.trim();
+      if (txt.length < 3) return;
+      const lbl = $('#probMic span');
+      if (lbl) lbl.textContent = tt('polishing');
+      const r = await api('/api/polish-problem', { text: txt, lang: A.S.lang });
+      if (lbl) lbl.textContent = tt('speakProblem');
+      if (r.ok && r.data && typeof r.data.text === 'string') probBox.value = r.data.text;
+    };
+    if (micBtn) micBtn.onclick = async () => {
+      micBtn.disabled = true;
+      const r = await A.Voice.listen(A.S.lang);
+      if (r && r.text) { probBox.value = r.text; await polishProblem(); }
+      else toast(tt('micFail'));
+      micBtn.disabled = false;
+    };
     await initLoc();
     const send = async () => {
       const f = $('#hf'); const loc = P.lastLoc || (await getLoc());
@@ -1095,7 +1130,7 @@
     drawMap($('#gMap'), { me: l, pins });
     $('#gNote').textContent = list.length ? tt('garagesFound', list.length) : tt('noneGarages');
     $('#gList').innerHTML = list.length
-      ? `<div class="stack">${list.map((g, i) => `<div class="row-card" data-g="${i}"><span class="ri">${ic(g.type === 'shop' ? 'box' : 'wrench', 18)}</span><div><b>${esc(g.name)}</b><small>${esc(tt(g.type === 'shop' ? 'gShop' : 'gGarage'))} · ${esc(tt('kmOnly', g.km))}${g.online ? ' · ' + esc(tt('onlineNow')) : ''}${g.rating ? ` · ${A.STAR}${g.rating}` : ''}</small></div><a class="btn-icon" target="_blank" rel="noopener" href="${gmLink(g.loc)}">${ic('pin', 18)}${esc(tt('openMaps'))}</a></div>`).join('')}</div>`
+      ? `<div class="stack">${list.map((g, i) => `<div class="row-card garage-card" data-g="${i}"><span class="ri">${ic(g.type === 'shop' ? 'box' : 'wrench', 18)}</span><div><b>${esc(g.name)}</b><small>${esc(tt(g.type === 'shop' ? 'gShop' : 'gGarage'))} · ${esc(tt('kmOnly', g.km))}${g.online ? ' · ' + esc(tt('onlineNow')) : ''}${g.rating ? ` · ${A.STAR}${g.rating}` : ''}</small></div><a class="btn-icon garage-map-link" target="${gmTarget()}" rel="noopener" href="${gmLink(g.loc)}">${ic('pin', 18)}${esc(tt('openMaps'))}</a></div>`).join('')}</div>`
       : '';
     // Tapping a row centres the map on that garage or shop.
     $$('[data-g]', root).forEach((row) => {
@@ -1150,7 +1185,15 @@
     const actions = () => {
       const box = $('#jActions'); box.innerHTML = '';
       const add = (label, fn, cls, icon) => { const b = el(`<button class="btn ${cls || ''}" type="button">${icon ? ic(icon, 20) : ''}${esc(label)}</button>`); b.onclick = fn; box.appendChild(b); };
-      if (j.you === 'candidate' && j.status === 'requested') add(tt('accept'), async () => { const r = await api(`/api/jobs/${j.id}/accept`, {}); if (r.ok) paint(r.data); else toast(errText(r)); }, 'big', 'check');
+      if (j.you === 'candidate' && j.status === 'requested') add(tt('accept'), async (e) => {
+        const b = e.currentTarget;
+        if (b.disabled) return;
+        b.disabled = true;
+        try {
+          const r = await api(`/api/jobs/${j.id}/accept`, {});
+          if (r.ok) await paint(r.data); else toast(errText(r));
+        } finally { b.disabled = false; }
+      }, 'big', 'check');
       if (j.you === 'mechanic') {
         if (j.status === 'accepted') add(tt('startDrive'), () => step('en_route'), 'big', 'truck');
         if (j.status === 'en_route') add(tt('arrivedBtn'), () => step('arrived'), 'big', 'pin');
@@ -1159,7 +1202,7 @@
         if (['accepted', 'en_route', 'arrived'].includes(j.status)) add(tt('release'), () => step('released'), 'ghost small');
         if (['accepted', 'en_route', 'arrived', 'working', 'billed'].includes(j.status)) add(A.t('aiAsk'), () => { location.hash = '#/ai/' + j.id; }, 'ghost', 'bolt');
       }
-      if (j.you === 'customer' && ['requested', 'accepted', 'en_route'].includes(j.status)) add(tt('cancelJob'), () => step('cancelled'), 'ghost small');
+      if (j.you === 'customer' && ['requested', 'accepted', 'en_route'].includes(j.status)) add(tt('cancelJob'), () => { if (!window.confirm(tt('cancelJobAsk'))) return; step('cancelled'); }, 'ghost small');
     };
     const billForm = () => {
       const f = el(`<form class="card form bill-form"><h3>${esc(tt('billTitle'))}</h3><div class="bill-lines"></div>
@@ -1168,7 +1211,13 @@
         <div class="bill-total"><span>${esc(tt('total'))}</span><b data-total>₹0</b></div>
         <button class="btn" type="submit">${esc(tt('makeBill'))}</button></form>`);
       const lines = $('.bill-lines', f);
-      const addLine = () => lines.appendChild(el(`<div class="bill-line"><input name="label" placeholder="${esc(tt('item'))}" maxlength="80"><input name="qty" type="number" min="1" value="1" aria-label="${esc(tt('qty'))}"><input name="price" type="number" min="0" placeholder="${esc(tt('price'))}" aria-label="${esc(tt('price'))}"></div>`));
+      const syncDels = () => { const n = $$('.bill-line', f).length; $$('[data-del]', f).forEach((b) => { b.style.visibility = n > 1 ? '' : 'hidden'; }); };
+      const addLine = () => {
+        const line = el(`<div class="bill-line"><input name="label" placeholder="${esc(tt('item'))}" maxlength="80"><input name="qty" type="number" min="1" value="1" aria-label="${esc(tt('qty'))}"><input name="price" type="number" min="0" placeholder="${esc(tt('price'))}" aria-label="${esc(tt('price'))}"><button type="button" class="line-del" data-del aria-label="${esc(tt('removeLine'))}" title="${esc(tt('removeLine'))}">×</button></div>`);
+        $('[data-del]', line).onclick = () => { line.remove(); syncDels(); sum(); };
+        lines.appendChild(line);
+        syncDels();
+      };
       const sum = () => {
         let tot = parseInt(f.labour.value, 10) || 0;
         $$('.bill-line', f).forEach((l) => { tot += (parseInt($('[name=qty]', l).value, 10) || 0) * (parseInt($('[name=price]', l).value, 10) || 0); });
@@ -1305,6 +1354,7 @@
 
     $('#voiceLog').onclick = () => { history.replaceState(null, '', location.pathname); A.mechanicFlow(); };
     $('#aiAskWork').onclick = () => { location.hash = '#/ai'; };
+    const accepting = new Set();
     const loadLists = async () => {
       const mine = await api('/api/jobs/mine');
       if (!$('#near')) return;
@@ -1329,7 +1379,22 @@
           : `<p class="empty">${ic('pin', 26)}<span>${esc(tt('noRequests'))}</span></p>`;
       } else $('#near').innerHTML = `<p class="empty">${ic('bolt', 26)}<span>${esc(me.approved ? tt('goOnline') : tt('notApproved'))}</span></p>`;
       $$('[data-job]', root).forEach((b) => { b.onclick = () => { location.hash = '#/job/' + b.dataset.job; }; });
-      $$('[data-accept]', root).forEach((b) => { b.onclick = async () => { const r = await api(`/api/jobs/${b.dataset.accept}/accept`, {}); if (r.ok) location.hash = '#/job/' + b.dataset.accept; else { toast(errText(r)); loadLists(); } }; });
+      $$('[data-accept]', root).forEach((b) => {
+        b.disabled = accepting.has(b.dataset.accept);
+        b.onclick = async () => {
+          const id = b.dataset.accept;
+          if (accepting.has(id)) return;
+          accepting.add(id); b.disabled = true;
+          try {
+            const r = await api(`/api/jobs/${id}/accept`, {});
+            if (r.ok) location.hash = '#/job/' + id;
+            else toast(errText(r));
+          } finally {
+            accepting.delete(id); b.disabled = false;
+            if (location.hash === '#/work') await loadLists();
+          }
+        };
+      });
     };
     await loadLists();
     every(6000, loadLists);
@@ -1373,7 +1438,7 @@
     const u = await guard(['customer', 'mechanic', 'shop'], '#/orders');
     if (!u) return;
     page(`<div class="page-head"><h1>${esc(tt('myOrders'))}</h1><button class="btn small" id="newOrder" type="button">${ic('plus', 16)}${esc(tt('orderNew'))}</button></div><div id="olist" class="stack">${skeleton(2)}</div>`);
-    $('#newOrder').onclick = () => startVoiceOrder();
+    $('#newOrder').onclick = () => startPartOrder();
     const load = async () => {
       const r = await api('/api/orders/mine');
       const box = $('#olist'); if (!box) return;
@@ -2323,6 +2388,8 @@
   window.GMPortal = {
     handle,
     homeExtras,
+    homeFor: homeOf,
+    voicePending: () => { const v = P.voiceOrder; P.voiceOrder = false; return v; },
     leave() { clearTimers(); Track.stop(); P.page = ''; },
     ensureLogin,
     user: () => P.user,

@@ -31,6 +31,7 @@
       how3: 'मंगाइए', how3s: 'सही पार्ट, उसी बातचीत में',
       change: 'बदलें', privacy: 'गोपनीयता',
       stepProblem: 'दिक्कत', stepVehicle: 'गाड़ी', stepResult: 'नतीजा', stepPart: 'पार्ट',
+      stepVehicleAsk: 'गाड़ी चुनें', cancelFlow: 'रद्द करें',
       stepJob: 'काम', stepConfirm: 'पुष्टि', stepSaved: 'दर्ज',
       askProblem: 'गाड़ी में क्या दिक्कत है? माइक दबाकर बोलिए।',
       askProblemAgain: 'फिर से बताइए। जैसे: इंजन से खट-खट की आवाज़ आ रही है।',
@@ -147,6 +148,7 @@
       how3: 'Get it', how3s: 'The right part, same conversation',
       change: 'Change', privacy: 'Privacy',
       stepProblem: 'Problem', stepVehicle: 'Vehicle', stepResult: 'Result', stepPart: 'Part',
+      stepVehicleAsk: 'Pick your vehicle', cancelFlow: 'Cancel',
       stepJob: 'Job', stepConfirm: 'Confirm', stepSaved: 'Saved',
       askProblem: 'What is wrong with the vehicle? Tap the mic and speak.',
       askProblemAgain: 'Tell me again. For example: knocking noise from the engine.',
@@ -249,7 +251,7 @@
       hintStudio: 'The studio voice is streamed from the server.',
     },
   };
-  const STATE_HI = { Chhattisgarh: 'छत्तीसगढ़', 'Madhya Pradesh': 'मध्य प्रदेश', Odisha: 'ओडिशा', Jharkhand: 'झारखंड', 'Uttar Pradesh': 'उत्तर प्रदेश', Bihar: 'बिहार', Other: 'अन्य' };
+  const STATE_HI = { Karnataka: 'कर्नाटक', Chhattisgarh: 'छत्तीसगढ़', 'Madhya Pradesh': 'मध्य प्रदेश', Odisha: 'ओडिशा', Jharkhand: 'झारखंड', 'Uttar Pradesh': 'उत्तर प्रदेश', Bihar: 'बिहार', Other: 'अन्य' };
 
   // --------------------------------------------------------------- state ----
   const store = {
@@ -370,6 +372,7 @@
     pin: '<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     speaker: '<path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     chev: '<path d="m9 5 7 7-7 7"/>',
     thumb: '<path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h5.5a2 2 0 0 1 2 2.4l-1.2 6A2.5 2.5 0 0 1 16.8 19H7"/>',
@@ -493,7 +496,7 @@
           try { if (node) node.disconnect(); } catch (e) { /* ignore */ }
           if (stream) stream.getTracks().forEach((x) => x.stop());
           if (ctx) ctx.close().catch(() => {});
-          this.recCtl = null; ui.mic(false); $('#mic').classList.remove('metered');
+          this.recCtl = null; ui.mic(false); const m = $('#mic'); if (m) m.classList.remove('metered');
           document.documentElement.style.setProperty('--level', '0');
           resolve(res);
         };
@@ -525,7 +528,7 @@
         if (!node) { node = ctx.createScriptProcessor(4096, 1, 1); node.onaudioprocess = (e) => onChunk(new Float32Array(e.inputBuffer.getChannelData(0))); }
         src.connect(node); node.connect(mute);
         if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) { /* ignore */ } }
-        ui.mic(true); $('#mic').classList.add('metered');
+        ui.mic(true); const m = $('#mic'); if (m) m.classList.add('metered');
         const end = (keep) => {
           if (!keep) return finish({ error: 'aborted' });
           const pcm = concatPcm(chunks, total);
@@ -729,7 +732,7 @@
         this.ctx.createMediaStreamSource(stream).connect(analyser);
         const buf = new Uint8Array(analyser.fftSize);
         this.meterOn = true; this.maxLevel = 0;
-        $('#mic').classList.add('metered');
+        const m = $('#mic'); if (m) m.classList.add('metered');
         const tick = () => {
           analyser.getByteTimeDomainData(buf);
           let sum = 0;
@@ -755,8 +758,8 @@
 
   // ------------------------------------------------------------------ ui ----
   const ui = {
-    status(s) { $('#status').textContent = s || ''; },
-    mic(on) { $('#mic').classList.toggle('listening', on); if (on) ui.status(t('listening')); },
+    status(s) { const n = $('#status'); if (n) n.textContent = s || ''; },
+    mic(on) { const m = $('#mic'); if (m) m.classList.toggle('listening', on); if (on) ui.status(t('listening')); },
     dock(show) { $('#dock').hidden = !show; document.body.classList.toggle('no-dock', !show); },
     chips(items, onPick) {
       const box = $('#chips');
@@ -990,7 +993,19 @@
     if ($('#aiBtn')) $('#aiBtn').onclick = () => { location.hash = '#/ai'; };
     document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
     $('#changeSetup').onclick = renderState;
-    if (window.GMPortal) window.GMPortal.homeExtras(); // live job / order card for signed-in people
+    // homeExtras() resolves once /api/me is known: signed-in people skip the public landing and go
+    // straight to their own home (#/me for customers, #/work for mechanics, …). A voice order in
+    // flight keeps the landing painted so its driver entry can start the flow.
+    if (window.GMPortal) window.GMPortal.homeExtras().then(() => {
+      const u = window.GMPortal.user && window.GMPortal.user();
+      if (!u || location.hash.startsWith('#/')) return;
+      if (window.GMPortal.voicePending && window.GMPortal.voicePending()) {
+        const mb = $('#roleMechanic'); if (mb) mb.hidden = true;
+        return;
+      }
+      if (window.GMPortal.homeFor) { location.hash = window.GMPortal.homeFor(u); return; }
+      const mb = $('#roleMechanic'); if (mb && u.role === 'customer') mb.hidden = true;
+    });
   }
 
   function startLog(labels) {
@@ -1019,6 +1034,44 @@
     const ep = ++S.epoch;
     try { await fn(); } catch (e) { if (e !== ABORT) console.error(e); }
     if (ep === S.epoch) ui.status('');
+  }
+
+  /** A quiet cancel row above a voice flow, so a person can leave at any point. */
+  function addFlowCancel(onCancel) {
+    const stage = $('#stage');
+    if (!stage) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'flow-cancel';
+    btn.textContent = t('cancelFlow');
+    btn.onclick = onCancel;
+    const row = document.createElement('div');
+    row.className = 'flow-cancel-row';
+    row.appendChild(btn);
+    stage.insertBefore(row, stage.firstChild);
+  }
+
+  /** End the voice flow and show a portal page again; an empty target re-renders the legacy home. */
+  function closeFlow(target) {
+    leaveFlow();
+    if (target && location.hash === target) window.dispatchEvent(new Event('hashchange'));
+    else location.hash = target || '';
+  }
+
+  /** Speak-to-order straight from the Orders page: the part comes first, the vehicle only when it is still unknown. */
+  async function orderEntryFlow() {
+    startLog([t('stepPart'), t('stepVehicleAsk'), t('stepResult')]);
+    addFlowCancel(() => closeFlow('#/orders'));
+    await orderFlow({ suggestedParts: [], catalogue: [], vehicle: '' }, { standalone: true });
+    closeFlow('#/orders');
+  }
+
+  /** In a standalone part order there is no diagnosis to take the vehicle from: ask, with the registered cars as chips. */
+  async function standaloneVehicle(opts, fallback) {
+    const v = fallback || '';
+    if (!opts.standalone || v) return v;
+    setStep(1);
+    return askVehicle();
   }
 
   // --------------------------------------------------------- driver flow ----
@@ -1060,6 +1113,7 @@
 
   async function driverFlow() {
     startLog([t('stepProblem'), t('stepVehicle'), t('stepResult'), t('stepPart')]);
+    addFlowCancel(() => closeFlow(''));
     const sess = { vehicleText: '', whenText: '' };
     let text = ''; let sure = false; let confirmed = false; let first = true; let d = null;
     for (;;) {
@@ -1361,15 +1415,15 @@
     return partOf(c.partId);
   }
 
-  async function orderFlow(d) {
-    setStep(3);
+  async function orderFlow(d, opts = {}) {
+    if (!opts.standalone) setStep(3);
     const suggested = d.suggestedParts.map(partOf).filter(Boolean)
       .map((p) => ({ icon: p.icon, label: pick(p), text: pick(p), partId: p.id }))
       .concat((d.catalogue || []).map(catChip));
     let ord;
     for (;;) {
       const r = await askFree(t('askOrder'), { chips: suggested, alwaysChips: true });
-      if (r.choice && r.choice.cat) return orderCatalogue(r.choice.cat, d.vehicle || '', 1, 'tomorrow');
+      if (r.choice && r.choice.cat) return orderCatalogue(r.choice.cat, await standaloneVehicle(opts, d.vehicle), 1, 'tomorrow');
       if (r.choice) { ord = { matches: [partOf(r.choice.partId)], clear: true, qty: 1, delivery: 'tomorrow', vehicle: null }; break; }
       const p = await ask('/api/parse-order', { text: r.text + (d.vehicle && !GM.detectVehicle(r.text) ? ' ' + d.vehicle : '') });
       if (!p.ok) { await say(t('netErr')); continue; }
@@ -1378,13 +1432,14 @@
         await say(t('pickCatalogue'));
         const c = await chooseOne(p.data.catalogue.slice(0, 5).map(catChip));
         ui.bubble('me', c.label);
-        return orderCatalogue(c.cat, p.data.vehicle || d.vehicle || '', p.data.qty, p.data.delivery);
+        return orderCatalogue(c.cat, await standaloneVehicle(opts, p.data.vehicle || d.vehicle || ''), p.data.qty, p.data.delivery);
       }
       if (!p.data.matches.length) { await say(t('noPart')); continue; }
       ord = p.data; break;
     }
     const part = ord.clear ? ord.matches[0] : await pickPart(ord.matches);
-    const vehicle = ord.vehicle || d.vehicle || '';
+    const vehicle = await standaloneVehicle(opts, ord.vehicle || d.vehicle || '');
+    if (opts.standalone) setStep(2);
     const when = t(ord.delivery);
     const total = part.price * ord.qty;
 
@@ -2183,7 +2238,7 @@
   }
 
   // shared with portal.js (accounts, live tracking, payments, ratings)
-  window.GMApp = { S, t, esc, api, ic, money, pick, vName, titleCase, stateName, ui, Voice, setStage, syncLangUi, renderHome, store, signSvg, AVATAR, STAR, mechanicFlow: () => runFlow(mechanicFlow), aiCheck: (jobId) => { location.hash = '#/ai' + (jobId ? '/' + jobId : ''); } };
+  window.GMApp = { S, t, esc, api, ic, money, pick, vName, titleCase, stateName, ui, Voice, setStage, syncLangUi, renderHome, store, signSvg, AVATAR, STAR, mechanicFlow: () => runFlow(mechanicFlow), startPartOrder: () => runFlow(orderEntryFlow), aiCheck: (jobId) => { location.hash = '#/ai' + (jobId ? '/' + jobId : ''); } };
 
   boot();
 })();
