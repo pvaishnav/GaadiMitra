@@ -31,6 +31,7 @@
       appNav: 'मुख्य मेन्यू', tabs: { me: 'होम', orders: 'ऑर्डर', help: 'मैकेनिक बुलाएँ', rewards: 'इनाम', work: 'काम', shop: 'दुकान', stock: 'स्टॉक', deliveries: 'डिलीवरी', admin: 'एडमिन', ledger: 'खाते', garage: 'सर्विस बुक' },
       logout: 'लॉग आउट', deleteAccount: 'मेरा खाता हटाएं', deleteConfirm: 'आपका नाम, नंबर और गाड़ियाँ हटा दी जाएंगी। बिल और पेमेंट का रिकॉर्ड बिना नाम के रखा जाएगा। हटाएं?', deleted: 'खाता हट गया।', save: 'सेव करें', saved: 'सेव हो गया', back: 'वापस', cancel: 'रद्द करें', close: 'बंद करें',
       helpTitle: 'मैकेनिक बुलाइए', problem: 'दिक्कत', vehicle: 'गाड़ी', request: 'मैकेनिक बुलाएं', findingLoc: 'आपकी लोकेशन ढूंढ रहे हैं…',
+      speakProblem: 'बोलकर बताइए', polishing: 'साफ़ कर रहे हैं…', micFail: 'आवाज़ सुनाई नहीं दी। दोबारा दबाइए या लिखकर बताइए।',
       locFound: (m) => `लोकेशन मिल गई (लगभग ${m} मीटर)`, nearby: (n) => `${n} मैकेनिक पास में ऑनलाइन`, noneNearby: 'अभी पास में कोई मैकेनिक ऑनलाइन नहीं है। फिर भी अनुरोध भेजिए, जैसे ही कोई ऑनलाइन होगा उसे दिखेगा।',
       nearGarages: 'पास के गैराज', nearGaragesS: 'गैराज और पार्ट दुकानें, लोकेशन के साथ', garagesTitle: 'पास के गैराज और दुकानें',
       gGarage: 'गैराज', gShop: 'पार्ट दुकान', garagesFound: (n) => `${n} गैराज/दुकानें मिलीं`, noneGarages: 'इतनी दूरी में कोई गैराज या दुकान नहीं मिली।', onlineNow: 'अभी ऑनलाइन',
@@ -121,6 +122,7 @@
       appNav: 'Main menu', tabs: { me: 'Home', orders: 'Orders', help: 'Call mechanic', rewards: 'Rewards', work: 'Work', shop: 'Shop', stock: 'Stock', deliveries: 'Deliveries', admin: 'Admin', ledger: 'Ledger', garage: 'Service book' },
       logout: 'Sign out', deleteAccount: 'Delete my account', deleteConfirm: 'Your name, number and vehicles will be removed. Bills and payment records are kept without your name. Delete?', deleted: 'Account deleted.', save: 'Save', saved: 'Saved', back: 'Back', cancel: 'Cancel', close: 'Close',
       helpTitle: 'Call a mechanic', problem: 'Problem', vehicle: 'Vehicle', request: 'Call a mechanic', findingLoc: 'Finding your location…',
+      speakProblem: 'Speak it', polishing: 'Cleaning up…', micFail: "Couldn't hear that. Tap again or type.",
       locFound: (m) => `Location found (about ${m} m)`, nearby: (n) => `${n} mechanics online nearby`, noneNearby: 'No mechanic is online nearby right now. Send the request anyway: the next one to come online will see it.',
       nearGarages: 'Nearby garages', nearGaragesS: 'Garages and parts shops with locations', garagesTitle: 'Nearby garages & shops',
       gGarage: 'Garage', gShop: 'Parts shop', garagesFound: (n) => `${n} garages/shops found`, noneGarages: 'No garage or parts shop found within this distance.', onlineNow: 'Online now',
@@ -1009,7 +1011,7 @@
         <div class="loc-line" id="locLine"><span class="pulse"></span><span>${esc(tt('findingLoc'))}</span></div>
         <div id="nearList">${skeleton(2)}</div>
         <form class="form" id="hf">
-          <label class="field"><span>${esc(tt('problem'))}</span><textarea name="problem" maxlength="300" rows="2" required>${esc(h.problem || '')}</textarea></label>
+          <label class="field"><span class="lbl-row">${esc(tt('problem'))}<button type="button" class="mic-btn" id="probMic">${ic('mic', 15)}<span>${esc(tt('speakProblem'))}</span></button></span><textarea name="problem" maxlength="300" rows="2" required>${esc(h.problem || '')}</textarea></label>
           ${vehField}
           ${h.estimate ? `<p class="est-line">${esc(tt('estimate'))}: <b>${money(h.estimate.min)} – ${money(h.estimate.max)}</b></p>` : ''}
           <button class="btn big red" type="submit" id="reqBtn" disabled>${ic('wrench', 20)}${esc(tt('request'))}</button>
@@ -1052,6 +1054,26 @@
       }
       pick.onchange = sync;
     }
+    // Speak the problem: record an utterance, drop the transcript in the box, then let the LLM
+    // clean it into one clear line. Any failure (mic, network, model) keeps the text as-is.
+    const micBtn = $('#probMic');
+    const probBox = $('textarea[name="problem"]');
+    const polishProblem = async () => {
+      const txt = probBox.value.trim();
+      if (txt.length < 3) return;
+      const lbl = $('#probMic span');
+      if (lbl) lbl.textContent = tt('polishing');
+      const r = await api('/api/polish-problem', { text: txt, lang: A.S.lang });
+      if (lbl) lbl.textContent = tt('speakProblem');
+      if (r.ok && r.data && typeof r.data.text === 'string') probBox.value = r.data.text;
+    };
+    if (micBtn) micBtn.onclick = async () => {
+      micBtn.disabled = true;
+      const r = await A.Voice.listen(A.S.lang);
+      if (r && r.text) { probBox.value = r.text; await polishProblem(); }
+      else toast(tt('micFail'));
+      micBtn.disabled = false;
+    };
     await initLoc();
     const send = async () => {
       const f = $('#hf'); const loc = P.lastLoc || (await getLoc());

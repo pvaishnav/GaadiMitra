@@ -261,6 +261,11 @@ h3 { font-size: .95rem; }
 .sheet-grab { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto; }
 .field { display: grid; gap: 6px; font-weight: 500; font-size: .9rem; }
 .field.row { display: flex; gap: 12px; align-items: center; }
+.field .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mic-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.mic-btn svg { flex: none; }
+.mic-btn:disabled { opacity: .55; cursor: default; }
+.mic-btn:active { background: var(--red); color: #fff; border-color: transparent; }
 .field select { min-height: 48px; border-radius: 14px; border: 1px solid #8a9a91; background: var(--surface-2); padding: 0 12px; }
 .field input[type="range"] { accent-color: var(--brand-3); width: 100%; }
 .field input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--brand-3); }

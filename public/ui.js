@@ -370,6 +370,7 @@
     pin: '<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     speaker: '<path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     chev: '<path d="m9 5 7 7-7 7"/>',
     thumb: '<path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h5.5a2 2 0 0 1 2 2.4l-1.2 6A2.5 2.5 0 0 1 16.8 19H7"/>',
@@ -493,7 +494,7 @@
           try { if (node) node.disconnect(); } catch (e) { /* ignore */ }
           if (stream) stream.getTracks().forEach((x) => x.stop());
           if (ctx) ctx.close().catch(() => {});
-          this.recCtl = null; ui.mic(false); $('#mic').classList.remove('metered');
+          this.recCtl = null; ui.mic(false); const m = $('#mic'); if (m) m.classList.remove('metered');
           document.documentElement.style.setProperty('--level', '0');
           resolve(res);
         };
@@ -525,7 +526,7 @@
         if (!node) { node = ctx.createScriptProcessor(4096, 1, 1); node.onaudioprocess = (e) => onChunk(new Float32Array(e.inputBuffer.getChannelData(0))); }
         src.connect(node); node.connect(mute);
         if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) { /* ignore */ } }
-        ui.mic(true); $('#mic').classList.add('metered');
+        ui.mic(true); const m = $('#mic'); if (m) m.classList.add('metered');
         const end = (keep) => {
           if (!keep) return finish({ error: 'aborted' });
           const pcm = concatPcm(chunks, total);
@@ -729,7 +730,7 @@
         this.ctx.createMediaStreamSource(stream).connect(analyser);
         const buf = new Uint8Array(analyser.fftSize);
         this.meterOn = true; this.maxLevel = 0;
-        $('#mic').classList.add('metered');
+        const m = $('#mic'); if (m) m.classList.add('metered');
         const tick = () => {
           analyser.getByteTimeDomainData(buf);
           let sum = 0;
@@ -755,8 +756,8 @@
 
   // ------------------------------------------------------------------ ui ----
   const ui = {
-    status(s) { $('#status').textContent = s || ''; },
-    mic(on) { $('#mic').classList.toggle('listening', on); if (on) ui.status(t('listening')); },
+    status(s) { const n = $('#status'); if (n) n.textContent = s || ''; },
+    mic(on) { const m = $('#mic'); if (m) m.classList.toggle('listening', on); if (on) ui.status(t('listening')); },
     dock(show) { $('#dock').hidden = !show; document.body.classList.toggle('no-dock', !show); },
     chips(items, onPick) {
       const box = $('#chips');
