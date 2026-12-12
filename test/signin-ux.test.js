@@ -31,7 +31,7 @@ test('a number typed with a leading 0 is accepted', async () => {
 test('a missing name or role does not use up the code', async () => {
   const phone = '9811100001';
   const otp = await post('/api/auth/otp', { phone });
-  const noName = await post('/api/auth/verify', { phone, code: otp.data.devCode, name: ' ', role: 'customer' });
+  const noName = await post('/api/auth/verify', { phone, code: otp.data.devCode, name: '000000', role: 'customer' }); // digits are not a name
   assert.strictEqual(noName.data.error, 'name_required');
   const noRole = await post('/api/auth/verify', { phone, code: otp.data.devCode, name: 'Ravi', role: 'nope' });
   assert.strictEqual(noRole.data.error, 'role_required');
@@ -90,4 +90,14 @@ test('an unapproved mechanic cannot open an open job by its number', async () =>
   const job = await get(cust, '/api/jobs', { problem: 'engine will not start', vehicle: 'Tata Ace', loc: { lat: 21.25, lng: 81.63 } });
   assert.strictEqual(job.status, 201);
   assert.strictEqual((await get(mech, '/api/jobs/' + job.data.id)).status, 403, 'not approved yet: no access');
+});
+
+test('a stranded driver may skip the name (it can be added later); a partner may not', async () => {
+  const phone = '9811100002';
+  const otp = await post('/api/auth/otp', { phone });
+  const mech = await post('/api/auth/verify', { phone, code: otp.data.devCode, name: '', role: 'mechanic' });
+  assert.strictEqual(mech.data.error, 'name_required');
+  const drv = await post('/api/auth/verify', { phone, code: otp.data.devCode, name: '', role: 'customer' });
+  assert.strictEqual(drv.status, 200);
+  assert.strictEqual(drv.data.user.name, 'Driver 0002');
 });

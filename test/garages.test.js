@@ -60,8 +60,10 @@ test('sign-up: customer, mechanics with live locations, shops with a static loca
   assert.strictEqual(shopNoLoc.user.loc, null, 'a shop that never set a location');
 });
 
-test('garage search needs a signed-in user and a location', async () => {
-  assert.strictEqual((await call()(`/api/garages/nearby?lat=${RAIPUR.lat}&lng=${RAIPUR.lng}`)).status, 401);
+test('garage search is open without signing in (a stranded driver) but needs a location', async () => {
+  const anon = await call()(`/api/garages/nearby?lat=${RAIPUR.lat}&lng=${RAIPUR.lng}`);
+  assert.strictEqual(anon.status, 200);
+  assert.ok(anon.data.garages.every((g) => !g.phone), 'no phone numbers in the directory');
   assert.strictEqual((await cust.api('/api/garages/nearby')).data.error, 'location_required');
 });
 

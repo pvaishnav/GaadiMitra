@@ -92,7 +92,9 @@ test('what the driver says moves the matching cause to the top', () => {
   const top = (s, v) => E.diagnose({ text: s, vehicleText: v || 'Tata Ace', whenText: 'hamesha' }).causes[0].en;
   assert.match(top('brake pedal naram hai'), /Air in the brake line/);
   assert.match(top('brake pe chee chee awaaz'), /Worn brake pads/);
-  assert.match(top('silencer se safed dhuan'), /White smoke/);
+  // white exhaust smoke on a diesel is unburnt fuel first (water separator, filter); the head gasket only when coolant is going
+  assert.match(top('silencer se safed dhuan'), /Water or air in the diesel/);
+  assert.match(top('silencer se safed dhuan, coolant kam ho raha hai'), /head gasket/);
   assert.match(top('silencer se neela dhuan'), /Blue smoke/);
   assert.match(top('subah thand mein start nahi hoti'), /glow plugs/);
   assert.match(top('indicator tez blink kar raha'), /Blown indicator bulb/);

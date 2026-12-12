@@ -90,16 +90,21 @@ test('a billed job exposes payUpi to the customer, and the customer can self-rec
 
   const part = await cust.api('/api/payments/offline', { contextType: 'job', contextId: jobA.id, amount: 1000, method: 'upi_direct', reference: 'UTR998877' });
   assert.strictEqual(part.status, 201);
-  assert.strictEqual(part.data.status, 'recorded');
+  assert.strictEqual(part.data.status, 'claimed', 'the customer\'s own word waits for the mechanic to confirm the money arrived');
   assert.strictEqual(part.data.method, 'upi_direct');
   const mid = (await cust.api('/api/jobs/' + jobA.id)).data;
   assert.strictEqual(mid.status, 'billed', 'a partial UPI payment leaves the job open');
   assert.strictEqual(mid.payUpi.amount, 1500, 'the UPI intent shrinks to the remaining due');
+  assert.deepStrictEqual([mid.paidAmount, mid.claimedAmount], [0, 1000], 'not counted as paid until confirmed');
 
   const rest = await cust.api('/api/payments/offline', { contextType: 'job', contextId: jobA.id, amount: 1500, method: 'upi_direct', reference: 'UTR998878' });
   assert.strictEqual(rest.status, 201);
-  const done = (await cust.api('/api/jobs/' + jobA.id)).data;
-  assert.strictEqual(done.status, 'completed', 'full payment completes the job');
+  let done = (await cust.api('/api/jobs/' + jobA.id)).data;
+  assert.deepStrictEqual([done.status, done.payState, done.due], ['billed', 'claimed', 0], 'claimed in full, but not paid yet');
+  assert.strictEqual((await cust.api(`/api/payments/${part.data.id}/received`, {})).status, 403, 'only the person paid confirms receipt');
+  for (const p of [part, rest]) assert.strictEqual((await mech.api(`/api/payments/${p.data.id}/received`, {})).data.status, 'confirmed');
+  done = (await cust.api('/api/jobs/' + jobA.id)).data;
+  assert.strictEqual(done.status, 'completed', 'full payment, confirmed by the mechanic, completes the job');
   assert.strictEqual(done.payUpi, null, 'nothing to pay after completion');
 });
 
@@ -147,7 +152,8 @@ test('the service book and fleet dashboard aggregate completed work per vehicle'
   await mech.api(`/api/jobs/${jobB.id}/status`, { status: 'arrived' });
   await mech.api(`/api/jobs/${jobB.id}/status`, { status: 'working' });
   await mech.api(`/api/jobs/${jobB.id}/bill`, { items: [{ label: 'Radiator', qty: 1, price: 2000 }], labour: 500 });
-  await cust.api('/api/payments/offline', { contextType: 'job', contextId: jobB.id, amount: 2500, method: 'upi_direct', reference: 'UTR444' });
+  const upiB = (await cust.api('/api/payments/offline', { contextType: 'job', contextId: jobB.id, amount: 2500, method: 'upi_direct', reference: 'UTR444444' })).data;
+  await mech.api(`/api/payments/${upiB.id}/received`, {}); // the mechanic confirms the UPI arrived
 
   const g = await cust.api('/api/garage');
   assert.strictEqual(g.status, 200);
@@ -175,7 +181,8 @@ test('the service book and fleet dashboard aggregate completed work per vehicle'
   await mech.api(`/api/jobs/${jobC.id}/status`, { status: 'arrived' });
   await mech.api(`/api/jobs/${jobC.id}/status`, { status: 'working' });
   await mech.api(`/api/jobs/${jobC.id}/bill`, { items: [{ label: 'Tyre 11.00-20', qty: 2, price: 6000 }], labour: 400 });
-  await cust.api('/api/payments/offline', { contextType: 'job', contextId: jobC.id, amount: 12400, method: 'upi_direct', reference: 'UTR555' });
+  const upiC = (await cust.api('/api/payments/offline', { contextType: 'job', contextId: jobC.id, amount: 12400, method: 'upi_direct', reference: 'UTR555555' })).data;
+  await mech.api(`/api/payments/${upiC.id}/received`, {});
   const f2 = await cust.api('/api/fleet');
   assert.strictEqual(f2.data.totals.repairs, 3);
   assert.strictEqual(f2.data.unassignedSpend, 12400, 'repair with no saved matching vehicle is unassigned');

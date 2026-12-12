@@ -198,6 +198,16 @@ async function handleTts(req, res, body, ip) {
 }
 
 // ------------------------------------------------------------------ routes --
+/** Support line for the in-app Help sheet: SUPPORT_PHONE (tel: link) and SUPPORT_WHATSAPP (wa.me link). null when neither is set. */
+function supportConfig() {
+  const digits = (v) => String(v || '').replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
+  const phone = digits(process.env.SUPPORT_PHONE);
+  let wa = digits(process.env.SUPPORT_WHATSAPP).replace(/^\+/, '');
+  if (/^[6-9]\d{9}$/.test(wa)) wa = '91' + wa; // wa.me needs the country code; a bare Indian mobile number gets +91
+  const out = { phone: /^\+?\d{6,15}$/.test(phone) ? phone : null, whatsapp: /^\d{8,15}$/.test(wa) ? wa : null };
+  return out.phone || out.whatsapp ? out : null;
+}
+
 const routes = {
   'GET /api/health': async () => {
     let storage = 'ok';
@@ -208,6 +218,8 @@ const routes = {
   'GET /api/config': async () => ({
     version: pkg.version,
     orderState: KB.ORDER_STATE,
+    // the money rules of a parts order: minimum, delivery fee and the total above which delivery is free
+    orderRules: (({ minOrder, deliveryFee, freeAbove }) => ({ minOrder, deliveryFee, freeAbove }))(require('./lib/ops').cfg()),
     states: KB.STATES,
     parts: KB.PARTS.map(({ aliases, ...p }) => p),
     symptomChips: KB.SYMPTOM_CHIPS,
@@ -216,12 +228,15 @@ const routes = {
     catalogue: { source: catalogue.source, parts: catalogue.count },
     // the Maps key is public by design: restrict it to your domain in Google Cloud
     mapsKey: process.env.GOOGLE_MAPS_API_KEY || null,
+    support: supportConfig(),
     payments: { online: pay.enabled(), keyId: pay.keyId(), offline: pay.OFFLINE_METHODS },
     credit: require('./lib/credit').enabled() ? { ...require('./lib/credit').limits(), checkoutNote: process.env.CREDIT_CHECKOUT_NOTE === '1' } : (process.env.CREDIT_CHECKOUT_NOTE === '1' ? { checkoutNote: true } : null),
     push: require('./lib/push').enabled(),
     ai: require('./lib/llm').enabled() ? { freeLimit: Number(process.env.AI_FREE_PER_MONTH === undefined || process.env.AI_FREE_PER_MONTH === '' ? 3 : process.env.AI_FREE_PER_MONTH) } : null,
     agent: require('./lib/agent').enabled(),
     signIn: { sms: auth.smsConfigured(), whatsapp: auth.waConfigured(), demoCodes: process.env.OTP_DEMO === '1' },
+    // fleet and rider sign-ups stay invitation-only until the owner opens them: OPEN_SIGNUPS=fleet,rider
+    signups: String(process.env.OPEN_SIGNUPS || '').split(',').map((x) => x.trim()).filter((x) => ['fleet', 'rider'].includes(x)),
     // speech-to-text through our server (Wispr Flow first). null = the browser's own recognition is used.
     demo: require('./lib/demo').enabled() ? { personas: require('./lib/demo').PERSONAS } : null,
     stt: stt.providers().length ? { providers: stt.providers(), primary: stt.providers()[0] } : null,
@@ -244,7 +259,9 @@ const routes = {
   'POST /api/diagnose': async (b) => {
     const text = str(b.text, 400);
     need(text, 'text_required');
-    return engine.diagnose({ text, vehicleText: str(b.vehicleText, 80), whenText: str(b.whenText, 80), state: str(b.state, 40) });
+    const r = engine.diagnose({ text, vehicleText: str(b.vehicleText, 80), whenText: str(b.whenText, 80), state: str(b.state, 40) });
+    const mv = r && r.status === 'danger' ? require('./lib/agent').movingAdvice([text, str(b.whenText, 80)].join(' '), r.symptom && r.symptom.id, str(b.vehicleText, 80) || (r.vehicle && r.vehicle.name) || '') : null; // air or hydraulic steps by vehicle
+    return mv ? { ...r, ...mv } : r; // brakes gone while still moving: keep the engine on, pump the brake, gears down
   },
 
   'POST /api/parse-order': async (b) => {
@@ -264,6 +281,8 @@ const routes = {
   'GET /api/catalogue': async (b, req, ip, url) => {
     const q = (url.searchParams.get('q') || '').slice(0, 120);
     const vehicle = (url.searchParams.get('vehicle') || '').slice(0, 20) || null;
+    const code = (url.searchParams.get('code') || '').slice(0, 20);
+    if (code) { const one = catalogue.get(code); return { vehicle, parts: one ? [one] : [] }; } // one part by its code (an order sheet opened on it)
     need(q || vehicle, 'query_required');
     if (!q) return { vehicle, parts: catalogue.forVehicle(vehicle).slice(0, 100) };
     return { vehicle, parts: catalogue.search(q, vehicle, { limit: 20 }) };
@@ -288,9 +307,12 @@ const routes = {
     need(str(b.owner, 60), 'owner_required');
     need(str(b.vehicle, 60), 'vehicle_required');
     need(amount >= 1 && amount <= 500000, 'bad_amount');
+    // the work as the mechanic said it, plus both languages when it is a known part ("replaced clutch plate" / "क्लच प्लेट बदली"),
+    // so the mechanic's history and the driver's service book can show it in each reader's language
+    const wi = b.workI18n && typeof b.workI18n === 'object' ? { hi: str(b.workI18n.hi, 120), en: str(b.workI18n.en, 120) } : null;
     const job = await store.add('services', {
       id: await store.nextId('SV'), mechanicId: u.id, owner: str(b.owner, 60), vehicle: str(b.vehicle, 60),
-      work: str(b.work, 120), partId: str(b.partId, 40), amount, createdAt: new Date().toISOString(),
+      work: str(b.work, 120), ...(wi && wi.hi && wi.en ? { workI18n: wi } : {}), partId: str(b.partId, 40), amount, createdAt: new Date().toISOString(),
     });
     return [201, job];
   },
@@ -331,7 +353,9 @@ const routes = {
     const byState = {};
     waitlist.forEach((w) => { byState[w.state] = (byState[w.state] || 0) + 1; });
     const fb = {};
-    feedback.forEach((f) => { fb[f.symptom] = fb[f.symptom] || { symptom: f.symptom, helpful: 0, notHelpful: 0 }; fb[f.symptom][f.helpful ? 'helpful' : 'notHelpful'] += 1; });
+    // the admin reads symptoms by name, not by id
+    const symLabel = (id) => { const k = KB.SYMPTOMS.find((x) => x.id === id); return k ? { hi: k.hi, en: k.en } : null; };
+    feedback.forEach((f) => { fb[f.symptom] = fb[f.symptom] || { symptom: f.symptom, label: symLabel(f.symptom), helpful: 0, notHelpful: 0 }; fb[f.symptom][f.helpful ? 'helpful' : 'notHelpful'] += 1; });
     return { totals, waitlistByState: byState, waitlist, orders, jobs, feedback: Object.values(fb), storage: store.kind };
   },
 
@@ -477,7 +501,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.headersTimeout = 15000;
-server.requestTimeout = 20000;
+server.requestTimeout = 130000; // photo, voice and KYC uploads on 2G take a while (the app waits up to 120 s)
 
 // Vercel's zero-config Node mode loads the bundled entry as a module and proxies
 // requests to whatever port the server listens on, so the listen() must fire there

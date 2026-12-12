@@ -2,3 +2,7 @@ Poppins
 Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
 Licensed under the SIL Open Font License, Version 1.1. https://openfontlicense.org
 These files are subsets (Latin, Devanagari and a few symbols) of the original fonts.
+
+Noto Sans Devanagari (noto-sans-devanagari.woff2, variable weight, Devanagari subset)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+Licensed under the SIL Open Font License, Version 1.1. https://openfontlicense.org

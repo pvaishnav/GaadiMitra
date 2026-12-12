@@ -14,6 +14,7 @@ process.env.NO_SWEEPER = '1'; process.env.OTP_IP_LIMIT = '300';
 delete process.env.AUTO_APPROVE;
 delete process.env.LLM_PARSE_KEY;
 delete process.env.LLM_PARSE_URL;
+delete process.env.LLM_COMPAT_KEY; delete process.env.LLM_COMPAT_BASE; // the chat's Google key would otherwise stand in (llm.parseCfg)
 
 // --- mock Gemini-shaped endpoint ---------------------------------------------------------
 let reply = null; // { status, body } — body is what the "model" would return (JSON string or object)

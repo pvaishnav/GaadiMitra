@@ -30,6 +30,7 @@ const compat = http.createServer((req, res) => {
 process.env.DATA_DIR = path.join(os.tmpdir(), 'gm-test-agent-' + process.pid);
 require('fs').rmSync(process.env.DATA_DIR, { recursive: true, force: true });
 process.env.ANTHROPIC_API_KEY = 'sk-ant-test'; process.env.LLM_PROVIDERS = 'anthropic';
+process.env.AGENT_RULES_FALLBACK = '0'; // these tests check what the model path does; the rules-backed fallback has its own tests
 process.env.AI_FREE_PER_MONTH = '3'; process.env.NO_SWEEPER = '1'; process.env.OTP_IP_LIMIT = '200';
 const server = require('../server');
 const store = require('../lib/store');
@@ -63,10 +64,10 @@ test('tool loop: rules_diagnose result goes back to the model, then ask_user end
   const r = await drv('/api/agent/turn', { text: 'clutch slip ho raha hai', vehicle: 'Tata Ace', lang: 'hi' });
   assert.strictEqual(r.status, 200, JSON.stringify(r.data)); assert.strictEqual(r.data.status, 'ok');
   assert.strictEqual(seen.length - n, 2, 'two model calls');
-  assert.strictEqual(r.data.reply, 'Kya ye sirf chadhai par hota hai?'); assert.strictEqual(r.data.quickReplies.length, 3); assert.ok(r.data.quickReplies[2].length <= 40);
-  assert.match(r.data.sessionId, /^[a-f0-9]{24}$/); assert.strictEqual(r.data.turnsLeft, 11);
+  assert.strictEqual(r.data.reply, 'Kya ye sirf chadhai par hota hai?'); assert.strictEqual(r.data.quickReplies.length, 3); assert.ok(r.data.quickReplies[2].length <= 48, 'an option is cut short (at a word when it has one)');
+  assert.match(r.data.sessionId, /^[a-f0-9]{24}$/); assert.strictEqual(r.data.turnsLeft, 29);
   const first = seen[n]; const second = seen[n + 1];
-  assert.deepStrictEqual(first.tools.map((t) => t.name).sort(), ['ask_user', 'my_recent_jobs', 'propose_action', 'rules_diagnose', 'search_parts', 'submit_diagnosis']);
+  assert.deepStrictEqual(first.tools.map((t) => t.name).sort(), ['ask_user', 'my_live_status', 'my_recent_jobs', 'propose_action', 'rules_diagnose', 'search_parts', 'submit_diagnosis']);
   assert.strictEqual(first.system[0].cache_control.type, 'ephemeral'); assert.match(first.system[0].text, /DRIVER/);
   assert.match(first.messages[0].content, /<driver_message>clutch slip ho raha hai<\/driver_message>/);
   const tr = second.messages.at(-1).content[0]; assert.strictEqual(tr.type, 'tool_result'); assert.match(tr.content, /"status"/);
@@ -118,7 +119,7 @@ test('second turn continues the same chat; stop_now is forced red and unsafe wha
   const n = seen.length;
   script = [use(['submit_diagnosis', DIAG({ stop_now: true, light: 'green', safe_to_drive: 'yes', urgency: 'when_convenient' })])];
   const r = await drv('/api/agent/turn', { sessionId: a.data.sessionId, text: 'chalte chalte ajeeb jhatka laga', lang: 'hi' });
-  assert.strictEqual(r.data.sessionId, a.data.sessionId); assert.strictEqual(r.data.turnsLeft, 10);
+  assert.strictEqual(r.data.sessionId, a.data.sessionId); assert.strictEqual(r.data.turnsLeft, 28);
   assert.strictEqual(r.data.status, 'danger'); const d = r.data.diagnosis;
   assert.strictEqual(d.light, 'red'); assert.strictEqual(d.safeToDrive, 'no'); assert.strictEqual(d.urgency, 'now'); assert.strictEqual(d.agent, true);
   assert.strictEqual(d.causes[0].cost.includesParts, true); assert.strictEqual(d.persona, 'customer');
@@ -151,9 +152,9 @@ test('tools are scoped to the caller: a foreign session, a foreign job and an un
   await store.add('jobs', { id: 'J-FOREIGN', customerId: other.id, problem: 'secret', vehicle: 'Ace', status: 'requested', createdAt: new Date().toISOString() });
   script = [use(['propose_action', { type: 'open_job', label: 'x', id: 'J-FOREIGN' }], ['propose_action', { type: 'open_job', label: 'My job', id: 'J-OWN' }], ['propose_action', { type: 'order_part', label: 'p' }], ['my_recent_jobs', {}]), say('Dekhiye.')];
   const r = await a('/api/agent/turn', { text: 'meri job dikhao', lang: 'hi' });
-  assert.deepStrictEqual(r.data.actions, [{ type: 'open_job', label: 'My job', params: { id: 'J-OWN' } }]);
+  assert.deepStrictEqual(r.data.actions, [{ type: 'open_job', label: 'अपना काम देखें', params: { id: 'J-OWN', status: 'requested' } }], 'labels come from the app, not the model');
   const res = seen.at(-1).messages.at(-1).content.map((x) => x.content);
-  assert.match(res[0], /not your job/); assert.match(res[2], /unknown action type/);
+  assert.match(res[0], /not your job/); assert.match(res[2], /not available here/, 'a client that sent no list of buttons gets only the two every version can run');
   assert.ok(res[3].includes('J-OWN') && !res[3].includes('J-FOREIGN') && !res[3].includes('secret'));
   const steal = await b('/api/agent/turn', { sessionId: r.data.sessionId, text: 'hello there', lang: 'en' });
   assert.strictEqual(steal.status, 403);
@@ -173,7 +174,7 @@ test('a model stuck in a tool loop is cut off at the call cap', async () => {
   const drv = await signIn('9833300077', 'customer'); const n = seen.length;
   script = Array.from({ length: 20 }, () => use(['search_parts', { query: 'clutch plate' }]));
   const r = await drv('/api/agent/turn', { text: 'clutch', vehicle: 'Tata Ace', lang: 'en' });
-  assert.strictEqual(seen.length - n, 5); assert.strictEqual(r.data.status, 'unavailable');
+  assert.strictEqual(seen.length - n, 6); assert.strictEqual(r.data.status, 'unavailable');
   script = [];
 });
 
@@ -183,9 +184,14 @@ test('mechanic gets the technical persona and tools; other roles are not served 
   const r = await m('/api/agent/turn', { text: 'tappet noise at idle', lang: 'en' });
   assert.strictEqual(r.data.reply, 'Compression check karo.');
   assert.match(seen[n].system[0].text, /MECHANIC/); assert.match(seen[n].messages[0].content, /<mechanic_message>tappet noise at idle<\/mechanic_message>/);
-  script = [use(['submit_diagnosis', DIAG({ causes: [{ hi: 'टैपेट', en: 'Tappet', parts: [], labour_inr: [300, 400], checks: ['Feeler gauge'], fix_steps: ['Adjust'], time_hours: [1, 2] }], pitfalls: ['Do not over-tighten'] })])];
+  // a thin answer (one check, one step, no order) goes back once with what a mechanic needs
+  const thin = DIAG({ causes: [{ hi: 'टैपेट', en: 'Tappet', parts: [], labour_inr: [300, 400], checks: ['Feeler gauge'], fix_steps: ['Adjust'], time_hours: [1, 2] }], pitfalls: ['Do not over-tighten'] });
+  const full = DIAG({ causes: [{ hi: 'टैपेट', en: 'Tappet', parts: [], labour_inr: [300, 400], checks: ['Feeler gauge 0.2 mm', 'Listen with a stethoscope'], fix_steps: ['Remove the cover', 'Set the gap', 'Refit with a new gasket'], time_hours: [1, 2] }], pitfalls: ['Do not over-tighten'], check_order: ['Gap first', 'Then the lifters'] });
+  script = [use(['submit_diagnosis', thin]), use(['submit_diagnosis', full])];
+  const n2 = seen.length;
   const d = (await m('/api/agent/turn', { sessionId: r.data.sessionId, text: 'cold start only', lang: 'en' })).data.diagnosis;
-  assert.deepStrictEqual(d.causes[0].checks, ['Feeler gauge']); assert.deepStrictEqual(d.pitfalls, ['Do not over-tighten']);
+  assert.match(JSON.stringify(seen[n2 + 1].messages.at(-1)), /a mechanic needs 2 to 4 checks for the first cause, 3 to 8 fix_steps for the first cause, check_order/);
+  assert.deepStrictEqual(d.causes[0].checks, ['Feeler gauge 0.2 mm', 'Listen with a stethoscope']); assert.deepStrictEqual(d.pitfalls, ['Do not over-tighten']); assert.deepStrictEqual(d.checkOrder, ['Gap first', 'Then the lifters']);
   const shop = await signIn('9833300099', 'shop');
   assert.strictEqual((await shop('/api/agent/turn', { text: 'stock check', lang: 'en' })).data.status, 'unsupported_role');
 });
@@ -298,6 +304,32 @@ test('danger still gets a stop-now card when the model is down', async () => {
   script = [];
 });
 
+test('item 4: when the model fails or a budget is used up, the rules-backed model answers (never an empty turn); a seeded demo persona counts per chat', async () => {
+  const drv = await signIn('9833300149', 'customer');
+  process.env.AGENT_RULES_FALLBACK = '1';
+  try {
+    // the model is down: a recognised symptom gets the rules' answer (a question or a card), marked degraded so the app can offer "ask the AI again"
+    script = Array.from({ length: 4 }, () => ({ __status: 429 }));
+    const r = await drv('/api/agent/turn', { text: 'Meri gaadi start nahi ho rahi', vehicle: 'Tata Ace', lang: 'hi' });
+    assert.strictEqual(r.status, 200); assert.strictEqual(r.data.provider, 'rules'); assert.strictEqual(r.data.degraded, 'unavailable');
+    assert.ok((r.data.reply || '').length > 0 || r.data.diagnosis, 'never an empty turn'); assert.ok(r.data.sessionId);
+    // the next turn of the same chat goes on (the model is back)
+    script = [say('Battery terminal dekhiye.')];
+    const r2 = await drv('/api/agent/turn', { sessionId: r.data.sessionId, text: 'click click awaaz aati hai', lang: 'hi' });
+    assert.strictEqual(r2.data.reply, 'Battery terminal dekhiye.'); assert.strictEqual(r2.data.degraded, undefined);
+    // over the person's daily budget: still answered, by the rules, with no tokens
+    process.env.AGENT_USER_DAILY_TOKENS = '1';
+    script = [say('should not be called')]; const n = seen.length;
+    const busy = await drv('/api/agent/turn', { text: 'clutch slip ho raha hai', vehicle: 'Tata Ace', lang: 'en' });
+    assert.strictEqual(busy.data.degraded, 'busy'); assert.strictEqual(busy.data.provider, 'rules'); assert.strictEqual(seen.length, n, 'no model call');
+    assert.ok(busy.data.reply || busy.data.diagnosis);
+    // AGENT_RULES_FALLBACK=0: the old "unavailable" / "busy"
+    process.env.AGENT_RULES_FALLBACK = '0';
+    const off = await drv('/api/agent/turn', { text: 'clutch slip ho raha hai', vehicle: 'Tata Ace', lang: 'en' });
+    assert.strictEqual(off.data.status, 'busy');
+  } finally { process.env.AGENT_RULES_FALLBACK = '0'; delete process.env.AGENT_USER_DAILY_TOKENS; script = []; }
+});
+
 test('a terminal tool ends the step: later calls in the same step are not run; "asking" is set for questions', async () => {
   const drv = await signIn('9833300144', 'customer');
   script = [use(['ask_user', { question: 'Engine garam hota hai?', options: ['Haan', 'Nahi'] }], ['submit_diagnosis', DIAG()])];
@@ -337,7 +369,7 @@ test('one turn at a time per chat: a second request while the first runs gets "i
   const p2 = await drv('/api/agent/turn', { sessionId: a.data.sessionId, text: 'do din se', lang: 'hi' });
   assert.strictEqual(p2.data.status, 'in_progress');
   release(); const r1 = await p1;
-  assert.strictEqual(r1.data.reply, 'Theek hai.'); assert.strictEqual(r1.data.turnsLeft, 10);
+  assert.strictEqual(r1.data.reply, 'Theek hai.'); assert.strictEqual(r1.data.turnsLeft, 28);
   script = [say('Teesra.')];
   assert.strictEqual((await drv('/api/agent/turn', { sessionId: a.data.sessionId, text: 'aur kuch', lang: 'hi' })).data.reply, 'Teesra.', 'lock released');
 });
@@ -349,13 +381,14 @@ test('round 2: a "no smoke" answer is not an emergency; real danger still is', (
   for (const t of ['dhuan aa raha hai', 'aag lag gayi', 'dhuan nahi ruk raha', 'brake nahi lag raha', 'brake fail ho gaya', 'engine se dhuan nikal raha hai']) assert.strictEqual(st(t), 'danger', t);
 });
 
-test('round 2: a forced stop replaces advice that said to drive on; danger found by the tool survives a model failure', async () => {
+test('round 2: a forced stop replaces advice that said to drive on (here the vehicle will not stop: the moving card); danger found by the tool survives a model failure', async () => {
   const drv = await signIn('9833300161', 'customer');
   script = [use(['rules_diagnose', { problem: 'brake fail ho gaya' }]),
     use(['submit_diagnosis', DIAG({ stop_now: false, light: 'amber', advice: { hi: 'धीरे चलाकर गैराज जाएं', en: 'Drive slowly to the garage' }, next_step: { hi: 'गैराज जाएं', en: 'Drive to a garage' } })])];
   const r = await drv('/api/agent/turn', { text: 'gaadi rukti nahi theek se', vehicle: 'Tata Ace', lang: 'en' });
-  assert.strictEqual(r.data.diagnosis.light, 'red');
-  assert.match(r.data.diagnosis.advice.en, /stop the vehicle/i); assert.match(r.data.diagnosis.nextStep.en, /stop the vehicle/i);
+  assert.strictEqual(r.data.diagnosis.light, 'red'); assert.strictEqual(r.data.diagnosis.moving, 'brake');
+  assert.match(r.data.diagnosis.advice.en, /Do not switch off the engine.*Pump the brake/); assert.match(r.data.diagnosis.nextStep.en, /Once stopped/);
+  assert.match(r.data.reply, /Do not switch off the engine/);
   assert.doesNotMatch(JSON.stringify(r.data.diagnosis.advice) + r.data.reply, /garage/i);
   // the tool saw danger, then every later model call fails: still a stop-now card, not "unavailable"
   const b = await signIn('9833300162', 'customer');
@@ -364,14 +397,20 @@ test('round 2: a forced stop replaces advice that said to drive on; danger found
   assert.strictEqual(f.data.status, 'danger'); assert.strictEqual(f.data.diagnosis.light, 'red');
 });
 
-test('round 2: danger from an earlier turn is remembered when a later model call fails', async () => {
+test('rev 3: a later turn that fails after a stop card is "unavailable" (the card is on screen already); the chat stays unsafe', async () => {
   const drv = await signIn('9833300163', 'customer');
   script = [say('Gaadi kahan khadi hai?')];
   const a = await drv('/api/agent/turn', { text: 'brake fail ho gaya, brake nahi lag raha', vehicle: 'Tata Ace', lang: 'en' });
   assert.strictEqual(a.data.status, 'danger');
   script = [{ __status: 503 }, { __status: 503 }];
   const b = await drv('/api/agent/turn', { sessionId: a.data.sessionId, text: 'ab kya karun', lang: 'en' });
-  assert.strictEqual(b.data.status, 'danger'); assert.strictEqual(b.data.diagnosis.light, 'red');
+  assert.strictEqual(b.data.status, 'unavailable'); assert.strictEqual(b.data.sessionId, a.data.sessionId);
+  // the model is asked once to answer in words; a card it sends anyway is not a second stop card
+  script = [use(['submit_diagnosis', DIAG({ stop_now: true, light: 'red' })]), use(['submit_diagnosis', DIAG({ stop_now: true, light: 'red' })])];
+  const c = await drv('/api/agent/turn', { sessionId: a.data.sessionId, text: 'gaadi khadi hai, kya dekhun?', lang: 'en' });
+  assert.match(JSON.stringify(seen.at(-1).messages.at(-1)), /already has its stop card on screen/);
+  assert.strictEqual(c.data.status, 'ok', 'no second stop card for the same vehicle'); assert.strictEqual(c.data.diagnosis.safeToDrive, 'no'); assert.strictEqual(c.data.unsafe, true);
+  assert.doesNotMatch(c.data.reply, /^Danger: stop/);
   script = [];
 });
 
@@ -465,14 +504,14 @@ test('round 4: an unknown chat id is "expired"; a resent turn id returns the sto
   script = [];
 });
 
-test('round 4: after 3 questions a plain-text question gets one nudge to answer', async () => {
+test('rev 3: no fixed number of questions: a 4th question is the model\'s call, nothing forces a card', async () => {
   const drv = await signIn('9833300183', 'customer');
   let sid;
   for (const q of ['Ek?', 'Do?', 'Teen?']) { script = [use(['ask_user', { question: q }])]; sid = (await drv('/api/agent/turn', { sessionId: sid, text: 'pata nahi bhai', vehicle: 'Tata Ace', lang: 'hi' })).data.sessionId; }
-  script = [say('Aur ek baat, kab se?'), use(['submit_diagnosis', DIAG()])];
+  const n = seen.length; script = [use(['ask_user', { question: 'Aur ek baat, kab se?' }])];
   const r = await drv('/api/agent/turn', { sessionId: sid, text: 'pata nahi', lang: 'hi' });
-  assert.ok(r.data.diagnosis, 'answered instead of a 4th question'); assert.strictEqual(r.data.asking, false);
-  assert.match(JSON.stringify(seen.at(-1).messages), /no more questions/);
+  assert.strictEqual(r.data.reply, 'Aur ek baat, kab se?'); assert.strictEqual(r.data.asking, true); assert.strictEqual(seen.length - n, 1, 'no nudge call');
+  assert.doesNotMatch(JSON.stringify(seen.at(-1).messages), /no more questions/);
 });
 
 test('round 4: a sound-only clip is never sent to a model that cannot hear it', async () => {
@@ -543,4 +582,15 @@ test('round 6: the free rules stop card comes before the budget check and with a
     const r = await drv('/api/agent/turn', { text: 'bonnet se dhuan nikal raha hai', vehicle: 'Tata Ace', lang: 'hi', images: [JPEG] });
     assert.strictEqual(r.data.status, 'danger'); assert.strictEqual(seen.length, n, 'no model call, no budget needed');
   } finally { delete process.env.AGENT_DAILY_TOKENS; }
+});
+
+test('a card sent back for more detail is still shown when the model then gives no answer (never "AI is down" for a good card)', async () => {
+  const m = await signIn('9833300151', 'mechanic');
+  const thin = { understood: { hi: 'मिसिंग', en: 'Misfire' }, stop_now: false, light: 'amber', safe_to_drive: 'short_distance', urgency: 'today', confidence: 0.7,
+    advice: { hi: 'पहले वाटर सेपरेटर देखें', en: 'Check the water separator first' }, next_step: { hi: 'वाटर सेपरेटर देखें', en: 'Check the water separator' },
+    causes: [{ hi: 'डीज़ल में पानी', en: 'Water in the diesel', parts: [], labour_inr: [300, 400], checks: ['Drain the bowl'] }] };
+  script = [use(['submit_diagnosis', thin]), say(''), say(''), say(''), say(''), say('')];
+  const r = await m('/api/agent/turn', { text: 'Tata Ace Gold BS6 starting miss, white smoke', lang: 'en' });
+  assert.strictEqual(r.data.status, 'ok'); assert.ok(r.data.diagnosis, 'the card the model sent is shown'); assert.strictEqual(r.data.diagnosis.causes[0].en, 'Water in the diesel');
+  script = [];
 });

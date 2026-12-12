@@ -183,32 +183,53 @@
 
   // ---- Vehicles -------------------------------------------------------------
   const VEHICLES = [
-    { id: 'ace', name: 'Tata Ace', hi: 'टाटा एस', cls: 'light', aliases: ['tata ace', 'ace', 'chhota hathi'] },
+    { id: 'ace', name: 'Tata Ace', hi: 'टाटा एस', cls: 'light', aliases: ['tata ace', 'ace', 'chhota hathi', 'ace gold', 'tata ace gold', 'super ace', 'ace mega', 'ace zip', 'ace ht', 'ace ev'] },
     { id: 't407', name: 'Tata 407', hi: 'टाटा 407', cls: 'medium', aliases: ['tata 407', '407'] },
     { id: 'leyland', name: 'Ashok Leyland', hi: 'अशोक लेलैंड', cls: 'heavy', aliases: ['ashok leyland', 'leyland'] },
-    { id: 'dost', name: 'Ashok Leyland Dost', hi: 'अशोक लेलैंड दोस्त', cls: 'light', aliases: ['ashok leyland dost', 'bada dost', 'dost'] },
+    { id: 'dost', name: 'Ashok Leyland Dost', hi: 'अशोक लेलैंड दोस्त', cls: 'light', aliases: ['ashok leyland dost', 'ashok leyland bada dost', 'leyland bada dost', 'leyland dost', 'al dost', 'bada dost', 'dost'] },
     { id: 't709', name: 'Tata 709', hi: 'टाटा 709', cls: 'medium', aliases: ['tata 709', '709'] },
     { id: 'supro', name: 'Mahindra Supro / Maxximo', hi: 'महिंद्रा सुप्रो / मैक्सिमो', cls: 'light', aliases: ['mahindra supro', 'supro', 'maxximo'] },
     { id: 'magic', name: 'Tata Magic', hi: 'टाटा मैजिक', cls: 'light', aliases: ['tata magic', 'magic'] },
-    { id: 'eicher', name: 'Eicher', hi: 'आयशर', cls: 'medium', aliases: ['eicher'] },
+    { id: 'eicher', name: 'Eicher', hi: 'आयशर', cls: 'medium', aliases: ['eicher', 'eicher pro'] },
     { id: 'bharatbenz', name: 'BharatBenz', hi: 'भारतबेंज', cls: 'heavy', aliases: ['bharatbenz', 'bharat benz'] },
-    { id: 'bolero', name: 'Mahindra Bolero Pickup', hi: 'बोलेरो पिकअप', cls: 'light', aliases: ['bolero pickup', 'bolero', 'pickup'] },
+    { id: 'bolero', name: 'Mahindra Bolero Pickup', hi: 'बोलेरो पिकअप', cls: 'light', aliases: ['bolero pickup', 'bolero', 'pickup', 'bolero pik up', 'pik up', 'bolero maxx', 'maxx pickup'] },
     { id: 'jeeto', name: 'Mahindra Jeeto', hi: 'महिंद्रा जीतो', cls: 'light', aliases: ['mahindra jeeto', 'jeeto'] },
     { id: 'eeco', name: 'Maruti Eeco', hi: 'मारुति ईको', cls: 'light', aliases: ['maruti eeco', 'eeco'] },
-    { id: 'tempo', name: 'Tempo', hi: 'टेम्पो', cls: 'light', aliases: ['tempo'] },
+    { id: 'tempo', name: 'Tempo', hi: 'टेम्पो', cls: 'light', aliases: ['tempo', 'force traveller', 'traveller'] },
     { id: 'ape', name: 'Piaggio Ape', hi: 'पियाजियो एप', cls: 'three', aliases: ['piaggio ape', 'ape', 'piaggio'] },
-    { id: 'bajaj', name: 'Bajaj Auto', hi: 'बजाज ऑटो', cls: 'three', aliases: ['bajaj auto', 'bajaj', 'auto', 'rickshaw'] },
+    { id: 'bajaj', name: 'Bajaj Auto', hi: 'बजाज ऑटो', cls: 'three', aliases: ['bajaj auto', 'bajaj', 'auto', 'rickshaw', 'bajaj maxima', 'maxima'] },
     { id: 'truck', name: 'Truck', hi: 'ट्रक', cls: 'heavy', aliases: ['truck', 'lorry', 'trailer'] },
+    // more commercial models people name (no catalogue fit yet: parts for them go through a store quote)
+    { id: 'intra', name: 'Tata Intra', hi: 'टाटा इंट्रा', cls: 'light', aliases: ['tata intra', 'intra', 'intra v30', 'intra v50', 'intra v10'] },
+    { id: 'yodha', name: 'Tata Yodha', hi: 'टाटा योद्धा', cls: 'light', aliases: ['tata yodha', 'yodha'] },
+    { id: 'tata_ultra', name: 'Tata Ultra', hi: 'टाटा अल्ट्रा', cls: 'medium', aliases: ['tata ultra'] },
+    { id: 'tata_hcv', name: 'Tata Signa / Prima / LPT', hi: 'टाटा सिग्ना / प्राइमा / LPT', cls: 'heavy', aliases: ['tata signa', 'signa', 'tata prima', 'prima', 'tata lpt', 'lpt'] },
+    { id: 'trax', name: 'Force Trax', hi: 'फ़ोर्स ट्रैक्स', cls: 'light', aliases: ['force trax', 'trax'] },
+    { id: 'sml', name: 'SML Isuzu', hi: 'SML इसुज़ु', cls: 'medium', aliases: ['sml isuzu', 'sml'] },
+    { id: 'blazo', name: 'Mahindra Blazo', hi: 'महिंद्रा ब्लाज़ो', cls: 'heavy', aliases: ['mahindra blazo', 'blazo'] },
+    { id: 'furio', name: 'Mahindra Furio', hi: 'महिंद्रा फ्यूरियो', cls: 'medium', aliases: ['mahindra furio', 'furio'] },
+    { id: 'al_partner', name: 'Ashok Leyland Partner', hi: 'अशोक लेलैंड पार्टनर', cls: 'medium', aliases: ['ashok leyland partner', 'leyland partner'] },
+    { id: 'ecomet', name: 'Ashok Leyland Ecomet', hi: 'अशोक लेलैंड इकोमेट', cls: 'medium', aliases: ['ashok leyland ecomet', 'ecomet'] },
+    { id: 'atul', name: 'Atul Gem', hi: 'अतुल जेम', cls: 'three', aliases: ['atul gem', 'atul'] },
+    // the longer, more specific name wins: "Maruti Super Carry CNG mini truck" is a Super Carry, "TVS King auto" a TVS King
+    { id: 'supercarry', name: 'Maruti Super Carry', hi: 'मारुति सुपर कैरी', cls: 'light', aliases: ['maruti super carry', 'super carry', 'supercarry'] },
+    { id: 'tvs_king', name: 'TVS King', hi: 'TVS किंग', cls: 'three', aliases: ['tvs king', 'king auto'] },
+    { id: 'imperio', name: 'Mahindra Imperio', hi: 'महिंद्रा इम्पेरियो', cls: 'light', aliases: ['mahindra imperio', 'imperio'] },
+    { id: 'camper', name: 'Mahindra Camper', hi: 'महिंद्रा कैंपर', cls: 'light', aliases: ['mahindra camper', 'bolero camper', 'camper'] },
+    { id: 'winger', name: 'Tata Winger', hi: 'टाटा विंगर', cls: 'light', aliases: ['tata winger', 'winger'] },
   ];
 
   const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
   /** Finds a known vehicle in free text. Returns {id,name,cls,alias} or null. */
+  // a make alone ("Ashok Leyland", "truck") loses to a model named in the same words ("Ashok Leyland Bada Dost" is a Dost)
+  const MAKE_ONLY = new Set(['leyland', 'truck']);
   function detectVehicle(text) {
     const n = ' ' + normalize(text) + ' ';
     let best = null;
+    const rank = (id, a) => (MAKE_ONLY.has(id) ? 0 : 1000) + a.length;
     VEHICLES.forEach((v) => v.aliases.forEach((a) => {
-      if (n.indexOf(' ' + a + ' ') >= 0 && (!best || a.length > best.alias.length)) {
+      if (n.indexOf(' ' + a + ' ') >= 0 && (!best || rank(v.id, a) > rank(best.id, best.alias))) {
         best = { id: v.id, name: v.name, hi: v.hi, cls: v.cls, alias: a };
       }
     }));

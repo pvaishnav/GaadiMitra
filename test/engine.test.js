@@ -72,6 +72,38 @@ test('order parsing picks the clear part, and flags ambiguity', () => {
   assert.strictEqual(E.parseOrder('brake').clear, false);
 });
 
+test('a spoken order says how many: "do clutch plate", "2 piece", "teen nag"; "de do" is not two', () => {
+  const o = E.parseOrder('टाटा एस के लिए दो क्लच प्लेट परसों');
+  assert.deepStrictEqual([o.vehicle, o.matches[0].id, o.qty, o.delivery], ['Tata Ace', 'clutch_plate', 2, 'dayafter']);
+  assert.strictEqual(E.parseOrder('Tata Ace ke liye 3 clutch plate').qty, 3);
+  assert.strictEqual(E.parseOrder('clutch plate 4 piece').qty, 4);
+  assert.strictEqual(E.parseOrder('teen nag clutch plate').qty, 3);
+  assert.strictEqual(E.parseOrder('mujhe de do clutch plate').qty, 1);
+  assert.strictEqual(E.parseOrder('clutch plate de do').qty, 1);
+  assert.strictEqual(E.parseOrder('Tata 407 ke liye clutch plate').qty, 1, 'a model number is not a quantity');
+  assert.strictEqual(E.parseOrder('clutch plate 80 piece').qty, 1, 'more than 50 is not believed');
+});
+
+test('call a mechanic: the smoke / fire chip is a stop (112 and 101), and the six first chips are real symptom chips', () => {
+  const d = E.diagnose({ text: 'gaadi se dhuan aur aag nikal rahi hai' }); // the words the chip sends to /api/diagnose
+  assert.strictEqual(d.status, 'danger');
+  assert.strictEqual(d.symptom.id, 'fire');
+  const e = require('../public/shared/emergency.js').plan({ symptomId: d.symptom.id, text: 'gaadi se dhuan aur aag nikal rahi hai' });
+  assert.deepStrictEqual([e.kind, e.call101], ['fire', true]);
+  const ids = require('../lib/kb').SYMPTOM_CHIPS.map((c) => c.id);
+  for (const id of ['start', 'puncture', 'brake', 'overheat', 'clutch', 'gearbox']) assert.ok(ids.includes(id), id); // TOP_CHIPS in renderHelp
+  assert.ok(ids.length > 6, 'the rest fold behind "More"');
+});
+
+test('call a mechanic, signed out: the six vehicle chips are vehicles the app knows (COMMON_VEH in renderHelp)', () => {
+  const L = require('../public/shared/lang.js');
+  for (const id of ['ace', 'bolero', 'dost', 't407', 'eicher', 'jeeto']) {
+    const v = L.VEHICLES.find((x) => x.id === id);
+    assert.ok(v && v.name && v.hi, id);
+    assert.strictEqual(L.detectVehicle(v.name).id, id, 'the name a chip sends is read back as that vehicle (estimate, mechanic)');
+  }
+});
+
 test('job parsing splits owner, vehicle, work and amount', () => {
   const j = E.parseJob('Ramesh ki Tata Ace, clutch plate badli, do hazaar');
   assert.strictEqual(j.owner, 'Ramesh');
