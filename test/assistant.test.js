@@ -351,6 +351,14 @@ test('next steps: none after an approved order, none in an emergency but the mec
   assert.strictEqual(o.label, 'Order Clutch plate for ₹1,850?');
   const [o2] = offers.settle([{ kind: 'order_part', code: 'clutch_plate', label: 'Clutch plate ₹1,850 mangwa doon?' }], { persona: 'customer', lang: 'en', state: ST, vehicle: 'Tata Ace' }, null);
   assert.strictEqual(o2.label, 'Clutch plate ₹1,850 mangwa doon?', 'the right price: the model\'s words stay');
+  // under a Devanagari answer, Roman offers give way to the app's Hindi words; Devanagari ones stay; Hinglish typers keep Roman
+  const deva = { persona: 'customer', lang: 'hi', state: ST, vehicle: 'Tata Ace', script: 'deva' };
+  const [m1, p1] = offers.settle([{ kind: 'call_mechanic', label: 'Mechanic bulaun?', say: 'Haan, mechanic bulao' }, { kind: 'order_part', code: 'clutch_plate', label: 'Clutch plate ₹1,850 mangwa doon?' }], deva, null);
+  assert.strictEqual(m1.label, 'मैकेनिक बुलाऊँ?'); assert.strictEqual(m1.say, 'हाँ, मेरे पास मैकेनिक बुला दो');
+  assert.ok(/[ऀ-ॿ]/.test(p1.label) && p1.label.includes('₹1,850'), p1.label);
+  assert.strictEqual(offers.settle([{ kind: 'call_mechanic', label: 'मिस्त्री बुला दूँ?' }], deva, null)[0].label, 'मिस्त्री बुला दूँ?');
+  assert.strictEqual(offers.settle([{ kind: 'call_mechanic', label: 'Mechanic bulaun?' }], { ...deva, script: 'latin' }, null)[0].label, 'Mechanic bulaun?');
+  assert.strictEqual(offers.settle([{ kind: 'call_mechanic', label: 'Mechanic bulaun?' }], { ...deva, script: undefined }, null)[0].label, 'मैकेनिक बुलाऊँ?', 'app in Hindi, script unknown: Devanagari');
 });
 
 test('a turn cut off half-way (a tool call with no result) is repaired before the next one', async () => {

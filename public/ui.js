@@ -122,7 +122,8 @@
       insecure: 'इस पेज पर आवाज़ नहीं चलेगी। आप लिखकर बता सकते हैं।',
       micDenied: 'माइक की अनुमति नहीं मिली। ऊपर ताले के निशान पर दबाकर माइक चालू कीजिए, या लिखकर बताइए।',
       micProblem: 'माइक या नेटवर्क में दिक्कत है। माइक दबाइए या लिखकर बताइए।',
-      noTts: 'हिंदी आवाज़ नहीं मिली। जवाब स्क्रीन पर पढ़िए, या सेटिंग देखिए।',
+      noTts: 'इस फ़ोन में हिंदी आवाज़ नहीं मिली। जवाब स्क्रीन पर पढ़िए, या सेटिंग में दूसरी आवाज़ चुनिए।',
+      ttsFail: 'जवाब बोलकर नहीं सुना पाए। स्क्रीन पर पढ़िए, या सेटिंग में "आवाज़ सुनिए" दबाकर देखिए।',
       netErr: 'नेटवर्क में दिक्कत है। फिर से कोशिश कीजिए।', netDownTitle: 'सर्वर से जुड़ नहीं पाए', netDownBody: 'इंटरनेट देखिए और नीचे का बटन दबाइए। नेटवर्क आते ही ऐप अपने-आप खुल जाएगा।', retryBtn: 'फिर कोशिश करें',
       offline: 'इंटरनेट नहीं है। जवाब के लिए नेटवर्क चाहिए।',
       busy: 'अभी बहुत लोग इस्तेमाल कर रहे हैं। थोड़ी देर बाद कोशिश कीजिए।',
@@ -240,7 +241,8 @@
       insecure: "Voice isn't available on this page. You can type instead.",
       micDenied: 'Mic permission was not given. Tap the lock icon at the top to allow the mic, or type instead.',
       micProblem: 'Mic or network problem. Tap the mic again or type.',
-      noTts: 'No English voice found. Read the replies on screen, or check settings.',
+      noTts: 'No English voice on this phone. Read the replies on screen, or pick another voice in settings.',
+      ttsFail: 'Could not play the spoken reply. Read it on screen, or tap "Hear it" in settings.',
       netErr: 'Network problem. Please try again.', netDownTitle: 'Could not reach the server', netDownBody: 'Check the internet and tap the button. The app opens by itself when the network is back.', retryBtn: 'Try again',
       offline: 'You are offline. A network connection is needed for answers.',
       busy: 'Many people are using the app right now. Please try again shortly.',
@@ -647,7 +649,7 @@
   const Voice = {
     SR: window.SpeechRecognition || window.webkitSpeechRecognition,
     voices: [], rec: null, stream: null, ctx: null, raf: 0, maxLevel: 0, metering: false, meterOn: false, meterOff: false,
-    token: 0, stopAudio: null, cache: new Map(), studioFails: 0, studioPauseUntil: 0, ttsDead: 0,
+    token: 0, stopAudio: null, cache: new Map(), studioFails: 0, studioPauseUntil: 0, ttsDead: { hi: 0, en: 0 }, unlocked: false, ttsChecked: false,
     cloudFails: 0, cloudPauseUntil: 0, recCtl: null, lastProvider: null,
     canRecord() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)); },
     /** Speech goes to the server (Wispr Flow first) when it is configured and working. */
@@ -755,9 +757,37 @@
 
     init() {
       if (!('speechSynthesis' in window)) return;
-      const load = () => { this.voices = speechSynthesis.getVoices(); };
+      const load = () => { this.voices = speechSynthesis.getVoices() || []; };
       load();
-      speechSynthesis.onvoiceschanged = load;
+      // the banner follows the voice list: a list that arrives late (iOS Safari) clears a "no voice" notice
+      speechSynthesis.onvoiceschanged = () => { load(); try { ui.banner(); } catch (e) { /* not drawn yet */ } };
+      // iOS Safari often never fires voiceschanged and fills the list a moment later: look again for a few seconds
+      let tries = 0;
+      const poll = setInterval(() => { load(); if (this.voices.length || ++tries > 20) { clearInterval(poll); try { ui.banner(); } catch (e) { /* not drawn yet */ } } }, 250);
+      // Safari and Chrome play speech only after the person has touched the page: a silent line on the first touch unlocks it,
+      // so a reply that arrives later (after a network call) can be spoken
+      const unlock = () => {
+        if (this.unlocked) return;
+        this.unlocked = true;
+        try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { /* no speech here */ }
+      };
+      ['pointerdown', 'touchend', 'keydown'].forEach((ev) => window.addEventListener(ev, unlock, { capture: true, once: true }));
+    },
+
+    /** Speech works again (a new voice, speed or test in settings). */
+    resetTts() { this.ttsDead = { hi: 0, en: 0 }; try { ui.banner(); } catch (e) { /* not drawn yet */ } },
+
+    /**
+     * The voice problem to show for this language, or '': 'noTts' = the phone lists voices but none for this language,
+     * 'ttsFail' = speech was tried twice after a touch and never started. Nothing before the boot check, in the mobile app
+     * (it speaks with the phone's own engine) or with a studio voice.
+     */
+    ttsIssue(lang) {
+      if (!this.ttsChecked || !('speechSynthesis' in window)) return '';
+      const n = this.native(); if (n && n.canSpeak()) return '';
+      if (S.studio && S.cfg && S.cfg.tts) return '';
+      if ((this.ttsDead[lang] || 0) >= 2) return 'ttsFail';
+      return this.voices.length && !this.chosenVoice(lang) ? 'noTts' : '';
     },
 
     /** Higher = more natural. Neural / online voices beat the old offline "compact" ones. */
@@ -812,7 +842,7 @@
      */
     speakBrowser(text, lang) {
       return new Promise((resolve) => {
-        if (!('speechSynthesis' in window) || this.ttsDead >= 2) return resolve();
+        if (!('speechSynthesis' in window) || (this.ttsDead[lang] || 0) >= 2) return resolve();
         if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
         const token = ++this.token;
         const parts = text.split(/(?<=[।.?!])\s+/).filter(Boolean);
@@ -829,12 +859,13 @@
           // speech should begin within a few seconds; if not, this device has no usable voice
           const startWatch = setTimeout(() => {
             if (started) return;
-            this.ttsDead++; speechSynthesis.cancel();
-            if (this.ttsDead >= 2) { S.bannerKey = 'noTts'; ui.banner(); } // no usable voice on this device: say so once, then stop waiting
+            speechSynthesis.cancel();
+            // before the first touch the browser blocks speech: that says nothing about the voice, so it is not counted
+            if (this.unlocked && ++this.ttsDead[lang] >= 2) ui.banner(); // speech never starts for this language: say so once, then stop waiting
             fin();
           }, 2500);
           const tm = setTimeout(fin, Math.max(3000, u.text.length * 120)); // some browsers never fire onend
-          u.onstart = () => { started = true; this.ttsDead = 0; clearTimeout(startWatch); };
+          u.onstart = () => { started = true; this.ttsDead[lang] = 0; clearTimeout(startWatch); };
           u.onend = fin; u.onerror = fin;
           setTimeout(() => speechSynthesis.speak(u), 40); // Chrome can drop a speak() issued right after cancel()
         };
@@ -1079,7 +1110,9 @@
     /** Shows the banner for S.bannerKey (translated), or the offline notice when there is no connection. */
     banner() {
       const b = $('#banner');
-      const msg = S.offline ? t('offline') : (S.bannerKey ? t(S.bannerKey) : '');
+      // a voice notice is worked out for the current language each time, so switching language never shows the other one's
+      const key = S.bannerKey || Voice.ttsIssue(S.lang);
+      const msg = S.offline ? t('offline') : (key ? t(key) : '');
       b.textContent = msg;
       b.className = 'banner' + (S.offline ? ' offline' : '');
       b.hidden = !msg;
@@ -2068,19 +2101,19 @@
     $('#closeSheet').onclick = close; $('#sheetBack').onclick = close;
     $('#voiceSelect').onchange = (e) => {
       const [kind, ...rest] = e.target.value.split(':'); const v = rest.join(':');
-      Voice.ttsDead = 0; Voice.stopSpeak();
+      Voice.resetTts(); Voice.stopSpeak();
       if (kind === 'studio') { S.studio = true; S.studioVoice = v; store.set('studio_voice', v); }
       else if (kind === 'device') { S.studio = false; S.voicePref[S.lang] = v; store.set('voice_' + S.lang, v); }
       store.set('studio', S.studio ? '1' : '0');
       fillSheet(); Voice.speak(t('testPhrase'), S.lang); // let them hear the voice they just picked
     };
     $('#speedRange').oninput = (e) => { S.rate = parseFloat(e.target.value); store.set('rate', S.rate); e.target.setAttribute('aria-valuetext', S.rate < 0.9 ? t('slow') : S.rate > 1.0 ? t('fast') : Math.round(S.rate * 100) + '%'); };
-    $('#speedRange').onchange = () => { Voice.ttsDead = 0; Voice.stopSpeak(); Voice.speak(t('speedSample'), S.lang); }; // hear the new speed straight away
+    $('#speedRange').onchange = () => { Voice.resetTts(); Voice.stopSpeak(); Voice.speak(t('speedSample'), S.lang); }; // hear the new speed straight away
     document.querySelectorAll('[data-theme-set]').forEach((b) => { b.onclick = () => { if (window.GMLooks) window.GMLooks.set({ theme: b.dataset.themeSet }); fillSheet(); }; });
     $('#bigToggle').onchange = (e) => { if (window.GMLooks) window.GMLooks.set({ big: e.target.checked }); };
     $('#studioToggle').onchange = (e) => { S.studio = e.target.checked; Voice.studioFails = 0; Voice.studioPauseUntil = 0; store.set('studio', S.studio ? '1' : '0'); fillSheet(); };
     $('#sttToggle').onchange = (e) => { S.cloudStt = e.target.checked; Voice.cloudPauseUntil = 0; Voice.cloudFails = 0; store.set('stt', S.cloudStt ? '1' : '0'); fillSheet(); };
-    $('#testVoice').onclick = () => { Voice.ttsDead = 0; Voice.stopSpeak(); Voice.speak(t('testPhrase'), S.lang); };
+    $('#testVoice').onclick = () => { Voice.resetTts(); Voice.stopSpeak(); Voice.speak(t('testPhrase'), S.lang); };
   }
 
   /** Help sheet (header button, and GMApp.openHelp() from any screen): 112, our support line when set, and how-to tips. */
@@ -2350,7 +2383,7 @@
 
     if (!window.isSecureContext) S.bannerKey = 'insecure';
     else if (!Voice.supported) S.bannerKey = 'noVoice';
-    else setTimeout(() => { if ('speechSynthesis' in window && !Voice.chosenVoice(S.lang) && !(S.cfg.tts && S.studio)) { S.bannerKey = 'noTts'; ui.banner(); } }, 1800);
+    else setTimeout(() => { Voice.ttsChecked = true; ui.banner(); }, 2500); // the voice list loads late on some phones
     ui.banner();
     route();
   }
