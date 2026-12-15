@@ -75,7 +75,7 @@
       estNote: 'रायपुर की आम कीमतें। असली खर्च गैराज और पार्ट की कंपनी पर निर्भर करता है।', estNoteList: 'पार्ट की कीमत हमारी सूची से (छूट और GST सहित) + मज़दूरी का अनुमान।', listTag: 'सूची कीमत',
       noPrice: 'इस हालत में मरम्मत नहीं, मदद बुलाएँ और गाड़ी बंद रखिए।',
       costSay: (a, b) => `सबसे संभावित कारण पर अंदाज़न खर्च ${a} से ${b} रुपये।`,
-      garages: 'पास के भरोसेमंद गैराज', garagesSoon: 'इस शहर के गैराज जल्द जुड़ेंगे।',
+      garages: 'Gaadi Mitra से जुड़े पास के गैराज',
       getMechanic: 'मैकेनिक बुलाएँ', loginNeeded: 'आगे बढ़ने के लिए पहले लॉग इन कीजिए।',
       dispatching: 'मैकेनिक बुला रहा हूँ…', dispatchAsk: 'क्या मैं मैकेनिक बुलाऊँ? आपकी लाइव लोकेशन भेजी जाएगी।',
       dispatchSent: 'मैकेनिक बुला लिया गया है। लाइव ट्रैकिंग खोल रहा हूँ।', dispatchFailed: 'मैकेनिक बुलाया नहीं जा सका। फॉर्म खोल रहा हूँ।',
@@ -85,6 +85,7 @@
       garagesTop: (list) => `सबसे पास में: ${list}।`, garagesOpenAsk: 'पूरी सूची और नक्शा खोलूँ?',
       typeShop: 'पार्ट्स दुकान', typeGarage: 'गैराज',
       catTitle: (v) => (v ? `कैटलॉग में ${v} के लिए पार्ट` : 'कैटलॉग के यूनिवर्सल पार्ट'),
+      catFor: (c) => `इस कारण के लिए: ${c}`, catNoTop: (c) => `“${c}” का पार्ट कैटलॉग में नहीं है — मैकेनिक से पूछिए।`,
       catNote: 'CI कैटलॉग 2025, सूची कीमत 1 अक्टूबर 2026 की। GST अलग से।', inclGst: 'GST सहित', off: (p) => `${p}% छूट`, plusGst: '+ GST', payable: 'कुल देय',
       fitExact: 'इस गाड़ी के लिए', fitRelated: 'मिलते मॉडल का, जाँच लें', fitUniversal: 'यूनिवर्सल',
       pickCatalogue: 'कैटलॉग में ये पार्ट मिले। सही वाला चुनिए।',
@@ -115,7 +116,7 @@
       bill: (o, v, w, a) => `गाड़ी मित्र: बिल\nग्राहक: ${o}\nगाड़ी: ${v}\nकाम: ${w}\nरकम: ₹${a}`,
       owner: 'मालिक', vehicle: 'गाड़ी', work: 'काम', amount: 'रकम', part: 'पार्ट', qty: 'संख्या', total: 'कुल', delivery: 'डिलीवरी',
       orderNo: 'ऑर्डर नंबर', missing: 'सुना नहीं', waitlisted: 'वेटिंग लिस्ट में जुड़ गए',
-      tapMic: 'बोलने के लिए माइक दबाइए', listening: 'सुन रहा हूँ…', speaking: 'बोल रहा हूँ…', thinking: 'समझ रहा हूँ…',
+      tapMic: 'बोलने के लिए माइक दबाइए', listening: 'सुन रहा हूँ…', speaking: 'सुना रहा हूँ — रोकने के लिए यहाँ दबाइए', thinking: 'समझ रहा हूँ…',
       sttUse: (p) => `${p} से सुनें (बेहतर पहचान)`, sttChain: (c) => `आवाज़ पहचान: ${c}`,
       typeHint: 'यहाँ लिखकर बताइए',
       noVoice: 'इस ब्राउज़र में आवाज़ पहचान नहीं है। Chrome या Edge इस्तेमाल करें, या नीचे लिखकर बताएँ।',
@@ -127,7 +128,7 @@
       netErr: 'नेटवर्क में दिक्कत है। फिर से कोशिश कीजिए।', netDownTitle: 'सर्वर से जुड़ नहीं पाए', netDownBody: 'इंटरनेट देखिए और नीचे का बटन दबाइए। नेटवर्क आते ही ऐप अपने-आप खुल जाएगा।', retryBtn: 'फिर कोशिश करें',
       offline: 'इंटरनेट नहीं है। जवाब के लिए नेटवर्क चाहिए।',
       busy: 'अभी बहुत लोग इस्तेमाल कर रहे हैं। थोड़ी देर बाद कोशिश कीजिए।',
-      settings: 'सेटिंग', langLbl: 'भाषा', stateLbl: 'राज्य', voiceGroup: 'आवाज़ और बोलना', voice: 'आवाज़', speed: 'बोलने की रफ़्तार', studio: 'स्टूडियो आवाज़ इस्तेमाल करें',
+      settings: 'सेटिंग', signOut: 'लॉग आउट', langLbl: 'भाषा', stateLbl: 'राज्य', voiceGroup: 'आवाज़ और बोलना', voice: 'आवाज़', speed: 'बोलने की रफ़्तार', studio: 'स्टूडियो आवाज़ इस्तेमाल करें',
       testVoice: 'आवाज़ सुनिए', close: 'ठीक है', voiceIndian: 'भारतीय आवाज़ें (फ़ोन की)', voiceOther: 'दूसरी अंग्रेज़ी आवाज़ें', voiceStudioGroup: 'स्टूडियो आवाज़ें (भारतीय)', female: 'महिला', male: 'पुरुष', voiceNone: 'इस फ़ोन में आवाज़ नहीं है',
       testPhrase: 'नमस्ते! मैं गाड़ी मित्र हूँ। बताइए, गाड़ी में क्या दिक्कत है?',
       hintNone: 'इस डिवाइस में हिंदी आवाज़ नहीं मिली। Chrome या Edge में बेहतर आवाज़ें मिलती हैं।',
@@ -194,7 +195,7 @@
       estNote: 'Typical prices in Raipur. The real cost depends on the garage and the part brand.', estNoteList: 'Parts at our list price (after discount, incl. GST) plus estimated labour.', listTag: 'List price',
       noPrice: 'Do not repair this yourself. Call for help and keep the vehicle switched off.',
       costSay: (a, b) => `For the most likely cause, the estimated cost is ${a} to ${b} rupees.`,
-      garages: 'Trusted garages nearby', garagesSoon: 'Garages in this city are coming soon.',
+      garages: 'Nearby garages on Gaadi Mitra',
       getMechanic: 'Call a mechanic', loginNeeded: 'Please sign in to continue.',
       dispatching: 'Calling a mechanic…', dispatchAsk: 'Shall I call a mechanic? Your live location will be shared.',
       dispatchSent: 'Mechanic requested. Opening live tracking.', dispatchFailed: 'Could not call a mechanic. Opening the form instead.',
@@ -204,6 +205,7 @@
       garagesTop: (list) => `Nearest: ${list}.`, garagesOpenAsk: 'Open the full list and map?',
       typeShop: 'Part shop', typeGarage: 'Garage',
       catTitle: (v) => (v ? `Catalogue parts for ${v}` : 'Universal catalogue parts'),
+      catFor: (c) => `For this cause: ${c}`, catNoTop: (c) => `The catalogue has no part for “${c}”. Ask the mechanic.`,
       catNote: 'From the CI catalogue 2025. List prices of 1 Oct 2026. GST is extra.', inclGst: 'incl. GST', off: (p) => `${p}% off`, plusGst: '+ GST', payable: 'Payable',
       fitExact: 'Made for this vehicle', fitRelated: 'Listed for a related model, check', fitUniversal: 'Universal',
       pickCatalogue: 'I found these in the catalogue. Pick the right one.',
@@ -234,7 +236,7 @@
       bill: (o, v, w, a) => `Gaadi Mitra: bill\nCustomer: ${o}\nVehicle: ${v}\nWork: ${w}\nAmount: ₹${a}`,
       owner: 'Owner', vehicle: 'Vehicle', work: 'Work', amount: 'Amount', part: 'Part', qty: 'Qty', total: 'Total', delivery: 'Delivery',
       orderNo: 'Order number', missing: 'not heard', waitlisted: 'Added to the waitlist',
-      tapMic: 'Tap the mic to speak', listening: 'Listening…', speaking: 'Speaking…', thinking: 'Understanding…',
+      tapMic: 'Tap the mic to speak', listening: 'Listening…', speaking: 'Speaking — tap here to stop', thinking: 'Understanding…',
       sttUse: (p) => `Listen with ${p} (better recognition)`, sttChain: (c) => `Speech recognition: ${c}`,
       typeHint: 'Or type here',
       noVoice: 'Voice recognition is not available in this browser. Use Chrome or Edge, or type below.',
@@ -246,7 +248,7 @@
       netErr: 'Network problem. Please try again.', netDownTitle: 'Could not reach the server', netDownBody: 'Check the internet and tap the button. The app opens by itself when the network is back.', retryBtn: 'Try again',
       offline: 'You are offline. A network connection is needed for answers.',
       busy: 'Many people are using the app right now. Please try again shortly.',
-      settings: 'Settings', langLbl: 'Language', stateLbl: 'State', voiceGroup: 'Voice and speech', voice: 'Voice', speed: 'Speaking speed', studio: 'Use studio voice',
+      settings: 'Settings', signOut: 'Sign out', langLbl: 'Language', stateLbl: 'State', voiceGroup: 'Voice and speech', voice: 'Voice', speed: 'Speaking speed', studio: 'Use studio voice',
       testVoice: 'Hear it', close: 'Done', voiceIndian: 'Indian voices (on this phone)', voiceOther: 'Other English voices', voiceStudioGroup: 'Studio voices (Indian)', female: 'female', male: 'male', voiceNone: 'No voice on this phone',
       testPhrase: 'Hello! I am Gaadi Mitra. Tell me, what is wrong with the vehicle?',
       hintNone: 'No voice found for this language on this device. Chrome and Edge usually have better voices.',
@@ -265,12 +267,14 @@
     resumeTitle: 'जहाँ छोड़ा था, वहीं से आगे बढ़ें?', resumeGo: 'आगे बढ़ें', resumeNew: 'नई जाँच शुरू करें', resumeSaid: (x) => `आपने बताया था: “${x}”`,
     sttBetter: 'बेहतर आवाज़ पहचान (इंटरनेट से)',
     helpLbl: 'सहायता', helpTitle: 'सहायता', helpEmergency: 'दुर्घटना, आग या चोट हो तो तुरंत 112 पर कॉल कीजिए।',
-    helpSupport: 'गाड़ी मित्र सहायता', helpCall: 'सहायता को कॉल करें', helpWa: 'WhatsApp पर लिखें', helpTipsTitle: 'कैसे करें',
+    helpSupport: 'गाड़ी मित्र सहायता', helpCall: 'सहायता को कॉल करें', helpWa: 'WhatsApp पर लिखें', helpTipsTitle: 'कैसे करें', helpListen: 'सुनें', helpListenStop: 'रोकें', helpListenLbl: 'सहायता पढ़कर सुनाएँ',
+    helpGarages: 'पास के गैराज', helpGaragesAll: 'पास के सभी गैराज देखें', helpGarageKm: (n, km) => `${n} · ${km} किमी`,
+    lastCheck: 'आपकी पिछली जाँच', newCheck: 'नई जाँच', yourVeh: 'आपकी गाड़ी', vehOtherChip: 'दूसरी (लिखिए या बोलिए)', stateWhy: 'कीमत और पार्ट डिलीवरी के लिए',
     tipCall: 'गाड़ी रुक गई? होम पर पीला बटन “मैकेनिक बुलाएँ” दबाइए। पास का मैकेनिक आपकी लोकेशन पर आएगा।',
     tipCheck: '“गाड़ी जाँच” दबाइए और माइक पर दिक्कत बोलिए। चाहें तो लिखकर भी बता सकते हैं।',
     tipPay: 'काम पूरा होने पर बिल आता है। ऑनलाइन पे कीजिए, या नकद / UPI दीजिए; मैकेनिक उसे दर्ज करेगा, फिर आप पुष्टि कीजिए।',
     tipCancel: 'रद्द करना हो तो मैकेनिक के काम शुरू करने से पहले ट्रैकिंग पेज पर “अनुरोध रद्द करें” दबाइए।',
-    tipLang: 'भाषा बदलनी हो तो ऊपर “EN” बटन दबाइए। राज्य, दिखावट और आवाज़ सेटिंग में बदलिए।',
+    tipLang: 'भाषा बदलनी हो तो ऊपर “EN” बटन दबाइए। राज्य, दिखावट और आवाज़ सेटिंग में बदलिए; लॉग आउट भी वहीं है।',
     homeLbl: 'गाड़ी मित्र होम', acctLbl: 'खाता', settingsLbl: 'सेटिंग, भाषा और राज्य', micLbl: 'बोलें', typeLbl: 'लिखकर बताइए',
     errBelowMin: (min) => `कम से कम ${min} रुपये का ऑर्डर होना चाहिए, इसलिए यह ऑर्डर नहीं हुआ।`,
     errNotServiceable: 'आपके राज्य में अभी पार्ट की डिलीवरी नहीं होती। सेटिंग में अपना राज्य देखिए।',
@@ -290,7 +294,7 @@
     whyGarages: 'पास के गैराज दिखाने के लिए एक बार अपना नंबर डालिए।', whyAi: 'गाड़ी जाँच आगे बढ़ाने के लिए एक बार अपना नंबर डालिए।', whyLog: 'काम दर्ज करने के लिए अपने मैकेनिक खाते से लॉग इन कीजिए।',
     looks: 'दिखावट', themeAuto: 'अपने-आप', themeDay: 'दिन', themeNight: 'रात', bigText: 'बड़े अक्षर',
     slow: 'धीरे', fast: 'तेज़', trySpeed: 'सुनकर देखें', speedSample: 'मैं इस रफ़्तार से बोलूँगा।',
-    langSwitch: 'हिन्दी में बदलें', stepsLbl: 'कदम', stepOf: (a, b) => `कदम ${a}, कुल ${b}`, stepDoneSr: '(पूरा)',
+    langSwitch: 'हिन्दी में बदलें', stepsLbl: 'कदम', stepOf: (a, b) => `कदम ${a}, कुल ${b}`, stepDoneSr: '(पूरा)', stopHead: 'रुकिए: पहले सुरक्षा',
     acctShort: 'खाता', setShort: 'सेटिंग', backOut: 'वापस होम पर',
     leaveCheckT: 'गाड़ी जाँच छोड़ें?', leaveCheckB: 'आपने जो बताया है वह रखा रहेगा; बाद में वहीं से आगे बढ़ सकते हैं।',
     leaveLogT: 'काम दर्ज करना छोड़ें?', leaveLogB: 'यह काम अभी दर्ज नहीं हुआ है।', leaveYes: 'हाँ, छोड़ें', leaveNo: 'नहीं, जारी रखें',
@@ -318,12 +322,14 @@
     resumeTitle: 'Continue where you left off?', resumeGo: 'Continue', resumeNew: 'Start a new check', resumeSaid: (x) => `You said: “${x}”`,
     sttBetter: 'Better voice recognition (uses the internet)',
     helpLbl: 'Help', helpTitle: 'Help', helpEmergency: 'Accident, fire or injury? Call 112 right away.',
-    helpSupport: 'Gaadi Mitra support', helpCall: 'Call support', helpWa: 'Message on WhatsApp', helpTipsTitle: 'How to',
+    helpSupport: 'Gaadi Mitra support', helpCall: 'Call support', helpWa: 'Message on WhatsApp', helpTipsTitle: 'How to', helpListen: 'Listen', helpListenStop: 'Stop', helpListenLbl: 'Read the help aloud',
+    helpGarages: 'Nearby garages', helpGaragesAll: 'See all nearby garages', helpGarageKm: (n, km) => `${n} · ${km} km`,
+    lastCheck: 'Your last check', newCheck: 'New check', yourVeh: 'Your vehicle', vehOtherChip: 'Other (type or say)', stateWhy: 'for prices and parts delivery',
     tipCall: 'Vehicle stopped? Tap the yellow “Call a mechanic” button on home. A nearby mechanic comes to your location.',
     tipCheck: 'Tap “Vehicle check” and say the problem into the mic. You can also type it.',
     tipPay: 'When the work is done, you get the bill. Pay online, or pay the mechanic in cash or UPI; he records it and you confirm.',
     tipCancel: 'To cancel, tap “Cancel request” on the tracking screen before the mechanic starts work.',
-    tipLang: 'To change the language, tap “हिं” at the top. State, appearance and voice are in settings.',
+    tipLang: 'To change the language, tap “हिं” at the top. State, appearance, voice and sign out are in settings.',
     homeLbl: 'Gaadi Mitra home', acctLbl: 'Account', settingsLbl: 'Settings, language and state', micLbl: 'Speak', typeLbl: 'Type instead',
     errBelowMin: (min) => `The minimum order is ${min} rupees, so this order was not placed.`,
     errNotServiceable: "We don't deliver parts in your state yet. Check your state in settings.",
@@ -343,7 +349,7 @@
     whyGarages: 'Enter your number once to see garages near you.', whyAi: 'Enter your number once to continue the vehicle check.', whyLog: 'Sign in with your mechanic account to log jobs.',
     looks: 'Appearance', themeAuto: 'Auto', themeDay: 'Day', themeNight: 'Night', bigText: 'Larger text',
     slow: 'Slow', fast: 'Fast', trySpeed: 'Try', speedSample: 'This is how fast I will speak.',
-    langSwitch: 'Switch to English', stepsLbl: 'Steps', stepOf: (a, b) => `Step ${a} of ${b}`, stepDoneSr: '(done)',
+    langSwitch: 'Switch to English', stepsLbl: 'Steps', stepOf: (a, b) => `Step ${a} of ${b}`, stepDoneSr: '(done)', stopHead: 'Stop: safety first',
     acctShort: 'Account', setShort: 'Settings', backOut: 'Back to home',
     leaveCheckT: 'Leave the vehicle check?', leaveCheckB: 'What you said is kept; you can carry on from there later.',
     leaveLogT: 'Stop logging this job?', leaveLogB: 'This job is not saved yet.', leaveYes: 'Yes, leave', leaveNo: 'No, carry on',
@@ -393,7 +399,8 @@
     agMovingTitle: "The vehicle won't stop: do this first", agUnsafe: 'This vehicle is not safe to drive right now.', agHearAll: 'Hear it all', agAttach: 'Add a photo, sound or video',
     agComposerPh: 'Type or speak…', agCheckOrder: 'Check in this order', agHearStep: (n) => `Hear step ${n}`, agFirst: (x) => `First: ${x}`, agWhy: 'Why',
   });
-  const STATE_HI = { Karnataka: 'कर्नाटक', Chhattisgarh: 'छत्तीसगढ़', 'Madhya Pradesh': 'मध्य प्रदेश', Odisha: 'ओडिशा', Jharkhand: 'झारखंड', 'Uttar Pradesh': 'उत्तर प्रदेश', Bihar: 'बिहार', Other: 'अन्य' };
+  const STATE_HI = { Karnataka: 'कर्नाटक', Chhattisgarh: 'छत्तीसगढ़', 'Madhya Pradesh': 'मध्य प्रदेश', Odisha: 'ओडिशा', Jharkhand: 'झारखंड', 'Uttar Pradesh': 'उत्तर प्रदेश', Bihar: 'बिहार', Other: 'अन्य',
+    'Andaman and Nicobar Islands': 'अंडमान और निकोबार द्वीपसमूह', 'Andhra Pradesh': 'आंध्र प्रदेश', 'Arunachal Pradesh': 'अरुणाचल प्रदेश', Assam: 'असम', Chandigarh: 'चंडीगढ़', 'Dadra and Nagar Haveli and Daman and Diu': 'दादरा और नगर हवेली और दमन और दीव', Delhi: 'दिल्ली', Goa: 'गोवा', Gujarat: 'गुजरात', Haryana: 'हरियाणा', 'Himachal Pradesh': 'हिमाचल प्रदेश', 'Jammu and Kashmir': 'जम्मू और कश्मीर', Kerala: 'केरल', Ladakh: 'लद्दाख', Lakshadweep: 'लक्षद्वीप', Maharashtra: 'महाराष्ट्र', Manipur: 'मणिपुर', Meghalaya: 'मेघालय', Mizoram: 'मिज़ोरम', Nagaland: 'नागालैंड', Puducherry: 'पुदुच्चेरी', Punjab: 'पंजाब', Rajasthan: 'राजस्थान', Sikkim: 'सिक्किम', 'Tamil Nadu': 'तमिलनाडु', Telangana: 'तेलंगाना', Tripura: 'त्रिपुरा', Uttarakhand: 'उत्तराखंड', 'West Bengal': 'पश्चिम बंगाल' };
 
   // --------------------------------------------------------------- state ----
   const store = {
@@ -412,12 +419,17 @@
   const REGION = { 'en-gb': 'UK', 'en-us': 'US', 'en-au': 'Australia', 'en-ie': 'Ireland', 'en-za': 'South Africa', 'en-nz': 'New Zealand', 'en-ca': 'Canada' };
   const t = (key, ...a) => {
     const v = (T[S.lang] && T[S.lang][key] != null) ? T[S.lang][key] : T.hi[key];
-    return typeof v === 'function' ? v(...a) : v;
+    return typeof v === 'function' ? v(...a) : voiceText(v);
   };
+  /** The voice that speaks now: 'f', 'm' or '' (unknown). Safe before Voice exists. */
+  function voiceGender() { try { return Voice.gender(); } catch (e) { return ''; } }
+  const FIRST_PERSON = /हू[ँं]|[ूऊ][ँं]गा/; // only lines where the app speaks of itself need the voice's gender
+  /** The app's own Hindi lines in its voice's gender: a woman's voice says "देख रही हूँ", "बोलूँगी". */
+  function voiceText(x) { return typeof x === 'string' && S.lang === 'hi' && FIRST_PERSON.test(x) && voiceGender() === 'f' ? GM.feminine(x) : x; }
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pick = (o) => (S.lang === 'en' ? o.en : o.hi);
   const stateName = (s) => (S.lang === 'hi' ? (STATE_HI[s] || s) : s);
-  const money = (n) => '₹' + n.toLocaleString('en-IN');
+  const money = (n) => (n < 0 ? '−₹' : '₹') + Math.abs(n).toLocaleString('en-IN'); // a debt reads −₹50, not ₹-50
   const vName = (name) => { const v = S.cfg && S.cfg.vehicles.find((x) => x.name === name); return v && S.lang === 'hi' ? v.hi : name; };
   const partOf = (id) => S.cfg.parts.find((p) => p.id === id);
   // "ENGINE OIL 15W40" -> "Engine Oil 15W40": grades, specs and acronyms (15W40, 12V, BS6, AdBlue, CNG) keep their capitals
@@ -590,6 +602,10 @@
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8v.4M12 16.6v.4"/>',
     book: '<path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8.5h6"/>',
     clutch: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6.2" r=".9"/><circle cx="17.8" cy="12" r=".9"/><circle cx="12" cy="17.8" r=".9"/><circle cx="6.2" cy="12" r=".9"/>',
+    flatTyre: '<path d="M5.2 17.5A8 8 0 1 1 18.8 17.5"/><path d="M2.5 20.5h19M5.2 17.5 4 20.5M18.8 17.5l1.2 3"/><circle cx="12" cy="12.8" r="2.6"/>',
+    brakeDisc: '<circle cx="10.5" cy="13.5" r="7.5"/><circle cx="10.5" cy="13.5" r="2.2"/><path d="M10.5 8.6v.01M15.4 13.5h-.01M10.5 18.4v.01M5.6 13.5h.01"/><path d="M14.5 4.2 17.8 3a2 2 0 0 1 2.6 1.2l1.6 4.4a2 2 0 0 1-1.2 2.6l-3.3 1.2z"/>',
+    clutchPlate: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.3"/><path d="M10.3 10.3h3.4v3.4h-3.4z"/><path d="M9.5 7.6h5M16.4 9.5v5M14.5 16.4h-5M7.6 14.5v-5"/>',
+    garage: '<path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M7 20v-7h10v7M7 15.5h10M7 18h10"/>',
     gearshift: '<circle cx="6" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="18" cy="5" r="1.7"/><circle cx="6" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><path d="M6 6.7v10.6M12 6.7v10.6M18 6.7V12H6"/>',
     steering: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M3.2 11h6.6M14.2 11h6.6M12 14.2V21"/>',
     chat: '<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6z"/><path d="M9 10.5h6M9 13.5h4"/>',
@@ -597,6 +613,7 @@
     stetho: '<path d="M5 3h2M13 3h2M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',
     route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
     bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    logout: '<path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"/><path d="M10 8l-4 4 4 4M6 12h9.5"/>',
   };
   const ic = (name, size) => `<svg viewBox="0 0 24 24" width="${size || 22}" height="${size || 22}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || P.box}</svg>`;
   const STAR = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.2l-5.7 3.1 1.1-6.3L2.8 9.5l6.4-.9z"/></svg>';
@@ -819,6 +836,13 @@
 
     studioVoices() { return (S.cfg && S.cfg.tts && S.cfg.tts.voices) || []; },
     studioVoice() { const l = this.studioVoices(); return l.find((v) => v.id === S.studioVoice) || l[0] || null; },
+    /** 'f' or 'm' for the voice that speaks now ('' when not known): the studio voice while it is on, else the phone's. */
+    gender() {
+      if (S.studio && S.cfg && S.cfg.tts && !(this.studioPauseUntil > Date.now())) return (this.studioVoice() || {}).gender || '';
+      const n = this.native(); if (n && n.canSpeak()) return '';
+      const v = this.chosenVoice(S.lang); const b = v ? voiceBase(v.name) : '';
+      return FEMALE.test(b) ? 'f' : MALE.test(b) ? 'm' : '';
+    },
 
     async speak(text, lang) {
       const clean = speakable(text);
@@ -1025,10 +1049,11 @@
       return () => { if (done) return; done = true; document.removeEventListener('keydown', key, true); window.removeEventListener('hashchange', onNav); if (back && back.focus && document.contains(back)) back.focus({ preventScroll: true }); };
     },
     /** An in-app yes/no question in the app's language (never the browser's OK/Cancel). Resolves true or false. */
-    ask({ title, body, yes, no, danger }) {
+    ask({ title, body, yes, no, danger, link }) {
       return new Promise((resolve) => {
         const wrap = document.createElement('div'); wrap.className = 'sheet ask-sheet';
-        wrap.innerHTML = `<div class="sheet-back"></div><div class="sheet-panel" role="alertdialog" aria-labelledby="askT"${body ? ' aria-describedby="askB"' : ''}><div class="sheet-grab"></div><h2 id="askT">${esc(title)}</h2>${body ? `<p id="askB" class="ask-body">${esc(body)}</p>` : ''}<div class="sheet-actions"><button class="btn ghost" type="button" data-a="no">${esc(no || t('askNo'))}</button><button class="btn${danger ? ' red' : ''}" type="button" data-a="yes">${esc(yes || t('askYes'))}</button></div></div>`;
+        const more = link && /^https:\/\//.test(link.href || '') ? `<p class="ask-link"><a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.text)}</a></p>` : '';
+        wrap.innerHTML = `<div class="sheet-back"></div><div class="sheet-panel" role="alertdialog" aria-labelledby="askT"${body ? ' aria-describedby="askB"' : ''}><div class="sheet-grab"></div><h2 id="askT">${esc(title)}</h2>${body ? `<p id="askB" class="ask-body">${esc(body)}</p>` : ''}${more}<div class="sheet-actions"><button class="btn ghost" type="button" data-a="no">${esc(no || t('askNo'))}</button><button class="btn${danger ? ' red' : ''}" type="button" data-a="yes">${esc(yes || t('askYes'))}</button></div></div>`;
         document.body.appendChild(wrap);
         let release = () => {};
         const finish = (v) => { if (!wrap.isConnected) return; wrap.remove(); window.removeEventListener('hashchange', onNav); release(); resolve(v); };
@@ -1040,16 +1065,20 @@
         wrap.querySelector('[data-a="yes"]').onclick = () => finish(true);
       });
     },
-    status(s) { const n = $('#status'); if (n) n.textContent = s || ''; },
+    status(s) { const n = $('#status'); if (n) { n.classList.remove('is-speaking'); n.textContent = s || ''; } },
+    /** The app talking: a speaker and "tap here to stop" on a real button (keyboard too), never to be mistaken for the red listening mic. */
+    speaking() { const n = $('#status'); if (!n) return; n.classList.add('is-speaking'); n.innerHTML = `<button type="button" class="status-stop">${ic('speaker', 16)}<span>${esc(t('speaking'))}</span></button>`; },
     mic(on) { const m = $('#mic'); if (m) m.classList.toggle('listening', on); if (on) ui.status(t('listening')); },
-    dock(show) { $('#dock').hidden = !show; document.body.classList.toggle('no-dock', !show); },
+    dock(show) { $('#dock').hidden = !show; document.body.classList.toggle('no-dock', !show); document.body.classList.remove('danger-on'); },
     chips(items, onPick) {
       const box = $('#chips');
       box.innerHTML = '';
       const n = (items || []).length;
       box.hidden = !n;
-      // up to four choices sit in a grid, all visible at once; longer lists scroll sideways with a fade that shows there is more
-      box.className = 'chips' + (!n ? '' : n <= 4 ? ' chips-grid' + (n % 2 ? ' chips-odd' : '') : ' chips-scroll');
+      // up to four choices sit in a grid, all visible at once; longer lists scroll sideways with a fade that shows there is more;
+      // a list marked wrap (the vehicles: own, six common, Other) wraps onto lines so several are always in view
+      const wrap = n > 4 && items.some((it) => it.wrap);
+      box.className = 'chips' + (!n ? '' : n <= 4 ? ' chips-grid' + (n % 2 ? ' chips-odd' : '') : wrap ? ' chips-wrap' : ' chips-scroll');
       (items || []).forEach((it) => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'chip' + (it.tone ? ' chip-' + it.tone : '');
@@ -1059,8 +1088,8 @@
       });
       box.scrollLeft = 0;
       const edge = () => { box.classList.toggle('at-end', box.scrollLeft + box.clientWidth >= box.scrollWidth - 4); box.classList.toggle('scrolled', box.scrollLeft > 4); };
-      box.onscroll = n > 4 ? edge : null;
-      if (n > 4) requestAnimationFrame(edge);
+      box.onscroll = n > 4 && !wrap ? edge : null;
+      if (n > 4 && !wrap) requestAnimationFrame(edge);
     },
     confirm(show, onPick) {
       $('#confirmRow').hidden = !show;
@@ -1147,7 +1176,7 @@
   async function say(text) {
     const ep = S.epoch;
     ui.bubble('bot', text);
-    ui.status(t('speaking'));
+    ui.speaking();
     await Voice.speak(text, S.lang);
     if (ep !== S.epoch) throw ABORT;
   }
@@ -1155,7 +1184,7 @@
   async function narrate(text) {
     const ep = S.epoch;
     if (!text) return;
-    ui.status(t('speaking'));
+    ui.speaking();
     try { await Voice.speak(text, S.lang); } catch (e) { /* no voice: the card does the talking */ }
     if (ep !== S.epoch) throw ABORT;
   }
@@ -1203,6 +1232,7 @@
       const showChips = chips && (alwaysChips || fails >= 2) ? chips : null;
       const r = await getInput({ chips: showChips });
       if (r.yes !== undefined) continue;
+      if (r.choice && r.choice.other) { const ti = $('#typeInput'); if (ti) ti.focus(); continue; } // "Other": type it, or say it to the mic
       if (r.choice) { ui.bubble('me', r.choice.label); return { text: r.choice.text || r.choice.label, choice: r.choice }; }
       if (r.fail || !r.text) {
         fails++;
@@ -1313,7 +1343,7 @@
         <button class="me-cta" id="roleDriver" type="button"><span class="me-cta-ic">${ic('mic', 28)}</span><span><b>${esc(t('checkTitle'))}</b><small>${esc(t('checkSub'))}</small></span>${ic('chev', 22)}</button>
       </div>
       <div class="home-more${tiles.length === 4 ? ' four' : ''}">${tiles.map(([id, icon, label, go]) => `<button class="home-tile" id="${id}" data-go="${go}" type="button"><span class="ti">${ic(icon, 20)}</span><span>${esc(label)}</span></button>`).join('')}</div>
-      <div class="state-line"><span>${esc(t('stateNow', stateName(S.state || 'Other')))}</span><button class="pill-btn" id="changeSetup" type="button">${esc(t('change'))}</button></div>`);
+      <div class="state-line"><span>${esc(t('stateNow', stateName(S.state || 'Other')))}<small class="state-why">${esc(t('stateWhy'))}</small></span><button class="pill-btn" id="changeSetup" type="button">${esc(t('change'))}</button></div>`);
     $('#roleDriver').onclick = startDriverFlow;
     $('#sosBtn').onclick = () => { location.hash = '#/help'; };
     document.querySelectorAll('.home-more [data-go]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.go; }; });
@@ -1377,7 +1407,8 @@
     else if (!home && atRoot()) route(); else location.hash = home;
   }
   function stepCount() {
-    const all = [...document.querySelectorAll('#stepper li')]; const shown = all.filter((li) => !li.hidden);
+    // the count stays fixed ("2/4" never turns into "2/3"): a skipped step keeps its place, dimmed and not ticked
+    const shown = [...document.querySelectorAll('#stepper li')];
     const cur = shown.findIndex((li) => li.classList.contains('is-active'));
     const box = document.querySelector('#stepper .step-count'); if (box) box.textContent = `${cur + 1}/${shown.length}`;
     const ol = document.querySelector('#stepper ol'); if (ol && cur >= 0) ol.setAttribute('aria-label', `${t('stepsLbl')}: ${t('stepOf', cur + 1, shown.length)}`);
@@ -1386,7 +1417,7 @@
     document.querySelectorAll('#stepper li').forEach((li, k) => {
       if (k === n) li.dataset.seen = '1';
       const skipped = k < n && !li.dataset.seen;
-      li.hidden = skipped;
+      li.hidden = false;
       li.className = skipped ? 'is-skipped' : k < n ? 'is-done' : (k === n ? 'is-active' : '');
       if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       const dot = li.querySelector('.dot');
@@ -1399,6 +1430,15 @@
   function dropPartStep() {
     const steps = document.querySelectorAll('#stepper li');
     if (steps.length === 4) { steps[3].remove(); stepCount(); }
+  }
+
+  /** A stop-now result: the steps and their count give way to one STOP line, so "1/4" never jumps to "2/2". */
+  function stopHeader() {
+    const st = $('#stepper'); if (!st || st.classList.contains('stop-mode')) return;
+    st.classList.add('stop-mode');
+    const ol = st.querySelector('ol'); if (ol) ol.hidden = true;
+    const c = st.querySelector('.step-count'); if (c) c.hidden = true;
+    st.insertAdjacentHTML('beforeend', `<b class="stop-lab">${ic('hazard', 18)}<span>${esc(t('stopHead'))}</span></b>`);
   }
 
   /** Stop any voice conversation (used when switching to a portal page). */
@@ -1455,7 +1495,12 @@
 
   // --------------------------------------------------------- driver flow ----
   const vehicleIcon = { ace: 'pickup', t407: 'truck', leyland: 'truck', eicher: 'truck', bharatbenz: 'truck', bolero: 'pickup', jeeto: 'pickup', eeco: 'van', tempo: 'van', ape: 'auto', bajaj: 'auto', truck: 'truck' };
-  const vehicleChips = () => S.cfg.vehicles.map((v) => ({ icon: vehicleIcon[v.id] || 'truck', label: S.lang === 'hi' ? v.hi : v.name, text: v.name }));
+  // the six commonest on the road (as #/help's vehicle chips); any other is typed or said
+  const COMMON_VEH = ['ace', 'bolero', 'dost', 't407', 'eicher', 'jeeto'];
+  const vehicleChips = () => {
+    const all = S.cfg.vehicles; const common = COMMON_VEH.map((id) => all.find((v) => v.id === id)).filter(Boolean);
+    return (common.length ? common : all.slice(0, 6)).map((v) => ({ icon: vehicleIcon[v.id] || 'truck', label: S.lang === 'hi' ? v.hi : v.name, text: v.name }));
+  };
   /** An icon for a short spoken answer, so a chip can be recognised without reading it. */
   const answerIcon = (q) => { // a picture only when it says something; otherwise no icon rather than a meaningless one
     const map = [[/^\s*(haan|ha|haa|yes|ji|हाँ|हां|जी)\b/i, 'check'], [/^\s*(nahi|nahin|no|नहीं|ना)\b/i, 'close'], [/dhua|smoke|धुआ/i, 'smoke'], [/garam|hot|गरम/i, 'thermo'],
@@ -1466,10 +1511,16 @@
   // Signed-in customers' own registered vehicles go first; picking one sends its model (and year) to the job/order.
   const registeredVehicleChips = () => {
     const u = window.GMPortal && window.GMPortal.user && window.GMPortal.user();
-    return ((u && u.vehicles) || []).map((v) => ({ icon: 'truck', label: `${v.model}${v.reg ? ` (${v.reg})` : ''}`, text: [v.model, v.year].filter(Boolean).join(' '), reg: v.reg || '' }));
+    return ((u && u.vehicles) || []).map((v) => ({ icon: 'truck', label: `${v.model}${v.reg ? ` (${v.reg})` : ''} · ${t('yourVeh')}`, text: [v.model, v.year].filter(Boolean).join(' '), reg: v.reg || '' }));
   };
-  const CHIP_ICON = { clutch: 'clutch', gearbox: 'gearshift' }; // the server gives both the same gear; they are different problems
+  const CHIP_ICON = { clutch: 'clutchPlate', gearbox: 'gearshift', puncture: 'flatTyre', brake: 'brakeDisc' }; // the server gives clutch and gears the same gear, and round icons to tyre, brake and clutch: each its own picture
   const symptomChips = () => S.cfg.symptomChips.map((c) => ({ icon: CHIP_ICON[c.id] || c.icon, label: pick(c), text: c.text }));
+  /** Is this vehicle one the signed-in driver registered? True when they registered none (nothing to protect). */
+  const isOwnVehicle = (name) => {
+    const mine = registeredVehicleChips().filter((c) => c.text); if (!mine.length) return true;
+    const id = (GM.detectVehicle(name) || {}).id; const low = String(name || '').toLowerCase();
+    return mine.some((c) => { const m = GM.detectVehicle(c.text); return m && id ? m.id === id : c.text.toLowerCase().includes(low) || low.includes(c.text.toLowerCase()); });
+  };
 
   // A check in progress survives a reload or a trip to another screen (this tab only): what was said, the vehicle, the result.
   const DRIVE_KEY = 'gm_drive';
@@ -1501,7 +1552,7 @@
 
   async function askVehicle() {
     for (;;) {
-      const r = await askFree(t('askVehicle'), { chips: [...registeredVehicleChips(), ...vehicleChips()], alwaysChips: true });
+      const r = await askFree(t('askVehicle'), { chips: [...registeredVehicleChips(), ...vehicleChips(), { icon: 'plus', label: t('vehOtherChip'), other: true }].map((c) => ({ ...c, wrap: true })), alwaysChips: true });
       const v = GM.detectVehicle(r.text);
       if (v) return v.name;
       if (sureOf(r) || await confirmSay(t('confirmVehicle', r.text))) return r.text;
@@ -1527,6 +1578,9 @@
     if (r0.d) { // the result was already on screen before the reload: show it again (quietly) with its next steps
       if (r0.vehicleText) setStep(1); // the vehicle was asked before the reload: a done step, not a skipped one
       setStep(2);
+      // say it is the earlier result, with a way to start over
+      const last = ui.card(`<span class="lc-t">${ic('clock', 18)}<b>${esc(t('lastCheck'))}</b></span><button class="btn ghost small" type="button" data-new-check>${ic('refresh', 18)}${esc(t('newCheck'))}</button>`, 'last-check');
+      last.querySelector('[data-new-check]').onclick = () => { leaveFlow(); dropDrive(); runFlow(() => driverFlow(), 'driver'); };
       await showDiagnosis(r0.d, { quiet: true });
       return driverActions(r0.d);
     }
@@ -1554,6 +1608,8 @@
         if (!(await confirmSay(t('understood', pick(d.symptom))))) { await say(t('retry')); text = ''; continue; }
       }
       confirmed = true; keepDrive({ confirmed: true });
+      // a vehicle read from the words ("bolero ki clutch") is not one of the driver's own: ask, with their own first, never swap it silently
+      if (d.status !== 'danger' && !sess.vehicleText && d.vehicle && !isOwnVehicle(d.vehicle)) { setStep(1); sess.vehicleText = await askVehicle(); keepDrive({ vehicleText: sess.vehicleText }); continue; }
       if (d.status === 'need_vehicle') { setStep(1); sess.vehicleText = await askVehicle(); keepDrive({ vehicleText: sess.vehicleText }); continue; }
       if (d.status === 'need_when') { setStep(1); sess.whenText = await askWhen(); keepDrive({ whenText: sess.whenText }); continue; }
       break;
@@ -1625,7 +1681,8 @@
    * It is painted BEFORE anything is spoken (the studio voice can take seconds on 2G) and has nothing to buy on it.
    */
   async function dangerScreen(d) {
-    setStep(2); dropPartStep();
+    setStep(2); dropPartStep(); stopHeader();
+    document.body.classList.add('danger-on'); // the dock steps aside while the STOP card speaks: nothing covers the card's buttons
     // still moving (brakes gone, throttle stuck): switching off first would take the power steering and brake help away; air brakes
     // are not pumped. The steps, the card and the voice all come from one plan.
     const e = emergencyOf(d);
@@ -1636,6 +1693,7 @@
     card.tabIndex = -1; card.scrollIntoView({ block: 'start', behavior: 'smooth' }); try { card.focus({ preventScroll: true }); } catch (err) { /* old browser */ }
     const speakOnly = async (x) => { try { await Voice.speak(x, S.lang); } catch (err) { /* no voice */ } };
     for (const x of emergencySpoken(e)) await speakOnly(x); // "stop in a safe place", "switch off"… or, still moving, "keep the engine on…"
+    document.body.classList.remove('danger-on'); // the choices that follow fold the dock the same way (choose-only)
   }
 
   async function showDiagnosis(d, opts) {
@@ -1661,9 +1719,8 @@
         <div><div class="cause-text">${esc(pick(c))}${aiOnly && i === 0 ? ` <span class="ai-tag">${esc(t('aiTag'))}</span>` : ''}</div>${i === 0 ? `<span class="cause-tag">${esc(t('mostLikely'))}</span>` : ''}
         ${c.why || (c.checks && c.checks[0]) ? `<div class="cause-why">${c.why ? esc(c.why) : ''}${c.checks && c.checks[0] ? `${c.why ? '<br>' : ''}<b>${esc(t('aiCheckFirst'))}:</b> ${esc(c.checks[0])}` : ''}</div>` : ''}</div>
         <span class="cause-price">${c.cost ? esc(priceText(c.cost)) : '—'}${c.cost && c.cost.priceSource === 'list' ? `<small class="list-tag">${esc(t('listTag'))}</small>` : ''}</span></li>`).join('');
-    const garages = d.garages.length
-      ? `<div><h3>${esc(t('garages'))}</h3>${d.garages.map((g) => `<div class="garage"><span class="pin">${ic('pin', 20)}</span><span><div class="garage-name">${esc(g.name)}</div><div class="garage-area">${esc(g.area)}</div></span><span class="stars">${STAR}${g.rating}</span></div>`).join('')}</div>`
-      : `<p class="muted">${esc(t('garagesSoon'))}</p>`;
+    // real garages only (the partner directory, /api/garages/nearby), and only when a position is already known: no list made up here
+    const garages = '<div class="near-garages" data-near-garages hidden></div>';
     const card = ui.card(`
       <div class="board-head">${signSvg(d.light)}<div><div class="board-sub">${esc(pick(d.symptom))}${d.vehicle ? (o.changeVehicle ? ` · <button type="button" class="link-btn board-veh" data-veh-change>${esc(vName(d.vehicle))} · ${esc(t('agChange'))}</button>` : ' · ' + esc(vName(d.vehicle))) : ''}</div><h2 class="board-verdict">${esc(verdict)}</h2></div></div>
       <div class="board-body">
@@ -1671,13 +1728,14 @@
         ${help ? `<button class="btn ${help.secondary ? 'ghost ai-card-call' : 'board-call' + (d.light === 'red' ? ' red' : '')}" type="button" data-help>${ic(help.icon || 'hazard', 20)}<span>${esc(help.label || t('getMechanic'))}</span></button>` : ''}
         ${estimate}
         <div><h3>${esc(t('causes'))}</h3><ol class="causes">${causes}</ol></div>
-        ${catBlock(d) || d.garages.length ? `<details class="fold"><summary>${esc(t('moreDetails'))}</summary>${catBlock(d)}${garages}</details>` : garages}
+        ${catBlock(d) ? `<details class="fold"><summary>${esc(t('moreDetails'))}</summary>${catBlock(d)}${garages}</details>` : garages}
         <div class="fb"><span>${esc(t('fbAsk'))}</span>
           <button type="button" data-fb="1" aria-label="${esc(t('fbYes'))}">${ic('thumb', 20)}</button>
           <button type="button" data-fb="0" aria-label="${esc(t('fbNo'))}" class="down">${ic('thumb', 20)}</button></div>
       </div>`, 'board board-' + d.light);
     card.scrollIntoView({ block: 'start', behavior: 'smooth' }); // the sign and the verdict lead, not the bottom of a tall card
     const vc = card.querySelector('[data-veh-change]'); if (vc) vc.onclick = () => o.changeVehicle();
+    fillNearGarages(card.querySelector('[data-near-garages]'));
     const hb = card.querySelector('[data-help]'); if (hb) hb.onclick = () => (help.run ? help.run() : callMechanicFor(d)); // no need to sit through the narration first
     card.querySelectorAll('[data-fb]').forEach((b) => {
       b.onclick = async () => {
@@ -1718,10 +1776,27 @@
   /** For an order: per-piece price, then what is payable for the quantity, with the GST split. */
   const priceLines = (p, qty) => `${priceTag(p)}<div class="pay-line">${esc(t('payable'))}: <b>${money(p.total * qty)}</b> <small class="muted">(${money(p.base * qty)} + ${money(p.total * qty - p.base * qty)} GST)</small></div>`;
 
+  /** The diagnosis card's nearby garages: the partner directory around the position already known (no prompt here); nothing when unknown or empty. */
+  function fillNearGarages(box) {
+    const here = box && window.GMPortal && window.GMPortal.lastLoc && window.GMPortal.lastLoc();
+    if (!here) return;
+    api(`/api/garages/nearby?lat=${here.lat}&lng=${here.lng}`).then((r) => {
+      if (!box.isConnected || !r || !r.ok || !r.data || !Array.isArray(r.data.garages) || !r.data.garages.length) return;
+      const km = (n) => (S.lang === 'hi' ? `${n} किमी` : `${n} km`);
+      box.innerHTML = `<h3>${esc(t('garages'))}</h3>${r.data.garages.slice(0, 3).map((g) => `<div class="garage"><span class="pin">${ic('pin', 20)}</span><span><div class="garage-name">${esc(g.name)}</div><div class="garage-area">${esc(km(g.km))} · ${esc(g.type === 'shop' ? t('typeShop') : t('typeGarage'))}</div></span></div>`).join('')}<a class="btn ghost" href="#/garages">${ic('pin', 20)}<span>${esc(t('helpGaragesAll'))}</span></a>`;
+      box.hidden = false;
+    }).catch(() => { /* no list: the bar below still offers "Nearby garages" */ });
+  }
+
   function catBlock(d) {
     if (!d.catalogue || !d.catalogue.length) return '';
     const trade = d.persona === 'mechanic'; // codes, list price and GST are for the trade; a driver sees one price
-    return `<div><h3>${esc(t('catTitle', d.vehicle ? vName(d.vehicle) : ''))}</h3><ul class="catlist">${d.catalogue.map((c) => `<li>
+    // parts come in the order of the causes (engine.js), each run under the cause it is for; when the likeliest cause has no
+    // catalogue part, say so rather than let the first part read as its fix (also when no part is tied to any cause)
+    const top = d.causes && d.causes[0];
+    const noTop = top && !d.catalogue.some((c) => c.forCause && c.forCause.en === top.en);
+    const label = (c, i) => (c.forCause && (i === 0 || !d.catalogue[i - 1].forCause || d.catalogue[i - 1].forCause.en !== c.forCause.en) ? `<li class="cat-for">${esc(t('catFor', pick(c.forCause)))}</li>` : '');
+    return `<div><h3>${esc(t('catTitle', d.vehicle ? vName(d.vehicle) : ''))}</h3>${noTop ? `<p class="muted small">${esc(t('catNoTop', pick(top)))}</p>` : ''}<ul class="catlist">${d.catalogue.map((c, i) => `${label(c, i)}<li>
         <span class="cat-ic">${ic(catIcon(c.name), 20)}</span>
         <div><div class="cat-name">${esc(catName(c))}</div><div class="cat-spec">${esc(titleCase(c.spec || c.fitsText))}</div>${trade ? `<span class="cat-code">${esc(c.code)}</span>` : ''}</div>
         <span class="cat-side">${c.price ? (trade ? priceTag(c.price) : `<b class="pt">${money(c.price.total)}</b>`) : ''}<span class="fit fit-${esc(c.fit)}">${esc(fitLabel(c.fit))}</span></span></li>`).join('')}</ul>
@@ -2063,8 +2138,9 @@
       b.setAttribute('aria-pressed', String(b.dataset.themeSet === looks));
     });
     $('#lblBig').textContent = t('bigText');
-    $('#bigToggle').checked = !!(window.GMLooks && window.GMLooks.big());
+    paintBig();
     $('#closeSheet').textContent = t('close');
+    $('#lblCloseX').textContent = t('closeLbl');
     // One list, no repeats: studio voices (if the server has them), then Indian phone voices, then the rest.
     const sel = $('#voiceSelect');
     const gender = (g) => (g === 'f' ? t('female') : g === 'm' ? t('male') : '');
@@ -2093,12 +2169,25 @@
     const v = Voice.chosenVoice(S.lang);
     $('#voiceHint').textContent = (studioOn && S.studio && !(Voice.studioPauseUntil > Date.now())) ? (debug ? t('hintStudio') : '') : (v ? (debug ? t('hintUsing', v.name) : '') : t('hintNone'));
     $('#voiceHint').hidden = !$('#voiceHint').textContent;
+    // sign out sits here for every role, not only deep in each account page
+    const me = window.GMPortal && window.GMPortal.user && window.GMPortal.user();
+    $('#acctRow').hidden = !me;
+    if (me) {
+      $('#lblAcct').textContent = t('acctLbl');
+      $('#acctWho').textContent = [/^Driver \d{4}$/.test(String(me.name || '').trim()) ? '' : me.name, me.phone].filter(Boolean).join(' · '); // "Driver 0101" is the server's placeholder, not a name
+      $('#signOutBtn').innerHTML = `${ic('logout', 20)}<span>${esc(t('signOut'))}</span>`;
+    }
+  }
+  /** "Large text" is the app's switch (role="switch"), like the other on/off controls. */
+  function paintBig() {
+    const b = $('#bigToggle'); const on = !!(window.GMLooks && window.GMLooks.big());
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on));
   }
   function bindSettings() {
     let release = null;
     const close = () => { $('#sheet').hidden = true; Voice.stopSpeak(); if (release) { release(); release = null; } };
     $('#settingsBtn').onclick = () => { fillSheet(); $('#sheet').hidden = false; release = ui.modal($('#sheet .sheet-panel'), close); };
-    $('#closeSheet').onclick = close; $('#sheetBack').onclick = close;
+    $('#closeSheet').onclick = close; $('#closeSheetX').onclick = close; $('#sheetBack').onclick = close;
     $('#voiceSelect').onchange = (e) => {
       const [kind, ...rest] = e.target.value.split(':'); const v = rest.join(':');
       Voice.resetTts(); Voice.stopSpeak();
@@ -2110,10 +2199,46 @@
     $('#speedRange').oninput = (e) => { S.rate = parseFloat(e.target.value); store.set('rate', S.rate); e.target.setAttribute('aria-valuetext', S.rate < 0.9 ? t('slow') : S.rate > 1.0 ? t('fast') : Math.round(S.rate * 100) + '%'); };
     $('#speedRange').onchange = () => { Voice.resetTts(); Voice.stopSpeak(); Voice.speak(t('speedSample'), S.lang); }; // hear the new speed straight away
     document.querySelectorAll('[data-theme-set]').forEach((b) => { b.onclick = () => { if (window.GMLooks) window.GMLooks.set({ theme: b.dataset.themeSet }); fillSheet(); }; });
-    $('#bigToggle').onchange = (e) => { if (window.GMLooks) window.GMLooks.set({ big: e.target.checked }); };
+    $('#bigToggle').onclick = () => { if (window.GMLooks) window.GMLooks.set({ big: !window.GMLooks.big() }); paintBig(); };
     $('#studioToggle').onchange = (e) => { S.studio = e.target.checked; Voice.studioFails = 0; Voice.studioPauseUntil = 0; store.set('studio', S.studio ? '1' : '0'); fillSheet(); };
     $('#sttToggle').onchange = (e) => { S.cloudStt = e.target.checked; Voice.cloudPauseUntil = 0; Voice.cloudFails = 0; store.set('stt', S.cloudStt ? '1' : '0'); fillSheet(); };
     $('#testVoice').onclick = () => { Voice.resetTts(); Voice.stopSpeak(); Voice.speak(t('testPhrase'), S.lang); };
+    $('#signOutBtn').onclick = async (e) => {
+      const P = window.GMPortal; if (!P || !P.signOut) return;
+      const b = e.currentTarget; b.disabled = true;
+      const ok = await P.signOut(); b.disabled = false;
+      if (!ok) return; // still signed in (no network): the sheet stays, the portal said why
+      close();
+      if (atRoot()) route(); else location.hash = '';
+    };
+  }
+
+  /** The help tips for this role, the one about the screen they are on first. Self-contained (test/help-ui.test.js reads it). */
+  function helpTips(role, hash) {
+    const TIPS = {
+      customer: [['hazard', 'tipCall'], ['mic', 'tipCheck'], ['rupee', 'tipPay'], ['close', 'tipCancel'], ['help', 'tipLang']],
+      mechanic: [['wrench', 'tipMOnline'], ['book', 'tipMBill'], ['rupee', 'tipMCash'], ['phone', 'tipMCustomer'], ['help', 'tipLang']],
+      shop: [['store', 'tipSAccept'], ['box', 'tipSPack'], ['rupee', 'tipSCash'], ['refresh', 'tipSReturn'], ['help', 'tipLang']],
+      rider: [['pin', 'tipROnline'], ['key', 'tipRCode'], ['rupee', 'tipRCash'], ['help', 'tipLang']],
+      staff: [['clock', 'tipAAttn'], ['refresh', 'tipARefund'], ['book', 'tipAReconcile'], ['help', 'tipLang']],
+    };
+    const HERE = [
+      [/^#\/(job|track)\b/, ['tipCancel', 'tipPay', 'tipMBill', 'tipMCash', 'tipMCustomer', 'tipRCode']],
+      [/^#\/(help|garages?)\b/, ['tipCall']],
+      [/^#(voice|\/assistant)\b/, ['tipCheck']],
+      [/^#\/work\b/, ['tipMOnline']],
+      [/^#\/(shop|stock)\b/, ['tipSAccept']],
+      [/^#\/orders?\b/, ['tipSPack', 'tipPay']],
+      [/^#\/(ledger|rewards)\b/, ['tipMCash', 'tipSCash', 'tipRCash', 'tipAReconcile']],
+      [/^#\/deliveries\b/, ['tipROnline', 'tipRCode']],
+      [/^#\/admin\b/, ['tipAAttn']],
+      [/^#\/me\b/, ['tipLang']],
+    ];
+    const list = TIPS[role === 'admin' || role === 'accountant' ? 'staff' : role] || TIPS.customer;
+    const hit = HERE.find(([re]) => re.test(hash || ''));
+    if (!hit) return list;
+    const first = hit[1].map((key) => list.find(([, k]) => k === key)).find(Boolean);
+    return first ? [first, ...list.filter((x) => x !== first)] : list;
   }
 
   /** Help sheet (header button, and GMApp.openHelp() from any screen): 112, our support line when set, and how-to tips. */
@@ -2123,29 +2248,46 @@
     const wrap = document.createElement('div'); wrap.className = 'sheet help-sheet';
     const role = (window.GMPortal && window.GMPortal.user && window.GMPortal.user() || {}).role || 'customer';
     // tips for the work this person actually does; 112 and our support line stay on top for everyone
-    const TIPS = {
-      customer: [['hazard', 'tipCall'], ['mic', 'tipCheck'], ['rupee', 'tipPay'], ['close', 'tipCancel'], ['help', 'tipLang']],
-      mechanic: [['wrench', 'tipMOnline'], ['book', 'tipMBill'], ['rupee', 'tipMCash'], ['phone', 'tipMCustomer'], ['help', 'tipLang']],
-      shop: [['store', 'tipSAccept'], ['box', 'tipSPack'], ['rupee', 'tipSCash'], ['refresh', 'tipSReturn'], ['help', 'tipLang']],
-      rider: [['pin', 'tipROnline'], ['key', 'tipRCode'], ['rupee', 'tipRCash'], ['help', 'tipLang']],
-      staff: [['clock', 'tipAAttn'], ['refresh', 'tipARefund'], ['book', 'tipAReconcile'], ['help', 'tipLang']],
-    };
-    const tips = TIPS[role === 'admin' || role === 'accountant' ? 'staff' : role] || TIPS.customer;
+    const tips = helpTips(role, location.hash);
+    const noSup = !sup.phone && !sup.whatsapp;
     wrap.innerHTML = `<div class="sheet-back"></div><div class="sheet-panel" role="dialog" aria-labelledby="helpT"><div class="sheet-grab"></div>
-      <h2 id="helpT" tabindex="-1" autofocus>${esc(t('helpTitle'))}</h2>
+      <div class="sheet-head"><h2 id="helpT" tabindex="-1" autofocus>${esc(t('helpTitle'))}</h2><button class="sheet-x" type="button" data-x>${ic('close', 18)}<span>${esc(t('closeLbl'))}</span></button></div>
       <section class="help-sos"><p>${esc(t('helpEmergency'))}</p><div class="danger-hazard"><a href="tel:112">${ic('phone', 20)}${esc(t('call112'))}</a></div></section>
+      ${noSup ? `<section class="help-us"><h3>${esc(t('helpGarages'))}</h3><div class="help-links" data-garages><a class="btn ghost" href="#/garages">${ic('pin', 20)}${esc(t('helpGaragesAll'))}</a></div></section>` : ''}
       ${sup.phone || sup.whatsapp ? `<section class="help-us"><h3>${esc(t('helpSupport'))}</h3><div class="help-links">
         ${sup.phone ? `<a class="btn ghost" href="tel:${esc(sup.phone)}">${ic('phone', 20)}${esc(t('helpCall'))}</a>` : ''}
         ${sup.whatsapp ? `<a class="btn ghost" href="https://wa.me/${esc(sup.whatsapp)}" target="_blank" rel="noopener">${ic('chat', 20)}${esc(t('helpWa'))}</a>` : ''}</div></section>` : ''}
-      <section><h3>${esc(t('helpTipsTitle'))}</h3><ul class="help-tips">${tips.map(([icon, key]) => `<li><span class="ti">${ic(icon, 18)}</span><span>${esc(t(key))}</span></li>`).join('')}</ul></section>
+      <section><div class="help-tips-h"><h3>${esc(t('helpTipsTitle'))}</h3><button class="btn ghost small help-listen" type="button" data-listen aria-pressed="false" aria-label="${esc(t('helpListenLbl'))}">${ic('speaker', 18)}<span>${esc(t('helpListen'))}</span></button></div><ul class="help-tips">${tips.map(([icon, key]) => `<li><span class="ti">${ic(icon, 18)}</span><span>${esc(t(key))}</span></li>`).join('')}</ul></section>
       <div class="sheet-actions"><button class="btn" type="button" data-close>${esc(t('close'))}</button></div></div>`;
     document.body.appendChild(wrap);
     let release = () => {};
-    const close = () => { if (!wrap.isConnected) return; wrap.remove(); window.removeEventListener('hashchange', close); release(); };
+    let reading = 0; let readSeq = 0;
+    const listenBtn = wrap.querySelector('[data-listen]');
+    const showReading = (on) => { listenBtn.setAttribute('aria-pressed', String(on)); listenBtn.querySelector('span').textContent = t(on ? 'helpListenStop' : 'helpListen'); };
+    const stopReading = () => { if (!reading) return; reading = 0; Voice.stopSpeak(); showReading(false); };
+    listenBtn.onclick = async () => {
+      if (reading) { stopReading(); return; }
+      Voice.stopSpeak(); const mine = reading = ++readSeq; showReading(true);
+      try { await Voice.speak([t('helpEmergency'), ...tips.map(([, key]) => t(key))].join(' '), S.lang); } catch (e) { /* no voice on this phone */ }
+      if (reading === mine) { reading = 0; showReading(false); }
+    };
+    const close = () => { if (!wrap.isConnected) return; stopReading(); wrap.remove(); window.removeEventListener('hashchange', close); release(); };
     window.addEventListener('hashchange', close); // a link inside the sheet (or Back) moves on: the sheet never stays over the next page
     release = ui.modal(wrap.querySelector('.sheet-panel'), close);
     wrap.querySelector('.sheet-back').onclick = close;
     wrap.querySelector('[data-close]').onclick = close;
+    wrap.querySelector('[data-x]').onclick = close;
+    // no support line set: a stranded driver still gets a human to call, the garages nearest the last known position (phone ones)
+    const gBox = noSup && wrap.querySelector('[data-garages]');
+    const here = gBox && window.GMPortal && window.GMPortal.lastLoc && window.GMPortal.lastLoc();
+    if (here) {
+      api(`/api/garages/nearby?lat=${here.lat}&lng=${here.lng}`).then((r) => {
+        if (!wrap.isConnected || !r || !r.ok || !r.data || !Array.isArray(r.data.garages)) return;
+        if (!r.data.garages.length) { const sec = gBox.closest('section'); if (sec) sec.hidden = true; return; } // none near here: no promise of one
+        const gs = r.data.garages.filter((g) => g.phone && g.type !== 'shop').slice(0, 3);
+        gBox.insertAdjacentHTML('afterbegin', gs.map((g) => `<a class="btn" href="tel:${esc(g.phone)}">${ic('phone', 20)}<span>${esc(t('helpGarageKm', g.name, g.km))}</span></a>`).join(''));
+      }, () => {});
+    }
   }
 
   // ------------------------------------------------- AI check-up with media ----
@@ -2270,7 +2412,14 @@
     return Promise.resolve(null);
   }
 
+  let routeWhenReady = false;
   async function route() {
+    // config can arrive while the parser still waits for portal.js / assistant.js (a hard reload on a slow link): route only
+    // once every script has run, or a #/ page finds no GMPortal and the screen stays empty
+    if (document.readyState === 'loading') {
+      if (!routeWhenReady) { routeWhenReady = true; document.addEventListener('DOMContentLoaded', () => { routeWhenReady = false; route(); }, { once: true }); }
+      return;
+    }
     if (location.hash === '#admin') { location.hash = '#/admin'; return; }
     const old = location.hash.match(/^#\/ai(?:\/([\w-]{1,40}))?$/); // the earlier chat's address
     if (old) { location.replace('#/assistant' + (old[1] ? '/' + old[1] : '')); return; }
@@ -2339,6 +2488,7 @@
       Voice.stopSpeak();
       S.pending.listen();
     };
+    $('#status').onclick = () => { if ($('#status').classList.contains('is-speaking')) Voice.stopSpeak(); }; // the line says "tap to stop": it does, as the mic does
     $('#typeForm').onsubmit = (e) => {
       e.preventDefault();
       const v = $('#typeInput').value.trim();
@@ -2376,8 +2526,9 @@
       return;
     }
     S.cfg = cfg.data;
-    // no state question up front: the first configured state until the person changes it on home or in settings
-    if (!S.state || !(S.cfg.states || []).includes(S.state)) S.state = (S.cfg.states || [])[0] || null;
+    // no state question up front: the state where parts are delivered (the launch market, not simply the first on the
+    // list) until the person changes it on home or in settings
+    if (!S.state || !(S.cfg.states || []).includes(S.state)) S.state = ((S.cfg.states || []).includes(S.cfg.orderState) ? S.cfg.orderState : (S.cfg.states || [])[0]) || null;
     // the stop-now warning must play the moment it is needed, not after a voice download
     setTimeout(() => Voice.warmStudio(['hi', 'en'].map((l) => [speakable(T[l].danger), l])), 3000);
 
@@ -2390,7 +2541,7 @@
 
   // shared with portal.js (accounts, live tracking, payments, ratings)
   window.GMApp = { S, t, esc, api, ic, money, pick, vName, titleCase, stateName, ui, Voice, setStage, syncLangUi, renderHome, store, signSvg, AVATAR, STAR, mechanicFlow: () => runFlow(mechanicFlow, 'mechanic'), aiCheck: (jobId) => { location.hash = '#/assistant' + (jobId ? '/' + jobId : ''); },
-    toast, clipToWav, photoToJpeg, videoFrames, emergencyBody,
+    toast, clipToWav, photoToJpeg, videoFrames, emergencyBody, voiceText,
     startDriverFlow, openHelp, startPartOrder: () => runFlow(orderEntryFlow) };
 
   boot();

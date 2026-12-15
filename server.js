@@ -541,7 +541,7 @@ const server = http.createServer(async (req, res) => {
     return serveStatic(req, res, decodeURIComponent(url.pathname));
   } catch (e) {
     if (e instanceof HttpError) {
-      return send(req, res, e.status, { error: e.code, ...(e.extra || {}) }, null, e.status === 429 ? { 'Retry-After': '60' } : undefined);
+      return send(req, res, e.status, { error: e.code, ...(e.extra || {}) }, null, e.status === 429 ? { 'Retry-After': String((e.extra && e.extra.retryAfter) || 60) } : undefined);
     }
     if (/^storage/.test(e.message) || e.name === 'TimeoutError') {
       log('error', 'storage unavailable', { id, err: e.message });

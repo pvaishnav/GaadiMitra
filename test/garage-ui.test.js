@@ -20,7 +20,7 @@ async function render({ userAgent = 'Desktop', platform = '', maxTouchPoints = 0
     setStage() {},
     async api(url) {
       requests.push(url);
-      if (url === '/api/me') return { ok: true, data: { id: 'driver', role: 'customer', loc: { lat: 0, lng: 0 } } };
+      if (url === '/api/me?soft=1') return { ok: true, data: { id: 'driver', role: 'customer', loc: { lat: 0, lng: 0 } } };
       return { ok: true, data: { garages: garages || [{ name: 'Test garage', type: 'garage', km: 1.7, online: true, loc: { lat: 21.24, lng: 81.63 } }] } };
     },
   };
@@ -75,4 +75,12 @@ test('denied GPS does not search with a fabricated zero or saved location', asyn
   assert.ok(!requests.some((url) => url.startsWith('/api/garages/nearby')));
   assert.doesNotMatch(nodes['#gList'].innerHTML, /data-g=/, 'no garages listed from a made-up place (a retry button is fine)');
   assert.ok(nodes['#gNote'].textContent);
+});
+
+test('no garage nearby: the note says how far was searched and offers a wider search', async () => {
+  const { nodes, requests } = await render({ garages: [] });
+  assert.match(nodes['#gNote'].textContent, /within 15 km/);
+  assert.match(nodes['#gList'].innerHTML, /id="gWider"/);
+  assert.match(nodes['#gList'].innerHTML, /Search farther \(30 km\)/);
+  assert.ok(requests.includes('/api/garages/nearby?lat=21.2514&lng=81.6296'), 'the default 15 km needs no radius parameter');
 });

@@ -38,7 +38,7 @@ test('mechanic accept stays single-flight across taps and dashboard polling, the
     GMApp: {
       S: { lang: 'en', cfg: {} }, esc: String, ic: () => '', money: String, t: String, setStage() {},
       async api(url) {
-        if (url === '/api/me') return { ok: true, data: { id: 'M1', name: 'Mechanic', role: 'mechanic', approved: true, online: true } };
+        if (url === '/api/me?soft=1') return { ok: true, data: { id: 'M1', name: 'Mechanic', role: 'mechanic', approved: true, online: true } };
         if (url === '/api/jobs/mine') return { ok: true, data: [] };
         if (url.startsWith('/api/jobs/nearby')) {
           nearbyReads++;

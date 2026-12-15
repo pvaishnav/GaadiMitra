@@ -11,19 +11,22 @@ test('knocking noise asks vehicle, then when, then diagnoses', () => {
   assert.strictEqual(d.status, 'ok');
   assert.strictEqual(d.light, 'amber');
   assert.ok(d.cost.min < d.cost.max);
-  assert.strictEqual(d.garages.length, 2);
+  assert.strictEqual(d.garages, undefined, 'no made-up garage list: real garages come from /api/garages/nearby');
+});
+
+test('the diagnosis never carries an invented garage list (names, ratings)', () => {
+  for (const state of ['Chhattisgarh', 'Odisha']) {
+    const d = E.diagnose({ text: 'clutch slip ho raha', vehicleText: 'Eicher', state });
+    assert.strictEqual(d.garages, undefined);
+    assert.strictEqual(d.garagesSoon, undefined);
+    assert.ok(!/Sharma Motors|Satnami|Truck Care/.test(JSON.stringify(d)));
+  }
 });
 
 test('dangerous symptoms skip questions and go red', () => {
   assert.strictEqual(E.diagnose({ text: 'brake nahi lag raha', state: 'Odisha' }).status, 'danger');
   assert.strictEqual(E.diagnose({ text: 'इंजन से धुआं', state: 'Odisha' }).light, 'red');
   assert.strictEqual(E.diagnose({ text: 'gaadi mein aag lag gayi' }).status, 'danger');
-});
-
-test('garages are only shown where we have them', () => {
-  const d = E.diagnose({ text: 'clutch slip ho raha', vehicleText: 'Eicher', state: 'Odisha' });
-  assert.deepStrictEqual(d.garages, []);
-  assert.strictEqual(d.garagesSoon, true);
 });
 
 test('unrelated speech is not diagnosed', () => {
@@ -112,4 +115,17 @@ test('job parsing splits owner, vehicle, work and amount', () => {
   assert.strictEqual(j.amount, 2000);
   assert.deepStrictEqual(j.missing, []);
   assert.deepStrictEqual(E.parseJob('Tata 407 brake liner lagaya 1500').missing, ['owner']);
+});
+
+test('"clutch fisal raha hai, pickup kam" is the clutch, and asks for the vehicle instead of guessing a Bolero', () => {
+  for (const text of ['clutch fisal raha hai, pickup kam', 'क्लच फिसल रहा है, पिकअप कम']) {
+    const q = E.diagnose({ text, state: 'Chhattisgarh' });
+    assert.strictEqual(q.status, 'need_vehicle', text);
+    assert.strictEqual(q.symptom.id, 'clutch', text);
+  }
+  const d = E.diagnose({ text: 'clutch fisal raha hai, pickup kam', vehicleText: 'Eicher', state: 'Chhattisgarh' });
+  assert.strictEqual(d.status, 'ok');
+  assert.strictEqual(d.symptom.id, 'clutch');
+  assert.strictEqual(d.vehicle, 'Eicher', 'the driver\'s own vehicle stays');
+  assert.strictEqual(d.causes[0].en, 'Worn clutch plate');
 });

@@ -387,3 +387,11 @@ test('limits: a chat in use is busy, the off switch works, and feedback is taken
   process.env.ASSISTANT_ENABLED = '0';
   try { assert.strictEqual((await turn(drv, { text: 'hi' })).status, 503); } finally { delete process.env.ASSISTANT_ENABLED; }
 });
+
+test("the prompt tells the model the voice's gender, so it speaks of itself the same way", () => {
+  const { systemPrompt } = require('../lib/assistant/prompt');
+  const at = (voice) => systemPrompt({ persona: 'customer', lang: 'hi', voice, user: {}, now: '2026-12-12 10:00 IST' });
+  assert.match(at('f'), /woman's voice.*देख रही हूँ/);
+  assert.match(at('m'), /man's voice.*देख रहा हूँ/);
+  assert.doesNotMatch(at(''), /'s voice:/);
+});

@@ -101,3 +101,21 @@ test('a stranded driver may skip the name (it can be added later); a partner may
   assert.strictEqual(drv.status, 200);
   assert.strictEqual(drv.data.user.name, 'Driver 0002');
 });
+
+test('too many codes for one number: the answer says how long to wait', async () => {
+  const phone = '9811100077';
+  for (let i = 0; i < 5; i++) assert.strictEqual((await post('/api/auth/otp', { phone })).status, 200);
+  const r = await fetch(base + '/api/auth/otp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone }) });
+  const body = await r.json();
+  assert.strictEqual(r.status, 429);
+  assert.strictEqual(body.error, 'rate_limited');
+  assert.ok(body.retryAfter > 60 && body.retryAfter <= 600, 'the per-number window, in seconds');
+  assert.strictEqual(r.headers.get('retry-after'), String(body.retryAfter));
+});
+
+test('the start-up check answers "signed out" without a 401', async () => {
+  const soft = await fetch(base + '/api/me?soft=1');
+  assert.strictEqual(soft.status, 200);
+  assert.deepStrictEqual(await soft.json(), { signedOut: true });
+  assert.strictEqual((await fetch(base + '/api/me')).status, 401, 'without soft=1 it stays an error');
+});

@@ -13,7 +13,7 @@
   <link rel="preload" href="fonts/poppins-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/poppins-700.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/noto-sans-devanagari.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=48">
+  <link rel="stylesheet" href="styles.css?v=53">
 </head>
 <body>
   <div class="app">
@@ -74,7 +74,7 @@
       <div class="sheet-back" id="sheetBack"></div>
       <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
         <div class="sheet-grab"></div>
-        <h2 id="sheetTitle"></h2>
+        <div class="sheet-head"><h2 id="sheetTitle"></h2><button id="closeSheetX" class="sheet-x" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span id="lblCloseX"></span></button></div>
         <div class="field"><span id="lblLang"></span>
           <div class="seg lang-seg" role="group" aria-labelledby="lblLang">
             <button type="button" data-l="hi" aria-pressed="true">हिन्दी</button>
@@ -88,7 +88,7 @@
             <button type="button" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span></span></button>
           </div>
         </div>
-        <label class="field row"><input id="bigToggle" type="checkbox"><span id="lblBig"></span></label>
+        <div class="field row big-row"><span id="lblBig"></span><button id="bigToggle" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="lblBig"><span></span></button></div>
         <label class="field"><span id="lblState"></span>
           <select id="stateSelect"></select>
         </label>
@@ -104,6 +104,11 @@
         <p id="sttHint" class="hint"></p>
         <label class="field row" id="studioRow" hidden><input id="studioToggle" type="checkbox"><span id="lblStudio"></span></label>
         <p id="voiceHint" class="hint"></p>
+        <div class="sheet-acct" id="acctRow" hidden>
+          <h3 class="sheet-sub" id="lblAcct"></h3>
+          <p class="acct-who" id="acctWho"></p>
+          <button id="signOutBtn" class="btn ghost" type="button"></button>
+        </div>
         <div class="sheet-actions">
           <button id="closeSheet" class="btn" type="button"></button>
         </div>
@@ -114,10 +119,10 @@
   </div>
 
   <script src="native.js?v=17"></script>
-  <script src="shared/lang.js?v=19"></script>
+  <script src="shared/lang.js?v=21"></script>
   <script src="shared/emergency.js?v=2"></script>
-  <script src="ui.js?v=47"></script>
-  <script src="assistant.js?v=1"></script>
-  <script src="portal.js?v=53"></script>
+  <script src="ui.js?v=53"></script>
+  <script src="assistant.js?v=3"></script>
+  <script src="portal.js?v=58"></script>
 </body>
 </html>

@@ -30,7 +30,9 @@
       checkOrder: 'जाँच का क्रम', pitfalls: 'ध्यान रखें', heard: 'आवाज़ / तस्वीर में', fromExp: 'अनुभव से', cost: 'खर्च लगभग', hours: 'घंटे',
       ev_audio: 'आवाज़ रिकॉर्ड करें', ev_photo: 'फ़ोटो लें', ev_video: 'वीडियो लें', recording: 'रिकॉर्ड हो रहा है', secs: (n) => `${n} सेकंड`,
       sent: 'भेजा', clip: 'आवाज़', photo: 'फ़ोटो', video: 'वीडियो', remove: 'हटाएँ',
-      cfOrder: 'यह ऑर्डर करें?', cfMech: 'मैकेनिक बुलाएँ?', approve: 'हाँ, करें', decline: 'नहीं', items: 'पार्ट्स', delivery: 'डिलीवरी', fee: 'डिलीवरी शुल्क',
+      cfOrder: 'यह ऑर्डर करें?', cfMech: 'मैकेनिक बुलाएँ?', approve: 'हाँ, करें', decline: 'नहीं',
+      approveOrder: (m) => `हाँ, ${m} का ऑर्डर करें`, approveQuote: 'हाँ, दुकानों से दाम मँगवाएँ', approveMech: 'हाँ, मैकेनिक भेजें', declineOrder: 'नहीं, ऑर्डर न करें', declineMech: 'नहीं, अभी नहीं',
+      conf_high: 'पक्का', conf_medium: 'शायद', conf_low: 'पक्का नहीं — जाँच ज़रूरी', items: 'पार्ट्स', delivery: 'डिलीवरी', fee: 'डिलीवरी शुल्क',
       free: 'मुफ़्त', total: 'कुल', quote: 'दुकानें दाम बताएँगी', where: 'कहाँ', gps: 'आपकी अभी की जगह', near: (n) => `${n} मैकेनिक ऑनलाइन`, noneNear: 'अभी पास में कोई ऑनलाइन नहीं: अनुरोध फिर भी जाएगा',
       sos: 'इमरजेंसी: दूर तक के मैकेनिक को भी', phoneNote: 'मैकेनिक स्वीकार करे तभी उसे आपका नंबर दिखेगा।', sayYes: 'पक्का करने के लिए "हाँ" या "नहीं" बोलिए।',
       doneOrder: 'ऑर्डर हो गया', doneJob: 'मैकेनिक को अनुरोध गया', open: 'खोलें', declined: 'नहीं किया गया', cantOrder: 'यह ऑर्डर नहीं हो सकता',
@@ -40,7 +42,7 @@
       offTitle: 'AI सहायक अभी चालू नहीं है', offBody: 'आप आवाज़ से आम जाँच कर सकते हैं या सीधे मैकेनिक बुला सकते हैं।', rulesCheck: 'आवाज़ से जाँच', callMech: 'मैकेनिक बुलाएँ',
       noSpeech: 'कुछ सुनाई नहीं दिया। फिर बोलिए।', badFile: 'यह फ़ाइल नहीं चल सकती।', tooBig: 'फ़ाइल बहुत बड़ी है।', micDenied: 'माइक की अनुमति नहीं मिली।',
       src: 'स्रोत', srcRules: 'नियम', srcGuide: 'गाइड', srcPart: 'पार्ट', srcJob: 'जॉब', srcOrder: 'ऑर्डर', srcN: (n) => `स्रोत ${n}`, close: 'बंद करें', draft: 'ड्राफ़्ट: मैकेनिक की जाँच बाकी',
-      emergency: 'इमरजेंसी', call112: '112 पर कॉल', sendHelp: 'मैकेनिक बुलाएँ', loginFirst: 'सहायक के लिए पहले साइन इन करें।', signIn: 'साइन इन',
+      emergency: 'इमरजेंसी', call112: '112 पर कॉल', sendHelp: 'मैकेनिक बुलाएँ', loginFirst: 'सहायक के लिए पहले साइन इन करें।', loginWhy: 'मैकेनिक आपको फ़ोन कर सके और पार्ट आप तक पहुँचे, इसलिए आपका नंबर चाहिए।', signIn: 'साइन इन',
       tools: { search_fault_knowledge: 'आम खराबियाँ देख रहा हूँ', search_repair_guides: 'रिपेयर गाइड पढ़ रहा हूँ', search_parts: 'पार्ट्स ढूँढ रहा हूँ', get_my_vehicles: 'आपकी गाड़ियाँ देख रहा हूँ', get_my_jobs_and_orders: 'आपकी बुकिंग देख रहा हूँ', find_nearby_help: 'पास में मदद ढूँढ रहा हूँ', get_job_context: 'जॉब पढ़ रहा हूँ', present_diagnosis: 'जाँच लिख रहा हूँ', place_parts_order: 'ऑर्डर तैयार कर रहा हूँ', request_mechanic: 'अनुरोध तैयार कर रहा हूँ', emergency_protocol: 'इमरजेंसी कदम' },
     },
     en: {
@@ -59,7 +61,9 @@
       checkOrder: 'Test order', pitfalls: 'Watch out', heard: 'In the sound / pictures', fromExp: 'from experience', cost: 'About', hours: 'h',
       ev_audio: 'Record the sound', ev_photo: 'Take a photo', ev_video: 'Record a video', recording: 'Recording', secs: (n) => `${n} s`,
       sent: 'Sent', clip: 'Sound', photo: 'Photo', video: 'Video', remove: 'Remove',
-      cfOrder: 'Place this order?', cfMech: 'Request a mechanic?', approve: 'Yes, do it', decline: 'No', items: 'Parts', delivery: 'Delivery', fee: 'Delivery fee',
+      cfOrder: 'Place this order?', cfMech: 'Request a mechanic?', approve: 'Yes, do it', decline: 'No',
+      approveOrder: (m) => `Yes, order for ${m}`, approveQuote: 'Yes, ask stores for a price', approveMech: 'Yes, send a mechanic', declineOrder: 'No, don\'t order', declineMech: 'No, not now',
+      conf_high: 'Sure', conf_medium: 'Likely', conf_low: 'Not sure — needs a check', items: 'Parts', delivery: 'Delivery', fee: 'Delivery fee',
       free: 'free', total: 'Total', quote: 'Stores will quote a price', where: 'Where', gps: 'your current location', near: (n) => `${n} mechanics online`, noneNear: 'Nobody online nearby right now: the request still goes out',
       sos: 'Emergency: reaches mechanics farther away', phoneNote: 'Your number is shown only to the mechanic who accepts.', sayYes: 'Say "yes" or "no" to confirm.',
       doneOrder: 'Order placed', doneJob: 'Request sent to mechanics', open: 'Open', declined: 'Not done', cantOrder: 'This cannot be ordered',
@@ -69,11 +73,13 @@
       offTitle: 'The AI assistant is not switched on', offBody: 'You can do the standard voice check or call a mechanic straight away.', rulesCheck: 'Voice check', callMech: 'Call a mechanic',
       noSpeech: 'I did not hear anything. Please speak again.', badFile: 'This file cannot be used.', tooBig: 'The file is too big.', micDenied: 'Microphone permission was not given.',
       src: 'Source', srcRules: 'Rules', srcGuide: 'Guide', srcPart: 'Part', srcJob: 'Job', srcOrder: 'Order', srcN: (n) => `Source ${n}`, close: 'Close', draft: 'Draft: awaiting mechanic review',
-      emergency: 'Emergency', call112: 'Call 112', sendHelp: 'Call a mechanic', loginFirst: 'Sign in to use the assistant.', signIn: 'Sign in',
+      emergency: 'Emergency', call112: 'Call 112', sendHelp: 'Call a mechanic', loginFirst: 'Sign in to use the assistant.', loginWhy: 'We need your number so a mechanic can call you and parts can reach you.', signIn: 'Sign in',
       tools: { search_fault_knowledge: 'Checking known faults', search_repair_guides: 'Reading repair guides', search_parts: 'Searching parts', get_my_vehicles: 'Looking at your vehicles', get_my_jobs_and_orders: 'Checking your bookings', find_nearby_help: 'Finding help nearby', get_job_context: 'Reading the job', present_diagnosis: 'Writing the diagnosis', place_parts_order: 'Preparing the order', request_mechanic: 'Preparing the request', emergency_protocol: 'Emergency steps' },
     },
   };
-  const s = (k, ...a) => { const L = STR[A().S.lang === 'en' ? 'en' : 'hi']; const v = L[k] !== undefined ? L[k] : STR.en[k]; return typeof v === 'function' ? v(...a) : v; };
+  // the assistant's own words follow its voice's gender (GMApp.voiceText: "सुन रही हूँ" in a woman's voice)
+  const vt = (x) => (typeof x === 'string' && A().voiceText ? A().voiceText(x) : x);
+  const s = (k, ...a) => { const L = STR[A().S.lang === 'en' ? 'en' : 'hi']; const v = L[k] !== undefined ? L[k] : STR.en[k]; return typeof v === 'function' ? v(...a) : vt(v); };
   // a plain yes or no, said on its own: "haan", "haan ji, kar do", "nahi". Anything more ("haan par 2 piece") is a message.
   const YES = /^(haan|han|haa|ha|ji|ji haan|jee|yes|yeah|ok|okay|theek hai|thik hai|kar do|karo|confirm|हाँ|हां|जी|जी हाँ|ठीक है|कर दो|करो)(\s+(ji|bhai|please|haan|kar do|karo|ok|zaroor|हाँ|जी|भाई|कर दो|ज़रूर)){0,2}$/i;
   const NO = /^(nahi|nahin|na|no|nope|mat|cancel|rehne do|रहने दो|नहीं|ना|मत)(\s+(ji|bhai|abhi|rehne do|जी|भाई|अभी|रहने दो)){0,2}$/i;
@@ -92,12 +98,14 @@
     if (!me && window.GMPortal) { setStage(`<section class="as-page" aria-busy="true"></section>`); me = await window.GMPortal.whoAmI(); if (!/^#\/assistant/.test(location.hash)) return; }
     const mech = !!(me && me.role === 'mechanic');
     if (!me) {
-      setStage(`<section class="as-page"><div class="as-off card"><p class="as-off-t">${esc(s('loginFirst'))}</p><div class="as-row"><a class="btn" href="#/login">${esc(s('signIn'))}</a></div></div></section>`);
+      setStage(`<section class="as-page"><div class="as-off card"><p class="as-off-t">${esc(s('loginFirst'))}</p><p class="ls-why">${ic('phone', 20)}<span>${esc(s('loginWhy'))}</span></p><div class="as-row"><a class="btn" href="#/login" id="asSignIn">${esc(s('signIn'))}</a></div></div></section>`);
+      const b = $('#asSignIn');
+      if (b && window.GMPortal && window.GMPortal.ensureLogin) b.onclick = async (e) => { e.preventDefault(); const u = await window.GMPortal.ensureLogin('customer', s('loginWhy')); if (u && /^#\/assistant/.test(location.hash)) page(jobId); };
       return;
     }
     if (!S.cfg || !S.cfg.assistant) {
       setStage(`<section class="as-page">${headHtml(jobId, mech, false)}<div class="as-off card"><p class="as-off-t">${esc(s('offTitle'))}</p><p class="muted">${esc(s('offBody'))}</p>
-        <div class="as-row"><a class="btn" href="#voice">${ic('mic', 20)}<span>${esc(s('rulesCheck'))}</span></a>${mech ? '' : `<a class="btn ghost" href="#/help">${ic('wrench', 20)}<span>${esc(s('callMech'))}</span></a>`}</div></div></section>`);
+        <div class="as-row as-row-even"><a class="btn" href="#voice">${ic('mic', 20)}<span>${esc(s('rulesCheck'))}</span></a>${mech ? '' : `<a class="btn ghost" href="#/help">${ic('hazard', 20)}<span>${esc(s('callMech'))}</span></a>`}</div></div></section>`);
       bindHead(jobId);
       return;
     }
@@ -312,7 +320,7 @@
     $('#asQuick').innerHTML = '';
     const offersBefore = st.offers; showOffers([]);
     const loc = await locNow();
-    const payload = { ...body, lang: S.lang === 'en' ? 'en' : 'hi', state: S.state || undefined, loc: loc || undefined, jobId: st.jobId || undefined };
+    const payload = { ...body, lang: S.lang === 'en' ? 'en' : 'hi', state: S.state || undefined, loc: loc || undefined, jobId: st.jobId || undefined, voice: (Voice.gender && Voice.gender()) || undefined };
     const live = addTalk('ai', ''); live.streaming = true; paintTalk();
     let speak = []; let reply = ''; let errored = null; let gotAny = false;
     const steps = new Set();
@@ -366,7 +374,7 @@
     switch (ev) {
       case 'thread': if (d.threadId) { st.threadId = d.threadId; sessionStorage.setItem(KEY(st.jobId), d.threadId); } return null;
       case 'heard': return null;
-      case 'status': { const l = (STR[A().S.lang === 'en' ? 'en' : 'hi'].tools || {})[d.tool]; if (l) { steps.add(l); progress([...steps].join(' · ') + '…'); } return null; }
+      case 'status': { const l = vt((STR[A().S.lang === 'en' ? 'en' : 'hi'].tools || {})[d.tool]); if (l) { steps.add(l); progress([...steps].join(' · ') + '…'); } return null; }
       case 'token': live.text += d.text; paintTalk(true); return null;
       case 'sources': for (const x of d.items || []) st.sources.set(x.id, x); return null;
       case 'card': st.card = d.card; renderCard(); return { say: [d.card.summary, d.card.next_step].filter(Boolean).join(' ') };
@@ -446,7 +454,14 @@
     const tone = light === 'red' || safe === 'no' ? 'red' : light === 'green' && safe === 'yes' ? 'green' : 'amber';
     const verdict = s('stop_' + ({ no: 'no', short_distance: 'short', unknown: 'unknown', yes: 'yes' }[safe] || 'unknown'));
     el.className = 'as-band as-band-' + tone; el.hidden = false;
-    el.innerHTML = `${signSvg(tone)}<div><b>${esc(verdict)}</b>${urgency ? `<small>${esc(s('urg_' + urgency))}</small>` : ''}</div>${confidence != null ? `<span class="as-conf">${Math.round(confidence * 100)}% <small>${esc(s('sure'))}</small></span>` : ''}`;
+    el.innerHTML = `${signSvg(tone)}<div><b>${esc(verdict)}</b>${urgency ? `<small>${esc(s('urg_' + urgency))}</small>` : ''}</div>${confidence != null ? `<span class="as-conf as-conf-${confLevel(confidence)}">${esc(s('conf_' + confLevel(confidence)))}</span>` : ''}`;
+  }
+  /** Confidence in words, not a number: ≥ 0.8 sure, ≥ 0.5 likely, below that it needs a check. */
+  function confLevel(c) { const n = Number(c); return n >= 0.8 ? 'high' : n >= 0.5 ? 'medium' : 'low'; }
+  /** The yes button says what it does: the order with its total, a price request, or sending a mechanic. */
+  function approveLabel(p) {
+    if (!p || p.kind !== 'order') return s('approveMech');
+    return p.quote || p.total == null ? s('approveQuote') : s('approveOrder', A().money(p.total));
   }
 
   const srcOf = (id) => st.sources.get(id) || { id, kind: id.split(':')[0], title: id };
@@ -595,7 +610,7 @@
         ${p.sos ? `<p class="as-warn-line">${esc(s('sos'))}</p>` : ''}<p class="muted">${esc(s('phoneNote'))}</p>`;
     }
     el.innerHTML = `<p class="as-cf-h">${ic(p.kind === 'order' ? 'box' : 'wrench', 20)}<b>${esc(head)}</b></p>${inner}
-      <div class="as-row"><button type="button" class="btn as-yes">${esc(s('approve'))}</button><button type="button" class="btn ghost as-no">${esc(s('decline'))}</button></div>`;
+      <div class="as-row"><button type="button" class="btn as-yes">${esc(approveLabel(p))}</button><button type="button" class="btn ghost as-no">${esc(s(p.kind === 'order' ? 'declineOrder' : 'declineMech'))}</button></div>`;
     body('#asNext').appendChild(el);
     st.pending.set(d.id, { el, tool: d.tool });
     $('.as-yes', el).onclick = () => decide(d.id, 'approve');
@@ -661,5 +676,5 @@
     paintTalk(); paintSections();
   }
 
-  window.GMAssistant = { page, leave: stopAll };
+  window.GMAssistant = { page, leave: stopAll, confLevel, approveLabel };
 })();

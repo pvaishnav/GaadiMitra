@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "pretest": "node -e \"if (+process.versions.node.split('.')[0] < 22) { console.error('Node 22+ is required (see .nvmrc). Run: nvm use'); process.exit(1); }\"",
     "test": "node --test",
     "seed": "node tools/seed.js",
     "seed:sql": "node tools/seed.js --sql"

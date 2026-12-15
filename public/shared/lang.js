@@ -74,6 +74,7 @@
     thanda: ['ठंडा', 'ठण्डा', 'ठंड'], subah: ['सुबह'], kho: ['खो', 'खोया', 'खोई'], chori: ['चोरी'], bonnet: ['बोनट'], uchhal: ['उछल', 'उछलती'],
     dheema: ['धीमा', 'धीमी', 'धीमे'], tez: ['तेज़', 'तेज'], baj: ['बज', 'बजता', 'बजती'], chal: ['चल', 'चलता', 'चलती'], jati: ['जाती'], jata: ['जाता'],
     compressor: ['कंप्रेसर', 'कम्प्रेसर'], pressure: ['प्रेशर'], steam: ['स्टीम'], flat: ['फ्लैट'], burst: ['बर्स्ट'], wire: ['वायर'],
+    slip: ['फिसल', 'फिसलता', 'फिसलती', 'फिसला', 'फिसली', 'स्लिप'],
   };
   const DEVA_PHRASES = { 'छोटा हाथी': 'tata ace', 'भारत बेंज': 'bharatbenz', 'हेड लाइट': 'headlight', 'सीट बेल्ट': 'seat belt', 'हैंड ब्रेक': 'hand brake' };
 
@@ -118,6 +119,7 @@
     neeche: ['niche', 'neche', 'down'], upar: ['uppar', 'up'], dheema: ['dheemi', 'dhima', 'dhimi', 'weak'], tez: ['tej', 'fast'],
     thanda: ['thand', 'thandi', 'cold'], dono: ['donon', 'both'], baj: ['bajta', 'bajti', 'baja'], chal: ['chalta', 'chalti'],
     atak: ['atka', 'atki', 'atakta'], bujh: ['bujhti', 'bujhta'], naram: ['narm', 'soft', 'spongy'], uchhal: ['uchhalti', 'bouncing', 'bounce'],
+    slip: ['fisal', 'phisal', 'fisalta', 'fisalti', 'phisalta', 'phisalti', 'fisla', 'phisla', 'fisli', 'phisli', 'slipping', 'slips'],
   };
 
   const nfc = (s) => s.normalize('NFC').replace(/[\u200c\u200d]/g, '');
@@ -224,12 +226,25 @@
   /** Finds a known vehicle in free text. Returns {id,name,cls,alias} or null. */
   // a make alone ("Ashok Leyland", "truck") loses to a model named in the same words ("Ashok Leyland Bada Dost" is a Dost)
   const MAKE_ONLY = new Set(['leyland', 'truck']);
+  // "pickup" is also the word for an engine's pull: "pickup kam / nahi / low", "low pickup" is a symptom, not a Bolero Pickup
+  const SYMPTOM_ALIAS = new Set(['pickup', 'pik up']);
+  const WEAK = new Set(['kam', 'nahi', 'no', 'not', 'low', 'dheema', 'poor', 'less', 'khatam', 'down', 'neeche', 'gayab', 'kamzor', 'kamjor']);
+  const aliasAt = (n, a) => {
+    const at = [];
+    for (let i = n.indexOf(' ' + a + ' '); i >= 0; i = n.indexOf(' ' + a + ' ', i + 1)) at.push(i);
+    if (!SYMPTOM_ALIAS.has(a)) return at.length > 0;
+    return at.some((i) => {
+      const before = n.slice(0, i).trim().split(' ').pop();
+      const after = n.slice(i + a.length + 2).split(' ')[0];
+      return !WEAK.has(before) && !WEAK.has(after);
+    });
+  };
   function detectVehicle(text) {
     const n = ' ' + normalize(text) + ' ';
     let best = null;
     const rank = (id, a) => (MAKE_ONLY.has(id) ? 0 : 1000) + a.length;
     VEHICLES.forEach((v) => v.aliases.forEach((a) => {
-      if (n.indexOf(' ' + a + ' ') >= 0 && (!best || rank(v.id, a) > rank(best.id, best.alias))) {
+      if (aliasAt(n, a) && (!best || rank(v.id, a) > rank(best.id, best.alias))) {
         best = { id: v.id, name: v.name, hi: v.hi, cls: v.cls, alias: a };
       }
     }));
@@ -297,5 +312,16 @@
     return /^[6-9]\d{9}$/.test(digits) ? digits : null;
   }
 
-  return { normalize, yesNo, parseWhen, detectLang, VEHICLES, detectVehicle, stripVehicle, parseAmount, parsePhone };
+  /**
+   * The app's own first-person Hindi lines are written as a man speaks ("देख रहा हूँ", "बोलूँगा"); a woman's voice must
+   * say "देख रही हूँ", "बोलूँगी". Only first-person forms change (… हूँ and the future …ूँगा / …ऊँगा): a third person
+   * ("मैकेनिक आ रहा है") stays as it is.
+   */
+  function feminine(text) {
+    return String(text == null ? '' : text)
+      .replace(/ा(\s+)(हूँ|हूं)/g, 'ी$1$2')
+      .replace(/([ूऊ][ँं])गा(?![\u0900-\u0963\u0971-\u097F])/g, '$1गी');
+  }
+
+  return { normalize, yesNo, parseWhen, detectLang, VEHICLES, detectVehicle, stripVehicle, parseAmount, parsePhone, feminine };
 });
