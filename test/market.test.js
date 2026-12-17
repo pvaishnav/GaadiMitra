@@ -100,6 +100,9 @@ test('listings: validation, images, moderation, edits go back to review', async 
   assert.strictEqual(p.status, 201); assert.strictEqual(p.data.listing.status, 'pending');
   L.pads = p.data.listing.id;
   assert.strictEqual((await call()('/api/market/listings/' + L.pads)).status, 404, 'not public before review');
+  assert.strictEqual((await sB.api('/api/market/seller/listings', covers)).data.error, 'bad_image', 'another seller\'s photo cannot be used');
+  const imgB = (await sB.api('/api/market/seller/media', { dataUrl: PNG })).data;
+  covers.images = helmet.images = [imgB.id];
   L.covers = (await sB.api('/api/market/seller/listings', covers)).data.listing.id;
   L.helmet = (await sB.api('/api/market/seller/listings', helmet)).data.listing.id;
   const queue = (await admin.api('/api/market/admin/listings')).data.items;
@@ -351,7 +354,8 @@ test('a seller without GSTIN sells only in their state and issues a bill of supp
   await admin.api('/api/admin/kyc/' + sC.user.id, { action: 'verify' });
   assert.strictEqual((await admin.api('/api/market/admin/sellers/' + sC.user.id, { action: 'approve' })).data.error, 'enrolment_unverified', 'an admin attests the GST enrolment');
   await admin.api('/api/market/admin/sellers/' + sC.user.id, { action: 'approve', enrolmentVerified: true });
-  const id = (await sC.api('/api/market/seller/listings', { ...covers, title: 'Steering wheel cover, leather', stock: 5 })).data.listing.id;
+  const imgC = (await sC.api('/api/market/seller/media', { dataUrl: PNG })).data;
+  const id = (await sC.api('/api/market/seller/listings', { ...covers, images: [imgC.id], title: 'Steering wheel cover, leather', stock: 5 })).data.listing.id;
   await admin.api('/api/market/admin/listings/' + id, { action: 'approve' });
   for (const x of (await other.api('/api/market/cart')).data.lines) await other.api('/api/market/cart', { listingId: x.listingId, qty: 0 });
   await other.api('/api/market/cart', { listingId: id, qty: 1 });
@@ -569,7 +573,7 @@ test('catalogue search: part numbers in any spacing, OEM numbers, synonyms, typo
   const s = async (q) => (await call()('/api/market/search?' + q)).data;
   // the same pads (brand + part number) from seller B, cheaper: one result, two sellers
   const twin = (await sB.api('/api/market/seller/profile')).data.seller.status === 'approved'
-    ? (await sB.api('/api/market/seller/listings', { ...pads, price: 1099, fitment: [{ type: 'car', make: 'Maruti Suzuki', model: 'Swift', fuel: 'petrol' }] })).data.listing.id : null;
+    ? (await sB.api('/api/market/seller/listings', { ...pads, images: helmet.images, price: 1099, fitment: [{ type: 'car', make: 'Maruti Suzuki', model: 'Swift', fuel: 'petrol' }] })).data.listing.id : null;
   if (twin) await admin.api('/api/market/admin/listings/' + twin, { action: 'approve', confirmTax: true });
   const byNo = await s('q=' + encodeURIComponent('bp sw 01'));
   assert.strictEqual(byNo.items[0].partNo, 'BP-SW-01', 'part number with spaces instead of dashes');
@@ -636,7 +640,14 @@ test('catalogue fixes: new and used never group, bulk blanks keep stored values,
   const l = (await sA.api('/api/market/listings/' + used)).data.listing;
   assert.deepStrictEqual([l.price, l.title, l.conditionNote, l.compliance.netQty], [450, pads.title, 'Used 6 months, 70% pad left', compliance.netQty], 'blank cells keep stored values');
   const img = (await sA.api('/api/market/seller/media', { dataUrl: PNG })).data;
-  const gen = (await sA.api('/api/market/seller/listings', { ...pads, sku: 'GEN-1', partType: 'genuine', compliance: { ...compliance, brandAuth: true, brandAuthDoc: img.id } })).data.listing.id;
+  assert.strictEqual((await sA.api('/api/market/seller/listings', { ...pads, sku: 'GEN-0', partType: 'genuine', compliance: { ...compliance, brandAuth: true, brandAuthDoc: img.id } })).data.error, 'bad_document', 'the letter must be a private upload');
+  const doc = (await sA.api('/api/market/seller/media', { dataUrl: PNG, purpose: 'document' })).data;
+  assert.strictEqual((await call()(doc.url)).status, 404, 'nobody else can open the brand letter');
+  assert.strictEqual((await sB.api(doc.url)).status, 404);
+  assert.strictEqual((await admin.api(doc.url)).status, 200);
+  assert.match((await sA.api(doc.url)).headers.get('cache-control'), /no-store/);
+  assert.strictEqual((await sB.api('/api/market/seller/listings', { ...pads, images: helmet.images, sku: 'GEN-B', partType: 'genuine', compliance: { ...compliance, brandAuth: true, brandAuthDoc: doc.id } })).data.error, 'bad_document', 'another seller cannot use it');
+  const gen = (await sA.api('/api/market/seller/listings', { ...pads, sku: 'GEN-1', partType: 'genuine', compliance: { ...compliance, brandAuth: true, brandAuthDoc: doc.id } })).data.listing.id;
   assert.strictEqual((await admin.api('/api/market/admin/listings/' + gen, { action: 'approve', confirmTax: true })).data.error, 'brand_auth_unchecked');
   assert.strictEqual((await admin.api('/api/market/admin/listings/' + gen, { action: 'approve', confirmTax: true, confirmBrand: true })).data.listing.status, 'live');
   for (const id of [used, usedNew, gen]) await sA.api('/api/market/seller/listings/' + id, { action: 'delete' });
@@ -673,6 +684,21 @@ test('one-time catalogue migrations: wipers move, glass without BIS and used saf
   assert.strictEqual((await st.get('listings', 'LS-m1')).sub, 'wipers');
   assert.deepStrictEqual([(await st.get('listings', 'LS-m2')).sub, (await st.get('listings', 'LS-m2')).status, (await st.get('listings', 'LS-m2')).reason], ['glass', 'rejected', 'glass_needs_bis']);
   assert.strictEqual((await st.get('listings', 'LS-m3')).status, 'rejected');
+});
+
+test('search and CSV hardening: model and year on the same row, year-shaped part numbers, letter-digit part numbers must match, bad CSV refused', async () => {
+  const ctl = require('../lib/market/catalog');
+  const l = { title: 'Front brake pads', brand: 'Bosch', partNo: 'BP-1', fitment: [{ type: 'car', make: 'Maruti Suzuki', model: 'Swift', yearFrom: 2011, yearTo: 2017 }, { type: 'car', make: 'Hyundai', model: 'i20', yearFrom: 2018, yearTo: 2024 }] };
+  const ix = ctl.indexOf(l, 'Brakes');
+  assert.strictEqual(ctl.scoreOf(ix, l, ctl.parseQuery('swift 2020')), 0, 'Swift rows end in 2017; the 2020 row is an i20');
+  assert.ok(ctl.scoreOf(ix, l, ctl.parseQuery('swift 2015')) > 0);
+  const y = { title: 'Gasket', brand: 'Victor', partNo: '2019', fitment: [{ type: 'car', yearFrom: 1990, yearTo: 1995 }] };
+  assert.ok(ctl.scoreOf(ctl.indexOf(y, 'Engine'), y, ctl.parseQuery('2019')) >= 100, 'a part number that looks like a year');
+  assert.strictEqual(ctl.scoreOf(ix, l, ctl.parseQuery('brake pads XK99Z')), 0, 'an unknown letter-digit part number rules it out');
+  assert.ok(ctl.scoreOf(ix, l, ctl.parseQuery('brake pads 155')) > 0, 'a bare number is optional');
+  assert.strictEqual((await sA.api('/api/market/seller/listings/bulk', { csv: 'sku,title\n"A,broken' })).data.error, 'csv_bad');
+  const r = (await sA.api('/api/market/seller/listings/bulk', { csv: 'sku,price\nUSED-X,12abc' })).data;
+  assert.strictEqual(r.report[0].error, 'bad_number');
 });
 
 test('suspending a seller takes their listings down', async () => {
