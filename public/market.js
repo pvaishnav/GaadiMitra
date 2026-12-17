@@ -40,7 +40,7 @@
       accept: 'स्वीकार करें', ship: 'भेजें (कूरियर बुक)', selfShip: 'ख़ुद के कूरियर से', awb: 'AWB / ट्रैकिंग नंबर', courier: 'कूरियर', markDelivered: 'पहुँच गया', label: 'लेबल', approve: 'मंज़ूर', reject: 'नामंज़ूर', received: 'सामान वापस मिला', resellable: 'फिर से बिक सकता है',
       due: 'भुगतान बाकी (वापसी समय ख़त्म)', inWindow: 'वापसी समय में', net: 'आपको मिलेगा', commission: 'कमीशन', commissionGst: 'कमीशन पर GST', tcs: 'GST TCS', tds: 'TDS 194-O', shipCost: 'कूरियर ख़र्च', paidOn: 'भेजा',
       admin: 'मार्केट एडमिन', sellers: 'विक्रेता', toReview: 'जाँच बाकी', refundsDue: 'रिफ़ंड बाकी', payoutsDue: 'भुगतान बाकी', createPayout: 'पेआउट बनाएँ', markPaid: 'भेजा (UTR डालें)', ref: 'UTR / रेफ़रेंस', csv: 'CSV डाउनलोड', suspend: 'निलंबित करें', refundDone: 'रिफ़ंड किया',
-      origin: 'कहाँ बना', policies: 'वापसी, डिलीवरी और विक्रेता नीतियाँ', readTerms: 'शर्तें पढ़ें', grievance: 'शिकायत अधिकारी', rfStatus: { pending: 'वापसी शुरू', processed: 'वापस हो गया', due: 'टीम हाथ से लौटाएगी' }, rStatus: { requested: 'अनुरोध भेजा', approved: 'मंज़ूर: पिकअप होगा', rejected: 'नामंज़ूर', receiving: 'वापस मिल रहा है', refunded: 'पैसे लौटाए' }, pickupBooked: 'कूरियर सामान ले जाएगा', shopsOnly: 'मार्केट में बेचने के लिए पार्ट दुकान के रूप में पार्टनर लॉग इन कीजिए (इसमें KYC भी है)।', partnerSignup: 'पार्टनर लॉग इन', rtoBack: 'लौटा पार्सल मिल गया', awbPending: 'कूरियर बुक है, AWB आना बाकी। फिर से भेजें दबाइए।', takedown: 'हटाएँ (टेकडाउन)', view: 'देखें', codPending: 'COD पैसा कूरियर से आना बाकी', codRemitted: 'पैसा आ गया', inTransit: 'रास्ते में', hideReview: 'रिव्यू छिपाएँ', finishBooking: 'पिकअप/लेबल फिर से', entityType: 'व्यवसाय का प्रकार', entities: { individual: 'व्यक्ति', huf: 'HUF', firm: 'फ़र्म', llp: 'LLP', company: 'कंपनी', other: 'अन्य' }, enrolmentId: 'GST एनरोलमेंट ID (GSTIN न हो तो)', taxUnusual: (r, u, h) => `GST ${r}% इस कैटेगरी के सामान्य ${u}% से अलग है (HSN ${h})। मंज़ूर करें?`, usual: 'सामान्य', enrolCheck: (e, p) => `क्या आपने GST पोर्टल पर देखा कि एनरोलमेंट ID ${e} इसी PAN ${p} और राज्य को मिली है?`, stuck: 'अटका काम', courierCancelled: 'कूरियर ने AWB के बाद शिपमेंट रद्द किया', ccBack: 'पार्सल विक्रेता के पास: स्टॉक वापस, पैसे वापस', ccLost: 'पार्सल खोया: सिर्फ़ पैसे वापस', extRefund: 'Razorpay पर इतनी रकम का रिफ़ंड हमारे रेफ़रेंस के बिना मिला', extConfirm: 'Razorpay में देखकर पुष्टि करें', stuckS: 'सिस्टम बार-बार कोशिश कर रहा है (जैसे कूरियर बुकिंग रद्द करना)। Shiprocket पैनल में देखिए।', pickupFailed: 'वापसी का पिकअप बुक नहीं हुआ', bookPickup: 'पिकअप फिर से बुक करें',
+      conditionNote: 'हालत का विवरण', ptypes: { genuine: 'जेन्युइन (कंपनी का)', oem: 'OEM', aftermarket: 'आफ़्टरमार्केट', universal: 'यूनिवर्सल' }, ptype: 'पार्ट का प्रकार', exactPart: 'पार्ट नंबर मिला', nSellers: (n, p) => `${n} विक्रेता · ${p} से`, searchHint: 'पार्ट नंबर (जैसे 55810-M68K00), नाम या गाड़ी लिखिए', sugKinds: { part: 'पार्ट नं.', product: 'सामान', brand: 'ब्रांड', vehicle: 'गाड़ी', term: 'खोज' }, fuel: 'ईंधन', fuels: { petrol: 'पेट्रोल', diesel: 'डीज़ल', cng: 'CNG', lpg: 'LPG', electric: 'इलेक्ट्रिक', hybrid: 'हाइब्रिड' }, variant: 'वेरिएंट', engine: 'इंजन', any: 'कोई भी', checkFit: 'अपनी गाड़ी चुनकर देखें कि फिट होगा या नहीं', noFit: (v) => `${v} के लिए यह लिस्टेड नहीं है। खरीदने से पहले पार्ट नंबर मिलाइए।`, partNoShort: 'पार्ट नं.', posNames: { front: 'आगे', rear: 'पीछे', left: 'बाएँ', right: 'दाएँ', upper: 'ऊपर', lower: 'नीचे', inner: 'अंदर', outer: 'बाहर' }, surfaceOnly: 'सिर्फ़ सड़क से डिलीवरी', compatNote: 'यह आफ़्टरमार्केट पार्ट है जो नीचे दिए OEM नंबर की जगह लगता है; यह गाड़ी कंपनी का अपना पार्ट नहीं है।', fitGuarantee: 'फिट न हो तो पूरी वापसी', otherSellers: (n) => `और ${n} विक्रेता`, partNumbers: 'पार्ट नंबर', oemNos: 'OEM नंबर (किसकी जगह)', crossRefs: 'दूसरे ब्रांड के बराबर नंबर (हर लाइन: ब्रांड: नंबर)', declarations: 'कानूनी जानकारी', dMaker: 'निर्माता', dPacker: 'पैक करने वाला', dImporter: 'आयातक', dNet: 'कुल मात्रा', dMfg: 'बनने का महीना/साल', dCare: 'ग्राहक सेवा', dBis: 'BIS लाइसेंस', alternatives: 'दूसरे ब्रांड के बराबर पार्ट', partIdentity: 'पार्ट की पहचान', position: 'जगह', conditionNoteHint: 'पुराने/रिफ़र्बिश्ड हों तो हालत बताइए', attributes: 'तकनीकी जानकारी', declHint: 'Legal Metrology नियमों के लिए ज़रूरी: निर्माता/आयातक, मात्रा, बनने का महीना, ग्राहक सेवा।', hazmat: 'ख़तरनाक सामान', hazNames: { none: 'नहीं', 'battery-lead-acid': 'लेड-एसिड बैटरी', 'battery-lithium': 'लिथियम बैटरी', 'flammable-liquid': 'ज्वलनशील तरल', aerosol: 'एरोसोल', corrosive: 'संक्षारक' }, brandAuth: 'मैं इस ब्रांड का अधिकृत विक्रेता हूँ (जेन्युइन/OEM के लिए ज़रूरी)', brandAuthDoc: 'अधिकार पत्र की फ़ोटो', uploaded: 'अपलोड हो गया', noAttrs: 'इस उप-कैटेगरी के लिए कोई तय जानकारी नहीं।', required: 'ज़रूरी', address: 'पता', missingNames: { axle: 'धुरी (आगे/पीछे)', manufacturer: 'निर्माता का नाम-पता', netQty: 'मात्रा', mfgDate: 'बनने का महीना', consumerCare: 'ग्राहक सेवा', bisLicence: 'BIS लाइसेंस', brandAuth: 'ब्रांड अधिकार पत्र', conditionNote: 'हालत का विवरण', partNo: 'पार्ट नंबर', images: 'फ़ोटो' }, bulk: 'CSV से कई सामान एक साथ', bulkHint: 'टेम्पलेट लीजिए, Excel में भरिए, CSV के रूप में सेव करके अपलोड कीजिए (500 लाइन तक)। नए सामान ड्राफ़्ट बनेंगे; फ़ोटो जोड़कर जाँच के लिए भेजिए। वही SKU दोबारा हो तो सामान अपडेट होगा।', bulkTpl: 'टेम्पलेट', bulkUp: 'CSV अपलोड', bulkBig: 'फ़ाइल बहुत बड़ी है (900 KB तक)।', bulkDone: (c, u, f) => `${c} नए, ${u} अपडेट, ${f} में गलती`, row: 'लाइन', origin: 'कहाँ बना', policies: 'वापसी, डिलीवरी और विक्रेता नीतियाँ', readTerms: 'शर्तें पढ़ें', grievance: 'शिकायत अधिकारी', rfStatus: { pending: 'वापसी शुरू', processed: 'वापस हो गया', due: 'टीम हाथ से लौटाएगी' }, rStatus: { requested: 'अनुरोध भेजा', approved: 'मंज़ूर: पिकअप होगा', rejected: 'नामंज़ूर', receiving: 'वापस मिल रहा है', refunded: 'पैसे लौटाए' }, pickupBooked: 'कूरियर सामान ले जाएगा', shopsOnly: 'मार्केट में बेचने के लिए पार्ट दुकान के रूप में पार्टनर लॉग इन कीजिए (इसमें KYC भी है)।', partnerSignup: 'पार्टनर लॉग इन', rtoBack: 'लौटा पार्सल मिल गया', awbPending: 'कूरियर बुक है, AWB आना बाकी। फिर से भेजें दबाइए।', takedown: 'हटाएँ (टेकडाउन)', view: 'देखें', codPending: 'COD पैसा कूरियर से आना बाकी', codRemitted: 'पैसा आ गया', inTransit: 'रास्ते में', hideReview: 'रिव्यू छिपाएँ', finishBooking: 'पिकअप/लेबल फिर से', entityType: 'व्यवसाय का प्रकार', entities: { individual: 'व्यक्ति', huf: 'HUF', firm: 'फ़र्म', llp: 'LLP', company: 'कंपनी', other: 'अन्य' }, enrolmentId: 'GST एनरोलमेंट ID (GSTIN न हो तो)', taxUnusual: (r, u, h) => `GST ${r}% इस कैटेगरी के सामान्य ${u}% से अलग है (HSN ${h})। मंज़ूर करें?`, usual: 'सामान्य', enrolCheck: (e, p) => `क्या आपने GST पोर्टल पर देखा कि एनरोलमेंट ID ${e} इसी PAN ${p} और राज्य को मिली है?`, stuck: 'अटका काम', courierCancelled: 'कूरियर ने AWB के बाद शिपमेंट रद्द किया', ccBack: 'पार्सल विक्रेता के पास: स्टॉक वापस, पैसे वापस', ccLost: 'पार्सल खोया: सिर्फ़ पैसे वापस', extRefund: 'Razorpay पर इतनी रकम का रिफ़ंड हमारे रेफ़रेंस के बिना मिला', extConfirm: 'Razorpay में देखकर पुष्टि करें', stuckS: 'सिस्टम बार-बार कोशिश कर रहा है (जैसे कूरियर बुकिंग रद्द करना)। Shiprocket पैनल में देखिए।', pickupFailed: 'वापसी का पिकअप बुक नहीं हुआ', bookPickup: 'पिकअप फिर से बुक करें',
       login: 'पहले लॉग इन कीजिए', back: 'वापस', loading: 'लोड हो रहा है…', retry: 'फिर कोशिश करें', noneHere: 'यहाँ अभी कुछ नहीं।', ask: 'पक्का?', yes: 'हाँ', no: 'नहीं',
     },
     en: {
@@ -65,7 +65,7 @@
       accept: 'Accept', ship: 'Ship (book courier)', selfShip: 'Use my own courier', awb: 'AWB / tracking number', courier: 'Courier', markDelivered: 'Delivered', label: 'Label', approve: 'Approve', reject: 'Reject', received: 'Item is back', resellable: 'Can be sold again',
       due: 'Payable now (return window over)', inWindow: 'In return window', net: 'You get', commission: 'Commission', commissionGst: 'GST on commission', tcs: 'GST TCS', tds: 'TDS 194-O', shipCost: 'Courier cost', paidOn: 'Paid',
       admin: 'Market admin', sellers: 'Sellers', toReview: 'To review', refundsDue: 'Refunds due', payoutsDue: 'Payouts due', createPayout: 'Create payout', markPaid: 'Mark paid (enter UTR)', ref: 'UTR / reference', csv: 'Download CSV', suspend: 'Suspend', refundDone: 'Refunded',
-      origin: 'Country of origin', policies: 'Returns, shipping and seller policies', readTerms: 'Read the terms', grievance: 'Grievance officer', rfStatus: { pending: 'refund initiated', processed: 'refunded', due: 'our team will refund by hand' }, rStatus: { requested: 'Requested', approved: 'Approved: pickup booked', rejected: 'Rejected', receiving: 'Being received', refunded: 'Refunded' }, pickupBooked: 'The courier will collect it', shopsOnly: 'To sell on the market, sign in as a parts shop with partner sign-in (it includes KYC).', partnerSignup: 'Partner sign in', rtoBack: 'Returned parcel received', awbPending: 'Courier booked, AWB awaited. Tap Ship again.', takedown: 'Take down', view: 'View', codPending: 'COD cash awaited from courier', codRemitted: 'Cash received', inTransit: 'In transit', hideReview: 'Hide review', finishBooking: 'Retry pickup/label', entityType: 'Business type', entities: { individual: 'Individual', huf: 'HUF', firm: 'Partnership firm', llp: 'LLP', company: 'Company', other: 'Other' }, enrolmentId: 'GST enrolment ID (if no GSTIN)', taxUnusual: (r, u, h) => `GST ${r}% differs from this category's usual ${u}% (HSN ${h}). Approve anyway?`, usual: 'usual', enrolCheck: (e, p) => `Have you checked on the GST portal that enrolment ID ${e} was allotted to PAN ${p} for this state?`, stuck: 'Stuck work', courierCancelled: 'The courier cancelled the shipment after the AWB', ccBack: 'Parcel is with the seller: restock and refund', ccLost: 'Parcel lost: refund only', extRefund: 'Razorpay has a refund of this amount without our reference', extConfirm: 'Confirm after checking Razorpay', stuckS: 'The system keeps retrying this (for example cancelling a courier booking). Check it in the Shiprocket panel.', pickupFailed: 'Return pickup not booked', bookPickup: 'Book pickup again',
+      conditionNote: 'Condition note', ptypes: { genuine: 'Genuine (vehicle maker)', oem: 'OEM', aftermarket: 'Aftermarket', universal: 'Universal' }, ptype: 'Part type', exactPart: 'Part number match', nSellers: (n, p) => `${n} sellers · from ${p}`, searchHint: 'Type a part number (e.g. 55810-M68K00), a name or your vehicle', sugKinds: { part: 'Part no.', product: 'Product', brand: 'Brand', vehicle: 'Vehicle', term: 'Search' }, fuel: 'Fuel', fuels: { petrol: 'Petrol', diesel: 'Diesel', cng: 'CNG', lpg: 'LPG', electric: 'Electric', hybrid: 'Hybrid' }, variant: 'Variant', engine: 'Engine', any: 'any', checkFit: 'Choose your vehicle to check the fit', noFit: (v) => `Not listed for ${v}. Match the part number before buying.`, partNoShort: 'Part no.', posNames: { front: 'Front', rear: 'Rear', left: 'Left', right: 'Right', upper: 'Upper', lower: 'Lower', inner: 'Inner', outer: 'Outer' }, surfaceOnly: 'Ships by road only', compatNote: 'Aftermarket part that replaces the OEM numbers below; it is not the vehicle maker\'s own part.', fitGuarantee: 'Full refund if it does not fit', otherSellers: (n) => `${n} more seller${n === 1 ? '' : 's'}`, partNumbers: 'Part numbers', oemNos: 'OEM numbers (replaces)', crossRefs: 'Other brands\' equivalent numbers (one per line: Brand: number)', declarations: 'Legal declarations', dMaker: 'Manufacturer', dPacker: 'Packer', dImporter: 'Importer', dNet: 'Net quantity', dMfg: 'Month/year of manufacture', dCare: 'Consumer care', dBis: 'BIS licence', alternatives: 'Equivalent parts from other brands', partIdentity: 'Part identity', position: 'Position', conditionNoteHint: 'For used/refurbished parts, describe the condition', attributes: 'Technical details', declHint: 'Required by the Legal Metrology rules: manufacturer or importer, net quantity, month of manufacture, consumer care.', hazmat: 'Dangerous goods', hazNames: { none: 'None', 'battery-lead-acid': 'Lead-acid battery', 'battery-lithium': 'Lithium battery', 'flammable-liquid': 'Flammable liquid', aerosol: 'Aerosol', corrosive: 'Corrosive' }, brandAuth: 'I am authorised by the brand to sell this as genuine/OEM', brandAuthDoc: 'Photo of the authorisation letter', uploaded: 'Uploaded', noAttrs: 'No set details for this subcategory.', required: 'required', address: 'Address', missingNames: { axle: 'axle (front/rear)', manufacturer: 'manufacturer name and address', netQty: 'net quantity', mfgDate: 'month of manufacture', consumerCare: 'consumer care', bisLicence: 'BIS licence', brandAuth: 'brand authorisation', conditionNote: 'condition note', partNo: 'part number', images: 'photo' }, bulk: 'Upload many listings (CSV)', bulkHint: 'Get the template, fill it in Excel, save as CSV and upload (up to 500 rows). New rows become drafts: add photos and send for review. A known SKU updates that listing.', bulkTpl: 'Template', bulkUp: 'Upload CSV', bulkBig: 'The file is too large (900 KB max).', bulkDone: (c, u, f) => `${c} new, ${u} updated, ${f} with errors`, row: 'Row', origin: 'Country of origin', policies: 'Returns, shipping and seller policies', readTerms: 'Read the terms', grievance: 'Grievance officer', rfStatus: { pending: 'refund initiated', processed: 'refunded', due: 'our team will refund by hand' }, rStatus: { requested: 'Requested', approved: 'Approved: pickup booked', rejected: 'Rejected', receiving: 'Being received', refunded: 'Refunded' }, pickupBooked: 'The courier will collect it', shopsOnly: 'To sell on the market, sign in as a parts shop with partner sign-in (it includes KYC).', partnerSignup: 'Partner sign in', rtoBack: 'Returned parcel received', awbPending: 'Courier booked, AWB awaited. Tap Ship again.', takedown: 'Take down', view: 'View', codPending: 'COD cash awaited from courier', codRemitted: 'Cash received', inTransit: 'In transit', hideReview: 'Hide review', finishBooking: 'Retry pickup/label', entityType: 'Business type', entities: { individual: 'Individual', huf: 'HUF', firm: 'Partnership firm', llp: 'LLP', company: 'Company', other: 'Other' }, enrolmentId: 'GST enrolment ID (if no GSTIN)', taxUnusual: (r, u, h) => `GST ${r}% differs from this category's usual ${u}% (HSN ${h}). Approve anyway?`, usual: 'usual', enrolCheck: (e, p) => `Have you checked on the GST portal that enrolment ID ${e} was allotted to PAN ${p} for this state?`, stuck: 'Stuck work', courierCancelled: 'The courier cancelled the shipment after the AWB', ccBack: 'Parcel is with the seller: restock and refund', ccLost: 'Parcel lost: refund only', extRefund: 'Razorpay has a refund of this amount without our reference', extConfirm: 'Confirm after checking Razorpay', stuckS: 'The system keeps retrying this (for example cancelling a courier booking). Check it in the Shiprocket panel.', pickupFailed: 'Return pickup not booked', bookPickup: 'Book pickup again',
       login: 'Please sign in first', back: 'Back', loading: 'Loading…', retry: 'Try again', noneHere: 'Nothing here yet.', ask: 'Are you sure?', yes: 'Yes', no: 'No',
     },
   };
@@ -78,7 +78,7 @@
       accept_terms: 'Please accept the seller terms.', business_required: 'Enter your business name.', not_a_seller: 'Become a seller first.', seller_not_approved: 'Your seller account is not approved yet.', kyc_not_verified: 'KYC is not verified.',
       bad_category: 'Choose a category.', price_above_mrp: 'The price cannot be above MRP.', bad_price: 'Enter a price.', fitment_required: 'Add the vehicles it fits, or mark it universal.', bad_fitment: 'Check the vehicle list.', title_too_short: 'The title is too short.', brand_required: 'Enter the brand.', bad_hsn: 'HSN must be 4 to 8 digits.',
       bad_image: 'Use a JPEG, PNG or WebP photo.', image_too_large: 'The photo is too large.', return_window_over: 'The return window is over.', return_open: 'A return is already open.', not_returnable: 'This item cannot be returned for a change of mind.', too_late_to_cancel: 'It has shipped: request a return after delivery.',
-      already_reviewed: 'You already reviewed this.', buy_first: 'Only buyers can review.', online_payments_off: 'Online payment is not available. Choose cash on delivery.', reason_required: 'Give a reason.', ref_required: 'Enter the reference.', nothing_due: 'Nothing is due.', awb_required: 'Enter the AWB and courier.', courier_pickup_failed: 'The courier could not register the pickup address. Check it and try again.', marketplace_off: 'The market is closed for now.', payment_window_over: 'The time to pay is over. Please order again.', seller_in_state_only: 'A seller in your cart delivers only inside their own state. Remove their items or use an address in that state.', cod_needs_platform_courier: 'Cash-on-delivery orders go with the platform courier.', awb_pending: 'Courier booked, AWB awaited. Try again in a minute.', sellers_are_shops: 'Sign in as a parts shop to sell.', seller_under_review: 'The seller is under review.', payment_not_captured: 'Payment not received yet.', entity_type_required: 'Choose your business type.', enrolment_id_required: 'Without a GSTIN, enter your GST enrolment ID.', tax_rate_unusual: 'The GST rate differs from the category: confirm it.', gstin_required: 'Enter your GSTIN. Selling without GST registration is not open yet.', enrolment_unverified: 'Check the GST enrolment ID on the GST portal first.', seller_changed: 'The seller changed their details: reload and review again.', cod_not_remitted: 'Record the courier remittance first.', pan_gstin_mismatch: 'The PAN must be the one inside your GSTIN.', refund_mismatch: 'That Razorpay refund id and amount do not match.', refund_already_attributed: 'That Razorpay refund is already counted for another order.', already_paid_out: 'The seller was already paid for this order: adjust by hand.', already_paid: 'This is already paid.',
+      already_reviewed: 'You already reviewed this.', buy_first: 'Only buyers can review.', online_payments_off: 'Online payment is not available. Choose cash on delivery.', reason_required: 'Give a reason.', ref_required: 'Enter the reference.', nothing_due: 'Nothing is due.', awb_required: 'Enter the AWB and courier.', courier_pickup_failed: 'The courier could not register the pickup address. Check it and try again.', marketplace_off: 'The market is closed for now.', payment_window_over: 'The time to pay is over. Please order again.', seller_in_state_only: 'A seller in your cart delivers only inside their own state. Remove their items or use an address in that state.', cod_needs_platform_courier: 'Cash-on-delivery orders go with the platform courier.', awb_pending: 'Courier booked, AWB awaited. Try again in a minute.', sellers_are_shops: 'Sign in as a parts shop to sell.', seller_under_review: 'The seller is under review.', payment_not_captured: 'Payment not received yet.', entity_type_required: 'Choose your business type.', enrolment_id_required: 'Without a GSTIN, enter your GST enrolment ID.', tax_rate_unusual: 'The GST rate differs from the category: confirm it.', gstin_required: 'Enter your GSTIN. Selling without GST registration is not open yet.', enrolment_unverified: 'Check the GST enrolment ID on the GST portal first.', seller_changed: 'The seller changed their details: reload and review again.', cod_not_remitted: 'Record the courier remittance first.', pan_gstin_mismatch: 'The PAN must be the one inside your GSTIN.', listing_incomplete: 'Add what is missing before review', bad_attribute: 'A technical detail is out of range.', csv_empty: 'The CSV has no rows.', csv_too_long: 'Up to 500 rows per file.', refund_mismatch: 'That Razorpay refund id and amount do not match.', refund_already_attributed: 'That Razorpay refund is already counted for another order.', already_paid_out: 'The seller was already paid for this order: adjust by hand.', already_paid: 'This is already paid.',
     },
     hi: {
       cart_changed: 'कुछ सामान बदल गया। कार्ट देखिए।', low_stock: 'इतना स्टॉक नहीं है।', unavailable: 'यह सामान अभी उपलब्ध नहीं।', own_listing: 'अपना सामान ख़ुद नहीं ख़रीद सकते।', cart_empty: 'कार्ट ख़ाली है।', pin_not_served: 'इस पिन कोड पर अभी कूरियर नहीं जाता।',
@@ -98,14 +98,18 @@
 
   // the buyer's vehicle, kept on this phone: { type, make, model, year }
   const myV = { get() { try { return JSON.parse(localStorage.getItem('gm_mk_vehicle') || 'null'); } catch (e) { return null; } }, set(v) { try { if (v) localStorage.setItem('gm_mk_vehicle', JSON.stringify(v)); else localStorage.removeItem('gm_mk_vehicle'); } catch (e) { /* storage blocked */ } } };
-  const vLabel = (v) => (v ? [v.make, v.model, v.year].filter(Boolean).join(' ') || pickL((META && META.vehicleTypes.find((x) => x.id === v.type)) || { en: v.type }) : t('anyVehicle'));
+  const vLabel = (v) => (v ? [v.make, v.model, v.variant, v.year, v.fuel ? (t('fuels') || {})[v.fuel] || v.fuel : null].filter(Boolean).join(' ') || pickL((META && META.vehicleTypes.find((x) => x.id === v.type)) || { en: v.type }) : t('anyVehicle'));
 
   const loading = (title) => K.page(`<div class="page-head">${K.backBtn()}<h1>${esc(title)}</h1></div><div class="card"><div class="skel"></div><div class="skel"></div></div>`);
   const failed = (title, r, again) => { const root = K.page(`<div class="page-head">${K.backBtn()}<h1>${esc(title)}</h1></div><p class="card">${esc(err(r))}</p><div class="btn-row"><button class="btn" id="mkRetry" type="button">${esc(t('retry'))}</button></div>`); $('#mkRetry', root).onclick = again; };
   const stars = (r) => (r && r.n ? `<span class="mk-stars" aria-label="${r.avg} / 5">★ ${r.avg} <small>(${r.n})</small></span>` : '');
   const priceHtml = (l) => `<span class="mk-price"><b>${rs(l.price)}</b>${l.mrp > l.price ? ` <s>${rs(l.mrp)}</s> <em>${esc(t('off', l.off))}</em>` : ''}</span>`;
   const img = (src, alt, cls) => (src ? `<img class="${cls || 'mk-img'}" src="${esc(src)}" alt="${esc(alt || '')}" loading="lazy" decoding="async">` : `<span class="${cls || 'mk-img'} mk-noimg" aria-hidden="true">${ic('box', 34)}</span>`);
-  const card = (l) => `<a class="mk-card" href="#/market/p/${esc(l.id)}">${img(l.image, l.title)}<span class="mk-card-b"><span class="mk-title">${esc(l.title)}</span><small class="muted">${esc(l.brand)}${l.seller ? ' · ' + esc(l.seller) : ''}</small>${priceHtml(l)}${stars(l.rating)}${l.inStock === false ? `<small class="mk-oos">${esc(t('outOfStock'))}</small>` : ''}</span></a>`;
+  const ptBadge = (pt) => (pt && pt !== 'aftermarket' ? `<span class="mk-badge mk-pt-${esc(pt)}">${esc((t('ptypes') || {})[pt] || pt)}</span>` : '');
+  const card = (l) => `<a class="mk-card" href="#/market/p/${esc(l.id)}">${img(l.image, l.title)}<span class="mk-card-b"><span class="mk-title">${esc(l.title)}</span>
+    <small class="muted">${esc(l.brand)}${l.partNo ? ' · <span class="mk-pn">' + esc(l.partNo) + '</span>' : ''}${l.size ? ' · ' + esc(l.size) : ''}</small>
+    ${ptBadge(l.partType)}${l.condition && l.condition !== 'new' ? `<span class="mk-badge">${esc((t('conds') || {})[l.condition] || l.condition)}</span>` : ''}${l.partMatch ? `<span class="mk-badge mk-s-live">${esc(t('exactPart'))}</span>` : ''}
+    ${priceHtml(l)}${l.offers > 1 ? `<small class="mk-offers">${esc(t('nSellers', l.offers, rs(l.fromPrice)))}</small>` : (l.seller ? `<small class="muted">${esc(l.seller)}</small>` : '')}${stars(l.rating)}${l.inStock === false ? `<small class="mk-oos">${esc(t('outOfStock'))}</small>` : ''}</span></a>`;
   const badge = (s, map) => `<span class="mk-badge mk-s-${esc(s)}">${esc((t(map) || {})[s] || s)}</span>`;
   const when = (iso) => { try { return new Date(iso).toLocaleDateString(A.S.lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return iso; } };
   const confirmQ = (body) => (A.ui && A.ui.ask ? A.ui.ask({ title: t('ask'), body, yes: t('yes'), no: t('no') }) : Promise.resolve(window.confirm(body)));
@@ -113,17 +117,23 @@
   const subNav = (items, on) => `<nav class="mk-subnav" aria-label="${esc(t('sell'))}">${items.map(([h, k]) => `<a href="${h}" class="${on === h ? 'on' : ''}"${on === h ? ' aria-current="page"' : ''}>${esc(t(k))}</a>`).join('')}</nav>`;
 
   // ================================================================ buyer ====
-  const Q = { q: '', cat: '', sub: '', brand: '', min: '', max: '', instock: false, sort: '', page: 0 };
+  const Q = { q: '', cat: '', sub: '', brand: '', min: '', max: '', instock: false, sort: '', page: 0, ptype: '', cond: '', attrs: {} };
+  const vParams = (p, v) => { if (!v) return; p.set('vtype', v.type); ['make', 'model', 'year', 'fuel', 'variant'].forEach((k) => { if (v[k]) p.set(k, v[k]); }); };
   async function renderShop(sub) {
     await meta();
     if (!META) return failed(t('shop'), { data: { error: 'network' } }, () => renderShop(sub));
     if (sub) Q.cat = sub;
     const v = myV.get();
     const root = K.page(`<div class="page-head"><h1>${esc(t('shop'))}</h1><span class="mk-headbtns"><a class="btn small ghost" href="#/market/orders">${esc(t('orders'))}</a><a class="btn small ghost" href="#/market/wishlist" aria-label="${esc(t('wishlist'))}">${ic('heart', 18)}</a><a class="btn small" href="#/market/cart" id="mkCartBtn">${ic('cart', 18)}<span>${esc(t('cart'))}</span></a></span></div>
-      <form class="mk-search" id="mkSearch" role="search"><label class="sr-only" for="mkQ">${esc(t('search'))}</label><input id="mkQ" type="search" aria-label="${esc(t('search'))}" enterkeyhint="search" placeholder="${esc(t('search'))}" value="${esc(Q.q)}" autocomplete="off"><button class="btn small" type="submit" aria-label="${esc(t('search'))}">${ic('search', 18)}</button></form>
+      <form class="mk-search" id="mkSearch" role="search"><label class="sr-only" for="mkQ">${esc(t('search'))}</label><div class="mk-q"><input id="mkQ" type="search" role="combobox" aria-expanded="false" aria-controls="mkSug" aria-autocomplete="list" aria-label="${esc(t('search'))}" enterkeyhint="search" placeholder="${esc(t('search'))}" value="${esc(Q.q)}" autocomplete="off"><ul id="mkSug" class="mk-sug" role="listbox" hidden></ul></div><button class="btn small" type="submit" aria-label="${esc(t('search'))}">${ic('search', 18)}</button></form>
+      <p class="muted small mk-hint">${esc(t('searchHint'))}</p>
       <button class="row-card mk-veh" id="mkVeh" type="button"><span class="ri">${ic('auto', 18)}</span><div><small class="muted">${esc(t('myVehicle'))}</small><b>${esc(vLabel(v))}</b></div>${ic('chev', 18)}</button>
       <div class="mk-cats" role="list">${META.categories.map((c) => `<button type="button" role="listitem" class="mk-cat ${Q.cat === c.id ? 'on' : ''}" data-cat="${esc(c.id)}" aria-pressed="${Q.cat === c.id}">${esc(pickL(c))}</button>`).join('')}</div>
-      <details class="card mk-filters"${Q.brand || Q.min || Q.max || Q.instock ? ' open' : ''}><summary>${ic('filter', 16)} ${esc(t('filters'))}</summary>
+      <div class="mk-cats" id="mkSubs" role="list"></div>
+      <details class="card mk-filters"${Q.brand || Q.min || Q.max || Q.instock || Q.ptype || Q.cond || Object.keys(Q.attrs).length ? ' open' : ''}><summary>${ic('filter', 16)} ${esc(t('filters'))}</summary>
+        <div class="mk-frow"><label class="field">${esc(t('ptype'))}<select id="mkPt"><option value="">—</option>${META.partTypes.map((x) => `<option value="${x}"${Q.ptype === x ? ' selected' : ''}>${esc(t('ptypes')[x] || x)}</option>`).join('')}</select></label>
+        <label class="field">${esc(t('condition'))}<select id="mkCond"><option value="">—</option>${Object.entries(t('conds')).map(([k, n]) => `<option value="${k}"${Q.cond === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>
+        <div class="mk-frow" id="mkAttrF"></div>
         <div class="mk-frow"><label class="field">${esc(t('sort'))}<select id="mkSort">${Object.entries(t('sorts')).map(([k, n]) => `<option value="${k}"${Q.sort === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
         <label class="field">${esc(t('brand'))}<select id="mkBrand"><option value="">—</option></select></label></div>
         <div class="mk-frow"><label class="field">${esc(t('minP'))}<input id="mkMin" inputmode="numeric" value="${esc(Q.min)}"></label><label class="field">${esc(t('maxP'))}<input id="mkMax" inputmode="numeric" value="${esc(Q.max)}"></label></div>
@@ -138,7 +148,9 @@
       const p = new URLSearchParams();
       if (Q.q) p.set('q', Q.q); if (Q.cat) p.set('cat', Q.cat); if (Q.brand) p.set('brand', Q.brand); if (Q.min) p.set('min', Q.min); if (Q.max) p.set('max', Q.max);
       if (Q.instock) p.set('instock', '1'); if (Q.sort) p.set('sort', Q.sort); if (Q.page) p.set('page', Q.page);
-      if (v) { p.set('vtype', v.type); if (v.make) p.set('make', v.make); if (v.model) p.set('model', v.model); if (v.year) p.set('year', v.year); }
+      if (Q.sub) p.set('sub', Q.sub); if (Q.ptype) p.set('ptype', Q.ptype); if (Q.cond) p.set('cond', Q.cond);
+      Object.entries(Q.attrs).forEach(([k, x]) => { if (x) p.set('a.' + k, x); });
+      vParams(p, v);
       const r = await K.api('/api/market/search?' + p);
       if (!root.isConnected) return;
       if (!r.ok) { grid.innerHTML = `<p class="card">${esc(err(r))}</p>`; return; }
@@ -150,11 +162,50 @@
       $('#mkMore', root).hidden = !d.more;
       const bs = $('#mkBrand', root);
       if (!append) bs.innerHTML = `<option value="">—</option>${d.facets.brands.map((b) => `<option${b.id === Q.brand ? ' selected' : ''}>${esc(b.id)}</option>`).join('')}`;
+      // attribute filters for the chosen subcategory, with the values that exist
+      const af = $('#mkAttrF', root);
+      if (!append) af.innerHTML = Q.sub ? (META.attrs[Q.sub] || []).map((a) => { const vals = (d.facets.attrs[a.id] || []); return vals.length || Q.attrs[a.id] ? `<label class="field">${esc(a.en)}<select data-attr="${esc(a.id)}"><option value="">—</option>${vals.map((x) => `<option${String(Q.attrs[a.id]) === String(x.id) ? ' selected' : ''} value="${esc(x.id)}">${esc(x.id)} (${x.n})</option>`).join('')}</select></label>` : ''; }).join('') : '';
     };
+    const subs = () => {
+      const c = META.categories.find((x) => x.id === Q.cat);
+      $('#mkSubs', root).innerHTML = c ? c.sub.map((x) => `<button type="button" role="listitem" class="mk-cat ${Q.sub === x.id ? 'on' : ''}" data-sub="${esc(x.id)}" aria-pressed="${Q.sub === x.id}">${esc(pickL(x))}</button>`).join('') : '';
+      $$('[data-sub]', root).forEach((b) => { b.onclick = () => { Q.sub = Q.sub === b.dataset.sub ? '' : b.dataset.sub; Q.attrs = {}; subs(); load(); }; });
+    };
+    subs();
+    // as-you-type suggestions: part numbers, products, brands, vehicles
+    const qi = $('#mkQ', root); const sug = $('#mkSug', root); let sugT = null; let sugItems = []; let sugAt = -1;
+    const closeSug = () => { sug.hidden = true; qi.setAttribute('aria-expanded', 'false'); sugAt = -1; };
+    const pick = (x) => {
+      closeSug();
+      if (x.kind === 'vehicle') { myV.set({ type: x.type, make: x.make, model: x.model, year: null }); Q.q = ''; renderShop(); return; }
+      if ((x.kind === 'part' || x.kind === 'product') && x.id) { location.hash = '#/market/p/' + x.id; return; }
+      if (x.kind === 'brand') { Q.brand = x.label; Q.q = ''; } else Q.q = x.label;
+      qi.value = Q.q; load();
+    };
+    qi.oninput = () => {
+      clearTimeout(sugT);
+      const v2 = qi.value.trim();
+      if (v2.length < 2) return closeSug();
+      sugT = setTimeout(async () => {
+        const r2 = await K.api('/api/market/suggest?q=' + encodeURIComponent(v2));
+        if (!r2.ok || !root.isConnected || qi.value.trim() !== v2) return;
+        sugItems = r2.data.items;
+        if (!sugItems.length) return closeSug();
+        sug.innerHTML = sugItems.map((x, i) => `<li role="option" id="mkSug${i}" data-i="${i}"><span class="mk-badge">${esc(t('sugKinds')[x.kind] || x.kind)}</span> ${esc(x.label)}${x.brand ? ` <small class="muted">${esc(x.brand)}</small>` : ''}</li>`).join('');
+        sug.hidden = false; qi.setAttribute('aria-expanded', 'true');
+        $$('li', sug).forEach((li) => { li.onmousedown = (e) => { e.preventDefault(); pick(sugItems[Number(li.dataset.i)]); }; });
+      }, 180);
+    };
+    qi.onkeydown = (e) => {
+      if (sug.hidden) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sugAt = (sugAt + (e.key === 'ArrowDown' ? 1 : -1) + sugItems.length) % sugItems.length; $$('li', sug).forEach((li, i) => li.setAttribute('aria-selected', String(i === sugAt))); qi.setAttribute('aria-activedescendant', 'mkSug' + sugAt); }
+      else if (e.key === 'Enter' && sugAt >= 0) { e.preventDefault(); pick(sugItems[sugAt]); } else if (e.key === 'Escape') closeSug();
+    };
+    qi.onblur = () => setTimeout(closeSug, 150);
     $('#mkSearch', root).onsubmit = (e) => { e.preventDefault(); Q.q = $('#mkQ', root).value.trim(); load(); };
-    $$('[data-cat]', root).forEach((b) => { b.onclick = () => { Q.cat = Q.cat === b.dataset.cat ? '' : b.dataset.cat; Q.brand = ''; $$('[data-cat]', root).forEach((x) => { x.classList.toggle('on', x.dataset.cat === Q.cat); x.setAttribute('aria-pressed', String(x.dataset.cat === Q.cat)); }); load(); }; });
-    $('#mkApply', root).onclick = () => { Q.sort = $('#mkSort', root).value; Q.brand = $('#mkBrand', root).value; Q.min = $('#mkMin', root).value.replace(/\D/g, ''); Q.max = $('#mkMax', root).value.replace(/\D/g, ''); Q.instock = $('#mkStock', root).checked; load(); };
-    $('#mkClear', root).onclick = () => { Object.assign(Q, { brand: '', min: '', max: '', instock: false, sort: '' }); renderShop(); };
+    $$('[data-cat]', root).forEach((b) => { b.onclick = () => { Q.cat = Q.cat === b.dataset.cat ? '' : b.dataset.cat; Q.brand = ''; Q.sub = ''; Q.attrs = {}; $$('[data-cat]', root).forEach((x) => { x.classList.toggle('on', x.dataset.cat === Q.cat); x.setAttribute('aria-pressed', String(x.dataset.cat === Q.cat)); }); subs(); load(); }; });
+    $('#mkApply', root).onclick = () => { Q.sort = $('#mkSort', root).value; Q.brand = $('#mkBrand', root).value; Q.min = $('#mkMin', root).value.replace(/\D/g, ''); Q.max = $('#mkMax', root).value.replace(/\D/g, ''); Q.instock = $('#mkStock', root).checked; Q.ptype = $('#mkPt', root).value; Q.cond = $('#mkCond', root).value; Q.attrs = {}; $$('[data-attr]', root).forEach((x) => { if (x.value) Q.attrs[x.dataset.attr] = x.value; }); load(); };
+    $('#mkClear', root).onclick = () => { Object.assign(Q, { brand: '', min: '', max: '', instock: false, sort: '', ptype: '', cond: '', attrs: {} }); renderShop(); };
     $('#mkMore', root).onclick = () => { Q.page += 1; load(true); };
     $('#mkVeh', root).onclick = () => vehicleSheet(() => renderShop());
     load();
@@ -174,7 +225,9 @@
     wrap.innerHTML = `<div class="mk-modal-p card"><h2>${esc(t('setVehicle'))}</h2>
       <div class="seg" role="group" aria-label="${esc(t('type'))}">${META.vehicleTypes.map((v) => `<button type="button" data-vt="${v.id}" aria-pressed="${cur.type === v.id}">${esc(pickL(v))}</button>`).join('')}</div>
       <label class="field">${esc(t('make'))}<select id="vMake"></select></label><label class="field">${esc(t('model'))}<select id="vModel"></select></label>
-      <label class="field">${esc(t('year'))}<input id="vYear" inputmode="numeric" maxlength="4" value="${esc(cur.year || '')}"></label>
+      <div class="mk-frow"><label class="field">${esc(t('year'))}<input id="vYear" inputmode="numeric" maxlength="4" value="${esc(cur.year || '')}"></label>
+      <label class="field">${esc(t('fuel'))}<select id="vFuel"><option value="">—</option>${META.fuels.map((f) => `<option value="${f}"${cur.fuel === f ? ' selected' : ''}>${esc(t('fuels')[f] || f)}</option>`).join('')}</select></label>
+      <label class="field">${esc(t('variant'))}<input id="vVar" maxlength="40" placeholder="VXi, ZXi, 1.2 K12M…" value="${esc(cur.variant || '')}"></label></div>
       <div class="btn-row"><button class="btn" id="vOk" type="button">${esc(t('apply'))}</button><button class="btn ghost" id="vAll" type="button">${esc(t('anyVehicle'))}</button></div></div>`;
     document.body.appendChild(wrap);
     let type = cur.type;
@@ -193,7 +246,7 @@
     window.addEventListener('hashchange', close);
     wrap.onclick = (e) => { if (e.target === wrap) close(); };
     wrap.onkeydown = (e) => { if (e.key === 'Escape') close(); };
-    $('#vOk', wrap).onclick = () => { const y = Number($('#vYear', wrap).value); myV.set({ type, make: $('#vMake', wrap).value || null, model: $('#vModel', wrap).value || null, year: y >= 1980 && y <= 2100 ? y : null }); close(); done(); };
+    $('#vOk', wrap).onclick = () => { const y = Number($('#vYear', wrap).value); myV.set({ type, make: $('#vMake', wrap).value || null, model: $('#vModel', wrap).value || null, year: y >= 1980 && y <= 2100 ? y : null, fuel: $('#vFuel', wrap).value || null, variant: $('#vVar', wrap).value.trim() || null }); close(); done(); };
     $('#vAll', wrap).onclick = () => { myV.set(null); close(); done(); };
     fill(true).then(() => { const f = $('[aria-pressed="true"]', wrap) || $('button', wrap); if (f) f.focus(); });
   }
@@ -201,26 +254,45 @@
   async function renderProduct(id) {
     loading(t('shop'));
     await meta();
-    const r = await K.api('/api/market/listings/' + encodeURIComponent(id));
-    if (!r.ok) return failed(t('shop'), r, () => renderProduct(id));
-    const { listing: l, seller: s, reviews } = r.data;
     const v = myV.get();
-    const fitsMine = v && (l.universal || (l.fitment || []).some((f) => f.type === v.type && (!f.make || !v.make || f.make === v.make) && (!f.model || !v.model || f.model === v.model) && (!v.year || ((!f.yearFrom || v.year >= f.yearFrom) && (!f.yearTo || v.year <= f.yearTo)))));
-    const fitRows = l.universal ? `<p>${esc(t('universal'))}</p>` : `<ul class="mk-fit">${(l.fitment || []).map((f) => `<li>${esc([f.make || pickL(META.vehicleTypes.find((x) => x.id === f.type)), f.model].filter(Boolean).join(' '))}${f.yearFrom || f.yearTo ? ` <small class="muted">${f.yearFrom || ''}–${f.yearTo || ''}</small>` : ''}</li>`).join('')}</ul>`;
+    const qp = new URLSearchParams(); vParams(qp, v);
+    const r = await K.api('/api/market/listings/' + encodeURIComponent(id) + (v ? '?' + qp : ''));
+    if (!r.ok) return failed(t('shop'), r, () => renderProduct(id));
+    const { listing: l, seller: s, reviews, offers = [], alternatives = [], fit } = r.data;
+    const vtName = (ty) => pickL(META.vehicleTypes.find((x) => x.id === ty) || { en: ty });
+    const fitLine = (f) => `${esc([f.make || vtName(f.type), f.model, f.variant, f.engine].filter(Boolean).join(' '))}${f.fuel ? ` <span class="mk-badge">${esc(t('fuels')[f.fuel] || f.fuel)}</span>` : ''}${f.yearFrom || f.yearTo ? ` <small class="muted">${f.yearFrom || ''}–${f.yearTo || ''}</small>` : ''}`;
+    const fitRows = l.universal ? `<p>${esc(t('universal'))}</p>` : `<ul class="mk-fit">${(l.fitment || []).map((f) => `<li>${fitLine(f)}</li>`).join('')}</ul>`;
+    const attrDefs = META.attrs[l.sub] || [];
+    const attrRows = attrDefs.filter((a) => l.attrs[a.id] !== undefined).map((a) => `<dt>${esc(a.en)}</dt><dd>${esc(String(l.attrs[a.id]))}</dd>`).join('');
+    const d = l.declarations || {};
+    const party = (x) => (x && x.name ? `${esc(x.name)}${x.address ? ', ' + esc(x.address) : ''}` : '');
+    const decl = [[t('dMaker'), party(d.manufacturer)], [t('dPacker'), party(d.packer)], [t('dImporter'), party(d.importer)], [t('dNet'), esc(d.netQty || '')],
+      [t('dMfg'), esc(d.mfgDate || '')], [t('origin'), esc(l.origin || '')], [t('dCare'), esc(d.consumerCare || '')], [t('dBis'), esc(d.bisLicence || '')], ['MRP', rs(l.mrp) + ' ' + esc(t('inclTax'))]].filter(([, x]) => x);
+    const fitHtml = !v ? `<p class="muted small"><button class="btn-link small" id="mkFitV" type="button">${esc(t('checkFit'))}</button></p>`
+      : (fit && fit.fits ? `<p class="ok-line">${ic('check', 16)} ${esc(t('fits'))}: ${esc(vLabel(v))}${fit.row && fit.row.fuel ? '' : ''}</p>`
+        : `<p class="warn-line">${esc(t('noFit', vLabel(v)))}</p>`);
     const root = K.page(`<div class="page-head">${K.backBtn()}<h1 class="mk-h1">${esc(l.title)}</h1></div>
       <div class="mk-gallery" id="mkGal">${(l.images.length ? l.images : [null]).map((src, i) => img(src, l.title + ' ' + (i + 1), 'mk-gimg')).join('')}</div>
-      <section class="card"><small class="muted">${esc(l.brand)}${l.partNo ? ' · ' + esc(l.partNo) : ''} · ${esc(catName(l.category))}${l.sub ? ' / ' + esc(subName(l.category, l.sub)) : ''}</small>
+      <section class="card"><small class="muted">${esc(l.brand)}${l.partNo ? ' · ' + esc(t('partNoShort')) + ' <b class="mk-pn">' + esc(l.partNo) + '</b>' : ''} · ${esc(catName(l.category))}${l.sub ? ' / ' + esc(subName(l.category, l.sub)) : ''}</small>
+        <p>${ptBadge(l.partType)}${l.condition !== 'new' ? `<span class="mk-badge">${esc(t('conds')[l.condition] || l.condition)}</span>` : ''}${(l.positions || []).map((x) => `<span class="mk-badge">${esc(t('posNames')[x] || x)}</span>`).join('')}${d.hazmat && d.hazmat !== 'none' ? `<span class="mk-badge">${esc(t('surfaceOnly'))}</span>` : ''}</p>
         <p class="mk-bigprice">${priceHtml(l)}</p><small class="muted">${esc(t('inclTax'))}${l.mrp > l.price ? ` · ${esc(t('mrp'))} ${rs(l.mrp)}` : ''}</small> ${stars(l.rating)}
-        ${v ? `<p class="${fitsMine ? 'ok-line' : 'warn-line'}">${fitsMine ? ic('check', 16) + ' ' + esc(t('fits')) + ': ' + esc(vLabel(v)) : esc(vLabel(v)) + ' ✗'}</p>` : ''}
+        ${fitHtml}
+        ${l.condition !== 'new' && l.conditionNote ? `<p class="warn-line">${esc(t('conditionNote'))}: ${esc(l.conditionNote)}</p>` : ''}
+        ${l.partType === 'aftermarket' && l.oemNumbers.length ? `<p class="muted small">${esc(t('compatNote'))}</p>` : ''}
         <p>${l.inStock ? (l.stock < 5 ? `<span class="warn-line">${esc(t('lowStock', l.stock))}</span>` : '') : `<span class="mk-oos">${esc(t('outOfStock'))}</span>`}</p>
         <label class="field row">${esc(t('items'))} <select id="mkQty" aria-label="${esc(t('items'))}">${Array.from({ length: Math.max(1, Math.min(10, l.stock)) }, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label>
         <div class="btn-row"><button class="btn" id="mkAdd" type="button"${l.inStock ? '' : ' disabled'}>${ic('cart', 18)} ${esc(t('addCart'))}</button><button class="btn ghost" id="mkBuy" type="button"${l.inStock ? '' : ' disabled'}>${esc(t('buyNow'))}</button><button class="btn small ghost" id="mkWish" type="button" aria-label="${esc(t('wishlist'))}">${ic('heart', 18)}</button></div>
-        <p class="muted small">${[l.warrantyMonths ? t('warranty', l.warrantyMonths) : '', l.returnable ? t('returnable') : t('notReturnable'), t('conds')[l.condition] || '', t('origin') + ': ' + (l.origin || 'India')].filter(Boolean).map(esc).join(' · ')}</p></section>
+        <p class="muted small">${[l.warrantyMonths ? t('warranty', l.warrantyMonths) : '', l.returnable ? t('returnable') : t('notReturnable'), t('fitGuarantee')].filter(Boolean).map(esc).join(' · ')}</p></section>
       ${s ? `<a class="row-card" href="#/market/seller/${esc(s.id)}"><span class="ri">${ic('store', 18)}</span><div><small class="muted">${esc(t('soldBy'))}</small><b>${esc(s.displayName)}</b><small>${esc([s.business !== s.displayName ? s.business : '', s.city, s.stateName].filter(Boolean).join(', '))} ${stars(s.rating)}</small></div>${ic('chev', 18)}</a>` : ''}
+      ${offers.length ? `<section class="card"><h2>${esc(t('otherSellers', offers.length))}</h2>${offers.map((o) => `<a class="mk-offer" href="#/market/p/${esc(o.id)}"><span><b>${esc(o.seller || '')}</b> <small class="muted">${esc(o.city || '')}</small> ${stars(o.sellerRating)}${o.condition !== 'new' ? ` <span class="mk-badge">${esc(t('conds')[o.condition] || o.condition)}</span>` : ''}</span><b>${o.inStock ? rs(o.price) : esc(t('outOfStock'))}</b></a>`).join('')}</section>` : ''}
       <section class="card"><h2>${esc(t('fitList'))}</h2>${fitRows}</section>
-      ${l.description || l.highlights.length || Object.keys(l.specs || {}).length ? `<section class="card"><h2>${esc(t('specs'))}</h2>${l.highlights.length ? `<ul>${l.highlights.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${l.description ? `<p class="mk-desc">${esc(l.description)}</p>` : ''}
+      ${l.partNo || l.oemNumbers.length || l.crossRefs.length ? `<section class="card"><h2>${esc(t('partNumbers'))}</h2><dl class="mk-specs">${l.partNo ? `<dt>${esc(l.brand)}</dt><dd class="mk-pn">${esc(l.partNo)}</dd>` : ''}${l.oemNumbers.length ? `<dt>${esc(t('oemNos'))}</dt><dd class="mk-pn">${l.oemNumbers.map(esc).join(', ')}</dd>` : ''}${l.crossRefs.map((x) => `<dt>${esc(x.brand)}</dt><dd class="mk-pn">${esc(x.partNo)}</dd>`).join('')}</dl></section>` : ''}
+      ${attrRows || l.description || l.highlights.length || Object.keys(l.specs || {}).length ? `<section class="card"><h2>${esc(t('specs'))}</h2>${attrRows ? `<dl class="mk-specs">${attrRows}</dl>` : ''}${l.highlights.length ? `<ul>${l.highlights.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${l.description ? `<p class="mk-desc">${esc(l.description)}</p>` : ''}
         ${Object.keys(l.specs || {}).length ? `<dl class="mk-specs">${Object.entries(l.specs).map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''}<dl class="mk-specs"><dt>HSN</dt><dd>${esc(l.hsn)}</dd><dt>GST</dt><dd>${l.gstRate}%</dd></dl></section>` : ''}
+      ${decl.length ? `<section class="card"><h2>${esc(t('declarations'))}</h2><dl class="mk-specs">${decl.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${x}</dd>`).join('')}</dl></section>` : ''}
+      ${alternatives.length ? `<section class="card"><h2>${esc(t('alternatives'))}</h2><div class="mk-grid">${alternatives.map(card).join('')}</div></section>` : ''}
       <section class="card"><h2>${esc(t('reviews'))}</h2>${reviews.length ? reviews.map((x) => `<div class="mk-review"><b>★ ${x.stars}</b> <small class="muted">${esc(x.name)} · ${esc(when(x.at))}</small>${x.text ? `<p>${esc(x.text)}</p>` : ''}${K.user() && K.user().role === 'admin' ? `<button class="btn small ghost" data-hide="${esc(x.id)}" type="button">${esc(t('hideReview'))}</button>` : ''}</div>`).join('') : `<p class="muted">${esc(t('noReviews'))}</p>`}</section>`);
+    const fv = $('#mkFitV', root); if (fv) fv.onclick = () => vehicleSheet(() => renderProduct(id));
     const add = async (btn, go) => {
       const u = K.user() || await K.ensureLogin('customer', t('login'));
       if (!u) return;
@@ -456,12 +528,28 @@
     if (!r.ok) return failed(t('listings'), r, renderListings);
     const items = r.data.items.filter((l) => l.status !== 'deleted');
     const root = K.page(`<div class="page-head"><h1>${esc(t('listings'))}</h1><a class="btn small" href="#/sell/new">${ic('plus', 16)} ${esc(t('newListing'))}</a></div>${subNav(SELL_NAV, '#/sell/listings')}
+      <details class="card"><summary>${ic('box', 16)} ${esc(t('bulk'))}</summary><p class="muted small">${esc(t('bulkHint'))}</p>
+        <div class="btn-row"><a class="btn small ghost" id="lTpl" download="gaadimitra-listings.csv" href="#">${esc(t('bulkTpl'))}</a><label class="btn small mk-file">${esc(t('bulkUp'))}<input type="file" accept=".csv,text/csv" id="lCsv" hidden></label></div><div id="lBulkOut"></div></details>
       ${items.map((l) => `<div class="card mk-line">${img(l.image, l.title, 'mk-thumb')}<div class="mk-line-b"><b>${esc(l.title)}</b> ${badge(l.status, 'lStatus')}${l.reason ? `<small class="warn-line">${esc(t('why'))}: ${esc(l.reason)}</small>` : ''}
         <small class="muted">${rs(l.price)} · ${esc(t('stock'))} ${l.stock} · ${esc(catName(l.category))}</small>
         <form class="mk-quick" data-q="${esc(l.id)}"><label>${esc(t('price'))}<input name="price" inputmode="numeric" value="${l.price}"></label><label>${esc(t('mrpL'))}<input name="mrp" inputmode="numeric" value="${l.mrp}"></label><label>${esc(t('stock'))}<input name="stock" inputmode="numeric" value="${l.stock}"></label><button class="btn small" type="submit">${esc(t('save'))}</button></form>
         <div class="btn-row"><a class="btn small ghost" href="#/sell/edit/${esc(l.id)}">${esc(t('edit'))}</a>${l.status === 'live' ? `<button class="btn small ghost" data-act="pause" data-id="${esc(l.id)}" type="button">${esc(t('pause'))}</button>` : ''}${l.status === 'paused' ? `<button class="btn small ghost" data-act="resume" data-id="${esc(l.id)}" type="button">${esc(t('resume'))}</button>` : ''}${['draft', 'rejected'].includes(l.status) && c.seller.status === 'approved' ? `<button class="btn small" data-act="submit" data-id="${esc(l.id)}" type="button">${esc(t('submitReview'))}</button>` : ''}<button class="btn small ghost" data-act="delete" data-id="${esc(l.id)}" type="button">${esc(t('del'))}</button></div></div></div>`).join('') || `<p class="card">${esc(t('noneHere'))}</p>`}`);
     $$('[data-act]', root).forEach((b) => { b.onclick = async () => { if (b.dataset.act === 'delete' && !(await confirmQ(t('del')))) return; const x = await busy(b, () => K.api('/api/market/seller/listings/' + b.dataset.id, { action: b.dataset.act })); if (!x.ok) K.toast(err(x)); renderListings(); }; });
     $$('[data-q]', root).forEach((f) => { f.onsubmit = async (e) => { e.preventDefault(); const n = (k) => Number(f.elements[k].value); const x = await busy(e.submitter, () => K.api('/api/market/seller/listings/' + f.dataset.q, { price: n('price'), mrp: n('mrp'), stock: n('stock') })); K.toast(x.ok ? t('saved2') : err(x)); if (x.ok) renderListings(); }; });
+    const tpl = ['sku,title,brand,partNo,oemNumbers,category,sub,partType,condition,price,mrp,gstRate,hsn,stock,weightKg,universal,fitment,attr.axle,manufacturer,manufacturerAddress,netQty,mfgDate,consumerCare,bisLicence,hazmat,origin,warrantyMonths,description',
+      'PAD-SW-F,"Front brake pads, Maruti Swift",Bosch,F002H23,55810M68K00,brakes,pads,aftermarket,new,1180,1520,18,8708,20,1.1,no,"car|Maruti Suzuki|Swift|2011|2024|petrol|VXi;car|Maruti Suzuki|Dzire|2012|2024",front,Bosch Ltd,"Hosur Road, Bengaluru 560030",1 set (4 pads),2026-09,1800-123-4567,,none,India,6,Ceramic pads'].join('\n');
+    $('#lTpl', root).href = URL.createObjectURL(new Blob([tpl], { type: 'text/csv' }));
+    $('#lCsv', root).onchange = async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      if (file.size > 900 * 1024) { K.toast(t('bulkBig')); return; }
+      const x = await K.api('/api/market/seller/listings/bulk', { csv: await file.text() });
+      const out = $('#lBulkOut', root);
+      if (!x.ok) { out.innerHTML = `<p class="field-err">${esc(err(x))}</p>`; return; }
+      const d = x.data;
+      out.innerHTML = `<p class="ok-line">${esc(t('bulkDone', d.created, d.updated, d.failed))}</p>${d.report.filter((r2) => !r2.ok).map((r2) => `<p class="warn-line">${esc(t('row'))} ${r2.row}${r2.sku ? ' (' + esc(r2.sku) + ')' : ''}: ${esc(err({ data: { error: r2.error } }))}${r2.missing ? ' — ' + esc(r2.missing.join(', ')) : ''}</p>`).join('')}`;
+      e.target.value = '';
+      if (d.created || d.updated) setTimeout(renderListings, 2500);
+    };
   }
 
   // photos are shrunk on the phone (longest side 1280 px, JPEG) before upload
@@ -500,7 +588,22 @@
         <label class="field">${esc(t('desc'))}<textarea name="description" maxlength="4000">${esc(l.description || '')}</textarea></label>
         <label class="field">${esc(t('highlights'))}<textarea name="highlights">${esc((l.highlights || []).join('\n'))}</textarea></label>
         <label class="field">${esc(t('specsL'))}<textarea name="specs">${esc(Object.entries(l.specs || {}).map(([k, v]) => k + ': ' + v).join('\n'))}</textarea></label>
-        <label class="field">${esc(t('origin'))}<input name="origin" value="${esc(l.origin || 'India')}" maxlength="40"></label>
+        <h3>${esc(t('partIdentity'))}</h3>
+        <div class="mk-frow"><label class="field">${esc(t('ptype'))}<select name="partType">${META.partTypes.map((x) => `<option value="${x}"${x === (l.partType || 'aftermarket') ? ' selected' : ''}>${esc(t('ptypes')[x] || x)}</option>`).join('')}</select></label>
+          <label class="field">${esc(t('oemNos'))}<input name="oemNumbers" placeholder="55810M68K00, 55810-77R00" value="${esc((l.oemNumbers || []).join(', '))}"></label></div>
+        <label class="field">${esc(t('crossRefs'))}<textarea name="crossRefs" placeholder="TVS Girling: TG-1180">${esc((l.crossRefs || []).map((x) => x.brand + ': ' + x.partNo).join('\n'))}</textarea></label>
+        <fieldset class="mk-pos"><legend>${esc(t('position'))}</legend>${META.positions.map((x) => `<label><input type="checkbox" name="pos" value="${x}"${(l.positions || []).includes(x) ? ' checked' : ''}> ${esc(t('posNames')[x] || x)}</label>`).join('')}</fieldset>
+        <label class="field">${esc(t('conditionNote'))}<input name="conditionNote" maxlength="300" placeholder="${esc(t('conditionNoteHint'))}" value="${esc(l.conditionNote || '')}"></label>
+        <h3>${esc(t('attributes'))}</h3><div class="mk-frow" id="lAttrs"></div>
+        <h3>${esc(t('declarations'))}</h3><p class="muted small">${esc(t('declHint'))}</p>
+        <div class="mk-frow"><label class="field">${esc(t('dMaker'))}<input name="mfgName" value="${esc(((l.compliance || {}).manufacturer || {}).name || '')}"></label><label class="field">${esc(t('address'))}<input name="mfgAddr" value="${esc(((l.compliance || {}).manufacturer || {}).address || '')}"></label></div>
+        <div class="mk-frow"><label class="field">${esc(t('dImporter'))}<input name="impName" value="${esc(((l.compliance || {}).importer || {}).name || '')}"></label><label class="field">${esc(t('address'))}<input name="impAddr" value="${esc(((l.compliance || {}).importer || {}).address || '')}"></label></div>
+        <div class="mk-frow"><label class="field">${esc(t('dNet'))}<input name="netQty" placeholder="1 set (4 pads) / 3.5 L / 1 N" value="${esc((l.compliance || {}).netQty || '')}"></label><label class="field">${esc(t('dMfg'))}<input name="mfgDate" type="month" value="${esc((l.compliance || {}).mfgDate || '')}"></label></div>
+        <div class="mk-frow"><label class="field">${esc(t('dCare'))}<input name="consumerCare" placeholder="1800-…, care@…" value="${esc((l.compliance || {}).consumerCare || '')}"></label><label class="field">${esc(t('dBis'))} <small class="muted" id="lBisNote"></small><input name="bisLicence" placeholder="CM/L-1234567" value="${esc((l.compliance || {}).bisLicence || '')}"></label></div>
+        <div class="mk-frow"><label class="field">${esc(t('hazmat'))}<select name="hazmat">${META.hazmat.map((x) => `<option value="${x}"${x === ((l.compliance || {}).hazmat || 'none') ? ' selected' : ''}>${esc(t('hazNames')[x] || x)}</option>`).join('')}</select></label>
+          <label class="field">${esc(t('origin'))}<input name="origin" value="${esc(l.origin || 'India')}" maxlength="40"></label></div>
+        <div id="lAuth"><label class="field row"><input type="checkbox" name="brandAuth"${(l.compliance || {}).brandAuth ? ' checked' : ''}> <span>${esc(t('brandAuth'))}</span></label>
+          <label class="btn small ghost mk-file">${ic('camera', 16)} ${esc(t('brandAuthDoc'))}<input type="file" accept="image/*" id="lAuthFile" hidden></label> <small class="muted" id="lAuthDoc">${(l.compliance || {}).brandAuthDoc ? esc(t('uploaded')) : ''}</small></div>
         <label class="field row"><input type="checkbox" name="returnable"${l.returnable !== false ? ' checked' : ''}> ${esc(t('returnableL'))}</label>
         <h3>${esc(t('photos'))}</h3><div class="mk-photos" id="lPhotos"></div><label class="btn small ghost mk-file">${ic('camera', 16)} ${esc(t('addPhoto'))}<input type="file" accept="image/*" multiple id="lFile" hidden></label>
         <h3>${esc(t('fitList'))}</h3><label class="field row"><input type="checkbox" name="universal"${l.universal ? ' checked' : ''}> ${esc(t('fitUniversal'))}</label>
@@ -519,10 +622,28 @@
       }
       e.target.value = '';
     };
+    let authDoc = (l.compliance || {}).brandAuthDoc || null;
+    const drawAttrs = () => {
+      const sub = f.elements.sub.value; const have = l.attrs || {};
+      $('#lAttrs', root).innerHTML = (META.attrs[sub] || []).map((a) => `<label class="field">${esc(a.en)}${a.key ? ' *' : ''}${a.type === 'enum'
+        ? `<select data-attr="${a.id}"><option value="">—</option>${a.values.map((x) => `<option${String(have[a.id]) === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>`
+        : `<input data-attr="${a.id}" ${a.type === 'num' ? 'inputmode="decimal"' : ''} value="${esc(have[a.id] ?? '')}">`}</label>`).join('') || `<p class="muted small">${esc(t('noAttrs'))}</p>`;
+      $('#lBisNote', root).textContent = META.bisRequired[sub] ? '(' + t('required') + ': ' + META.bisRequired[sub] + ')' : '';
+    };
+    f.elements.sub.addEventListener('change', drawAttrs); f.elements.category.addEventListener('change', () => setTimeout(drawAttrs));
+    drawAttrs();
+    const authSync = () => { $('#lAuth', root).hidden = !['genuine', 'oem'].includes(f.elements.partType.value); };
+    f.elements.partType.onchange = authSync; authSync();
+    $('#lAuthFile', root).onchange = async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      try { const x = await K.api('/api/market/seller/media', { dataUrl: await shrink(file) }); if (x.ok) { authDoc = x.data.id; $('#lAuthDoc', root).textContent = t('uploaded'); } else K.toast(err(x)); } catch (er) { K.toast(err({ data: { error: 'bad_image' } })); }
+    };
     const drawFit = () => {
       $('#lFit', root).innerHTML = fit.map((x, i) => `<div class="mk-fitrow" data-i="${i}"><select data-k="type">${META.vehicleTypes.map((v) => `<option value="${v.id}"${v.id === x.type ? ' selected' : ''}>${esc(pickL(v))}</option>`).join('')}</select>
         <select data-k="make"><option value="">${esc(t('make'))}: —</option>${(META.makes[x.type] || []).map((m) => `<option${m === x.make ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select><select data-k="model"><option value="">${esc(t('model'))}: —</option></select>
-        <input data-k="yearFrom" inputmode="numeric" maxlength="4" placeholder="${esc(t('yFrom'))}" value="${esc(x.yearFrom || '')}"><input data-k="yearTo" inputmode="numeric" maxlength="4" placeholder="${esc(t('yTo'))}" value="${esc(x.yearTo || '')}"><button type="button" class="btn small ghost" data-rmfit="${i}" aria-label="${esc(t('remove'))}">${ic('close', 14)}</button></div>`).join('');
+        <input data-k="yearFrom" inputmode="numeric" maxlength="4" placeholder="${esc(t('yFrom'))}" value="${esc(x.yearFrom || '')}"><input data-k="yearTo" inputmode="numeric" maxlength="4" placeholder="${esc(t('yTo'))}" value="${esc(x.yearTo || '')}">
+        <select data-k="fuel"><option value="">${esc(t('fuel'))}: ${esc(t('any'))}</option>${META.fuels.map((fu) => `<option value="${fu}"${fu === x.fuel ? ' selected' : ''}>${esc(t('fuels')[fu] || fu)}</option>`).join('')}</select>
+        <input data-k="variant" maxlength="40" placeholder="${esc(t('variant'))}" value="${esc(x.variant || '')}"><input data-k="engine" maxlength="40" placeholder="${esc(t('engine'))}" value="${esc(x.engine || '')}"><button type="button" class="btn small ghost" data-rmfit="${i}" aria-label="${esc(t('remove'))}">${ic('close', 14)}</button></div>`).join('');
       $$('.mk-fitrow', root).forEach(async (row) => {
         const x = fit[Number(row.dataset.i)];
         const ms = row.querySelector('[data-k="model"]');
@@ -539,11 +660,17 @@
       const specs = {}; g('specs').split('\n').forEach((line) => { const i = line.indexOf(':'); if (i > 0) specs[line.slice(0, i).trim()] = line.slice(i + 1).trim(); });
       const body = { title: g('title'), brand: g('brand'), partNo: g('partNo'), sku: g('sku'), category: g('category'), sub: g('sub') || null, condition: g('condition'), price: n('price'), mrp: g('mrp') ? n('mrp') : n('price'), stock: n('stock'), gstRate: n('gstRate'),
         hsn: g('hsn') || undefined, warrantyMonths: n('warranty'), weightKg: Number(g('weight')) || 0.5, dims: { l: n('dl'), b: n('db'), h: n('dh') }, description: g('description'), highlights: g('highlights').split('\n').map((x) => x.trim()).filter(Boolean), specs,
-        returnable: f.elements.returnable.checked, origin: g('origin'), universal: f.elements.universal.checked, fitment: fit, images: images.map((x) => x.id), submit: e.submitter && e.submitter.dataset.submit === '1' };
+        returnable: f.elements.returnable.checked, origin: g('origin'), universal: f.elements.universal.checked, fitment: fit, images: images.map((x) => x.id), submit: e.submitter && e.submitter.dataset.submit === '1',
+        partType: g('partType'), oemNumbers: g('oemNumbers').split(/[,;\n]/).map((x) => x.trim()).filter(Boolean),
+        crossRefs: g('crossRefs').split('\n').map((line) => { const i2 = line.indexOf(':'); return i2 > 0 ? { brand: line.slice(0, i2).trim(), partNo: line.slice(i2 + 1).trim() } : null; }).filter(Boolean),
+        positions: $$('[name="pos"]:checked', f).map((x) => x.value), conditionNote: g('conditionNote'),
+        attrs: Object.fromEntries($$('[data-attr]', f).filter((x) => x.value.trim() !== '').map((x) => [x.dataset.attr, x.value.trim()])),
+        compliance: { manufacturer: { name: g('mfgName'), address: g('mfgAddr') }, importer: g('impName') ? { name: g('impName'), address: g('impAddr') } : null, netQty: g('netQty'), mfgDate: g('mfgDate'), consumerCare: g('consumerCare'), bisLicence: g('bisLicence'), hazmat: g('hazmat'), brandAuth: f.elements.brandAuth.checked, brandAuthDoc: authDoc } };
       if (id) delete body.stock; // stock is changed from the list (quick edit), so a form opened earlier never overwrites a sale
       const x = await busy(e.submitter, () => K.api(id ? '/api/market/seller/listings/' + id : '/api/market/seller/listings', body));
-      if (!x.ok) { const er = $('#lErr', root); er.hidden = false; er.textContent = err(x); er.scrollIntoView({ block: 'center' }); return; }
-      if (id && x.data.listing.status === 'draft' && body.submit) await K.api('/api/market/seller/listings/' + id, { action: 'submit' });
+      const showErr = (r2) => { const er = $('#lErr', root); er.hidden = false; er.textContent = err(r2) + (r2.data && r2.data.missing ? ': ' + r2.data.missing.map((m) => (t('missingNames')[m.split(':')[1] || m] || m.split(':')[1] || m)).join(', ') : ''); er.scrollIntoView({ block: 'center' }); };
+      if (!x.ok) return showErr(x);
+      if (id && x.data.listing.status === 'draft' && body.submit) { const sx = await K.api('/api/market/seller/listings/' + id, { action: 'submit' }); if (!sx.ok) return showErr(sx); }
       K.toast(x.data.listing.status === 'pending' ? t('sentReview') : t('saved2'));
       location.hash = '#/sell/listings';
     };
@@ -642,7 +769,10 @@
       const r = await K.api('/api/market/admin/listings?status=' + lst);
       if (!r.ok) return failed(t('admin'), r, () => renderAdmin(tab));
       const root = K.page(head + `<div class="mk-subnav">${['pending', 'live', 'paused', 'rejected'].map((x) => `<a href="#/madmin/listings" data-lst="${x}" class="${x === lst ? 'on' : ''}">${esc(t('lStatus')[x])}</a>`).join('')}</div>` + (r.data.items.map((l) => `<section class="card mk-line">${img(l.image, l.title, 'mk-thumb')}<div class="mk-line-b"><b>${esc(l.title)}</b><small class="muted">${esc(l.brand)} · ${esc(catName(l.category))} · ${rs(l.price)} / MRP ${rs(l.mrp)} · GST ${l.gstRate}%${l.usualGst !== undefined && l.gstRate !== l.usualGst ? ` <b class="warn-line">(${esc(t('usual'))} ${l.usualGst}%)</b>` : ''} · HSN ${esc(l.hsn)} · ${esc(l.seller ? l.seller.displayName : '')}</small>
-        <small>${l.universal ? esc(t('universal')) : (l.fitment || []).map((f) => esc([f.type, f.make, f.model, f.yearFrom, f.yearTo].filter(Boolean).join(' '))).join('; ')}</small>${l.description ? `<p class="mk-desc">${esc(l.description.slice(0, 400))}</p>` : ''}
+        <small>${ptBadge(l.partType)}${l.partNo ? ' ' + esc(l.partNo) : ''}${l.oemNumbers && l.oemNumbers.length ? ' · OEM ' + esc(l.oemNumbers.join(', ')) : ''}</small>
+        <small>${l.universal ? esc(t('universal')) : (l.fitment || []).map((f) => esc([f.type, f.make, f.model, f.variant, f.fuel, f.yearFrom, f.yearTo].filter(Boolean).join(' '))).join('; ')}</small>
+        ${l.compliance ? `<small class="muted">${esc(t('dMaker'))}: ${esc(((l.compliance.manufacturer || l.compliance.importer) || {}).name || '—')} · ${esc(t('dNet'))}: ${esc(l.compliance.netQty || '—')} · ${esc(t('dMfg'))}: ${esc(l.compliance.mfgDate || '—')}${l.compliance.bisLicence ? ' · BIS ' + esc(l.compliance.bisLicence) : ''}${l.compliance.hazmat && l.compliance.hazmat !== 'none' ? ' · ' + esc(t('hazNames')[l.compliance.hazmat] || l.compliance.hazmat) : ''}</small>` : ''}
+        ${l.compliance && l.compliance.brandAuthDoc ? `<a class="btn small ghost" href="/api/market/media/${esc(l.compliance.brandAuthDoc)}" target="_blank" rel="noopener">${esc(t('brandAuthDoc'))}</a>` : ''}${l.description ? `<p class="mk-desc">${esc(l.description.slice(0, 400))}</p>` : ''}
         <div class="mk-photos">${(l.images || []).map((src) => `<span class="mk-ph"><img src="${esc(src)}" alt=""></span>`).join('')}</div>
         <div class="btn-row">${l.status === 'pending' ? `<button class="btn small" data-l="${esc(l.id)}" data-a="approve" type="button">${esc(t('approve'))}</button><button class="btn small ghost" data-l="${esc(l.id)}" data-a="reject" type="button">${esc(t('reject'))}</button>` : ''}${['live', 'paused'].includes(l.status) ? `<button class="btn small ghost" data-l="${esc(l.id)}" data-a="takedown" type="button">${esc(t('takedown'))}</button>` : ''}<a class="btn small ghost" href="#/market/p/${esc(l.id)}">${esc(t('view'))}</a></div></div></section>`).join('') || `<p class="card">${esc(t('noneHere'))}</p>`));
       $$('[data-lst]', root).forEach((a) => { a.onclick = (e) => { e.preventDefault(); sessionStorage.setItem('gm_mk_lst', a.dataset.lst); renderAdmin(tab); }; });

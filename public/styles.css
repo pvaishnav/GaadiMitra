@@ -2214,3 +2214,19 @@ button:disabled.as-mic, .as-dock button:disabled, .as-dock input:disabled { opac
 @media print { .no-print, .ptabs, header.bar, .dock { display: none !important; } .mk-invoice { border: 0; box-shadow: none; } }
 @media (min-width: 720px) { .mk-modal { align-items: center; } }
 .mk-headbtns { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.mk-q { position: relative; flex: 1; display: flex; }
+.mk-q input { flex: 1; }
+.mk-sug { position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--e2); max-height: 320px; overflow: auto; }
+.mk-sug li { padding: 10px 10px; min-height: 44px; display: flex; align-items: center; gap: 8px; border-radius: 10px; cursor: pointer; }
+.mk-sug li:hover, .mk-sug li[aria-selected="true"] { background: var(--brand-tint); }
+.mk-hint { margin: -4px 0 0; }
+.mk-pn { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.mk-offers { color: var(--brand-ink); font-weight: 600; font-size: .8rem; }
+.mk-pt-genuine, .mk-pt-oem { background: var(--info-bg); color: var(--info-ink); border-color: transparent; }
+.mk-card-b .mk-badge { justify-self: start; margin-right: 4px; }
+.mk-offer { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.mk-offer:first-of-type { border-top: 0; }
+.mk-pos { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.mk-pos legend { font-weight: 500; font-size: .9rem; margin-bottom: 6px; }
+.mk-pos label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.mk-pos input { width: 20px; height: 20px; accent-color: var(--brand-3); }

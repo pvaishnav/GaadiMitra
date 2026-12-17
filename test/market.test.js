@@ -54,9 +54,10 @@ let admin, acct, sA, sB, buyer, other;
 const pickupRaipur = { name: 'Auto Spares Raipur', phone: '9844411111', line1: 'Transport Nagar', city: 'Raipur', state: 'Chhattisgarh', pin: '492001' };
 const pickupPune = { name: 'Pune Accessories', phone: '9844422222', line1: 'Bhosari MIDC', city: 'Pune', state: 'Maharashtra', pin: '411026' };
 const profile = (pickup, gstin, extra) => ({ business: pickup.name + ' Pvt Ltd', displayName: pickup.name, gstin, pickup, upi: 'seller@okhdfc', acceptTerms: true, entityType: 'company', ...(gstin ? {} : { enrolmentId: 'EN22ABCPK1234L' }), ...extra });
-const pads = { title: 'Front brake pads set for Swift', brand: 'Bosch', partNo: 'BP-SW-01', category: 'brakes', sub: 'pads', price: 1180, mrp: 1500, stock: 5, weightKg: 1.2, fitment: [{ type: 'car', make: 'Maruti Suzuki', model: 'Swift', yearFrom: 2011, yearTo: 2024 }], description: 'Ceramic pads' };
-const covers = { title: 'Universal PU seat covers, black', brand: 'Elegant', category: 'accessories', sub: 'seat-covers', price: 3540, mrp: 4999, stock: 2, universal: true, gstRate: 18 };
-const helmet = { title: 'ISI full-face helmet, matte black', brand: 'Steelbird', category: 'accessories', sub: 'helmets', price: 1499, stock: 10, fitment: [{ type: 'bike' }] };
+const compliance = { manufacturer: { name: 'Bosch Ltd', address: 'Hosur Road, Bengaluru 560030' }, netQty: '1 set (4 pads)', mfgDate: '2026-09', consumerCare: '1800-123-4567, care@example.in' };
+const pads = { compliance, attrs: { axle: 'front', material: 'ceramic' }, oemNumbers: ['55810M68K00'], crossRefs: [{ brand: 'TVS Girling', partNo: 'TG-1180' }], title: 'Front brake pads set for Swift', brand: 'Bosch', partNo: 'BP-SW-01', category: 'brakes', sub: 'pads', price: 1180, mrp: 1500, stock: 5, weightKg: 1.2, fitment: [{ type: 'car', make: 'Maruti Suzuki', model: 'Swift', yearFrom: 2011, yearTo: 2024 }], description: 'Ceramic pads' };
+const covers = { compliance: { ...compliance, netQty: '1 set' }, title: 'Universal PU seat covers, black', brand: 'Elegant', category: 'accessories', sub: 'seat-covers', price: 3540, mrp: 4999, stock: 2, universal: true, gstRate: 18 };
+const helmet = { compliance: { ...compliance, netQty: '1 N', bisLicence: 'CM/L-1234567' }, attrs: { size: 'M', style: 'full-face' }, title: 'ISI full-face helmet, matte black', brand: 'Steelbird', category: 'accessories', sub: 'helmets', price: 1499, stock: 10, fitment: [{ type: 'bike' }] };
 let L = {};
 
 test('sellers: apply, KYC gates approval, validation', async () => {
@@ -87,8 +88,14 @@ test('listings: validation, images, moderation, edits go back to review', async 
   assert.strictEqual((await sA.api('/api/market/seller/listings', { ...pads, fitment: [{ type: 'car', make: 'Maruti Suzuki', model: 'Nonexistent' }] })).data.error, 'bad_fitment');
   assert.strictEqual((await sA.api('/api/market/seller/media', { dataUrl: 'data:image/jpeg;base64,' + PNG.split(',')[1] })).data.error, 'bad_image', 'label must match bytes');
   const img = (await sA.api('/api/market/seller/media', { dataUrl: PNG })).data;
+  covers.images = helmet.images = pads.images = [img.id]; // review needs a photo
   const got = await call()(img.url);
   assert.strictEqual(got.type, 'image/png'); assert.match(got.headers.get('cache-control'), /immutable/);
+  const bare = await sA.api('/api/market/seller/listings', { ...pads, compliance: {}, attrs: {} });
+  assert.strictEqual(bare.data.error, 'listing_incomplete');
+  assert.ok(['attr:axle', 'compliance:manufacturer', 'compliance:netQty', 'compliance:mfgDate', 'compliance:consumerCare'].every((m) => bare.data.missing.includes(m)), JSON.stringify(bare.data.missing));
+  assert.ok((await sA.api('/api/market/seller/listings', { ...helmet, compliance: { ...helmet.compliance, bisLicence: '' } })).data.missing.includes('compliance:bisLicence'), 'helmets need a BIS licence');
+  assert.ok((await sA.api('/api/market/seller/listings', { ...pads, partType: 'genuine' })).data.missing.includes('compliance:brandAuth'), 'a genuine-part claim needs the brand authorisation');
   const p = await sA.api('/api/market/seller/listings', { ...pads, images: [img.id] });
   assert.strictEqual(p.status, 201); assert.strictEqual(p.data.listing.status, 'pending');
   L.pads = p.data.listing.id;
@@ -556,6 +563,61 @@ test('reconciling a refund with no answer: another seller\'s refund is never tak
   assert.strictEqual((await acct.api(`/api/market/admin/orders/${id}/refund-confirmed`, { razorpayRefundId: 'rfnd_other', amount: o.total })).data.error, 'refund_mismatch');
   assert.strictEqual((await acct.api(`/api/market/admin/orders/${id}/refund-confirmed`, { razorpayRefundId: 'rfnd_dash', amount: o.total })).data.order.refunds[0].status, 'processed');
   assert.strictEqual((await admin.api(`/api/market/admin/orders/${id}/courier-cancelled`, {})).data.error, 'bad_state', 'only after the courier reported it');
+});
+
+test('catalogue search: part numbers in any spacing, OEM numbers, synonyms, typos, one product with many sellers, attributes, fuel, suggestions', async () => {
+  const s = async (q) => (await call()('/api/market/search?' + q)).data;
+  // the same pads (brand + part number) from seller B, cheaper: one result, two sellers
+  const twin = (await sB.api('/api/market/seller/profile')).data.seller.status === 'approved'
+    ? (await sB.api('/api/market/seller/listings', { ...pads, price: 1099, fitment: [{ type: 'car', make: 'Maruti Suzuki', model: 'Swift', fuel: 'petrol' }] })).data.listing.id : null;
+  if (twin) await admin.api('/api/market/admin/listings/' + twin, { action: 'approve', confirmTax: true });
+  const byNo = await s('q=' + encodeURIComponent('bp sw 01'));
+  assert.strictEqual(byNo.items[0].partNo, 'BP-SW-01', 'part number with spaces instead of dashes');
+  assert.strictEqual(byNo.items[0].offers, 2); assert.strictEqual(byNo.items[0].fromPrice, 1099);
+  assert.strictEqual(byNo.items[0].price, 1099, 'the cheapest in-stock offer is shown');
+  assert.ok((await s('q=55810-M68-K00')).items.some((x) => x.partNo === 'BP-SW-01'), 'the OEM number it replaces');
+  assert.ok((await s('q=TG-1180')).items.some((x) => x.partNo === 'BP-SW-01'), 'another brand\'s equivalent number');
+  assert.ok((await s('q=brake+liner')).items.some((x) => x.partNo === 'BP-SW-01'), 'synonym: brake liner = brake pads');
+  assert.ok((await s('q=helmat')).items.some((x) => x.title.includes('helmet')), 'one typo');
+  assert.ok((await s('q=front&sub=pads&a.axle=front')).items.length >= 1);
+  assert.strictEqual((await s('sub=pads&a.axle=rear')).total, 0, 'attribute filter');
+  assert.ok((await s('sub=pads')).facets.attrs.axle.some((f) => f.id === 'front'), 'attribute facets for the subcategory');
+  const diesel = await s('vtype=car&make=Maruti+Suzuki&model=Swift&fuel=diesel&group=0&q=bp-sw-01');
+  assert.ok(!diesel.items.some((x) => x.sellerId === sB.user.id), 'a petrol-only fitment does not show for a diesel Swift');
+  const sug = (await call()('/api/market/suggest?q=bp-sw')).data.items;
+  assert.ok(sug.some((x) => x.kind === 'part' && x.label === 'BP-SW-01'));
+  assert.ok((await call()('/api/market/suggest?q=swi')).data.items.some((x) => x.kind === 'vehicle' && x.model === 'Swift'));
+  // product page: other sellers and alternatives
+  const pg = (await call()(`/api/market/listings/${L.pads}?vtype=car&make=Maruti+Suzuki&model=Swift&year=2018&fuel=petrol`)).data;
+  assert.ok(pg.offers.some((o) => o.price === 1099)); assert.strictEqual(pg.fit.fits, true);
+  assert.deepStrictEqual(pg.listing.declarations.manufacturer, compliance.manufacturer, 'Legal Metrology declarations are shown');
+  if (twin) await sB.api('/api/market/seller/listings/' + twin, { action: 'delete' });
+});
+
+test('bulk upload from CSV: new rows become drafts, known SKUs update, bad rows are reported; dangerous goods ship by surface', async () => {
+  const csv = [
+    'sku,title,brand,partNo,oemNumbers,category,sub,price,mrp,stock,fitment,attr.capacityAh,attr.voltage,attr.chemistry,manufacturer,manufacturerAddress,netQty,mfgDate,consumerCare',
+    'BAT-35,"Car battery 35Ah, 12V",Exide,EX-35L,38V,electrical,batteries,4199,5299,5,"car|Maruti Suzuki|Alto|2010|2024|petrol",35,12,smf,Exide Industries,"Kolkata 700020",1 N,2026-08,1800-103-5454',
+    'BAD-1,Too short,Exide,EX-1,,electrical,batteries,0,0,1,,,,,,,,,',
+  ].join('\n');
+  const r = (await sA.api('/api/market/seller/listings/bulk', { csv })).data;
+  assert.deepStrictEqual([r.created, r.failed], [1, 1]);
+  assert.strictEqual(r.report[1].error, 'bad_price');
+  const id = r.report[0].id;
+  const l = (await sA.api('/api/market/listings/' + id)).data.listing;
+  assert.deepStrictEqual([l.status, l.attrs.capacityAh, l.compliance.hazmat, l.fitment[0].fuel], ['draft', 35, 'battery-lead-acid', 'petrol']);
+  const again = (await sA.api('/api/market/seller/listings/bulk', { csv: csv.split('\n').slice(0, 2).join('\n').replace(',5,"car', ',9,"car') })).data;
+  assert.deepStrictEqual([again.updated, again.created], [1, 0], 'the SKU updates the same listing');
+  // a battery goes to review with a photo, then ships by surface
+  const img = (await sA.api('/api/market/seller/media', { dataUrl: PNG })).data;
+  await sA.api('/api/market/seller/listings/' + id, { images: [img.id] });
+  await sA.api('/api/market/seller/listings/' + id, { action: 'submit' });
+  assert.strictEqual((await admin.api('/api/market/admin/listings/' + id, { action: 'approve' })).data.listing.status, 'live');
+  for (const x of (await other.api('/api/market/cart')).data.lines) await other.api('/api/market/cart', { listingId: x.listingId, qty: 0 });
+  await other.api('/api/market/cart', { listingId: id, qty: 1 });
+  const near = (await other.api('/api/market/addresses')).data.items.find((a) => a.state === 'Chhattisgarh');
+  const q = (await other.api('/api/market/quote', { addressId: near.id })).data;
+  assert.strictEqual(q.orders[0].etdDays, 4, 'surface transport takes longer');
 });
 
 test('suspending a seller takes their listings down', async () => {
