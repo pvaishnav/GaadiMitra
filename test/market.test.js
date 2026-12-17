@@ -647,13 +647,16 @@ test('catalogue round 2: years filter fitment, hazmat cannot be lowered, unit pr
   assert.ok((await s('q=' + encodeURIComponent('brake pad swift 2019'))).items.some((x) => x.partNo === 'BP-SW-01'), 'a year inside the fitment');
   assert.ok(!(await s('q=' + encodeURIComponent('brake pad swift 2005'))).items.some((x) => x.partNo === 'BP-SW-01'), 'a year outside it');
   const oil = { ...pads, title: 'Engine oil 10W-30, 3.5 litre', partNo: '', category: 'oils', sub: 'engine-oil', universal: true, fitment: [], attrs: { viscosity: '10W-30', volumeL: 3.5 }, compliance: { ...compliance, netQty: '3.5 L', hazmat: 'none' } };
-  const r1 = (await sA.api('/api/market/seller/listings', oil)).data;
-  assert.ok(r1.missing && r1.missing.includes('compliance:unitPrice'), JSON.stringify(r1));
-  const r2 = (await sA.api('/api/market/seller/listings', { ...oil, compliance: { ...oil.compliance, unitPrice: '₹457 per litre' } })).data;
+  const r2 = (await sA.api('/api/market/seller/listings', { ...oil, compliance: { ...oil.compliance, netQty: '3.5L' } })).data;
+  assert.strictEqual(r2.listing.compliance.unitPrice, '₹337.14 per litre', 'worked out from the price, written without a space too');
   assert.ok(r2.listing, JSON.stringify(r2)); assert.strictEqual(r2.listing.compliance.hazmat, 'flammable-liquid', 'a seller cannot mark oil as not dangerous');
   assert.strictEqual((await sA.api('/api/market/seller/listings', { ...pads, condition: 'used', conditionNote: 'Used, good shape left' })).data.error, 'new_only_part');
   assert.ok((await sA.api('/api/market/seller/listings', { ...pads, origin: '' })).data.missing.includes('compliance:origin'));
-  await sA.api('/api/market/seller/listings/' + r2.listing.id, { action: 'delete' });
+  const lith = (await sA.api('/api/market/seller/listings', { ...pads, title: 'Lithium battery 12V 7Ah for scooters', category: 'electrical', sub: 'batteries', attrs: { capacityAh: 7, voltage: '12', chemistry: 'lithium-ion' }, compliance: { ...compliance, netQty: '1 N' }, fitment: [{ type: 'bike' }] })).data;
+  assert.strictEqual(lith.listing.compliance.hazmat, 'battery-lithium');
+  const ctl = require('../lib/market/catalog');
+  assert.strictEqual(ctl.unitPriceOf(250, '500ml'), '₹50.00 per 100 ml');
+  for (const id of [r2.listing.id, lith.listing.id]) await sA.api('/api/market/seller/listings/' + id, { action: 'delete' });
 });
 
 test('suspending a seller takes their listings down', async () => {
