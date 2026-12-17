@@ -54,10 +54,10 @@ let admin, acct, sA, sB, buyer, other;
 const pickupRaipur = { name: 'Auto Spares Raipur', phone: '9844411111', line1: 'Transport Nagar', city: 'Raipur', state: 'Chhattisgarh', pin: '492001' };
 const pickupPune = { name: 'Pune Accessories', phone: '9844422222', line1: 'Bhosari MIDC', city: 'Pune', state: 'Maharashtra', pin: '411026' };
 const profile = (pickup, gstin, extra) => ({ business: pickup.name + ' Pvt Ltd', displayName: pickup.name, gstin, pickup, upi: 'seller@okhdfc', acceptTerms: true, entityType: 'company', ...(gstin ? {} : { enrolmentId: 'EN22ABCPK1234L' }), ...extra });
-const compliance = { manufacturer: { name: 'Bosch Ltd', address: 'Hosur Road, Bengaluru 560030' }, netQty: '1 set (4 pads)', mfgDate: '2026-09', consumerCare: '1800-123-4567, care@example.in' };
-const pads = { compliance, attrs: { axle: 'front', material: 'ceramic' }, oemNumbers: ['55810M68K00'], crossRefs: [{ brand: 'TVS Girling', partNo: 'TG-1180' }], title: 'Front brake pads set for Swift', brand: 'Bosch', partNo: 'BP-SW-01', category: 'brakes', sub: 'pads', price: 1180, mrp: 1500, stock: 5, weightKg: 1.2, fitment: [{ type: 'car', make: 'Maruti Suzuki', model: 'Swift', yearFrom: 2011, yearTo: 2024 }], description: 'Ceramic pads' };
-const covers = { compliance: { ...compliance, netQty: '1 set' }, title: 'Universal PU seat covers, black', brand: 'Elegant', category: 'accessories', sub: 'seat-covers', price: 3540, mrp: 4999, stock: 2, universal: true, gstRate: 18 };
-const helmet = { compliance: { ...compliance, netQty: '1 N', bisLicence: 'CM/L-1234567' }, attrs: { size: 'M', style: 'full-face' }, title: 'ISI full-face helmet, matte black', brand: 'Steelbird', category: 'accessories', sub: 'helmets', price: 1499, stock: 10, fitment: [{ type: 'bike' }] };
+const compliance = { unitPrice: null, manufacturer: { name: 'Bosch Ltd', address: 'Hosur Road, Bengaluru 560030' }, netQty: '1 set (4 pads)', mfgDate: '2026-09', consumerCare: '1800-123-4567, care@example.in' };
+const pads = { origin: 'India', compliance, attrs: { axle: 'front', material: 'ceramic' }, oemNumbers: ['55810M68K00'], crossRefs: [{ brand: 'TVS Girling', partNo: 'TG-1180' }], title: 'Front brake pads set for Swift', brand: 'Bosch', partNo: 'BP-SW-01', category: 'brakes', sub: 'pads', price: 1180, mrp: 1500, stock: 5, weightKg: 1.2, fitment: [{ type: 'car', make: 'Maruti Suzuki', model: 'Swift', yearFrom: 2011, yearTo: 2024 }], description: 'Ceramic pads' };
+const covers = { origin: 'India', compliance: { ...compliance, netQty: '1 set' }, title: 'Universal PU seat covers, black', brand: 'Elegant', category: 'accessories', sub: 'seat-covers', price: 3540, mrp: 4999, stock: 2, universal: true, gstRate: 18 };
+const helmet = { origin: 'India', compliance: { ...compliance, netQty: '1 N', bisLicence: 'CM/L-1234567' }, attrs: { size: 'M', style: 'full-face' }, title: 'ISI full-face helmet, matte black', brand: 'Steelbird', category: 'accessories', sub: 'helmets', price: 1499, stock: 10, fitment: [{ type: 'bike' }] };
 let L = {};
 
 test('sellers: apply, KYC gates approval, validation', async () => {
@@ -596,9 +596,9 @@ test('catalogue search: part numbers in any spacing, OEM numbers, synonyms, typo
 
 test('bulk upload from CSV: new rows become drafts, known SKUs update, bad rows are reported; dangerous goods ship by surface', async () => {
   const csv = [
-    'sku,title,brand,partNo,oemNumbers,category,sub,price,mrp,stock,fitment,attr.capacityAh,attr.voltage,attr.chemistry,manufacturer,manufacturerAddress,netQty,mfgDate,consumerCare',
-    'BAT-35,"Car battery 35Ah, 12V",Exide,EX-35L,38V,electrical,batteries,4199,5299,5,"car|Maruti Suzuki|Alto|2010|2024|petrol",35,12,smf,Exide Industries,"Kolkata 700020",1 N,2026-08,1800-103-5454',
-    'BAD-1,Too short,Exide,EX-1,,electrical,batteries,0,0,1,,,,,,,,,',
+    'sku,title,brand,partNo,oemNumbers,category,sub,price,mrp,stock,fitment,attr.capacityAh,attr.voltage,attr.chemistry,manufacturer,manufacturerAddress,netQty,mfgDate,consumerCare,origin,hazmat',
+    'BAT-35,"Car battery 35Ah, 12V",Exide,EX-35L,38V,electrical,batteries,4199,5299,5,"car|Maruti Suzuki|Alto|2010|2024|petrol",35,12,smf,Exide Industries,"Kolkata 700020",1 N,2026-08,1800-103-5454,India,none',
+    'BAD-1,Too short,Exide,EX-1,,electrical,batteries,0,0,1,,,,,,,,,,,',
   ].join('\n');
   const r = (await sA.api('/api/market/seller/listings/bulk', { csv })).data;
   assert.deepStrictEqual([r.created, r.failed], [1, 1]);
@@ -622,7 +622,9 @@ test('bulk upload from CSV: new rows become drafts, known SKUs update, bad rows 
 
 test('catalogue fixes: new and used never group, bulk blanks keep stored values, swapped-letter typo, genuine needs an admin check', async () => {
   const s = async (q) => (await call()('/api/market/search?' + q)).data;
-  const used = (await sA.api('/api/market/seller/listings', { ...pads, sku: 'USED-1', condition: 'used', conditionNote: 'Used 6 months, 70% pad left', price: 400 })).data.listing.id;
+  const used = (await sA.api('/api/market/seller/listings', { ...pads, category: 'suspension', sub: 'shocks', attrs: { axle: 'front' }, sku: 'USED-1', condition: 'used', conditionNote: 'Used 6 months, 70% pad left', price: 400 })).data.listing.id;
+  const usedNew = (await sA.api('/api/market/seller/listings', { ...pads, category: 'suspension', sub: 'shocks', attrs: { axle: 'front' }, sku: 'NEW-SH', price: 900 })).data.listing.id;
+  await admin.api('/api/market/admin/listings/' + usedNew, { action: 'approve', confirmTax: true });
   await admin.api('/api/market/admin/listings/' + used, { action: 'approve', confirmTax: true });
   const g = (await s('q=bp-sw-01')).items;
   const fresh = g.find((x) => x.condition === 'new');
@@ -637,7 +639,21 @@ test('catalogue fixes: new and used never group, bulk blanks keep stored values,
   const gen = (await sA.api('/api/market/seller/listings', { ...pads, sku: 'GEN-1', partType: 'genuine', compliance: { ...compliance, brandAuth: true, brandAuthDoc: img.id } })).data.listing.id;
   assert.strictEqual((await admin.api('/api/market/admin/listings/' + gen, { action: 'approve', confirmTax: true })).data.error, 'brand_auth_unchecked');
   assert.strictEqual((await admin.api('/api/market/admin/listings/' + gen, { action: 'approve', confirmTax: true, confirmBrand: true })).data.listing.status, 'live');
-  for (const id of [used, gen]) await sA.api('/api/market/seller/listings/' + id, { action: 'delete' });
+  for (const id of [used, usedNew, gen]) await sA.api('/api/market/seller/listings/' + id, { action: 'delete' });
+});
+
+test('catalogue round 2: years filter fitment, hazmat cannot be lowered, unit price for measured goods, used safety parts refused', async () => {
+  const s = async (q) => (await call()('/api/market/search?' + q)).data;
+  assert.ok((await s('q=' + encodeURIComponent('brake pad swift 2019'))).items.some((x) => x.partNo === 'BP-SW-01'), 'a year inside the fitment');
+  assert.ok(!(await s('q=' + encodeURIComponent('brake pad swift 2005'))).items.some((x) => x.partNo === 'BP-SW-01'), 'a year outside it');
+  const oil = { ...pads, title: 'Engine oil 10W-30, 3.5 litre', partNo: '', category: 'oils', sub: 'engine-oil', universal: true, fitment: [], attrs: { viscosity: '10W-30', volumeL: 3.5 }, compliance: { ...compliance, netQty: '3.5 L', hazmat: 'none' } };
+  const r1 = (await sA.api('/api/market/seller/listings', oil)).data;
+  assert.ok(r1.missing && r1.missing.includes('compliance:unitPrice'), JSON.stringify(r1));
+  const r2 = (await sA.api('/api/market/seller/listings', { ...oil, compliance: { ...oil.compliance, unitPrice: '₹457 per litre' } })).data;
+  assert.ok(r2.listing, JSON.stringify(r2)); assert.strictEqual(r2.listing.compliance.hazmat, 'flammable-liquid', 'a seller cannot mark oil as not dangerous');
+  assert.strictEqual((await sA.api('/api/market/seller/listings', { ...pads, condition: 'used', conditionNote: 'Used, good shape left' })).data.error, 'new_only_part');
+  assert.ok((await sA.api('/api/market/seller/listings', { ...pads, origin: '' })).data.missing.includes('compliance:origin'));
+  await sA.api('/api/market/seller/listings/' + r2.listing.id, { action: 'delete' });
 });
 
 test('suspending a seller takes their listings down', async () => {
