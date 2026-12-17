@@ -620,6 +620,26 @@ test('bulk upload from CSV: new rows become drafts, known SKUs update, bad rows 
   assert.strictEqual(q.orders[0].etdDays, 4, 'surface transport takes longer');
 });
 
+test('catalogue fixes: new and used never group, bulk blanks keep stored values, swapped-letter typo, genuine needs an admin check', async () => {
+  const s = async (q) => (await call()('/api/market/search?' + q)).data;
+  const used = (await sA.api('/api/market/seller/listings', { ...pads, sku: 'USED-1', condition: 'used', conditionNote: 'Used 6 months, 70% pad left', price: 400 })).data.listing.id;
+  await admin.api('/api/market/admin/listings/' + used, { action: 'approve', confirmTax: true });
+  const g = (await s('q=bp-sw-01')).items;
+  const fresh = g.find((x) => x.condition === 'new');
+  assert.ok(fresh && fresh.fromPrice > 400, 'a used part never sets the new product\'s price');
+  assert.ok(g.some((x) => x.condition === 'used'));
+  assert.ok((await s('q=hemlet')).items.some((x) => x.title.includes('helmet')), 'two letters swapped');
+  const r = (await sA.api('/api/market/seller/listings/bulk', { csv: 'sku,title,price\nUSED-1,,450' })).data;
+  assert.strictEqual(r.updated, 1, JSON.stringify(r.report));
+  const l = (await sA.api('/api/market/listings/' + used)).data.listing;
+  assert.deepStrictEqual([l.price, l.title, l.conditionNote, l.compliance.netQty], [450, pads.title, 'Used 6 months, 70% pad left', compliance.netQty], 'blank cells keep stored values');
+  const img = (await sA.api('/api/market/seller/media', { dataUrl: PNG })).data;
+  const gen = (await sA.api('/api/market/seller/listings', { ...pads, sku: 'GEN-1', partType: 'genuine', compliance: { ...compliance, brandAuth: true, brandAuthDoc: img.id } })).data.listing.id;
+  assert.strictEqual((await admin.api('/api/market/admin/listings/' + gen, { action: 'approve', confirmTax: true })).data.error, 'brand_auth_unchecked');
+  assert.strictEqual((await admin.api('/api/market/admin/listings/' + gen, { action: 'approve', confirmTax: true, confirmBrand: true })).data.listing.status, 'live');
+  for (const id of [used, gen]) await sA.api('/api/market/seller/listings/' + id, { action: 'delete' });
+});
+
 test('suspending a seller takes their listings down', async () => {
   await admin.api('/api/market/admin/sellers/' + sB.user.id, { action: 'suspend', reason: 'fake goods' });
   assert.strictEqual((await call()('/api/market/listings/' + L.helmet)).status, 404);
