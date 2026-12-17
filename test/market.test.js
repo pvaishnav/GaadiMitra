@@ -656,7 +656,23 @@ test('catalogue round 2: years filter fitment, hazmat cannot be lowered, unit pr
   assert.strictEqual(lith.listing.compliance.hazmat, 'battery-lithium');
   const ctl = require('../lib/market/catalog');
   assert.strictEqual(ctl.unitPriceOf(250, '500ml'), '₹50.00 per 100 ml');
+  assert.strictEqual(ctl.unitPriceOf(300, '2x1L'), '₹150.00 per litre'); assert.strictEqual(ctl.unitPriceOf(300, '1,5 L'), '₹200.00 per litre');
+  assert.strictEqual((await sA.api('/api/market/seller/listings/' + r2.listing.id, { price: 1400 })).data.listing.compliance.unitPrice, '₹400.00 per litre', 'a quick price edit updates the unit price');
   for (const id of [r2.listing.id, lith.listing.id]) await sA.api('/api/market/seller/listings/' + id, { action: 'delete' });
+});
+
+test('one-time catalogue migrations: wipers move, glass without BIS and used safety parts go back to the seller', async () => {
+  const st = require('../lib/store');
+  const at = new Date().toISOString();
+  const base = { sellerId: sA.user.id, brand: 'X', price: 100, mrp: 100, stock: 1, category: 'body', gstRate: 18, hsn: '8708', images: [], fitment: [], universal: true, createdAt: at };
+  await st.add('listings', { ...base, id: 'LS-m1', title: 'Wiper blade 22 inch pair', sub: 'glass', status: 'live', condition: 'new' });
+  await st.add('listings', { ...base, id: 'LS-m2', title: 'Front windshield glass, Swift', sub: 'glass', status: 'live', condition: 'new', description: 'fits with wiper arm' });
+  await st.add('listings', { ...base, id: 'LS-m3', title: 'Used brake pads Swift front', category: 'brakes', sub: 'pads', status: 'paused', condition: 'used' });
+  for (const k of ['mkmig:wipers', 'mkmig:glassbis', 'mkmig:newonly', 'mksweep']) await st.kvDel(k);
+  await buyer.api('/api/market/orders/mine');
+  assert.strictEqual((await st.get('listings', 'LS-m1')).sub, 'wipers');
+  assert.deepStrictEqual([(await st.get('listings', 'LS-m2')).sub, (await st.get('listings', 'LS-m2')).status, (await st.get('listings', 'LS-m2')).reason], ['glass', 'rejected', 'glass_needs_bis']);
+  assert.strictEqual((await st.get('listings', 'LS-m3')).status, 'rejected');
 });
 
 test('suspending a seller takes their listings down', async () => {
