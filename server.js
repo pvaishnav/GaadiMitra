@@ -513,7 +513,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (url.pathname.startsWith('/api/')) {
-      if (!limiter.allow('api:' + ip, 240, 60000)) throw new HttpError(429, 'rate_limited');
+      if (!limiter.allow('api:' + ip, Number(process.env.API_PER_MIN || 240), 60000)) throw new HttpError(429, 'rate_limited');
       const key = req.method + ' ' + url.pathname;
       if (key === 'POST /api/tts') return await handleTts(req, res, await readBody(req), ip);
       const hit = match(req.method, url.pathname);
@@ -530,10 +530,10 @@ const server = http.createServer(async (req, res) => {
         setCookie: (v) => res.setHeader('Set-Cookie', v),
       };
       if (isWebhook) ctx.raw = await readRaw(req);
-      ctx.body = req.method === 'POST' && !isWebhook ? await readBody(req, url.pathname === '/api/stt' ? 2.5 * 1024 * 1024 : (url.pathname === '/api/diagnose-ai' || url.pathname === '/api/assistant/turn') ? Number(process.env.AI_MEDIA_MAX_MB || 10) * 1024 * 1024 : url.pathname === '/api/kyc' ? 6 * 1024 * 1024 : url.pathname === '/api/vehicles/identify' ? 7 * 1024 * 1024 : 50 * 1024) : {};
+      ctx.body = req.method === 'POST' && !isWebhook ? await readBody(req, url.pathname === '/api/stt' ? 2.5 * 1024 * 1024 : (url.pathname === '/api/diagnose-ai' || url.pathname === '/api/assistant/turn') ? Number(process.env.AI_MEDIA_MAX_MB || 10) * 1024 * 1024 : url.pathname === '/api/kyc' ? 6 * 1024 * 1024 : url.pathname === '/api/market/seller/media' ? 2.1 * 1024 * 1024 : url.pathname === '/api/vehicles/identify' ? 7 * 1024 * 1024 : 50 * 1024) : {};
       const out = await hit.handler(ctx);
       if (out && out.__streamed) return; // the handler wrote its own event stream
-      if (out && out.__raw !== undefined) return send(req, res, 200, out.__raw, out.__type);
+      if (out && out.__raw !== undefined) return send(req, res, 200, out.__raw, out.__type, out.__headers);
       const [code, payload] = Array.isArray(out) && typeof out[0] === 'number' ? out : [200, out];
       return send(req, res, code, payload);
     }

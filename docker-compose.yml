@@ -3,14 +3,43 @@
 # A private trial with on-screen codes and auto-approval:
 #   TRIAL_MODE=1 OTP_DEMO=1 AUTO_APPROVE=1 SESSION_SECRET=... ADMIN_PHONES=... docker compose up --build
 # Then open http://localhost:3000. Copy env.example to .env to keep settings.
+# The marketplace stores its data in the bundled PostgreSQL and needs a courier (SHIPROCKET_*), or MARKETPLACE_ENABLED=0.
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gaadimitra
+      POSTGRES_USER: gaadimitra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - gm-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gaadimitra -d gaadimitra"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
   gaadi-mitra:
     build: .
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "3000:3000"
     environment:
       PORT: "3000"
       DATA_DIR: /data
+      DATABASE_URL: ${DATABASE_URL:-postgres://gaadimitra:${POSTGRES_PASSWORD:-change-me}@db:5432/gaadimitra}
+      # marketplace
+      MARKETPLACE_ENABLED: ${MARKETPLACE_ENABLED:-1}
+      SHIPROCKET_EMAIL: ${SHIPROCKET_EMAIL:-}
+      SHIPROCKET_PASSWORD: ${SHIPROCKET_PASSWORD:-}
+      SHIPROCKET_WEBHOOK_TOKEN: ${SHIPROCKET_WEBHOOK_TOKEN:-}
+      MARKET_COD_MAX_RS: ${MARKET_COD_MAX_RS:-5000}
+      MARKET_MIN_ORDER_RS: ${MARKET_MIN_ORDER_RS:-99}
+      MARKET_RETURN_DAYS: ${MARKET_RETURN_DAYS:-7}
+      MARKET_TCS_PCT: ${MARKET_TCS_PCT:-0.5}
+      MARKET_TDS_PCT: ${MARKET_TDS_PCT:-0.1}
       # accounts (demo switches are OFF; production refuses them unless TRIAL_MODE=1 for a private trial)
       SESSION_SECRET: ${SESSION_SECRET:-}
       ADMIN_PHONES: ${ADMIN_PHONES:-}
@@ -83,3 +112,4 @@ services:
       - no-new-privileges:true
 volumes:
   gm-data:
+  gm-pg:

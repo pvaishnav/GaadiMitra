@@ -374,7 +374,8 @@
     countPaid: 'पैसा मिला मानें', countVoid: 'पैसा नहीं मिला मानें', onlineM: 'ऑनलाइन',
     inviteEarn: 'बुलाएँ और कमाएँ', inviteHow: (a) => `अपने कोड से मैकेनिक, दुकान या राइडर को जोड़िए। उनके जुड़कर पहचान सत्यापित करने पर आपको ₹${a} मिलेंगे।`,
     refStatsD: (a, b) => `${a} जुड़े · ${b} सत्यापित`, yourRating: 'आपकी रेटिंग', aiLeft: (n) => `${n} जाँच बाकी`, seePlans: 'AI जाँच प्लान देखें', moneyNone: 'अभी निकालने लायक कोई रकम नहीं।',
-    tabs: { ...TT.hi.tabs, money: 'पैसा', revenue: 'कमाई', earnings: 'कमाई', returns: 'वापसी', sales: 'बिक्री' },
+    mkOrders: 'मार्केट के ऑर्डर', mkOrdersS: 'एक्सेसरीज़ और पार्ट्स, पूरे भारत में डिलीवरी',
+    tabs: { ...TT.hi.tabs, money: 'पैसा', revenue: 'कमाई', earnings: 'कमाई', returns: 'वापसी', sales: 'बिक्री', market: 'मार्केट', sell: 'बेचें', madmin: 'मार्केट' },
     payStatus: { ...TT.hi.payStatus, captured: 'भुगतान मिला', reversed: 'वापस लिया गया' }, methods: { ...TT.hi.methods, credit_partner: 'EMI (लेंडर)' },
     rateTrips: 'अपने ग्राहकों को रेटिंग दें', rateBtn: 'रेटिंग दें', vehNo: 'गाड़ी का नंबर', vehNoPh: 'जैसे CG04 AB 1234',
     recentJobs: 'हाल के काम', noRecentJobs: 'अभी कोई काम नहीं। काम लेते ही यहाँ दिखेगा।', skillsLbl: 'आप कौन-से काम करते हैं?', skillsHint: 'चुनने से प्रोफ़ाइल पूरी होती है और फीस 1% कम होती है।',
@@ -481,7 +482,8 @@
     countPaid: 'Count as paid', countVoid: 'Mark not paid', onlineM: 'Online',
     inviteEarn: 'Invite & earn', inviteHow: (a) => `Invite mechanics, shops and riders with your code. When one joins and verifies their ID, you get ₹${a}.`,
     refStatsD: (a, b) => `${a} joined · ${b} verified`, yourRating: 'Your rating', aiLeft: (n) => `${n} check-up${n === 1 ? '' : 's'} left`, seePlans: 'See AI check-up plans', moneyNone: 'Nothing to withdraw yet.',
-    tabs: { ...TT.en.tabs, money: 'Money', revenue: 'Earnings', earnings: 'Earnings', returns: 'Returns', sales: 'Sales' },
+    mkOrders: 'Market orders', mkOrdersS: 'Accessories and parts, delivered across India',
+    tabs: { ...TT.en.tabs, money: 'Money', revenue: 'Earnings', earnings: 'Earnings', returns: 'Returns', sales: 'Sales', market: 'Market', sell: 'Sell', madmin: 'Market' },
     payStatus: { ...TT.en.payStatus, reversed: 'Reversed' }, methods: { ...TT.en.methods, credit_partner: 'EMI (lender)' },
     rateTrips: 'Rate your customers', rateBtn: 'Rate', vehNo: 'Vehicle number', vehNoPh: 'e.g. CG04 AB 1234',
     recentJobs: 'Recent jobs', noRecentJobs: 'No jobs yet. Jobs you take show up here.', skillsLbl: 'What work do you do?', skillsHint: 'Choosing these completes your profile and lowers your fee by 1%.',
@@ -705,21 +707,21 @@
   // ------------------------------------------------------------------- tabs ----
   // One consistent top tab bar per persona so every section is two taps away from anywhere.
   const TABS = {
-    customer: [['#/me', 'me'], ['#/help', 'help'], ['#/orders', 'orders'], ['#/garage', 'garage']],
+    customer: [['#/me', 'me'], ['#/help', 'help'], ['#/market', 'market'], ['#/orders', 'orders'], ['#/garage', 'garage']],
     mechanic: [['#/work', 'work'], ['#/orders', 'orders'], ['#/rewards', 'revenue']], // parts they ordered: delivery code, payment, returns
     // the warehouse is Gaadi Mitra's own store: its money is the platform's, so its third tab is its sales
-    get shop() { return [['#/shop', 'shop'], ['#/stock', 'stock'], ['#/rewards', P.user && P.user.warehouse ? 'sales' : 'revenue']]; },
+    get shop() { return [['#/shop', 'shop'], ['#/stock', 'stock'], ['#/sell', 'sell'], ['#/rewards', P.user && P.user.warehouse ? 'sales' : 'revenue']]; },
     rider: [['#/deliveries', 'deliveries'], ['#/rewards', 'earnings']],
-    admin: [['#/admin', 'admin'], ['#/ledger', 'ledger']],
-    accountant: [['#/ledger', 'ledger'], ['#/admin/returns', 'returns'], ['#/admin/money', 'money']],
+    admin: [['#/admin', 'admin'], ['#/madmin', 'madmin'], ['#/ledger', 'ledger']],
+    accountant: [['#/ledger', 'ledger'], ['#/admin/returns', 'returns'], ['#/admin/money', 'money'], ['#/madmin/payouts', 'madmin']],
   };
   const tabActive = (h) => {
     const hash = location.hash || '';
     // exact match, except pages that live under a tab: a job under Call a mechanic (customer) or Work (mechanic), admin sub-tabs, KYC and plans under Revenue / Earnings
-    return hash === h || ((h === '#/help' || h === '#/work') && hash.startsWith('#/job/')) || (h === '#/orders' && hash.startsWith('#/order/')) || (h === '#/admin' && hash.startsWith('#/admin/'))
+    return hash === h || ((h === '#/help' || h === '#/work') && hash.startsWith('#/job/')) || (h === '#/orders' && hash.startsWith('#/order/')) || (h === '#/admin' && hash.startsWith('#/admin/')) || ((h === '#/market' || h === '#/sell' || h === '#/madmin') && hash.startsWith(h + '/')) || (h === '#/madmin/payouts' && hash.startsWith('#/madmin/'))
       || (h === '#/rewards' && (hash === '#/kyc' || hash === '#/plans') && P.user && P.user.role !== 'customer');
   };
-  const TAB_IC = { me: 'home', help: 'hazard', orders: 'box', garage: 'book', rewards: 'gift', money: 'rupee', revenue: 'rupee', earnings: 'rupee', work: 'wrench', shop: 'store', stock: 'box', deliveries: 'pin', admin: 'user', ledger: 'book', returns: 'refresh', sales: 'rupee' };
+  const TAB_IC = { market: 'cart', sell: 'tag', madmin: 'cart', me: 'home', help: 'hazard', orders: 'box', garage: 'book', rewards: 'gift', money: 'rupee', revenue: 'rupee', earnings: 'rupee', work: 'wrench', shop: 'store', stock: 'box', deliveries: 'pin', admin: 'user', ledger: 'book', returns: 'refresh', sales: 'rupee' };
   const ptabs = () => {
     const u = P.user;
     if (!u || !TABS[u.role]) return '';
@@ -2974,7 +2976,7 @@
   async function renderOrders() {
     const u = await guard(['customer', 'mechanic', 'shop'], '#/orders');
     if (!u) return;
-    page(`<div class="page-head"><h1>${esc(tt('myOrders'))}</h1><button class="btn small" id="newOrder" type="button">${ic('plus', 16)}${esc(tt('orderNew'))}</button></div><div id="olist" class="stack">${skeleton(2)}</div>`);
+    page(`<div class="page-head"><h1>${esc(tt('myOrders'))}</h1><button class="btn small" id="newOrder" type="button">${ic('plus', 16)}${esc(tt('orderNew'))}</button></div><a class="row-card" href="#/market/orders"><span class="ri">${ic('cart', 18)}</span><div><b>${esc(tt('mkOrders'))}</b><small>${esc(tt('mkOrdersS'))}</small></div>${ic('chev', 18)}</a><div id="olist" class="stack">${skeleton(2)}</div>`);
     $('#newOrder').onclick = () => orderSheet({});
     let oFails = 0;
     const load = async () => {
@@ -5189,6 +5191,7 @@
     if (path === 'rewards') return renderRewards();
     if (path === 'kyc') return renderKyc();
     if (path === 'plans') return renderPlans();
+    if ((path === 'market' || path === 'sell' || path === 'madmin') && window.GMMarket) return window.GMMarket.handle(hash.slice(2).split('/').map((x) => decodeURIComponent(x)));
     location.hash = '';
   }
 
@@ -5207,6 +5210,8 @@
     setPendingHelp: (h) => { P.pendingHelp = h; keepHelpDraft(h); },
     /** Opens the order sheet on one catalogue part: { code, qty, vehicle } (used by the AI check's "order this part"). */
     orderPart: (o) => orderSheet(o || {}),
+    /** What the marketplace screens (market.js) share with the portal, so they look and behave the same. */
+    kit: { page, api, toast, guard, backBtn, errText, loadRazorpay, ensureLogin, tt, user: () => P.user },
   };
   loadMe();
 })();

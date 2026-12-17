@@ -8,7 +8,9 @@
     "pretest": "node -e \"if (+process.versions.node.split('.')[0] < 22) { console.error('Node 22+ is required (see .nvmrc). Run: nvm use'); process.exit(1); }\"",
     "test": "node --test",
     "seed": "node tools/seed.js",
-    "seed:sql": "node tools/seed.js --sql"
+    "seed:sql": "node tools/seed.js --sql",
+    "test:pg": "node --test test/pg-store.test.js",
+    "migrate:pg": "node tools/migrate-to-postgres.js"
   },
   "engines": {
     "node": ">=22"
@@ -21,6 +23,7 @@
     "@langchain/langgraph": "^1.8.0",
     "@langchain/langgraph-checkpoint": "^1.2.3",
     "langchain": "^1.6.11",
+    "pg": "^8.23.1",
     "zod": "^4.6.7"
   }
 }

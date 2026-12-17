@@ -22,6 +22,17 @@ The nearby garages directory (`#/garages`) uses the driver's current GPS locatio
 
 `docs/BUSINESS_MODEL.md` has the full fee table, the ways to reduce number swapping, the rating formula and what to measure.
 
+## Marketplace (parts and accessories for cars, bikes and commercial vehicles)
+
+- **Open multi-vendor:** any KYC-verified seller applies (`#/sell`), an admin approves them and reviews every listing (`#/madmin`).
+- **Find the right part:** search by words or part number, filter by your vehicle (car, two-wheeler or commercial: make, model, year), category, brand, price and stock (`#/market`).
+- **One cart, many sellers:** each seller's goods become their own order with its own courier rate, GST invoice (CGST+SGST or IGST) and tracking; the buyer pays once by Razorpay, or cash on delivery up to `MARKET_COD_MAX_RS`.
+- **Pan-India delivery:** Shiprocket books the courier, AWB and label; its webhook marks delivery or return to origin.
+- **Returns, reviews, payouts:** returns within the seller's window, verified-buyer reviews, and payouts after the window less commission, GST on it, GST TCS and TDS 194-O, paid by the accountant with a UTR.
+- **PostgreSQL:** `DATABASE_URL` moves the whole app's storage to PostgreSQL (no row cap, safe with several servers); `npm run migrate:pg` copies existing data.
+
+`docs/MARKETPLACE.md` has the rules, the money formula, the settings and the launch checklist.
+
 ## Order operations: stock, delivery fee, returns, GST invoices
 
 - **Stock:** each store can enter quantities (paste `code, qty` lines). An order skips a store that has run out, accepting an order reserves the stock, and cancelling before dispatch puts it back. A part with no figure is treated as always available.

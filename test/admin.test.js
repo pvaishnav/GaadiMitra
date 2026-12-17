@@ -5,6 +5,7 @@ const assert = require('node:assert');
 const os = require('os');
 const path = require('path');
 const { spawn } = require('node:child_process');
+process.env.MARKETPLACE_ENABLED = '0'; // these production servers run without a courier
 
 function run(env) {
   return new Promise((resolve, reject) => {
@@ -63,7 +64,7 @@ test('production refuses to start with unsafe settings, and says why', async () 
 
 test('launch checks: demo switches only with TRIAL_MODE, file storage on Vercel never', () => {
   const { check } = require('../lib/launch');
-  const ok = { NODE_ENV: 'production', SESSION_SECRET: 'x'.repeat(32), ADMIN_PHONES: '9000000001' };
+  const ok = { NODE_ENV: 'production', SESSION_SECRET: 'x'.repeat(32), ADMIN_PHONES: '9000000001', MARKETPLACE_ENABLED: '0' };
   assert.deepStrictEqual(check({ NODE_ENV: 'development' }, 'file').errors, [], 'local development is never blocked');
   assert.deepStrictEqual(check(ok, 'upstash').errors, []);
   assert.strictEqual(check({ ...ok, AUTO_APPROVE: '1' }, 'upstash').errors.length, 1);
@@ -71,4 +72,11 @@ test('launch checks: demo switches only with TRIAL_MODE, file storage on Vercel 
   assert.deepStrictEqual([trial.errors.length, trial.warnings.length], [0, 2], 'a private trial is allowed, loudly');
   assert.match(check({ ...ok, VERCEL: '1' }, 'file').errors.join(' '), /UPSTASH/);
   assert.strictEqual(check({ ...ok, SESSION_SECRET: 'short' }, 'upstash').errors.length, 1);
+  const mk = { ...ok, MARKETPLACE_ENABLED: '1' };
+  assert.match(check(mk, 'postgres').errors.join(' '), /SHIPROCKET/, 'no fake AWBs in production');
+  const live = check({ ...mk, SHIPROCKET_EMAIL: 'a@b.in', SHIPROCKET_PASSWORD: 'p', SHIPROCKET_WEBHOOK_TOKEN: 't', GRIEVANCE_OFFICER_NAME: 'A' }, 'postgres');
+  assert.deepStrictEqual([live.errors, live.warnings], [[], []]);
+  const up = check({ ...mk, SHIPROCKET_EMAIL: 'a@b.in', SHIPROCKET_PASSWORD: 'p' }, 'upstash');
+  assert.match(up.errors.join(' '), /PostgreSQL/, 'no marketplace money without transactions');
+  assert.match(up.warnings.join(' '), /WEBHOOK/);
 });
