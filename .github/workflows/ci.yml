@@ -7,6 +7,12 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_DB: gm_test, POSTGRES_USER: gm, POSTGRES_PASSWORD: gm }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U gm" --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,14 +21,33 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Storage and marketplace tests on PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgres://gm:gm@localhost:5432/gm_test
+          DATABASE_URL: postgres://gm:gm@localhost:5432/gm_test
+        run: |
+          node --test test/pg-store.test.js
+          psql "$DATABASE_URL" -c 'TRUNCATE gm_rows, gm_kv' && node --test test/market.test.js
   docker:
     runs-on: ubuntu-latest
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - name: Build the image and check that it starts and answers
+      - name: Build the image
+        run: docker build -t gaadi-mitra .
+      - name: Starts without marketplace settings (market switched off, app serves)
         run: |
-          docker build -t gaadi-mitra .
           docker run -d --name gm -p 3000:3000 -e SESSION_SECRET=ci-only-0123456789abcdef0123456789abcdef -e ADMIN_PHONES=9000000001 gaadi-mitra
-          for i in $(seq 1 15); do curl -fs http://localhost:3000/api/health && exit 0; sleep 1; done
-          docker logs gm; exit 1
+          for i in $(seq 1 15); do curl -fs http://localhost:3000/api/health && break; sleep 1; done
+          curl -fs http://localhost:3000/api/health || { docker logs gm; exit 1; }
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/api/market/meta)" = 503 || { docker logs gm; exit 1; }
+          docker rm -f gm
+      - name: Starts with the marketplace on PostgreSQL
+        run: |
+          docker network create gmnet
+          docker run -d --name db --network gmnet -e POSTGRES_DB=gm -e POSTGRES_USER=gm -e POSTGRES_PASSWORD=gm postgres:16-alpine
+          for i in $(seq 1 30); do docker exec db pg_isready -U gm && break; sleep 1; done
+          docker run -d --name gm --network gmnet -p 3000:3000 -e SESSION_SECRET=ci-only-0123456789abcdef0123456789abcdef -e ADMIN_PHONES=9000000001 \
+            -e DATABASE_URL=postgres://gm:gm@db:5432/gm -e SHIPROCKET_EMAIL=ci@example.in -e SHIPROCKET_PASSWORD=ci -e GRIEVANCE_OFFICER_NAME=CI gaadi-mitra
+          for i in $(seq 1 20); do curl -fs http://localhost:3000/api/health && break; sleep 1; done
+          curl -fs http://localhost:3000/api/market/meta > /dev/null || { docker logs gm; exit 1; }

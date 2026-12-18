@@ -497,6 +497,7 @@ function serveStatic(req, res, pathname, status) {
 // ------------------------------------------------------------------ server --
 // launch checks (lib/launch.js): unsafe production settings stop the server, or on Vercel answer 503
 const launch = require('./lib/launch').check(process.env, store.kind);
+if (launch.marketOff) process.env.MARKETPLACE_ENABLED = '0'; // not ready for production: the market answers 503, everything else runs
 const server = http.createServer(async (req, res) => {
   if (launch.errors.length) return send(req, res, 503, { error: { code: 'not_configured', message: 'This server is not configured for production. See the server log.' } });
   const started = Date.now();

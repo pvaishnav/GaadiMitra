@@ -82,7 +82,7 @@ Search reads the live catalogue into memory (refreshed every `MARKET_SEARCH_CACH
 
 ## Setup checklist
 
-1. PostgreSQL: set `DATABASE_URL` (managed database with `sslmode=require`, e.g. Neon or Vercel Postgres on Vercel), back it up daily. A production server refuses to run the marketplace on the file store or Upstash (no transactions there); set `MARKETPLACE_ENABLED=0` to run the rest of the app without it.
+1. PostgreSQL: set `DATABASE_URL` (managed database with `sslmode=require`, e.g. Neon or Vercel Postgres on Vercel), back it up daily. In production the marketplace runs only with PostgreSQL and a Shiprocket login; without them it is switched off (its API answers 503 `marketplace_off`, the log says what is missing) and the rest of the app keeps serving. Set `MARKETPLACE_ENABLED=1` to make a missing prerequisite stop the server instead, or `0` to turn the market off on purpose.
 2. Razorpay live keys and webhook (see README); events `payment.captured`, `payment.failed`, `refund.processed`, `refund.failed`.
 3. Shiprocket: API user, a pickup location per seller named as the seller's `pickupNickname` (default `Primary`), webhook URL `https://YOUR-DOMAIN/api/market/shipping/webhook` with the token.
 4. Admin: approve sellers after KYC; review listings daily (`#/madmin/listings`).

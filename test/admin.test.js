@@ -72,8 +72,11 @@ test('launch checks: demo switches only with TRIAL_MODE, file storage on Vercel 
   assert.deepStrictEqual([trial.errors.length, trial.warnings.length], [0, 2], 'a private trial is allowed, loudly');
   assert.match(check({ ...ok, VERCEL: '1' }, 'file').errors.join(' '), /UPSTASH/);
   assert.strictEqual(check({ ...ok, SESSION_SECRET: 'short' }, 'upstash').errors.length, 1);
+  const auto = check({ ...ok, MARKETPLACE_ENABLED: undefined }, 'file');
+  assert.deepStrictEqual(auto.errors, [], 'an unconfigured marketplace never takes the app down');
+  assert.match(auto.marketOff, /PostgreSQL/);
   const mk = { ...ok, MARKETPLACE_ENABLED: '1' };
-  assert.match(check(mk, 'postgres').errors.join(' '), /SHIPROCKET/, 'no fake AWBs in production');
+  assert.match(check(mk, 'postgres').errors.join(' '), /SHIPROCKET/, 'no fake AWBs when the market is required');
   const live = check({ ...mk, SHIPROCKET_EMAIL: 'a@b.in', SHIPROCKET_PASSWORD: 'p', SHIPROCKET_WEBHOOK_TOKEN: 't', GRIEVANCE_OFFICER_NAME: 'A' }, 'postgres');
   assert.deepStrictEqual([live.errors, live.warnings], [[], []]);
   const up = check({ ...mk, SHIPROCKET_EMAIL: 'a@b.in', SHIPROCKET_PASSWORD: 'p' }, 'upstash');
