@@ -66,6 +66,16 @@ Move existing data from the file store once, with the app stopped: back up `data
 
 Search reads the live catalogue into memory (refreshed every `MARKET_SEARCH_CACHE_MS`, default 15 s, and on every change made on that server). That is fine for tens of thousands of listings; beyond that, move search to PostgreSQL full-text or a search service.
 
+### Supabase on Vercel
+
+Vercel has no database of its own for this app; use Supabase (managed PostgreSQL):
+
+1. Create a Supabase project (region `ap-south-1`, Mumbai, is closest to Indian users).
+2. In Supabase > **Connect**, copy the **Transaction pooler** URL (port 6543) and set it in Vercel as `DATABASE_URL` (or install the Vercel–Supabase integration, which sets `POSTGRES_URL`). The pooler lets many short-lived functions share a few database connections; each function keeps one (`PG_POOL_MAX`).
+3. Download the SSL certificate (Supabase > Project settings > Database > SSL configuration) and set its contents, or its base64, as `PGSSL_CA`, so the app verifies it is talking to your database. Without it the connection is still encrypted and the launch log warns.
+4. Tables are created on first use. To bring over existing data, run the migration once against the **direct** URL: `MIGRATE_DATABASE_URL=postgresql://postgres:…@db.<ref>.supabase.co:5432/postgres npm run migrate:pg -- data/db.json`.
+5. The app turns on row-level security for its tables (`gm_rows`, `gm_kv`) with no policies, so Supabase's public REST API cannot read them with the anon key; only the server, connecting with the database password, can.
+
 ## Settings
 
 | Setting | Default | For |

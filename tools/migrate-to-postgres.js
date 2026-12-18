@@ -10,8 +10,9 @@ const fs = require('fs');
 const path = require('path');
 
 async function main() {
-  const url = process.env.DATABASE_URL;
-  if (!url) { console.error('Set DATABASE_URL'); process.exit(1); }
+  // a long transaction needs a direct connection: Supabase's session/direct URL, not the transaction pooler
+  const url = process.env.MIGRATE_DATABASE_URL || process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (!url) { console.error('Set DATABASE_URL (or MIGRATE_DATABASE_URL for a direct connection)'); process.exit(1); }
   const file = process.argv.slice(2).find((a) => !a.startsWith('--')) || path.join(process.env.DATA_DIR || path.join(__dirname, '..', 'data'), 'db.json');
   const db = JSON.parse(fs.readFileSync(file, 'utf8'));
   const { createPgStore, TABLES } = require('../lib/store');

@@ -59,3 +59,22 @@ test('postgres store', { skip: !URL && 'set TEST_DATABASE_URL to run' }, async (
   assert.strictEqual(await st.releaseIf('pgtest:lock', 'tokA'), true);
   assert.strictEqual(await st.claim('pgtest:lock', 30), true);
 });
+
+test('connection settings for Supabase and Vercel', () => {
+  const { pgConfig } = require('../lib/store');
+  const pooled = 'postgresql://postgres.abc:pw@aws-0-ap-south-1.pooler.supabase.com:6543/postgres?sslmode=require&supa=base-pooler.x';
+  const a = pgConfig({ VERCEL: '1', DATABASE_URL: pooled });
+  assert.strictEqual(a.supabase, true); assert.strictEqual(a.pooler, true); assert.strictEqual(a.max, 1);
+  assert.ok(!a.connectionString.includes('sslmode') && !a.connectionString.includes('supa='), 'TLS is not left to the URL');
+  assert.deepStrictEqual([a.ssl.rejectUnauthorized, a.verified], [false, false], 'encrypted; unverified without the CA');
+  const pem = '-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----';
+  const b = pgConfig({ POSTGRES_URL: pooled, PGSSL_CA: Buffer.from(pem).toString('base64') });
+  assert.deepStrictEqual([b.ssl.rejectUnauthorized, b.ssl.ca, b.verified, b.max], [true, pem, true, 10]);
+  const local = pgConfig({ DATABASE_URL: 'postgres://localhost/gm' });
+  assert.strictEqual(local.ssl, undefined);
+  const direct = pgConfig({ VERCEL: '1', DATABASE_URL: 'postgresql://postgres:pw@db.abc.supabase.co:5432/postgres' });
+  assert.strictEqual(direct.pooler, false);
+  const { check } = require('../lib/launch');
+  const w = check({ NODE_ENV: 'production', VERCEL: '1', SESSION_SECRET: 'x'.repeat(32), ADMIN_PHONES: '9', MARKETPLACE_ENABLED: '0' }, 'postgres', direct).warnings.join(' ');
+  assert.match(w, /PGSSL_CA/); assert.match(w, /6543/);
+});
